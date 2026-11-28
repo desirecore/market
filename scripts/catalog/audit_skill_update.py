@@ -251,6 +251,7 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     source_ref = accepted.get('sourceRef')
     client_commit = accepted.get('clientCommit')
     client_tree = accepted.get('clientTree')
+    client_release_tag = accepted.get('clientReleaseTag')
     observed_at = accepted.get('observedAt')
     notice_path = accepted.get('noticeRootPath')
     notice_sha = accepted.get('noticeSha256')
@@ -258,6 +259,11 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
         raise AuditBlocked('客户端附加通知专项复核未绑定完整上游 pin')
     if source_ref != new:
         raise AuditBlocked('客户端附加通知专项复核未绑定当前固定快照')
+    if client_release_tag is not None and not (
+        isinstance(client_release_tag, str)
+        and re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', client_release_tag)
+    ):
+        raise AuditBlocked('客户端附加通知专项复核的发行版标签格式不正确')
     if not isinstance(client_commit, str) or not re.fullmatch(r'[0-9a-f]{40}', client_commit):
         raise AuditBlocked('客户端附加通知专项复核的客户端提交无效')
     implementations = (CLIENT_COLLECTION_NOTICE_IMPLEMENTATIONS if is_collection
@@ -330,6 +336,60 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     if seen != required:
         raise AuditBlocked('客户端附加通知专项复核与安装范围不一致或缺少子项安装回读')
     return seen
+
+
+def accept_exact_pin_license_exception(review: dict, repo: Path, old: str, new: str) -> bool:
+    """Validate an exact-pin human license exception (never inherited across pins)."""
+    accepted = review.get('acceptedExactPinLicenseException')
+    if not accepted:
+        return False
+    if not isinstance(accepted, dict):
+        raise AuditBlocked('精确固定提交许可例外记录无效')
+    if not all(isinstance(review.get(key), str) and review[key].strip()
+               for key in ('reviewedBy', 'reviewedAt', 'notes')):
+        raise AuditBlocked('精确固定提交许可例外必须包含审核人、日期和理由')
+    from_ref, to_ref = accepted.get('fromRef'), accepted.get('toRef')
+    if from_ref != old or to_ref != new:
+        raise AuditBlocked('精确固定提交许可例外未绑定当前旧/新快照，不可跨版本继承')
+    evidence_path = accepted.get('evidencePath')
+    evidence_sha = accepted.get('evidenceSha256')
+    review_doc = accepted.get('reviewDoc')
+    if not isinstance(evidence_path, str) or safe_path(evidence_path) != evidence_path or not evidence_path:
+        raise AuditBlocked('精确固定提交许可例外的证据路径无效')
+    if not _sha256_hex(evidence_sha):
+        raise AuditBlocked('精确固定提交许可例外的证据哈希无效')
+    actual_bytes = blob(repo, new, evidence_path)
+    if not actual_bytes or hashlib.sha256(actual_bytes).hexdigest() != evidence_sha:
+        raise AuditBlocked('精确固定提交许可例外的证据哈希与当前快照不一致')
+    if (not isinstance(review_doc, str) or safe_path(review_doc) != review_doc
+            or not review_doc.startswith('docs/')):
+        raise AuditBlocked('精确固定提交许可例外必须引用 docs/ 下的复审文档')
+    return True
+
+
+def accept_behavioral_security_review(review: dict, old: str, new: str) -> bool:
+    """Validate an exact-pin read-only behavioral security review record."""
+    accepted = review.get('acceptedBehavioralSecurityReview')
+    if not accepted:
+        return False
+    if not isinstance(accepted, dict):
+        raise AuditBlocked('安全与行为专项复核记录无效')
+    if not all(isinstance(review.get(key), str) and review[key].strip()
+               for key in ('reviewedBy', 'reviewedAt', 'notes')):
+        raise AuditBlocked('安全与行为专项复核必须包含审核人、日期和理由')
+    from_ref, to_ref = accepted.get('fromRef'), accepted.get('toRef')
+    if from_ref != old or to_ref != new:
+        raise AuditBlocked('安全与行为专项复核未绑定当前旧/新快照，不可跨版本继承')
+    review_doc = accepted.get('reviewDoc')
+    if (not isinstance(review_doc, str) or safe_path(review_doc) != review_doc
+            or not review_doc.startswith('docs/')):
+        raise AuditBlocked('安全与行为专项复核必须引用 docs/ 下的复审文档')
+    reviewed_paths = accepted.get('reviewedPaths')
+    if (not isinstance(reviewed_paths, list) or not reviewed_paths
+            or any(not isinstance(p, str) or not p or safe_path(p) != p for p in reviewed_paths)
+            or len(set(reviewed_paths)) != len(reviewed_paths)):
+        raise AuditBlocked('安全与行为专项复核的已审路径列表无效')
+    return True
 
 
 
@@ -662,6 +722,10 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             is_collection=bool(entry.get('children')))
     if review.get('acceptedDescriptionAndLocales'):
         accept_description_and_locales(review, entry, sidecar, repo, old, new, paths)
+    if review.get('acceptedExactPinLicenseException'):
+        accept_exact_pin_license_exception(review, repo, old, new)
+    if review.get('acceptedBehavioralSecurityReview'):
+        accept_behavioral_security_review(review, old, new)
     if old_root != new_root:
         accepted_root = review.get('acceptedRootEvidenceSha256') or {}
         if set(old_root) - set(new_root):
