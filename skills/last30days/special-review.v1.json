@@ -1,13 +1,33 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "DesireCore",
-  "reviewedAt": "2026-11-24",
-  "notes": "Read-only review of Last30Days 4.6.0 against the installed 4.5.0 pin. Root pyproject.toml and uv.lock change only the project version. The new short-form lane finds public TikTok and Instagram URLs via configured search services or the host, then uses yt-dlp with --ignore-config and no browser cookie option. The existing operator-configured yt-dlp SSH/proxy route now also applies to this lane. Root and scoped license evidence was rechecked by the catalog auditor. The inherited assets omission applies only to the audit, and dependencies and scripts were not executed.",
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-11-29",
+  "notes": "Read-only license-delivery and behavioral security review of Last30Days pin 7c2e1c2b099b13abd4397910168c4f53e638bb21 against 331025e662756ca51e86dfddcf59969f6dba25a0. DesireCore#6429 (commit 85fba4abf4c60c5704557b2c76568a3da3323967, tree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) is shipped unchanged in official release DesireCore v10.0.214 (commit b92537657ea2ff8717e0c3000edb1104292b0225) and attaches root MIT LICENSE (1070 bytes, SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) into skills/last30days while preserving nested vendor bird-search LICENSE. Reviewed 43-commit security-hardening delta (agentcookie.py, auth_safety.py, chrome_cookies.py, cookie_extract.py, env.py, permission_preflight.py, reddit_envelope.py, x_envelope.py, bird-search/lib/cookies.js, .skillignore): all changes tighten consent gating, loopback-only CDP, in-process decryption, token/secret scrubbing, TOCTOU file checks, and public-subreddit allowlisting. Root pyproject.toml and uv.lock match acceptedDependencyIdentities. Detailed review: docs/reviews/last30days-pr360-7c2e1c2b099b.md. No upstream code was executed; not a security certification or runtime acceptance, and does not extend to future pins.",
   "acceptedDependencyIdentities": {
     "pyproject.toml": "b2c07f01993df4d5fa0a2c7296266c1092bad227",
     "uv.lock": "60bde91fdf2d51abf52ee14380505a12f3a7174b"
   },
   "excludePaths": [
     "skills/last30days/assets"
-  ]
+  ],
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "7c2e1c2b099b13abd4397910168c4f53e638bb21",
+    "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
+    "clientTree": "4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81",
+    "observedAt": "2026-11-28T23:28:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab",
+    "scopes": [
+      {
+        "path": "skills/last30days",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab"
+          }
+        ]
+      }
+    ]
+  }
 }
