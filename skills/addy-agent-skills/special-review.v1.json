@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-19",
-  "notes": "Class C special review of addy-agent-skills 8c99fa36d90068c82d547f7c12a9d67a3e95f4ee. Upstream 0.6.15 → 0.6.17. Root MIT LICENSE is unchanged. Collection membership 25 → 26; the only added member is accessibility-engineering (SKILL.md and scripts/audit-a11y.sh), which inherits the root MIT license and uses pinned @axe-core/cli@4.13.0 and pa11y@9.1.1 for WCAG 2.2 AA audit and remediation. mashagua reviewed the new member. Accepted stable-frontmatter changes on existing members skills/code-review-and-quality, skills/debugging-and-error-recovery, skills/documentation-and-adrs, skills/spec-driven-development, skills/test-driven-development. No dependency-manifest changes in the audited scope. New-member catalog presentation uses the upstream first sentence in both locales; no invented translation.",
+  "reviewedAt": "2026-11-29",
+  "notes": "Install-copy notice attachment review for addy-agent-skills pin e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 (upstream 0.6.18). DesireCore#6426 (commit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, tree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) landed on dev and is shipped unchanged in official release DesireCore v10.0.214 (commit b92537657ea2ff8717e0c3000edb1104292b0225; zero diff in skill-staging.ts/market-install.ts/source-fetch.ts). All 26 selected child directories have no colliding top-level LICENSE and receive the root MIT LICENSE (1068 bytes, SHA-256 6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7) on staging. All-directory diff (57 files across 39 commits) has zero license/auth/cookie/env changes; only shared reference checklists and skill docs updated. This is not a license exception and does not automatically extend to future pins.",
   "acceptedCollectionPaths": [
     "skills/accessibility-engineering",
     "skills/api-and-interface-design",
@@ -38,5 +38,275 @@
     "skills/documentation-and-adrs": "ad89d162b039546ee8d4b1cf4257f3f177fac14b94ff7e0dfd8406cab2ea622e",
     "skills/spec-driven-development": "cc2e9e6f8b944e258d572a3a0b2fb99d714ed5e627a95bb213398e35ceaf9da5",
     "skills/test-driven-development": "53a778ccfb20eaad1b9cb63bf0fe3682dccca9ae71b7fc5da5ae8e0158c32d4a"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "observedAt": "2026-11-28T23:28:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+    "scopes": [
+      {
+        "path": "skills/accessibility-engineering",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/api-and-interface-design",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/browser-testing-with-devtools",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/ci-cd-and-automation",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/code-review-and-quality",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/code-simplification",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/constraint-driven-development",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/context-engineering",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/debugging-and-error-recovery",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/deprecation-and-migration",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/documentation-and-adrs",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/doubt-driven-development",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/frontend-ui-engineering",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/git-workflow-and-versioning",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/idea-refine",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/incremental-implementation",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/interview-me",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/observability-and-instrumentation",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/performance-optimization",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/planning-and-task-breakdown",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/security-and-hardening",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/shipping-and-launch",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/source-driven-development",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/spec-driven-development",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/test-driven-development",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      },
+      {
+        "path": "skills/using-agent-skills",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+          }
+        ]
+      }
+    ]
   }
 }
