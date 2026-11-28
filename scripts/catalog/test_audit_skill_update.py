@@ -988,5 +988,72 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(entry['source']['ref'], new)
         self.assertEqual(metadata['governance']['compliance']['reviewedRef'], new)
 
+    def test_client_attached_notices_validates_optional_release_tag(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        (self.repo / 'skills/sample/LICENSE').unlink()
+        self._rebind_old(self.commit())
+        self.write('skills/sample/scripts/tool.py', 'print("release tag fixture")\n')
+        notice_sha = hashlib.sha256((self.repo / 'LICENSE').read_bytes()).hexdigest()
+        new = self.commit()
+        valid = self._client_attach_review(
+            new, ['skills/sample'], notice_sha,
+            acceptedClientAttachedNotices={'clientReleaseTag': 'v10.0.214'})
+        Draft7Validator(schema).validate(valid)
+        audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+            '2026-10-31T01:02:03Z', special_review=valid)
+        invalid = self._client_attach_review(
+            new, ['skills/sample'], notice_sha,
+            acceptedClientAttachedNotices={'clientReleaseTag': '10.0.214'})
+        with self.assertRaisesRegex(AuditBlocked, '发行版标签格式不正确'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+                '2026-10-31T01:02:03Z', special_review=invalid)
+
+    def test_exact_pin_license_exception_and_behavioral_security_review(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        self.write('skills/sample/scripts/tool.py', 'print("security review fixture")\n')
+        new = self.commit()
+        lic_sha = hashlib.sha256((self.repo / 'LICENSE').read_bytes()).hexdigest()
+        valid = {
+            'schemaVersion': 1,
+            'reviewedBy': 'mashagua',
+            'reviewedAt': '2026-11-29',
+            'notes': 'Exact-pin license exception and read-only behavioral review.',
+            'acceptedExactPinLicenseException': {
+                'fromRef': self.old,
+                'toRef': new,
+                'evidencePath': 'LICENSE',
+                'evidenceSha256': lic_sha,
+                'reviewDoc': 'docs/follow-builders-snapshot-review-20261128.md',
+            },
+            'acceptedBehavioralSecurityReview': {
+                'fromRef': self.old,
+                'toRef': new,
+                'reviewDoc': 'docs/reviews/last30days-pr360-7c2e1c2b099b.md',
+                'reviewedPaths': ['skills/sample/scripts/tool.py'],
+            },
+        }
+        Draft7Validator(schema).validate(valid)
+        audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+            '2026-10-31T01:02:03Z', special_review=valid)
+
+        stale_exc = json.loads(json.dumps(valid))
+        stale_exc['acceptedExactPinLicenseException']['toRef'] = self.old
+        with self.assertRaisesRegex(AuditBlocked, '不可跨版本继承'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+                '2026-10-31T01:02:03Z', special_review=stale_exc)
+
+        bad_doc = json.loads(json.dumps(valid))
+        bad_doc['acceptedBehavioralSecurityReview']['reviewDoc'] = 'README.md'
+        with self.assertRaisesRegex(AuditBlocked, 'docs/ 下的复审文档'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+                '2026-10-31T01:02:03Z', special_review=bad_doc)
+
 
 if __name__ == '__main__': unittest.main()
