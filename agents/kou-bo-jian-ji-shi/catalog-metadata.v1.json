@@ -29,7 +29,7 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -40,7 +40,7 @@
     },
     "releasePublishedAt": {
       "state": "known",
-      "value": "2026-11-28T13:14:03Z",
+      "value": "2026-11-28T13:37:44Z",
       "precision": "second"
     },
     "reviewedAt": {
@@ -56,7 +56,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/desirecore-agent/talking-head-editor.git",
-      "ref": "595c92e16fb1af72cd75df2db2f300b179ca94b4"
+      "ref": "884861104d60e5f0e0e36913c136d22936fff0ce"
     }
   },
   "governance": {
@@ -70,7 +70,7 @@
     "redistribution": "source-pointer-only",
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "595c92e16fb1af72cd75df2db2f300b179ca94b4",
+      "reviewedRef": "884861104d60e5f0e0e36913c136d22936fff0ce",
       "reviewedAt": "2026-11-28",
       "reviewedBy": "Market source review",
       "upstreamEndorsed": false

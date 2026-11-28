@@ -8,7 +8,7 @@
     "captions",
     "local-editing"
   ],
-  "latestVersion": "0.1.4",
+  "latestVersion": "0.1.5",
   "maintainer": {
     "name": "desirecore-agent",
     "verified": false,
@@ -21,7 +21,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/desirecore-agent/talking-head-editor.git",
     "repoBranch": "main",
-    "ref": "595c92e16fb1af72cd75df2db2f300b179ca94b4"
+    "ref": "884861104d60e5f0e0e36913c136d22936fff0ce"
   },
   "requiredClientVersion": "10.0.208",
   "i18n": {
