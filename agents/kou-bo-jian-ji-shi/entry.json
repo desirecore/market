@@ -1,0 +1,46 @@
+{
+  "id": "kou-bo-jian-ji-shi",
+  "name": "口播剪辑师",
+  "category": "media",
+  "tags": [
+    "video",
+    "talking-head",
+    "captions",
+    "local-editing"
+  ],
+  "latestVersion": "0.1.5",
+  "maintainer": {
+    "name": "desirecore-agent",
+    "verified": false,
+    "url": "https://github.com/desirecore-agent/talking-head-editor"
+  },
+  "stewardship": "pointer",
+  "license": "MIT",
+  "redistribution": "source-pointer-only",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/desirecore-agent/talking-head-editor.git",
+    "repoBranch": "main",
+    "ref": "884861104d60e5f0e0e36913c136d22936fff0ce"
+  },
+  "requiredClientVersion": "10.0.208",
+  "i18n": {
+    "zh-CN": {
+      "name": "口播剪辑师",
+      "shortDesc": "在本机剪辑竖屏口播，保留原声，剪去空镜和冗余停顿，制作字幕与讲解动效，交付 MP4、SRT、封面和剪辑说明。"
+    },
+    "en-US": {
+      "name": "Talking-Head Editor",
+      "shortDesc": "Edit vertical talking-head videos locally. Keep the original voice, trim dead air, and add captions and explanatory motion. Get an MP4, SRT, cover, and edit notes."
+    }
+  },
+  "avatar": {
+    "t": "剪",
+    "bg": "linear-gradient(135deg, #2E6656, #508C78)",
+    "image": {
+      "path": "assets/avatar.webp"
+    }
+  },
+  "installPolicy": "market",
+  "updatePolicy": "market"
+}
