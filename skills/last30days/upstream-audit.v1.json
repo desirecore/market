@@ -33,8 +33,8 @@
     "excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。"
   ],
   "specialReview": {
-    "reviewedBy": "DesireCore",
-    "reviewedAt": "2026-11-24",
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-11-29",
     "excludePaths": [
       "skills/last30days/assets"
     ],
