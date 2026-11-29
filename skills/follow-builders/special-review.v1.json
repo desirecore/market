@@ -1,6 +1,17 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-28",
-  "notes": "Exact-target read-only review: 65452b9258f31ed2893734c86481216d2e4105ff -> 669f7f4b5320ac69ac2360fa8278b314834ed34c. The only four changed files are feed-blogs.json, feed-podcasts.json, feed-x.json and state-feed.json, all parseable JSON data with unchanged top-level key sets. README.md, SKILL.md, all scripts, package.json and lockfile are byte-identical. README.md SHA256 ed622ec7b1c36417b3b5d684cb995611ce55c2f1987d8a7a6815c314f4447db7 ends with the one-line MIT declaration and remains inside the whole-repository install scope. Explicitly accept the same catalog-specific one-line-license exception for the exact new pin, not all future snapshots. Third-party feed content retains its own rights/terms; this is not third-party-content relicensing, a security certification, or runtime/delivery acceptance. No upstream code or external delivery was executed. Detailed changed-file hashes and boundaries: docs/follow-builders-snapshot-review-20261128.md."
+  "reviewedAt": "2026-11-29",
+  "notes": "Audited data-only license-exception carry-forward for follow-builders 669f7f4b5320ac69ac2360fa8278b314834ed34c -> 91cccf122b7d2420d9268b69534e39cf42558289. The only installed-scope changes are feed-blogs.json, feed-podcasts.json, feed-x.json and state-feed.json; each remains a JSON object with an identical top-level key set. README.md is byte-identical at both pins (SHA-256 ed622ec7b1c36417b3b5d684cb995611ce55c2f1987d8a7a6815c314f4447db7) and still ends with the one-line MIT declaration; SKILL.md, scripts, lockfile and all other files are unchanged. acceptedDataOnlyLicenseException carries the existing catalog-specific one-line-license exception only while those conditions hold; it is not a complete LICENSE, not a relicensing of third-party feed content, and does not invent a license file. Detailed hashes: docs/follow-builders-snapshot-review-20261129.md. Upstream programs were not executed; this is not a security certification or runtime/delivery acceptance.",
+  "acceptedDataOnlyLicenseException": {
+    "evidencePath": "README.md",
+    "evidenceSha256": "ed622ec7b1c36417b3b5d684cb995611ce55c2f1987d8a7a6815c314f4447db7",
+    "allowedDataPaths": [
+      "feed-blogs.json",
+      "feed-podcasts.json",
+      "feed-x.json",
+      "state-feed.json"
+    ],
+    "requireValidJson": true
+  }
 }
