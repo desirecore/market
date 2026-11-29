@@ -252,13 +252,16 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     client_commit = accepted.get('clientCommit')
     client_tree = accepted.get('clientTree')
     client_release_tag = accepted.get('clientReleaseTag')
+    carry_forward = bool(accepted.get('allowCarryForwardWhenUnchanged', False))
     observed_at = accepted.get('observedAt')
     notice_path = accepted.get('noticeRootPath')
     notice_sha = accepted.get('noticeSha256')
     if not isinstance(source_ref, str) or not re.fullmatch(r'[0-9a-f]{40}', source_ref):
         raise AuditBlocked('客户端附加通知专项复核未绑定完整上游 pin')
-    if source_ref != new:
+    if source_ref != new and not carry_forward:
         raise AuditBlocked('客户端附加通知专项复核未绑定当前固定快照')
+    if carry_forward and not client_release_tag:
+        raise AuditBlocked('客户端附加通知跨快照延续必须绑定正式发行版标签 clientReleaseTag')
     if client_release_tag is not None and not (
         isinstance(client_release_tag, str)
         and re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', client_release_tag)
@@ -335,7 +338,76 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
             raise AuditBlocked('客户端附加通知专项复核未证明该子项安装副本携带完整根通知')
     if seen != required:
         raise AuditBlocked('客户端附加通知专项复核与安装范围不一致或缺少子项安装回读')
+    if carry_forward:
+        # Audited carry-forward: ensure no scope introduced a colliding top-level notice file at new.
+        for scope in sorted(required):
+            spec = f'{new}:{scope}' if scope else new
+            for record in git(repo, 'ls-tree', '-z', spec).split(b'\0'):
+                if not record:
+                    continue
+                _, raw_name = record.split(b'\t', 1)
+                entry_name = raw_name.decode()
+                if is_root_notice_filename(entry_name):
+                    raise AuditBlocked(f'安装范围 {scope or "."} 顶层出现同名许可/通知文件 {entry_name}，需重新人工复核')
     return seen
+
+
+def accept_data_only_license_exception(review: dict, repo: Path, old: str, new: str,
+                                       old_files: dict, new_files: dict) -> bool:
+    """Audit and allow a data-only delta under an explicit one-line license exception.
+
+    Every non-allowlisted file in the installed scope (including evidencePath,
+    SKILL.md, scripts, and dependency manifests) must be byte-identical, and when
+    requireValidJson is true (default), every changed data file must parse as a
+    JSON object with an identical top-level key set.
+    """
+    accepted = review.get('acceptedDataOnlyLicenseException')
+    if not accepted:
+        return False
+    if not isinstance(accepted, dict):
+        raise AuditBlocked('纯数据更新许可例外记录无效')
+    if not all(isinstance(review.get(key), str) and review[key].strip()
+               for key in ('reviewedBy', 'reviewedAt', 'notes')):
+        raise AuditBlocked('纯数据更新许可例外必须包含审核人、日期和理由')
+    evidence_path = accepted.get('evidencePath')
+    evidence_sha = accepted.get('evidenceSha256')
+    allowed_paths = accepted.get('allowedDataPaths')
+    require_json = accepted.get('requireValidJson', True)
+    if not isinstance(evidence_path, str) or not evidence_path or safe_path(evidence_path) != evidence_path:
+        raise AuditBlocked('纯数据更新许可例外的证据路径无效')
+    if not _sha256_hex(evidence_sha):
+        raise AuditBlocked('纯数据更新许可例外的证据哈希无效')
+    if (not isinstance(allowed_paths, list) or not allowed_paths
+            or any(not isinstance(p, str) or not p or any(s in p for s in '*?[]') or safe_path(p) != p
+                   for p in allowed_paths)
+            or len(set(allowed_paths)) != len(allowed_paths)):
+        raise AuditBlocked('纯数据更新许可例外的允许数据路径列表无效')
+    if not isinstance(require_json, bool):
+        raise AuditBlocked('纯数据更新许可例外的 requireValidJson 必须为布尔值')
+    allowed_set = set(allowed_paths)
+    if evidence_path in allowed_set or any(protected_audit_path(p) or PurePosixPath(p).name.upper() == 'SKILL.MD' for p in allowed_set):
+        raise AuditBlocked('纯数据更新许可例外不能将许可、依赖或 SKILL.md 列入数据白名单')
+    old_ev = blob(repo, old, evidence_path)
+    new_ev = blob(repo, new, evidence_path)
+    if not new_ev or hashlib.sha256(new_ev).hexdigest() != evidence_sha or old_ev != new_ev:
+        raise AuditBlocked('纯数据更新许可例外的证据文件有变化或哈希不匹配，需人工重审')
+    all_keys = set(old_files) | set(new_files)
+    changed = {p for p in all_keys if old_files.get(p) != new_files.get(p)}
+    outside = sorted(changed - allowed_set)
+    if outside:
+        raise AuditBlocked(f'变更超出纯数据白名单（{", ".join(outside[:5])}），需人工重审')
+    if require_json:
+        for path in sorted(changed):
+            if path not in old_files or path not in new_files:
+                raise AuditBlocked(f'白名单数据文件 {path} 发生新增或删除，需人工重审')
+            try:
+                old_obj = json.loads(blob(repo, old, path).decode('utf-8'))
+                new_obj = json.loads(blob(repo, new, path).decode('utf-8'))
+            except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                raise AuditBlocked(f'白名单数据文件 {path} 不是有效 JSON（{error}），需人工重审')
+            if not isinstance(old_obj, dict) or not isinstance(new_obj, dict) or set(old_obj.keys()) != set(new_obj.keys()):
+                raise AuditBlocked(f'白名单数据文件 {path} 的顶层 JSON 字段结构变化，需人工重审')
+    return True
 
 
 def accept_exact_pin_license_exception(review: dict, repo: Path, old: str, new: str) -> bool:
@@ -724,6 +796,8 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         accept_description_and_locales(review, entry, sidecar, repo, old, new, paths)
     if review.get('acceptedExactPinLicenseException'):
         accept_exact_pin_license_exception(review, repo, old, new)
+    if review.get('acceptedDataOnlyLicenseException'):
+        accept_data_only_license_exception(review, repo, old, new, old_files, new_files)
     if review.get('acceptedBehavioralSecurityReview'):
         accept_behavioral_security_review(review, old, new)
     if old_root != new_root:
