@@ -34,7 +34,8 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     # Lazy import avoids a circular module import; helpers only read bounded blobs.
     from audit_skill_update import (
         git, blob, safe_path, GENERATOR, MAX_FILE_BYTES, MAX_FILES,
-        accept_client_attached_notices, accept_description_and_locales, _has_locale_copy, AuditBlocked,
+        accept_client_attached_notices, accept_data_only_license_exception,
+        accept_description_and_locales, _has_locale_copy, AuditBlocked,
     )
     old, new = result['ref'], result['head']
     review = special_review or {}
@@ -74,13 +75,34 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     evidence_path = safe_path(license_info.get('evidencePath') or gov.get('compliance', {}).get('licenseEvidencePath') or '')
     license_value = license_info.get('value')
     grants = {ref: read(ref, evidence_path) for ref in (old, new)}
+    data_only_exception_ok = False
     if license_value == 'MIT' and not mit_grant(grants[new]):
-        add(evidence_path, 'pin-bound-license-exception', 'manual_review',
-            'pre_existing' if not mit_grant(grants[old]) else 'introduced',
-            'MIT 声明不是完整版权及许可通知；旧 pin 人工例外不得因字节未变而扩展到新 pin。 / An MIT declaration is not the full notice; an old-pin exception does not authorize a new pin even when bytes match.',
-            '取得完整主许可通知，或由维护者明确审核并授权精确新 pin；不得由更新器改写 reviewedRef 冒充授权。 / Obtain the complete project notice or explicit human authorization for the exact new pin; never manufacture authorization by rebinding reviewedRef.',
-            {'declaredLicense': license_value, 'evidencePath': evidence_path,
-             'oldSha256': hashlib.sha256(grants[old]).hexdigest(), 'newSha256': hashlib.sha256(grants[new]).hexdigest()})
+        if review.get('acceptedDataOnlyLicenseException'):
+            def _in_scopes(path):
+                return any(not s or path == s or path.startswith(s + '/') for s in scopes)
+            scoped_old = {p: v for p, v in trees[old].items() if _in_scopes(p)}
+            scoped_new = {p: v for p, v in trees[new].items() if _in_scopes(p)}
+            try:
+                data_only_exception_ok = accept_data_only_license_exception(
+                    review, repo, old, new, scoped_old, scoped_new)
+                add(evidence_path, 'pin-bound-license-exception', 'info', 'unchanged',
+                    '已通过纯数据白名单与 JSON 结构核验，仅允许白名单数据文件变化且许可证据逐字节未变，沿用已审定的目录专用例外。 / Passed audited data-only allowlist and JSON structure check with unchanged license evidence; carrying forward catalog-specific exception.',
+                    '如任何脚本、SKILL.md、依赖、JSON 顶层结构或证据文件变化，将自动阻断并退回人工重审。 / Any change to scripts, SKILL.md, dependencies, JSON top-level keys, or evidence bytes automatically blocks for human review.',
+                    {'declaredLicense': license_value, 'evidencePath': evidence_path,
+                     'evidenceSha256': hashlib.sha256(grants[new]).hexdigest(),
+                     'allowedDataPaths': review['acceptedDataOnlyLicenseException'].get('allowedDataPaths')})
+            except AuditBlocked as error:
+                add(evidence_path, 'pin-bound-license-exception', 'blocked', 'introduced',
+                    '纯数据更新许可例外核验未通过，需人工重审。 / Audited data-only license exception check failed; human review required.',
+                    '仅在白名单数据文件按预期更新时放行；其他文件或结构变化须人工审核。 / Only allowlisted data-file updates with unchanged structure may pass; other changes need human review.',
+                    {'detail': str(error), 'declaredLicense': license_value, 'evidencePath': evidence_path})
+        else:
+            add(evidence_path, 'pin-bound-license-exception', 'manual_review',
+                'pre_existing' if not mit_grant(grants[old]) else 'introduced',
+                'MIT 声明不是完整版权及许可通知；旧 pin 人工例外不得因字节未变而扩展到新 pin。 / An MIT declaration is not the full notice; an old-pin exception does not authorize a new pin even when bytes match.',
+                '取得完整主许可通知，或由维护者明确审核并授权精确新 pin；不得由更新器改写 reviewedRef 冒充授权。 / Obtain the complete project notice or explicit human authorization for the exact new pin; never manufacture authorization by rebinding reviewedRef.',
+                {'declaredLicense': license_value, 'evidencePath': evidence_path,
+                 'oldSha256': hashlib.sha256(grants[old]).hexdigest(), 'newSha256': hashlib.sha256(grants[new]).hexdigest()})
     attached_scopes = set()
     if review.get('acceptedClientAttachedNotices'):
         try:
@@ -133,6 +155,14 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                  'clientCommit': accepted.get('clientCommit'),
                  'noticeRootPath': accepted.get('noticeRootPath'),
                  'proof': 'client attach install-copy readback bound to pin, client commit, and root notice hash'})
+        elif not new_ok and data_only_exception_ok and (not scope or evidence_path.startswith(scope + '/')):
+            add(scope, 'installed-project-notice', 'info', 'pre_existing' if not old_ok else 'changed',
+                '许可证据位于安装范围内，且本次更新已通过纯数据白名单与 JSON 结构核验。 / License evidence remains inside the install scope and this delta passed the audited data-only allowlist and JSON structure check.',
+                '如超出数据白名单或证据文件变化，将自动阻断并退回人工重审。 / Any delta outside the data allowlist or changing evidence bytes automatically blocks for human review.',
+                {'declaredLicense': license_value, 'requiredNoticePath': evidence_path,
+                 'requiredNoticeSha256': hashlib.sha256(grants[new]).hexdigest(),
+                 'requiredNoticeInsideScope': True,
+                 'proof': 'audited data-only allowlist + unchanged license evidence inside install scope'})
         elif not new_ok:
             add(scope, 'installed-project-notice', 'blocked', 'pre_existing' if not old_ok else 'introduced',
                 '未证明所选安装目录携带主项目完整通知；仓库根证据或 vendor 许可不等于安装交付。 / Complete project notice delivery is unverified in the selected directory; root evidence or a vendor license is not installed delivery.',

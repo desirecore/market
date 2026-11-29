@@ -1055,5 +1055,91 @@ class AuditTests(unittest.TestCase):
                 self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
                 '2026-10-31T01:02:03Z', special_review=bad_doc)
 
+    def test_client_attached_notices_audited_carry_forward(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        (self.repo / 'skills/sample/LICENSE').unlink()
+        self._rebind_old(self.commit())
+        notice_sha = hashlib.sha256((self.repo / 'LICENSE').read_bytes()).hexdigest()
+        self.write('skills/sample/scripts/tool.py', 'print("newer commit")\n')
+        new = self.commit()
+        review = self._client_attach_review(
+            self.old, ['skills/sample'], notice_sha,
+            acceptedClientAttachedNotices={
+                'clientReleaseTag': 'v10.0.214',
+                'allowCarryForwardWhenUnchanged': True,
+            })
+        Draft7Validator(schema).validate(review)
+        entry, metadata, _ = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+            '2026-10-31T01:02:03Z', special_review=review)
+        self.assertEqual(entry['source']['ref'], new)
+        self.assertEqual(metadata['governance']['compliance']['reviewedRef'], new)
+
+        missing_tag = self._client_attach_review(
+            self.old, ['skills/sample'], notice_sha,
+            acceptedClientAttachedNotices={'allowCarryForwardWhenUnchanged': True})
+        with self.assertRaisesRegex(AuditBlocked, 'clientReleaseTag'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new},
+                '2026-10-31T01:02:03Z', special_review=missing_tag)
+
+        self.write('skills/sample/NOTICE', 'Upstream added a colliding notice.\n')
+        colliding = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '顶层出现同名许可/通知文件'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': colliding},
+                '2026-10-31T01:02:03Z', special_review=review)
+
+    def test_data_only_license_exception_audits_paths_and_json_structure(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        self.write('SKILL.md', '---\nname: sample\ndescription: Fixture\nversion: 1.0.0\n---\n')
+        self.write('README.md', '# Sample\nLicense: MIT\n')
+        self.write('feed.json', '{"items": [1], "stats": {"count": 1}}\n')
+        (self.repo / 'LICENSE').unlink()
+        (self.repo / 'skills/sample/LICENSE').unlink()
+        self.entry['source'].pop('path', None)
+        self.metadata['provenance']['content'].pop('path', None)
+        self.metadata['governance']['license']['evidencePath'] = 'README.md'
+        self.metadata['governance']['compliance']['licenseEvidencePath'] = 'README.md'
+        self._rebind_old(self.commit())
+        readme_sha = hashlib.sha256((self.repo / 'README.md').read_bytes()).hexdigest()
+
+        self.write('feed.json', '{"items": [1, 2], "stats": {"count": 2}}\n')
+        new_ok = self.commit()
+        review = {
+            'schemaVersion': 1,
+            'reviewedBy': 'mashagua',
+            'reviewedAt': '2026-11-29',
+            'notes': 'Data-only feed refresh exception.',
+            'acceptedDataOnlyLicenseException': {
+                'evidencePath': 'README.md',
+                'evidenceSha256': readme_sha,
+                'allowedDataPaths': ['feed.json'],
+                'requireValidJson': True,
+            },
+        }
+        Draft7Validator(schema).validate(review)
+        entry, _, _ = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_ok},
+            '2026-10-31T01:02:03Z', special_review=review)
+        self.assertEqual(entry['source']['ref'], new_ok)
+
+        self.write('feed.json', '{"items": [1, 2], "stats": {"count": 2}, "extra": true}\n')
+        bad_keys = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '顶层 JSON 字段结构变化'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': bad_keys},
+                '2026-10-31T01:02:03Z', special_review=review)
+
+        self.write('feed.json', '{"items": [1, 2], "stats": {"count": 2}}\n')
+        self.write('skills/sample/scripts/tool.py', 'print("unexpected code change")\n')
+        bad_code = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '变更超出纯数据白名单'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': bad_code},
+                '2026-10-31T01:02:03Z', special_review=review)
+
 
 if __name__ == '__main__': unittest.main()

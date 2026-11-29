@@ -160,3 +160,28 @@ now encoded in `schemas/special-review.v1.schema.json` and
    A read-only behavioral review document under `docs/reviews/` must be committed and
    bound to the exact `fromRef`→`toRef` pair and `reviewedPaths` in `special-review.v1.json`.
    This remains a read-only review boundary, not a security certification or runtime acceptance.
+
+### Audited carry-forward rules (reducing repetitive Drafts without skipping checks)
+
+To prevent routine updates from repeatedly falling back to Draft when the underlying
+risk surface has not changed, two opt-in carry-forward hooks are supported in
+`special-review.v1.json` — **both still run full automated audits on every new commit**:
+
+1. **Client-attached notice carry-forward (`acceptedClientAttachedNotices.allowCarryForwardWhenUnchanged: true`)**:
+   - Requires a valid shipped `clientReleaseTag` (e.g. `v10.0.214`) in addition to the
+     verified `clientCommit`/`clientTree`.
+   - On every new upstream commit, the auditor still verifies: (a) the root notice file
+     is byte-identical to `noticeSha256` and passes `mit_grant` when MIT; (b) install
+     scopes match `scopes` exactly; and (c) no install scope introduced a colliding
+     top-level `LICENSE`/`NOTICE`/`COPYING` file.
+   - All other audits (dependencies, frontmatter/description, file budget, nested licenses)
+     and merge-time human no-expansion reviews for substantive code changes remain active.
+2. **Data-only license exception carry-forward (`acceptedDataOnlyLicenseException`)**:
+   - For entries such as `follow-builders` that refresh JSON feed files daily without a
+     standalone `LICENSE`, allows specifying explicit exact `allowedDataPaths` (no globs,
+     no `SKILL.md`, no scripts/manifests/licenses).
+   - On every new upstream commit, the auditor verifies: (a) `evidencePath` is byte-identical
+     to `evidenceSha256`; (b) **zero** files outside `allowedDataPaths` were added, removed,
+     or modified; and (c) every changed data file parses as a JSON object with an identical
+     top-level key set (`requireValidJson: true`, default). Any deviation immediately blocks
+     for human review.
