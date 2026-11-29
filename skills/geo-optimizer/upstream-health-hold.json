@@ -1,7 +1,7 @@
 {
   "statuses": ["upstream-path-change", "outdated"],
   "ref": "1a53d4e4da69a6060c24de42c23333fb48e927c4",
-  "head": "c839f30bfea788b822d1ab1b6f1a8cc4c0d3020d",
-  "reviewedAt": "2026-10-19",
-  "reason": "Upstream renamed seo/geo-optimizer/SKILL.md to WORKFLOW.md; the new skills/geo-optimizer/SKILL.md is a one-line shim that reads ../../seo/geo-optimizer/WORKFLOW.md, which in turn references ../../docs/safety.md. The client installs only the declared subtree, so repointing would install a broken skill. The only content change since the pin is a four-line Safety section, so the reviewed pin stays."
+  "head": "be3a43233c8836525fafcfdb85f78fb08e56a43f",
+  "reviewedAt": "2026-11-29",
+  "reason": "Re-reviewed current upstream HEAD be3a43233c8836525fafcfdb85f78fb08e56a43f. seo/geo-optimizer/SKILL.md is still absent at HEAD (it remains WORKFLOW.md). skills/geo-optimizer/SKILL.md is still a shim that tells the agent to read ../../seo/geo-optimizer/WORKFLOW.md, which in turn references ../../docs/safety.md, ../schema-markup-generator/references/schema-decision-tree.md, and ../../wordpress/WORKFLOW.md. Commits since the prior hold (#160, #159, #155, #147) changed workflow, techniques, and safety wording but did not inline that material into the declared skill subtree. The client installs only the declared subtree, so changing source.path to skills/geo-optimizer would still install a broken skill. The reviewed pin therefore stays at 1a53d4e4da69a6060c24de42c23333fb48e927c4, where seo/geo-optimizer/SKILL.md still exists."
 }
