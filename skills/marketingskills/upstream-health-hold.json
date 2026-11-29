@@ -1,7 +1,7 @@
 {
-  "statuses": ["outdated"],
+  "statuses": ["outdated", "new-skill"],
   "ref": "dda3841f0b294e01e93b1541486beefbfab0915e",
-  "head": "17772c7a80b7b8c7a47af30f648374cd8bd8adc5",
-  "reviewedAt": "2026-10-27",
-  "reason": "At this head the referral-tagged promotion of the maintainer's commercial agent in ad-creative's data-pull workflow and the paid Verified Partner placements of a hosted site platform in six children's references and evals are unchanged, and ai-seo now also lists a newly paid AI-visibility partner without a marker. Of the two new children, conversion-tracking carries the same sponsor messaging (contributed by a paid partner's team, it lists that partner's server-side tracking service among its options and tells the agent to add a fixed Verified Partner phrase whenever it names it) and link-building carries none, so the reviewed pin stays."
+  "head": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "reviewedAt": "2026-11-29",
+  "reason": "Re-reviewed current upstream HEAD 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. Paid Verified Partner placements remain in agent-facing content (ads, ai-seo, conversion-tracking, launch, programmatic-seo, prospecting, site-architecture). ad-creative still routes performance-data setup through the tools registry and tells the agent that Magister is built by this repository's maintainer. Of the three undeclared children, conversion-tracking still carries Verified Partner messaging; link-building still has none; reverse-engineer-marketing, which appeared after the prior hold head, also has no Verified Partner marker (its 'sponsor' mentions are ordinary marketing-channel terminology). None of the three children exist at the reviewed pin dda3841f0b294e01e93b1541486beefbfab0915e, so they cannot be added without a pin bump. The promotional hold still applies, so the pin stays and the three children stay undeclared. Availability remains listing-only because the root MIT LICENSE is outside the child directories."
 }
