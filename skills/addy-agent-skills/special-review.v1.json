@@ -43,6 +43,8 @@
     "sourceRef": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
     "observedAt": "2026-11-28T23:28:00Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
