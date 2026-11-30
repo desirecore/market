@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/Zleap-AI/SAG-Wiki.git",
     "repoBranch": "main",
-    "ref": "b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a",
+    "ref": "863cf57acd268e679570a54e6aa519a47ba466b5",
     "path": "cli/skills/sag"
   }
 }
