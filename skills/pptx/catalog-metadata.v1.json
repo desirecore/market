@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "演示文稿处理",
         "summary": "在工作台制作演示文稿并导出可编辑 PPTX",
-        "description": "用户要制作或修改演示文稿时，先调用 Skill 工具加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source），包括只说要做 PPT。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
+        "description": "新建演示文稿缺少主题或用途时，先在聊天中问清。已有主题或资料后调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
       },
       "en-US": {
         "name": "Presentation Processing",
         "summary": "Create presentations in the workbench and export an editable PPTX",
-        "description": "For presentation creation or revision, first call Skill with {\"skill\":\"pptx\"} and omit source, even if the topic is missing. Preview in the workbench and deliver an editable PPTX. Also use for existing PowerPoint files."
+        "description": "For a new presentation with no topic or purpose, ask for it in chat first. When the topic or source is known, call Skill with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Use for existing PowerPoint files too."
       }
     },
     "category": "productivity",
@@ -30,13 +30,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-29",
+      "value": "2026-12-01",
       "precision": "day"
     },
     "releasePublishedAt": {
