@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-01",
+  "notes": "Install-copy readback of planning-with-files pin fcd8e8c6657043b540e92665af2dff56237aa221. Staged like the verified DesireCore v10.0.214 standalone client (commit 85fba4abf4c60c5704557b2c76568a3da3323967, tree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81, shipped unchanged in official release DesireCore v10.0.214 commit b92537657ea2ff8717e0c3000edb1104292b0225): copied only the selected Git install contentDir, then attached direct regular root notice files matching LICENSE/NOTICE/COPYING prefixes (LICENSE). Root LICENSE is 1066 bytes, SHA-256 4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84. Hashes were taken from the staged install copy, not merely from the source-tree root file. Vendor or nested licenses were not searched or attached. observedAt=2026-12-01T03:55:37Z. The root LICENSE is a complete MIT grant (copyright, permission is hereby granted, as-is disclaimer). Install scope skills/planning-with-files has no colliding top-level LICENSE/NOTICE/COPYING file. This is not a license exception, not a security certification or runtime acceptance, and does not automatically extend to a later pin. No upstream code was executed.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "fcd8e8c6657043b540e92665af2dff56237aa221",
+    "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
+    "clientTree": "4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81",
+    "clientReleaseTag": "v10.0.214",
+    "observedAt": "2026-12-01T03:55:37Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84",
+    "scopes": [
+      {
+        "path": "skills/planning-with-files",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84"
+          }
+        ]
+      }
+    ],
+    "allowCarryForwardWhenUnchanged": true
+  }
+}
