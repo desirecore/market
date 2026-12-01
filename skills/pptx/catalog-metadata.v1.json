@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "演示文稿处理",
         "summary": "在工作台制作演示文稿并导出可编辑 PPTX",
-        "description": "新建演示文稿缺少主题或用途时，先在聊天中问清。已有主题或资料后调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
+        "description": "新建演示文稿缺主题时，只问一个问题「这份演示文稿想讲什么？」。资料可选，受众、页数和风格可用默认。主题或资料确定后调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
       },
       "en-US": {
         "name": "Presentation Processing",
         "summary": "Create presentations in the workbench and export an editable PPTX",
-        "description": "For a new presentation with no topic or purpose, ask for it in chat first. When the topic or source is known, call Skill with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Use for existing PowerPoint files too."
+        "description": "For a new deck without a topic, ask just one question: What should the presentation be about? Materials are optional. Use defaults for audience, length, and style. Once the topic or source is known, call Skill with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
       }
     },
     "category": "productivity",
@@ -30,7 +30,7 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "versionScheme": "semver"
   },
   "timestamps": {
