@@ -4,9 +4,9 @@
 
 ## 制作与交付
 
-制作 PPT 时采用用户指定的模板、方式和格式。默认交付工作台源稿与可编辑 PPTX。缺主题时用普通消息只问一个主题或用途问题，材料可选。短分享可做约 6 页。已有主题或资料时直接开始。
+制作 PPT 时采用用户指定的模板、方式和格式。默认交付工作台源稿与可编辑 PPTX。按任务需要了解主题、用途、受众、篇幅、风格和参考材料。需要澄清时可以先在聊天中问，信息足够即可开始。短分享可做约 6 页。
 
-本 Skill 同轮声明已授权的制稿工具和任务记录工具。直接用 CreateSlides 的声明一次保存初稿：传 title 和 pages，每页含 id、title、body（空字符串）、template（cover/content）和 objects。常用对象字段为 id、type（text/rect/roundRect/arrow）、x/y/w/h、text、fill、textColor、fontSize。主题确定即开始，只有主题也足够。先按通用协议用简短 Plan 记录目标、交付和检查项；页面文案和坐标直接写入初稿。再用 TaskCreate 登记一次。登记后将 TaskUpdate(inProgress) 和 CreateSlides 放在同一批，先更新状态。工具已声明，无需搜索文件或查常用字段。已有 Plan 或任务则沿用。
+本 Skill 同轮声明已授权的制稿工具和任务记录工具。直接用 CreateSlides 的声明一次保存初稿：传 title 和 pages，每页含 id、title、body（空字符串）、template（cover/content）和 objects。常用对象字段为 id、type（text/rect/roundRect/arrow）、x/y/w/h、text、fill、textColor、fontSize。信息足够后先按通用协议用简短 Plan 记录目标、交付和检查项；页面文案和坐标直接写入初稿。再用 TaskCreate 登记一次。登记后将 TaskUpdate(inProgress) 和 CreateSlides 放在同一批，先更新状态。工具已声明，无需搜索文件或查常用字段。已有 Plan 或任务则沿用。
 
 ## 版式与预览
 
