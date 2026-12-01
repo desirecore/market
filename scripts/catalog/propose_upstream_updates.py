@@ -160,6 +160,127 @@ def write_coverage(rows, destination):
     destination.with_suffix('.md').write_text("\n".join(summary) + "\n")
 
 
+def _is_automated_draft_only(item_id: str, pr_details: dict) -> bool:
+    """Return True only if every commit and file on the Draft PR is from the automated proposer."""
+    allowed_headlines = {
+        f"chore(market): 提议更新 {item_id} 上游快照",
+        f"chore(market): 重审通过并更新 {item_id} 上游快照",
+    }
+    commits = pr_details.get("commits") or []
+    if not commits:
+        return False
+    for commit in commits:
+        headline = (commit.get("messageHeadline") or "").strip()
+        if headline in allowed_headlines:
+            continue
+        if headline.startswith(("Merge branch 'main'", "Merge remote-tracking branch")):
+            continue
+        return False
+    allowed_files = {
+        f"skills/{item_id}/entry.json",
+        f"skills/{item_id}/catalog-metadata.v1.json",
+        f"skills/{item_id}/upstream-audit.v1.json",
+    }
+    review_prefix = f"docs/update-reviews/{item_id}-"
+    files = pr_details.get("files") or []
+    for item in files:
+        path = item.get("path") or ""
+        if path in allowed_files:
+            continue
+        if path.startswith(review_prefix) and path.endswith(".json"):
+            continue
+        return False
+    return True
+
+
+def promote_verified_draft_pr(
+    repository: str,
+    actor: str,
+    item_id: str,
+    pr: dict,
+    branch: str,
+    entry_path: Path,
+    metadata_path: Path,
+    proposed: tuple[dict, dict],
+    audit: dict,
+    result: dict,
+) -> tuple[bool, str]:
+    """Safely sync a bot-authored Draft PR with main and mark Ready when re-audit passes.
+
+    Never touches non-draft PRs, PRs for a different target SHA, or PRs with manual
+    human commits/files. Uses a normal merge of main (no rebase, no force-push) and
+    re-runs all repository validators before pushing and calling `gh pr ready`.
+    """
+    pr_number = pr.get("number")
+    if not pr.get("isDraft") or not pr_number or pr.get("headRefName") != branch:
+        return False, ""
+    pr_details = json.loads(
+        run("gh", "pr", "view", str(pr_number), "--repo", repository, "--json", "commits,files")
+    )
+    if not _is_automated_draft_only(item_id, pr_details):
+        return False, "已有草稿包含人工修改，保留原样由维护者处理 / Existing draft has manual edits; left untouched"
+
+    main_sha = run("git", "rev-parse", "HEAD")
+    with tempfile.TemporaryDirectory() as tmp:
+        checkout = Path(tmp) / "repo"
+        run("git", "fetch", "origin", branch)
+        run("git", "worktree", "add", "--detach", str(checkout), "FETCH_HEAD")
+        try:
+            try:
+                run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
+                    "merge", "--no-edit", main_sha, cwd=checkout)
+            except subprocess.CalledProcessError:
+                return False, "同步 main 时存在冲突，保持草稿由人工处理 / Merge with main conflicted; kept as draft"
+
+            paths = []
+            for path, data in zip((entry_path, metadata_path), proposed):
+                rel = path.relative_to(ROOT)
+                (checkout / rel).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+                paths.append(str(rel))
+            audit_path = f"skills/{item_id}/upstream-audit.v1.json"
+            (checkout / audit_path).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+            paths.append(audit_path)
+
+            # Remove any stale blocked review JSON for this item if present on the draft branch
+            review_dir = checkout / "docs/update-reviews"
+            if review_dir.is_dir():
+                for stale in sorted(review_dir.glob(f"{item_id}-*.json")):
+                    rel_stale = str(stale.relative_to(checkout))
+                    stale.unlink()
+                    paths.append(rel_stale)
+
+            try:
+                run("uv", "run", "--quiet", "scripts/catalog/validate_catalog_metadata.py", "--require-complete", cwd=checkout)
+                run("uv", "run", "--quiet", "scripts/i18n/validate-i18n.py", f"skills/{item_id}", cwd=checkout)
+                run("uv", "run", "--quiet", "scripts/i18n/translate.py", "--check", f"skills/{item_id}", cwd=checkout)
+                if proposed[0].get("children"):
+                    run("uv", "run", "--quiet", "scripts/gen-collection-children.py", "--check", item_id, cwd=checkout)
+            except subprocess.CalledProcessError as error:
+                detail = str(error.stdout or error.stderr or "目录校验失败")[-2000:]
+                return False, f"重审后目录或本地化校验未通过，保持草稿 / Re-audit catalog/i18n validation failed; kept as draft: {detail}"
+
+            run("git", "add", "-A", "--", *paths, cwd=checkout)
+            if run("git", "status", "--porcelain", cwd=checkout):
+                run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
+                    "commit", "-m", f"chore(market): 重审通过并更新 {item_id} 上游快照", cwd=checkout)
+                run("git", "push", "origin", f"HEAD:refs/heads/{branch}", cwd=checkout)
+
+            body = Path(tmp) / "body.md"
+            body.write_text(
+                f"`{item_id}` 上游快照：`{result['ref']}` → `{result['head']}`\n\n"
+                "已有草稿 PR 已按最新 `main` 策略与专项复核记录重审通过，已同步 `main` 并转为 Ready；审核身份和记录明确标为机器。已运行目录与本条目元数据校验。\n"
+                "不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并。非结构化依赖和行为变化仍需结合 PR 差异复核。\n\n"
+                "Automated source/license/metadata re-verification passed under latest main; synced with main and promoted from draft. Not a security certification or runtime acceptance. No auto-merge.\n\n"
+                + "```json\n" + json.dumps(audit, ensure_ascii=False, indent=2) + "\n```\n",
+                encoding="utf-8",
+            )
+            run("gh", "pr", "edit", str(pr_number), "--repo", repository, "--body-file", str(body), cwd=checkout)
+            run("gh", "pr", "ready", str(pr_number), "--repo", repository, cwd=checkout)
+            return True, "已有草稿 PR 按最新 main 规则重审通过，已同步主干并转为 Ready / Existing draft PR passed re-audit under latest main; synced with main and marked ready"
+        finally:
+            run("git", "worktree", "remove", "--force", str(checkout))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
@@ -215,9 +336,23 @@ def main() -> None:
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         view = None
                         view_error = str(error)
-                    _, fresh_audit, fresh_reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result, candidate_view=view)
+                    fresh_proposed, fresh_audit, fresh_reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result, candidate_view=view)
+                    promoted, promote_note = False, ""
+                    if args.publish and fresh_audit and fresh_proposed and not view_error:
+                        try:
+                            promoted, promote_note = promote_verified_draft_pr(
+                                repository, actor, item_id, pr, branch,
+                                entry_path, metadata_path, fresh_proposed, fresh_audit, result,
+                            )
+                        except (OSError, ValueError, subprocess.SubprocessError) as error:
+                            promote_note = f"自动转 Ready 失败，保留原草稿 / Auto-promote failed, kept as draft: {error}"
+                    default_ok_reason = (
+                        promote_note if promoted else (
+                            promote_note or "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / Trusted-main source re-audited; candidate evidence is separate; PR untouched"
+                        )
+                    )
                     by_id[item_id].update(status="audit-passed" if fresh_audit else "manual-review-required",
-                        reason=("对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: " + fresh_reason) if fresh_reason else "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / Trusted-main source re-audited; candidate evidence is separate; PR untouched",
+                        reason=("对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: " + fresh_reason) if fresh_reason else default_ok_reason,
                         findings=getattr(fresh_reason, "findings", []))
                     if view_error:
                         by_id[item_id]['findings'].append(dict(id=item_id,path='PR#'+str(pr.get('number')),oldRef=result['ref'],newRef=result['head'],gate='candidate-evidence-read',state='not_checked',origin='unknown',reason='当前 PR 元数据或检查未读取完成 / Candidate metadata/check read incomplete: '+view_error,repair='恢复标准 GitHub 读取后重试；main 重放不代表当前 PR 检查通过。 / Retry standard GitHub reads; main replay is not a candidate validation pass.'))

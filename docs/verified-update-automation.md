@@ -102,7 +102,12 @@ be reviewed/merged separately by a maintainer.
 Daily discovery remains 09:23 Asia/Singapore (GitHub can delay execution). Git
 and configured-source publishers each have a five-candidate cap. An existing
 open PR for a skill is preserved, not overwritten; the same closed candidate is
-not recreated. Discovery/audit/validation failures retain old admission and
+not recreated. When an existing **bot-authored Draft PR** for the exact same
+target SHA passes fresh re-audit under updated `main` policy/special-review
+records (with zero manual human commits/files on the draft branch), the proposer
+merges `main` normally (no rebase/force-push), re-runs all catalog/i18n
+validators, updates the receipt/body, and marks the PR Ready (`gh pr ready`).
+Discovery/audit/validation failures retain old admission and
 become drafts/manual findings. Nothing automatically promotes listing-only.
 
 ## Offline checks
