@@ -4,7 +4,7 @@
 
 ## 范围与来源
 
-使用完整本地 Python 包生成 AI 日报 JSON、评估公开信源质量，并可查看随包阅读器资源。先读[安装说明](README.md)、[来源与许可](UPSTREAM.md)和[信源接入指南](references/source-intake.md)。这是仅基于 LearnPrompt/ai-news-radar 提交 `689395109cc962a27c369bdd6fa50d1e090eb319` 维护的 MIT 本地版；包版本 `2026.11.24` 不是上游发行版。本技能供市场可选安装，不会自动全局安装。
+使用完整本地 Python 包生成 AI 日报 JSON、评估公开信源质量，并可查看随包阅读器资源。先读[安装说明](README.md)、[来源与许可](UPSTREAM.md)和[信源接入指南](references/source-intake.md)。这是仅基于 LearnPrompt/ai-news-radar 提交 `3c663ddab7da78e62365e1ee0e58f34cc9cef09a` 维护的 MIT 本地版；包版本 `2026.12.01` 不是上游发行版。本技能供市场可选安装，不会自动全局安装。
 
 ## 前提与边界
 

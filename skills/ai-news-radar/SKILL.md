@@ -2,7 +2,7 @@
 name: ai-news-radar
 description: Generate AI daily-brief JSON with a complete MIT Python package. Requires Python 3.11+, dependencies and feed
   access; optional mail/API sources need separate authorization.
-version: 2026.11.24
+version: 2026.12.01
 license: MIT
 type: hybrid
 risk_level: medium
@@ -15,7 +15,7 @@ compatibility: Python 3.11+, requirements.txt, authorized feed access, and a pri
   skill. Optional email/API integrations require separate authorization and may incur service fees.
 metadata:
   author: LearnPrompt; DesireCore local packaging
-  updated_at: '2026-11-24'
+  updated_at: '2026-12-01'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -26,21 +26,21 @@ metadata:
       name: AI News Radar
       short_desc: Generate AI daily-brief JSON with a complete MIT Python package. Requires Python 3.11+, dependencies and
         feed access; optional mail/API sources need separate authorization.
-      description: Optional local MIT edition based on LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319.
+      description: Optional local MIT edition based on LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a.
         Includes generation scripts, feed example, glossary, source-analysis helper, referenced docs and reader assets. Outputs
         belong outside the installed skill; external services and optional credentials are separately configured.
       body: ./SKILL.md
       translated_by: ai:grok-bot
-      translated_at: '2026-11-24'
-      source_hash: sha256:870dccded1b7c11b
+      translated_at: '2026-12-01'
+      source_hash: sha256:9e0b12672b152ac0
     zh-CN:
       name: AI 资讯雷达
       short_desc: 完整 MIT 本地包生成 AI 日报 JSON。需 Python 3.11+、依赖和信源访问；可选邮件/API 集成须独立授权。
-      description: 基于 LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319 的可选 MIT 本地版，包含生成脚本、信源示例、词表、分析工具、引用文档和阅读器资源。运行结果须写入安装目录之外；外部服务与可选凭据需单独配置。
+      description: 基于 LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a 的可选 MIT 本地版，包含生成脚本、信源示例、词表、分析工具、引用文档和阅读器资源。运行结果须写入安装目录之外；外部服务与可选凭据需单独配置。
       body: ./SKILL.zh-CN.md
       translated_by: ai:grok-bot
-      translated_at: '2026-11-24'
-      source_hash: sha256:870dccded1b7c11b
+      translated_at: '2026-12-01'
+      source_hash: sha256:9e0b12672b152ac0
 market:
   icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16"
     height="16" rx="2" stroke="#2563EB" stroke-width="1.7"/><path d="M8 8h5m-5 4h8m-8 4h5" stroke="#2563EB" stroke-width="1.7"
@@ -57,7 +57,7 @@ market:
 
 ## Scope and provenance
 
-Generate AI daily-brief JSON from the complete local Python package, review public source quality, and optionally inspect the bundled reader assets. Read [package notes](README.md), [provenance and license](UPSTREAM.md), and [source intake](references/source-intake.md). This is a maintained MIT local edition based only on LearnPrompt/ai-news-radar commit `689395109cc962a27c369bdd6fa50d1e090eb319`; package version `2026.11.24` is not an upstream release. It is optional marketplace content, not an automatically installed builtin.
+Generate AI daily-brief JSON from the complete local Python package, review public source quality, and optionally inspect the bundled reader assets. Read [package notes](README.md), [provenance and license](UPSTREAM.md), and [source intake](references/source-intake.md). This is a maintained MIT local edition based only on LearnPrompt/ai-news-radar commit `3c663ddab7da78e62365e1ee0e58f34cc9cef09a`; package version `2026.12.01` is not an upstream release. It is optional marketplace content, not an automatically installed builtin.
 
 ## Prerequisites and boundaries
 
