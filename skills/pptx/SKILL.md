@@ -1,8 +1,8 @@
 ---
 license: "Anthropic Source Available License"
 name: pptx
-description: "For a new deck without a topic, ask just one question: What should the presentation be about? Materials are optional. Use defaults for audience, length, and style. Once the topic or source is known, call Skill with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
-version: 1.0.9
+description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
+version: 1.0.10
 type: procedural
 risk_level: low
 status: enabled
@@ -32,16 +32,16 @@ metadata:
     zh-CN:
       name: 演示文稿处理
       short_desc: "在工作台制作演示文稿并导出可编辑 PPTX"
-      description: "新建演示文稿缺主题时，只问一个问题「这份演示文稿想讲什么？」。资料可选，受众、页数和风格可用默认。主题或资料确定后调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
+      description: "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:bd262c900fd67268
+      source_hash: sha256:28d10d2cc5f8e24e
       translated_by: human
     en-US:
       name: Presentation Processing
       short_desc: "Create presentations in the workbench and export an editable PPTX"
-      description: "For a new deck without a topic, ask just one question: What should the presentation be about? Materials are optional. Use defaults for audience, length, and style. Once the topic or source is known, call Skill with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
+      description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
       body: ./SKILL.md
-      source_hash: sha256:bd262c900fd67268
+      source_hash: sha256:28d10d2cc5f8e24e
       translated_by: human
 market:
   icon: >-
@@ -68,9 +68,9 @@ market:
 
 ## Create and deliver
 
-Honor the requested template, method, and format. Default to the workbench source and an editable PPTX. If the topic is missing, ask one topic or purpose question in chat and make supporting material optional. A short talk can use about six slides. Proceed once the topic or material is available.
+Honor the requested template, method, and format. Default to the workbench source and an editable PPTX. Use judgment about what to clarify, including the topic, purpose, audience, length, style, and supporting material. Ask in chat when it helps and proceed once you have enough context. A short talk can use about six slides.
 
-This Skill declares the authorized slide tools and task tracking tools in the same turn. Use the declared CreateSlides contract to save the full draft with title and pages. Each page has id, title, body (empty string), template (cover/content), and objects. Common object fields are id, type (text/rect/roundRect/arrow), x/y/w/h, text, fill, textColor, and fontSize. Start once the topic is known. Save a short Plan covering the goal, deliverables, and checks. Put slide copy and coordinates in the draft. Then register once with TaskCreate. After registration, batch TaskUpdate(inProgress) before CreateSlides. The tools are declared. Reuse an applicable Plan or task.
+This Skill declares the authorized slide tools and task tracking tools in the same turn. Use the declared CreateSlides contract to save the full draft with title and pages. Each page has id, title, body (empty string), template (cover/content), and objects. Common object fields are id, type (text/rect/roundRect/arrow), x/y/w/h, text, fill, textColor, and fontSize. Once you have enough context, save a short Plan covering the goal, deliverables, and checks. Put slide copy and coordinates in the draft. Then register once with TaskCreate. After registration, batch TaskUpdate(inProgress) before CreateSlides. The tools are declared. Reuse an applicable Plan or task.
 
 ## Layout and preview
 
