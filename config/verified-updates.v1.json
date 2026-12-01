@@ -16,7 +16,7 @@
       "adapter": "local-git",
       "repoUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
       "branch": "master",
-      "ref": "689395109cc962a27c369bdd6fa50d1e090eb319",
+      "ref": "3c663ddab7da78e62365e1ee0e58f34cc9cef09a",
       "files": {
         "LICENSE": {
           "upstream": "LICENSE",
@@ -29,17 +29,17 @@
           "installedMode": "100644"
         },
         "SKILL.md": {
-          "installedSha256": "dbec05cda7295461a530a67052a434d0092578d9a05693d2cf3a13facd098633",
+          "installedSha256": "1f15632dc96f8ed14acd9e6af588ceaba5c104f06dbd5bd02100983e67067112",
           "upstream": "skills/ai-news-radar/SKILL.md",
           "upstreamSha256": "6c9efd6979fcc64ba297ab5a24bd358468e0ee5034b0051fcfbec459a5594422",
           "installedMode": "100644"
         },
         "SKILL.zh-CN.md": {
-          "installedSha256": "28d1fdd84374e5edf34a8f3b5462ea656b69cab3a6f8c2cc20612001efcaa282",
+          "installedSha256": "92b835d236fc20fc5f216407d9c34e4d250d0d4585a759827ec3e65cf66b9775",
           "installedMode": "100644"
         },
         "UPSTREAM.md": {
-          "installedSha256": "d647524b7795d0ff0468cb239f3e6e1f68456b708ffd1919cd2da56b65837f75",
+          "installedSha256": "b93549fa54b8c61a45f5d09b9680367041595593ef3dd27c7674c8f36ffcf16e",
           "installedMode": "100644"
         },
         "agents/openai.yaml": {
@@ -50,8 +50,26 @@
         },
         "assets/app.js": {
           "upstream": "assets/app.js",
-          "upstreamSha256": "4ee5e351689fb88020c726affdd1bf767bb6b42aa2aa90e6f770f25f1b8eafaa",
-          "installedSha256": "4ee5e351689fb88020c726affdd1bf767bb6b42aa2aa90e6f770f25f1b8eafaa",
+          "upstreamSha256": "422a2f567fdea4455467a8d05347db3527568e75fdb01687d80e1a2a6a0eafe7",
+          "installedSha256": "422a2f567fdea4455467a8d05347db3527568e75fdb01687d80e1a2a6a0eafe7",
+          "installedMode": "100644"
+        },
+        "assets/i18n.js": {
+          "upstream": "assets/i18n.js",
+          "upstreamSha256": "985016135729dda9ec8a003701d484bacd1178f246e63feeb0aa26280620d509",
+          "installedSha256": "985016135729dda9ec8a003701d484bacd1178f246e63feeb0aa26280620d509",
+          "installedMode": "100644"
+        },
+        "assets/i18n/en.js": {
+          "upstream": "assets/i18n/en.js",
+          "upstreamSha256": "e5a4b6be606d4253a5a27a6575b21128c5d6bb121808108ad38a3b26ec99c75d",
+          "installedSha256": "e5a4b6be606d4253a5a27a6575b21128c5d6bb121808108ad38a3b26ec99c75d",
+          "installedMode": "100644"
+        },
+        "assets/i18n/zh.js": {
+          "upstream": "assets/i18n/zh.js",
+          "upstreamSha256": "205052d1275eda35b46e78034d6d8a9c3465acd5236cafdc253fae471ec176d7",
+          "installedSha256": "205052d1275eda35b46e78034d6d8a9c3465acd5236cafdc253fae471ec176d7",
           "installedMode": "100644"
         },
         "assets/icons/apple-touch-icon.png": {
@@ -104,20 +122,20 @@
         },
         "assets/service-status.js": {
           "upstream": "assets/service-status.js",
-          "upstreamSha256": "0aa01cd32c346d778badd1ce51636da77188701f989cc2f99921a42810b7a78f",
-          "installedSha256": "0aa01cd32c346d778badd1ce51636da77188701f989cc2f99921a42810b7a78f",
+          "upstreamSha256": "ac001ed9810421f50b5de821d0443176cee94a4b983f1a7a7499f7c6f63ba3fe",
+          "installedSha256": "ac001ed9810421f50b5de821d0443176cee94a4b983f1a7a7499f7c6f63ba3fe",
           "installedMode": "100644"
         },
         "assets/styles.css": {
           "upstream": "assets/styles.css",
-          "upstreamSha256": "889a68cb3c4c1a3bca9181493612c09bc7cea31e8ebb3bfbd4477eca28e49140",
-          "installedSha256": "3f13df8ac4b8b74ef07bb840bb034fc71fe78ae709308760263e1ec0555a4fd8",
+          "upstreamSha256": "8abccc265b3eace1e7cc14cbc3980db19c24da226fdd5e67b4bd5172ce102d16",
+          "installedSha256": "8abccc265b3eace1e7cc14cbc3980db19c24da226fdd5e67b4bd5172ce102d16",
           "installedMode": "100644"
         },
         "assets/view-mode.js": {
           "upstream": "assets/view-mode.js",
-          "upstreamSha256": "77c2f6834fc7e64f31e0c28a302b9c57a7868aa5f6856300d36f7e8905dac8a2",
-          "installedSha256": "77c2f6834fc7e64f31e0c28a302b9c57a7868aa5f6856300d36f7e8905dac8a2",
+          "upstreamSha256": "735a13ac2a954e9bbc74b73bb93c5968278d871108f736b7b2873a1fe94dfdf0",
+          "installedSha256": "735a13ac2a954e9bbc74b73bb93c5968278d871108f736b7b2873a1fe94dfdf0",
           "installedMode": "100644"
         },
         "assets/view-switch.css": {
@@ -128,8 +146,8 @@
         },
         "classic/assets/app.js": {
           "upstream": "classic/assets/app.js",
-          "upstreamSha256": "08afcfe3e8184f3ab364ae7a8ae39f6e57ee2c376076b866c22aa029ad2c45a9",
-          "installedSha256": "08afcfe3e8184f3ab364ae7a8ae39f6e57ee2c376076b866c22aa029ad2c45a9",
+          "upstreamSha256": "f062cfbc43c50729e3251b977f0d60e09bde26e93a2ad1c46189c65fa24d19db",
+          "installedSha256": "f062cfbc43c50729e3251b977f0d60e09bde26e93a2ad1c46189c65fa24d19db",
           "installedMode": "100644"
         },
         "classic/assets/motion.js": {
@@ -140,14 +158,14 @@
         },
         "classic/assets/styles.css": {
           "upstream": "classic/assets/styles.css",
-          "upstreamSha256": "1d07798dc15c4dd3360496ee2f8865611cba09db4fe3bfaded9a20b00b46cdff",
-          "installedSha256": "1d07798dc15c4dd3360496ee2f8865611cba09db4fe3bfaded9a20b00b46cdff",
+          "upstreamSha256": "0b40b271f4184db829ddead812a71514ab57a4d2115a0f09b348d8ff336f9e70",
+          "installedSha256": "0b40b271f4184db829ddead812a71514ab57a4d2115a0f09b348d8ff336f9e70",
           "installedMode": "100644"
         },
         "classic/index.html": {
           "upstream": "classic/index.html",
-          "upstreamSha256": "beeb670897d9aaadcd90b858b7faad260c4f3130cc8c505b52527bd4576f772b",
-          "installedSha256": "e7abf1ba871b66b8ec8dc8bfb7fe914e171eb8a0b47aaf76b63cae6b00e16a98",
+          "upstreamSha256": "1383f8a4a3443186b9d208e3044cbd97d4098d8833caa0346560696c180d365e",
+          "installedSha256": "176ff8dcaabb2cb46734f2ee22216a324a854635762172f542448447ee60028c",
           "installedMode": "100644"
         },
         "docs/GPT_HANDOFF.md": {
@@ -164,8 +182,8 @@
         },
         "docs/SOURCE_COVERAGE.md": {
           "upstream": "docs/SOURCE_COVERAGE.md",
-          "upstreamSha256": "14dc0f660bb5b4d5a89bcfa096ae4aad2d8adea876c5705cd601b9cf4ecc94f0",
-          "installedSha256": "b3996127def8abeaebaf96f8b7b0c0820e3e0d83bfd6f8a297803d427d1432f5",
+          "upstreamSha256": "a2da2c18b9df1500f9baa29901e1135794f6906e368c856f7304a8db3462bb99",
+          "installedSha256": "c3a3f1871c0e18a18142b2fe7951ad0b4582ef5be3c8f851eefbfce071a26b9e",
           "installedMode": "100644"
         },
         "docs/V2_PRODUCT_BRIEF.md": {
@@ -182,8 +200,8 @@
         },
         "index.html": {
           "upstream": "index.html",
-          "upstreamSha256": "fac7af098270897f347f46e777a1e8227863fcb2fb642d0f6eead57bce6d2c73",
-          "installedSha256": "fac7af098270897f347f46e777a1e8227863fcb2fb642d0f6eead57bce6d2c73",
+          "upstreamSha256": "1baa31cfc81f54ce74102b58c2ff354c60c3943e77d17cddd44c874a27805fcf",
+          "installedSha256": "1baa31cfc81f54ce74102b58c2ff354c60c3943e77d17cddd44c874a27805fcf",
           "installedMode": "100644"
         },
         "personas/README.md": {
@@ -218,14 +236,14 @@
         },
         "references/upstream-project-readme.en.md": {
           "upstream": "README.en.md",
-          "upstreamSha256": "4ced637ac7f9040824774d25de5a0bce4bafaa3a4afcef47aa824fe1a00318ec",
-          "installedSha256": "3f2df29f9b49849768e0996552065faa71caa90dd1ec52697adc39fd4c263da7",
+          "upstreamSha256": "73d1258dd1f4727e5aa84fff47eb11db4d3506a48043c8deb4220fe41468a580",
+          "installedSha256": "9a5e56b214bb44d215b0484ae1f448c63945e8226b29ef8b4278aa026d4dd71d",
           "installedMode": "100644"
         },
         "references/upstream-project-readme.md": {
           "upstream": "README.md",
-          "upstreamSha256": "660d1359c8ce8cf50e6b051a67de1158353238a4506d06579d9b0ffa5333968c",
-          "installedSha256": "8b61f8855e925364b4247c1bd33bf6e3364a496927b55d8d9fc1a4b376ac7f5d",
+          "upstreamSha256": "7dd14865345d3e805c7c5ab563708f9c6f5b3ca9a060882efa7ae9aa32bd7d63",
+          "installedSha256": "9c8a42d5514a7fcc6edfb399e20ca78a4926fa56375103bc94e0dcc8a8cfd19d",
           "installedMode": "100644"
         },
         "references/upstream-skill-readme.md": {
@@ -276,8 +294,8 @@
         },
         "scripts/update_news.py": {
           "upstream": "scripts/update_news.py",
-          "upstreamSha256": "7cf57bb45f8ea48e731d7dd8b27392c4ec2e5844acfd7c137edf0920e03a1165",
-          "installedSha256": "7cf57bb45f8ea48e731d7dd8b27392c4ec2e5844acfd7c137edf0920e03a1165",
+          "upstreamSha256": "f9a38c075e7fd3e9b1ff3ccc7b510fb672bf4184d8b067681923518508a0fec6",
+          "installedSha256": "f9a38c075e7fd3e9b1ff3ccc7b510fb672bf4184d8b067681923518508a0fec6",
           "installedMode": "100644"
         },
         "site.webmanifest": {

@@ -1,4 +1,4 @@
-> Upstream reference from LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319. Relative Markdown links target that immutable upstream snapshot. This reference is not a claim that upstream deployment workflows, development tests or private integrations are installed.
+> Upstream reference from LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a. Relative Markdown links target that immutable upstream snapshot. This reference is not a claim that upstream deployment workflows, development tests or private integrations are installed.
 
 <div align="center">
 
@@ -11,8 +11,9 @@
 [![GitHub stars](https://img.shields.io/github/stars/LearnPrompt/ai-news-radar?style=flat-square&color=f5c542)](https://github.com/LearnPrompt/ai-news-radar/stargazers)
 [![Live](https://img.shields.io/badge/Live-news.learnprompt.pro-green?style=flat-square)](https://news.learnprompt.pro)
 [![Actions](https://img.shields.io/github/actions/workflow/status/LearnPrompt/ai-news-radar/update-news.yml?branch=master&label=update&style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/actions/workflows/update-news.yml)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-ai--radar%20%2B%20%E4%BC%AF%E4%B9%90-blueviolet?style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/README.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-ai--radar%20%2B%20%E4%BC%AF%E4%B9%90-blueviolet?style=flat-square)](skills/radar/README.md)
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
+[![AtomGitStars](https://atomgit.com/LearnPrompt/ai-news-radar/star/badge.svg)](https://atomgit.com/LearnPrompt/ai-news-radar)
 
 ```bash
 npx skills add LearnPrompt/ai-news-radar -s ai-radar -g
@@ -22,9 +23,9 @@ npx skills add LearnPrompt/ai-news-radar -s ai-radar -g
 
 **在线站** → [news.learnprompt.pro](https://news.learnprompt.pro)（数据源/备用：[learnprompt.github.io/ai-news-radar](https://learnprompt.github.io/ai-news-radar/)）
 
-[English](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/README.en.md) · [雷达Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/README.md) · [伯乐Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/ai-news-radar/README.md) · [信息源策略](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/docs/SOURCE_COVERAGE.md)
+[English](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/README.en.md) · [雷达Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/radar/README.md) · [伯乐Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/ai-news-radar/README.md) · [信息源策略](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/docs/SOURCE_COVERAGE.md)
 
-**更新说明**：v0.9 把界面收敛成单层信息架构（栏目 tab × 精选/全量 × 时间轴），旧的三视图截图存档于 [`/legacy/`](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/legacy)，保留至 2026 年 8 月中旬。
+**更新说明**：v0.9 把界面收敛成单层信息架构（栏目 tab × 精选/全量 × 时间轴），旧的三视图截图存档于 [`/legacy/`](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/legacy)，保留至 2026 年 8 月中旬。
 
 </div>
 
@@ -34,7 +35,7 @@ npx skills add LearnPrompt/ai-news-radar -s ai-radar -g
 
 **① 让Agent替你读报** → 上面那行安装命令，装完一句话拿简报，零API、零Key、零服务器：
 
-![ai-radar demo](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/assets/demo.gif)
+![ai-radar demo](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/radar/assets/demo.gif)
 
 **② 直接看网页** → 打开 [news.learnprompt.pro](https://news.learnprompt.pro)。默认是手机版视图，右上角「视角」开关能切到经典版（旧版桌面界面，路径 `/classic/`），也可以直接用 `?view=mobile` / `?view=classic` / `?view=auto` 指定，两个视图读同一份 `data/` 目录数据。v0.9 起是单层信息架构：顶部「全部/模型/产品/开发者/行业/论文/社区/自媒体」栏目 tab + 「精选/全量」全局开关，主列表按时间倒序、按日分组，「当前热点」榜不设固定条数单独看当下最热。每条精选卡片自带一句话「推荐理由」；同一事件被多家信源报道时会折叠成「多源 N」标签，点开看每家独立标题。
 
@@ -47,6 +48,8 @@ npx skills add LearnPrompt/ai-news-radar -s ai-radar -g
 ## 姊妹站 · 一条流水线
 
 雷达管跟踪，上下游各有一站。先去 [**AI MAP** 热点图谱](https://aimap.carlwow.com) 一张图看最近 7 天谁在升温（每 12 小时刷新），锁定目标后回雷达深挖信源；看到想上手的热点，去 [**GoodCase** 用例库](https://goodcase.carlwow.com) 直接查现成案例和 Prompt。发现 → 跟踪 → 使用，三站一条路。
+
+爆款 AI 提示语换个模型重跑，结果好坏都公开：案例和对照在 [awesome-seedance](https://github.com/LearnPrompt/awesome-seedance?utm_source=ai-news-radar&utm_medium=github&utm_campaign=readme-zh&utm_content=goodcase-pointer)，完整站点在 [goodcase.ai](https://goodcase.ai/?utm_source=ai-news-radar&utm_medium=github&utm_campaign=readme-zh&utm_content=goodcase-pointer)。
 
 ---
 
@@ -79,7 +82,7 @@ AI News Radar是一个自动更新的24小时AI更新雷达。它不只是把AI�
 
 v0.8 的三视图（伯乐精选 / AI信号流 / 热点榜）合并成了一层：一套栏目 tab + 一个精选/全量开关 + 一条时间轴。
 
-![AI News Radar v0.9 时间轴截图](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/assets/screenshots/radar-v09-timeline.png)
+![AI News Radar v0.9 时间轴截图](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/assets/screenshots/radar-v09-timeline.png)
 
 - **双视图**：这套单层架构现在有两套 UI 皮肤——根目录 `index.html` 默认手机版，右上角「视角」开关可切到 `/classic/` 经典桌面版，也支持 `?view=mobile` / `?view=classic` / `?view=auto` 参数直接指定；两套皮肤读同一份 `data/`，选择记在浏览器本地
 - **栏目 tab**：全部/模型/产品/开发者/行业/论文/社区/自媒体，互斥单选
@@ -94,7 +97,7 @@ v0.8 的三视图（伯乐精选 / AI信号流 / 热点榜）合并成了一层�
 
 ## v0.8：三口味 persona 锐评
 
-> 注：三口味的**网页展示**已暂时下线归档（样式待重设计，见 [docs/ROADMAP.md](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/docs/ROADMAP.md)）；数据管线照常每日生成 persona 打分与点评，Skill 端日报不受影响。
+> 注：三口味的**网页展示**已暂时下线归档（样式待重设计，见 [docs/ROADMAP.md](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/docs/ROADMAP.md)）；数据管线照常每日生成 persona 打分与点评，Skill 端日报不受影响。
 
 同一条新闻，值不值得看取决于你是谁。v0.8 给日报装上了可换的"口味"：
 
@@ -105,7 +108,7 @@ v0.8 的三视图（伯乐精选 / AI信号流 / 热点榜）合并成了一层�
 | **较真党** | `paper-police` | 只认论文/代码/benchmark 实证，对"即将推出"零容忍 |
 
 - 每日精选20条按默认口味打分点评，命中当日 TOP3 的故事再由三个口味分别打分，一条新闻三个角度（点评数据在 `data/daily-brief.json` 与 `data/top3-personas.json`，Skill 日报直接引用）。
-- 每个口味就是 `personas/` 目录下的一个 markdown 文件（frontmatter + system prompt）。想换口味，改一个文件；想造新口味，照 [personas/README.md](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/personas/README.md) 的格式写一个，PR 过来就能进内置列表。
+- 每个口味就是 `personas/` 目录下的一个 markdown 文件（frontmatter + system prompt）。想换口味，改一个文件；想造新口味，照 [personas/README.md](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/personas/README.md) 的格式写一个，PR 过来就能进内置列表。
 - 上游配了 `DEEPSEEK_API_KEY` 才有 LLM 点评；不配也能跑全流程，自动降级成规则分，页面和 Skill 都正常工作。
 
 ## 为什么需要伯乐Skill
@@ -127,6 +130,15 @@ AI News Radar从来都不是单纯把信息抓回来，
 它更像是一条轻量的新闻pipeline，把来源判断、抓取、去重、AI强相关过滤、persona锐评、信息源健康状态和静态网页发布串起来，上线后核心流程不消耗模型额度。
 
 ## 能做什么
+
+### 今天值得做
+
+首页主信息流之后、页面最下方新增一个简短项目模块，从 **GitHub Trending** 公开日榜和 **Product Hunt**
+官方 Atom feed 中筛选 AI 相关项目，每次最多显示 4 个，每个只保留项目名、来源、
+一句话推荐和打开项目的链接。两个视图共用 `data/today-projects.json`，随现有更新任务刷新。
+Product Hunt 按近 24 小时的 feed 更新时间筛选，标明“近期更新”，同时保留原始发布时间；更新不代表首次发布。
+推荐依据项目真实简介生成，不代表已经试用；没有模型 Key 也能展示基于简介的推荐。
+没有合适项目或抓取失败时显示真实空状态，过期推荐不会冒充今天的项目。
 
 ### 给普通读者
 
@@ -214,6 +226,8 @@ AI News Radar学习了现代新闻学的技术，不是简单堆信息源，一�
 - `data/source-status.json`：来源抓取状态、成功率、站点覆盖和源健康
 - `data/stories-merged.json`：故事合并后的完整事件集合
 - `data/merge-log.json`：故事合并过程和命中记录，方便调试与审计
+- `data/feed-en.xml`：英文 RSS，线上地址 `/en/feed.xml`；`data/en-cache.json`：英文字段的翻译缓存（21 天修剪）
+- 条目上的 `en` 字段：`{title, summary, reason}`，只在配置了 DeepSeek key 时生成，英文页 `/en` 读它，中文页不读；`title_en` 仍是中文页的英文副标题，含义不变
 
 如果 `daily-brief.json` 暂时不存在，页面会回退到候选信号列表；如果 `stories-merged.json` 存在，页面会用完整故事池补齐后续故事线，避免只有少量精选故事被接入。
 
@@ -225,7 +239,7 @@ AI News Radar学习了现代新闻学的技术，不是简单堆信息源，一�
 4. **开 GitHub Pages**：Settings → Pages，选 master 分支根目录。几分钟后你的雷达就活了。
 5. **改 skill 一行**：把 `skills/radar/SKILL.md` 顶部的 `BASE_URL` 换成 `https://<你的用户名>.github.io/ai-news-radar/data`，你的 Agent 从此读你自己的数据。
 
-想换信源：把订阅写进 `feeds/follow.opml`（参考 `feeds/follow.example.opml`），或让内置[伯乐Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/ai-news-radar/README.md)帮你判断和录入。想换口味：改 `personas/` 下的 markdown 文件。翻译不满意：改根目录 `translation-glossary.txt`（保护术语 + 修正规则，文件内有格式说明），下次管线运行自动生效。想要自己的域名：（可选）把仓库 import 进 Vercel，仓库里的 `vercel.json` 已配好，零构建直接上线。想在验证阶段临时看另一份数据（比如自己分支跑出来的 `data/`）：给页面 URL 加 `?data=<data目录地址>` 即可，不用改代码。
+想换信源：把订阅写进 `feeds/follow.opml`（参考 `feeds/follow.example.opml`），或让内置[伯乐Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/ai-news-radar/README.md)帮你判断和录入。想换口味：改 `personas/` 下的 markdown 文件。翻译不满意：改根目录 `translation-glossary.txt`（保护术语 + 修正规则，文件内有格式说明），下次管线运行自动生效。想要自己的域名：（可选）把仓库 import 进 Vercel，仓库里的 `vercel.json` 已配好，零构建直接上线。想在验证阶段临时看另一份数据（比如自己分支跑出来的 `data/`）：给页面 URL 加 `?data=<data目录地址>` 即可，不用改代码。
 
 ## 快速开始（本地运行）
 
@@ -303,6 +317,8 @@ python scripts/update_news.py --output-dir data --window-hours 24 --rss-opml fee
 默认情况下，本项目不需要任何API Key就能跑核心流程。
 
 线上页面右上角显示的"更新时间"来自 `data/latest-24h.json` 的 `generated_at`。如果页面长时间停在旧时间，优先检查 GitHub Actions 最近一次 `Update AI News Snapshot` 是否运行、是否有抓取错误、以及仓库 Pages 是否部署到包含最新 `data/` 提交的分支。
+
+如果公开站返回 526 或出现 HTTPS 证书错误，按 [Pages HTTPS 恢复与验收](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/docs/PAGES_HTTPS_RECOVERY.md) 检查源站证书及自定义域名。Actions 更新成功不能代替网站可用性验收。
 
 高级源配置模板见 `examples/advanced-sources.env.example`，
 
@@ -407,7 +423,7 @@ X API演示配置见 `docs/guides/x-api-demo-config.md`；
 
 ## License
 
-[MIT](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/LICENSE)
+[MIT](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/LICENSE)
 
 ---
 

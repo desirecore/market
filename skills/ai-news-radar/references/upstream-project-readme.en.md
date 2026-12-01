@@ -1,4 +1,4 @@
-> Upstream reference from LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319. Relative Markdown links target that immutable upstream snapshot. This reference is not a claim that upstream deployment workflows, development tests or private integrations are installed.
+> Upstream reference from LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a. Relative Markdown links target that immutable upstream snapshot. This reference is not a claim that upstream deployment workflows, development tests or private integrations are installed.
 
 <div align="center">
 
@@ -11,8 +11,8 @@
 [![GitHub stars](https://img.shields.io/github/stars/LearnPrompt/ai-news-radar?style=flat-square&color=f5c542)](https://github.com/LearnPrompt/ai-news-radar/stargazers)
 [![Live](https://img.shields.io/badge/Live-news.learnprompt.pro-green?style=flat-square)](https://news.learnprompt.pro)
 [![Actions](https://img.shields.io/github/actions/workflow/status/LearnPrompt/ai-news-radar/update-news.yml?branch=master&label=update&style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/actions/workflows/update-news.yml)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-ai--radar%20%2B%20Scout-blueviolet?style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/README.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-ai--radar%20%2B%20Scout-blueviolet?style=flat-square)](skills/radar/README.md)
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
 
 ```bash
 npx skills add LearnPrompt/ai-news-radar -s ai-radar -g
@@ -22,9 +22,9 @@ Then ask your agent: `What happened in AI today?`
 
 **Live site** → [news.learnprompt.pro](https://news.learnprompt.pro) (data source / fallback: [learnprompt.github.io/ai-news-radar](https://learnprompt.github.io/ai-news-radar/))
 
-[中文](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/README.md) · [Radar Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/README.md) · [Scout Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/ai-news-radar/README.md) · [Source strategy](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/docs/SOURCE_COVERAGE.md)
+[中文](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/README.md) · [Radar Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/radar/README.md) · [Scout Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/ai-news-radar/README.md) · [Source strategy](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/docs/SOURCE_COVERAGE.md)
 
-**What's new**: v0.9 collapses the UI into a single-layer information architecture (category tabs × curated/all toggle × chronological timeline). The old three-view screenshots are archived at [`/legacy/`](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/legacy) and stay online until mid-August 2026.
+**What's new**: v0.9 collapses the UI into a single-layer information architecture (category tabs × curated/all toggle × chronological timeline). The old three-view screenshots are archived at [`/legacy/`](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/legacy) and stay online until mid-August 2026.
 
 </div>
 
@@ -34,11 +34,13 @@ Then ask your agent: `What happened in AI today?`
 
 **① Let your agent read for you** → the install command above. One question, one brief. Zero API, zero key, zero server:
 
-![ai-radar demo](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/radar/assets/demo.gif)
+![ai-radar demo](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/radar/assets/demo.gif)
 
 **② Read the site directly** → open [news.learnprompt.pro](https://news.learnprompt.pro). It defaults to a mobile view, with a "view" switch in the top-right corner to jump to the classic desktop UI at `/classic/`; you can also force a view with `?view=mobile` / `?view=classic` / `?view=auto`. Both views read the same `data/` directory. Since v0.9 the UI is a single layer: top category tabs (All/Models/Products/Devtools/Industry/Research/Community/Creator), a curated/all-items global toggle, and a chronological main list grouped by date. The "current hotspots" board has no fixed cap. Every curated card carries a one-line "why it matters" review. When the same event is covered by multiple sources, the card collapses into a "N sources" chip you can expand.
 
 **③ Fork and own your own filter** → fork this repo, swap in your own OPML sources, edit a markdown file under `personas/` to change the taste, and the data grows on your own GitHub Pages. Jump to the [fork guide](#fork-guide-your-own-radar-in-five-steps).
+
+**English edition** → [news.learnprompt.pro/en](https://news.learnprompt.pro/en) is the same radar in English (mobile view only; the classic view stays Chinese for now). Titles, summaries and "why it matters" lines prefer the `en` field the pipeline writes into `data/` (the "why it matters" line never falls back to Chinese); Douyin / Xiaohongshu creator content is hidden. Its RSS feed is `/en/feed.xml`, and the Chinese and English pages point at each other with `hreflang` (both listed in `sitemap.xml`). UI strings live in `assets/i18n/zh.json` and `en.json`; after editing them run `node scripts/build_i18n.mjs`, and CI runs `python scripts/check_i18n_site.py` to keep the two pages, the sitemap and the catalogs consistent.
 
 The three lanes are one road: let your agent read the brief → read the site yourself → run your own radar.
 
@@ -47,6 +49,8 @@ The three lanes are one road: let your agent read the brief → read the site yo
 ## Sister sites · one pipeline
 
 The radar does the tracking; there is a station on each side. Start at [**AI MAP**](https://aimap.carlwow.com), a knowledge graph of who has been heating up over the last 7 days (refreshed every 12 hours), then come back here to dig into the sources. When a trend makes you want to build, [**GoodCase**](https://goodcase.carlwow.com) has ready-to-copy viral cases and prompts. Discover → track → use, one road.
+
+Viral AI prompts, rerun on a second model, results published either way: cases and side-by-side reruns are in [awesome-seedance](https://github.com/LearnPrompt/awesome-seedance?utm_source=ai-news-radar&utm_medium=github&utm_campaign=readme-en&utm_content=goodcase-pointer), the full site is [goodcase.ai](https://goodcase.ai/?utm_source=ai-news-radar&utm_medium=github&utm_campaign=readme-en&utm_content=goodcase-pointer).
 
 ---
 
@@ -79,7 +83,7 @@ Judge first. Then connect.
 
 v0.8's three views (Scout Picks / AI Signal Flow / Hot board) are now one layer: one set of category tabs, one curated/all toggle, one timeline.
 
-![AI News Radar v0.9 timeline screenshot](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/assets/screenshots/radar-v09-timeline.png)
+![AI News Radar v0.9 timeline screenshot](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/assets/screenshots/radar-v09-timeline.png)
 
 - **Dual view**: this single-layer IA now ships two UI skins — the root `index.html` defaults to mobile, and a "view" switch in the top-right corner jumps to the classic desktop skin at `/classic/`; both `?view=mobile` / `?view=classic` / `?view=auto` work directly as well. Both skins read the same `data/`, and the choice is remembered in local storage
 - **Category tabs**: All/Models/Products/Devtools/Industry/Research/Community/Creator, mutually exclusive
@@ -94,7 +98,7 @@ v0.8's three views (Scout Picks / AI Signal Flow / Hot board) are now one layer:
 
 ## v0.8: three-persona reviews
 
-> Note: the **web display** of the three personas is temporarily parked (styling to be redesigned — see [docs/ROADMAP.md](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/docs/ROADMAP.md)); the data pipeline still scores and reviews every day, and the Skill daily brief is unaffected.
+> Note: the **web display** of the three personas is temporarily parked (styling to be redesigned — see [docs/ROADMAP.md](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/docs/ROADMAP.md)); the data pipeline still scores and reviews every day, and the Skill daily brief is unaffected.
 
 Whether a story matters depends on who you are. v0.8 gives the daily brief swappable "tastes":
 
@@ -105,7 +109,7 @@ Whether a story matters depends on who you are. v0.8 gives the daily brief swapp
 | **Stickler** | `paper-police` | Only trusts papers/code/benchmarks; zero tolerance for "coming soon" |
 
 - The daily 20 picks are scored and reviewed by the default persona; stories that make the daily TOP3 get scored by all three personas — one story, three angles (the reviews live in `data/daily-brief.json` and `data/top3-personas.json`, consumed directly by the Skill brief).
-- Each persona is one markdown file under `personas/` (frontmatter + system prompt). Change the taste by editing one file; create a new one following [personas/README.md](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/personas/README.md) and PR it to join the built-in list.
+- Each persona is one markdown file under `personas/` (frontmatter + system prompt). Change the taste by editing one file; create a new one following [personas/README.md](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/personas/README.md) and PR it to join the built-in list.
 - LLM reviews require a `DEEPSEEK_API_KEY` upstream. Without it the whole pipeline still runs — it degrades gracefully to rule-based scores, and both the site and the skill keep working.
 
 ## Why Scout Skill?
@@ -225,7 +229,7 @@ If `daily-brief.json` is not available yet, the page falls back to candidate Sco
 4. **Enable GitHub Pages**: Settings → Pages, serve the master branch root. Your radar is live minutes later.
 5. **Change one line in the skill**: point the `BASE_URL` at the top of `skills/radar/SKILL.md` to `https://<your-username>.github.io/ai-news-radar/data`, and your agent reads your data from now on.
 
-To change sources: put your subscriptions into `feeds/follow.opml` (see `feeds/follow.example.opml`), or let the in-repo [Scout Skill](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/skills/ai-news-radar/README.md) judge and ingest them. To change tastes: edit the markdown files under `personas/`. Unhappy with a translation: edit `translation-glossary.txt` in the repo root (protected terms + repair rules, format documented in the file) and the next pipeline run picks it up. Want your own domain: (optional) import the repo into Vercel — the included `vercel.json` is ready, zero build. Want to preview data from another branch while testing: append `?data=<data-dir-url>` to the page URL, no code changes needed.
+To change sources: put your subscriptions into `feeds/follow.opml` (see `feeds/follow.example.opml`), or let the in-repo [Scout Skill](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/skills/ai-news-radar/README.md) judge and ingest them. To change tastes: edit the markdown files under `personas/`. Unhappy with a translation: edit `translation-glossary.txt` in the repo root (protected terms + repair rules, format documented in the file) and the next pipeline run picks it up. Want your own domain: (optional) import the repo into Vercel — the included `vercel.json` is ready, zero build. Want to preview data from another branch while testing: append `?data=<data-dir-url>` to the page URL, no code changes needed.
 
 ## Quick start (run locally)
 
@@ -328,7 +332,7 @@ See [Releases](https://github.com/LearnPrompt/ai-news-radar/releases) for the fu
 
 ## License
 
-[MIT](https://github.com/LearnPrompt/ai-news-radar/blob/689395109cc962a27c369bdd6fa50d1e090eb319/LICENSE)
+[MIT](https://github.com/LearnPrompt/ai-news-radar/blob/3c663ddab7da78e62365e1ee0e58f34cc9cef09a/LICENSE)
 
 ---
 
