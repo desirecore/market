@@ -166,6 +166,82 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(rows['archive']['status'], 'governance-blocked')
             self.assertEqual(rows['sample']['status'], 'queued')
 
+    def _exercise_promote(self, *, manual_commit=False, validation_failure=False):
+        branch = f"updates/sample-{self.new[:12]}"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); folder = root / 'skills/sample'; folder.mkdir(parents=True)
+            (folder/'entry.json').write_text(json.dumps(self.entry))
+            (folder/'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+            stale_dir = root / 'docs/update-reviews'; stale_dir.mkdir(parents=True)
+            (stale_dir / f'sample-{self.new[:12]}.json').write_text(json.dumps({'status': 'blocked'}))
+            results = root / 'results.json'; results.write_text(json.dumps([self.result]))
+            updated, metadata = candidate(self.entry, self.sidecar, self.result)
+            metadata['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+            events = []
+
+            def run(*args, cwd=None):
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return json.dumps([{'number': 396, 'headRefOid': '1' * 40, 'isDraft': True, 'headRefName': branch}])
+                if args[:3] == ('gh', 'pr', 'view'):
+                    commits = [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}]
+                    if manual_commit:
+                        commits.append({'messageHeadline': 'fix: manual human tweak'})
+                    return json.dumps({
+                        'commits': commits,
+                        'files': [
+                            {'path': 'skills/sample/entry.json'},
+                            {'path': f'docs/update-reviews/sample-{self.new[:12]}.json'},
+                        ],
+                    })
+                if args[:2] == ('git', 'rev-parse'):
+                    return '9' * 40
+                if args[:3] == ('git', 'worktree', 'add'):
+                    dst = Path(args[4])
+                    shutil.copytree(root/'skills', dst/'skills')
+                    shutil.copytree(root/'docs', dst/'docs')
+                    return ''
+                if args[:2] == ('git', 'status'):
+                    return ' M skills/sample/entry.json'
+                if args[0] == 'uv' and validation_failure:
+                    raise subprocess.CalledProcessError(1, args, output='catalog failure')
+                if 'merge' in args and '--no-edit' in args:
+                    events.append(('git', 'merge', '--no-edit'))
+                elif args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'edit'), ('gh', 'pr', 'ready')):
+                    events.append(args[:3])
+                    if args[:3] == ('gh', 'pr', 'ready'):
+                        events.append(('stale_removed', not (cwd / f'docs/update-reviews/sample-{self.new[:12]}.json').exists()))
+                return ''
+
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'read_existing_candidate', return_value=None), \
+                 patch.object(proposer, 'audit_update', return_value=(updated, metadata, {'reviewer': 'automated:test'})), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results), '--publish', '--coverage-file', str(root/'coverage.json')]):
+                proposer.main()
+            return events, json.loads((root/'coverage.json').read_text())
+
+    def test_existing_automated_draft_pr_is_promoted_to_ready_when_reaudit_passes(self):
+        events, cov = self._exercise_promote()
+        self.assertIn(('git', 'merge', '--no-edit'), events)
+        self.assertIn(('git', 'push', 'origin'), events)
+        self.assertIn(('gh', 'pr', 'edit'), events)
+        self.assertIn(('gh', 'pr', 'ready'), events)
+        self.assertIn(('stale_removed', True), events)
+        self.assertEqual(cov[0]['status'], 'audit-passed')
+        self.assertIn('转为 Ready', cov[0]['reason'])
+
+    def test_existing_draft_pr_with_manual_human_edits_is_never_touched(self):
+        events, cov = self._exercise_promote(manual_commit=True)
+        self.assertEqual(events, [])
+        self.assertIn('人工修改', cov[0]['reason'])
+
+    def test_existing_draft_pr_stays_draft_when_promotion_validation_fails(self):
+        events, cov = self._exercise_promote(validation_failure=True)
+        self.assertNotIn(('git', 'push', 'origin'), events)
+        self.assertNotIn(('gh', 'pr', 'ready'), events)
+        self.assertIn('校验未通过', cov[0]['reason'])
+
 
 if __name__ == "__main__":
     unittest.main()
