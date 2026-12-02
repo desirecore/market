@@ -242,6 +242,13 @@ class CandidateTests(unittest.TestCase):
         self.assertNotIn(('gh', 'pr', 'ready'), events)
         self.assertIn('校验未通过', cov[0]['reason'])
 
+    def test_oversized_pr_body_is_truncated_below_github_limit(self):
+        huge = "x" * 80000
+        truncated = proposer._truncate_pr_body(huge)
+        self.assertLessEqual(len(truncated), proposer.MAX_PR_BODY_CHARS)
+        self.assertLess(len(truncated), 65536)
+        self.assertIn("audit-results", truncated)
+
 
 if __name__ == "__main__":
     unittest.main()
