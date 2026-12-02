@@ -11,12 +11,12 @@
       "en-US": {
         "name": "AI News Radar",
         "summary": "Generate AI daily-brief JSON with a complete MIT Python package. Requires Python 3.11+, dependencies and feed access; optional mail/API sources need separate authorization.",
-        "description": "Optional local MIT edition based on LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319. Includes generation scripts, feed example, glossary, source-analysis helper, referenced docs and reader assets. Outputs belong outside the installed skill; external services and optional credentials are separately configured."
+        "description": "Optional local MIT edition based on LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a. Includes generation scripts, feed example, glossary, source-analysis helper, referenced docs and reader assets. Outputs belong outside the installed skill; external services and optional credentials are separately configured."
       },
       "zh-CN": {
         "name": "AI 资讯雷达",
         "summary": "完整 MIT 本地包生成 AI 日报 JSON。需 Python 3.11+、依赖和信源访问；可选邮件/API 集成须独立授权。",
-        "description": "基于 LearnPrompt/ai-news-radar@689395109cc962a27c369bdd6fa50d1e090eb319 的可选 MIT 本地版，包含生成脚本、信源示例、词表、分析工具、引用文档和阅读器资源。运行结果须写入安装目录之外；外部服务与可选凭据需单独配置。"
+        "description": "基于 LearnPrompt/ai-news-radar@3c663ddab7da78e62365e1ee0e58f34cc9cef09a 的可选 MIT 本地版，包含生成脚本、信源示例、词表、分析工具、引用文档和阅读器资源。运行结果须写入安装目录之外；外部服务与可选凭据需单独配置。"
       }
     },
     "category": "productivity",
@@ -28,13 +28,13 @@
   },
   "release": {
     "state": "known",
-    "version": "2026.11.24",
+    "version": "2026.12.01",
     "versionScheme": "calver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-01",
       "precision": "day"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-01",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-01",
       "precision": "day"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/LearnPrompt/ai-news-radar.git",
-      "ref": "689395109cc962a27c369bdd6fa50d1e090eb319"
+      "ref": "3c663ddab7da78e62365e1ee0e58f34cc9cef09a"
     }
   },
   "governance": {
@@ -80,8 +80,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "UPSTREAM.md",
-      "reviewedRef": "689395109cc962a27c369bdd6fa50d1e090eb319",
-      "reviewedAt": "2026-11-24",
+      "reviewedRef": "3c663ddab7da78e62365e1ee0e58f34cc9cef09a",
+      "reviewedAt": "2026-12-01",
       "reviewedBy": "mashagua",
       "upstreamEndorsed": false
     }
