@@ -107,7 +107,15 @@ target SHA passes fresh re-audit under updated `main` policy/special-review
 records (with zero manual human commits/files on the draft branch), the proposer
 merges `main` normally (no rebase/force-push), re-runs all catalog/i18n
 validators, updates the receipt/body, and marks the PR Ready (`gh pr ready`).
-Discovery/audit/validation failures retain old admission and
+When upstream has moved to a newer SHA that passes fresh re-audit and the older
+open Draft PR is bot-authored only (no manual edits), the proposer closes the
+stale Draft PR with a comment and opens a fresh Ready PR for the new SHA (with an
+expanded re-audit budget of `max(limit * 4, 25)` so open Drafts do not starve).
+Non-installable entries (`availability != "installable"`, such as `listing-only`)
+are reported as `governance-blocked` in coverage rather than opening doomed Draft
+PRs. For single-file size budgets, non-executable raster images (`.png`, `.jpg`,
+`.jpeg`, `.webp`) are permitted up to 5 MiB while scripts, code, SVGs, docs, and
+other files remain strictly capped at 1 MiB. Discovery/audit/validation failures retain old admission and
 become drafts/manual findings. Nothing automatically promotes listing-only.
 
 ## Offline checks

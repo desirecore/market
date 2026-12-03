@@ -249,6 +249,55 @@ class CandidateTests(unittest.TestCase):
         self.assertLess(len(truncated), 65536)
         self.assertIn("audit-results", truncated)
 
+    def test_non_installable_listing_only_entry_skips_draft_pr_creation(self):
+        self.sidecar["governance"]["availability"] = "listing-only"
+        result = self.exercise_publish(audited=False)
+        self.assertNotIn('draft', result)
+        self.assertEqual(result['coverage'][0]['status'], 'governance-blocked')
+        self.assertIn('listing-only', result['coverage'][0]['reason'])
+
+    def test_stale_automated_draft_is_closed_and_rotated_when_newer_sha_passes(self):
+        stale_branch = "updates/sample-000000000000"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); folder = root / 'skills/sample'; folder.mkdir(parents=True)
+            (folder/'entry.json').write_text(json.dumps(self.entry))
+            (folder/'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+            results = root / 'results.json'; results.write_text(json.dumps([self.result]))
+            updated, metadata = candidate(self.entry, self.sidecar, self.result)
+            metadata['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+            events = []
+
+            def run(*args, cwd=None):
+                if args[:3] == ('gh', 'pr', 'list'):
+                    if '--head' in args:
+                        return '[]'
+                    return json.dumps([{'number': 396, 'headRefOid': '1' * 40, 'isDraft': True, 'headRefName': stale_branch}])
+                if args[:3] == ('gh', 'pr', 'view'):
+                    return json.dumps({
+                        'commits': [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}],
+                        'files': [{'path': 'skills/sample/entry.json'}],
+                    })
+                if args[:3] == ('gh', 'pr', 'close'):
+                    events.append(('closed', args[3]))
+                    return ''
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root/'skills', Path(args[4])/'skills')
+                    return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    events.append(('created', '--draft' in args))
+                    return ''
+                return ''
+
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'read_existing_candidate', return_value=None), \
+                 patch.object(proposer, 'audit_update', return_value=(updated, metadata, {'reviewer': 'automated:test'})), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results), '--publish', '--coverage-file', str(root/'coverage.json')]):
+                proposer.main()
+            self.assertIn(('closed', '396'), events)
+            self.assertIn(('created', False), events)
+
 
 if __name__ == "__main__":
     unittest.main()

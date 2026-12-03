@@ -15,6 +15,8 @@ from pathlib import Path, PurePosixPath
 from check_upstream_health import GENERATOR
 from automated_review import REVIEWER, validate_record
 MAX_FILE_BYTES = 1024 * 1024
+MAX_STATIC_IMAGE_BYTES = 5 * 1024 * 1024
+STATIC_IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
 MAX_CONTENT_BYTES = 50 * 1024 * 1024
 MAX_FILES = 2000
 DEPENDENCY_NAMES = {'package.json', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock',
@@ -60,8 +62,10 @@ def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_p
         if kind != 'blob' or mode not in ('100644', '100755'):
             raise AuditBlocked('来源包含符号链接、子模块或不支持的节点')
         size = int(git(repo, 'cat-file', '-s', oid))
-        if size > MAX_FILE_BYTES and not path_matches(name, budget_exempt_paths):
-            raise AuditBlocked('单文件超过自动审核预算')
+        is_static_image = mode == '100644' and PurePosixPath(name).suffix.lower() in STATIC_IMAGE_EXTENSIONS
+        limit = MAX_STATIC_IMAGE_BYTES if is_static_image else MAX_FILE_BYTES
+        if size > limit and not path_matches(name, budget_exempt_paths):
+            raise AuditBlocked(f'单文件超过自动审核预算（{name}: {size} bytes > {limit} bytes）')
         result[name] = (mode, oid, size)
     if len(result) > MAX_FILES or sum(item[2] for item in result.values()) > MAX_CONTENT_BYTES:
         raise AuditBlocked('来源超过自动审核内容预算')
