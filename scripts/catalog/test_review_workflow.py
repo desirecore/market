@@ -14,9 +14,12 @@ class ReviewWorkflowTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[2] / '.github/workflows/auto-request-copilot-review.yml'
         text = path.read_text()
         workflow = yaml.load(text, Loader=yaml.BaseLoader)
-        self.assertIn('pull_request_target', workflow['on'])
-        self.assertNotIn('pull_request', workflow['on'])
+        self.assertIn('pull_request', workflow['on'])
+        self.assertNotIn('pull_request_target', workflow['on'])
         self.assertEqual(workflow['permissions']['pull-requests'], 'write')
+        job_if = workflow['jobs']['request']['if']
+        self.assertIn('github.event.pull_request.draft == false', job_if)
+        self.assertIn('github.event.pull_request.head.repo.full_name == github.repository', job_if)
         for step in workflow['jobs']['request']['steps']:
             self.assertNotIn('uses', step)
             script = step.get('run', '')

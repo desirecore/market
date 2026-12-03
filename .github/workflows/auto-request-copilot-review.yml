@@ -1,8 +1,9 @@
 name: Auto-request Copilot review
 
 on:
-  # 仅操作主仓 PR 元数据；本流程不检出或执行 PR 代码。
-  pull_request_target:
+  # 仅对主仓非草稿 PR 操作元数据；本流程不检出或执行 PR 代码。
+  # GitHub 公仓默认禁用 pull_request_target，改用 pull_request 并仅对同仓 PR 执行写操作。
+  pull_request:
     types: [opened, reopened, ready_for_review]
 
 permissions:
@@ -10,7 +11,7 @@ permissions:
 
 jobs:
   request:
-    if: github.event.pull_request.draft == false
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
