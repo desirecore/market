@@ -298,6 +298,36 @@ def promote_verified_draft_pr(
             run("git", "worktree", "remove", "--force", str(checkout))
 
 
+def _non_installable_availability(metadata: dict) -> str | None:
+    """Return availability string when explicitly set to a non-installable state (e.g. listing-only)."""
+    availability = (metadata.get("governance") or {}).get("availability")
+    if isinstance(availability, str) and availability and availability != "installable":
+        return availability
+    return None
+
+
+def rotate_stale_automated_draft_pr(repository: str, item_id: str, pr: dict, new_head: str) -> tuple[bool, str]:
+    """Close a stale bot-authored Draft PR when upstream moved to a newer commit that passes audit.
+
+    Never touches non-draft PRs or Draft PRs containing manual human edits.
+    """
+    pr_number = pr.get("number")
+    if not pr.get("isDraft") or not pr_number:
+        return False, ""
+    pr_details = json.loads(
+        run("gh", "pr", "view", str(pr_number), "--repo", repository, "--json", "commits,files")
+    )
+    if not _is_automated_draft_only(item_id, pr_details):
+        return False, "旧草稿包含人工修改，保留原样由维护者处理 / Stale draft has manual edits; left untouched"
+    run(
+        "gh", "pr", "close", str(pr_number), "--repo", repository,
+        "--comment",
+        f"上游已推进至新快照 `{new_head[:12]}` 且新快照已通过最新 `main` 自动核验，关闭旧自动草稿并由新 PR 替代。"
+        f" / Upstream advanced to `{new_head[:12]}` and passed automated re-audit under latest `main`; closing stale automated draft in favor of a fresh PR.",
+    )
+    return True, f"已关闭过期自动草稿 #{pr_number}，改为提交新快照 PR"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
@@ -324,6 +354,7 @@ def main() -> None:
             open_heads = {pr['headRefName'] for pr in open_prs}
         count = 0
         existing_rechecks = 0
+        recheck_budget = max(args.limit * 4, 25)
         for result in results:
             item_id = result.get("id", "")
             if result.get("kind") != "skill" or not SLUG.fullmatch(item_id):
@@ -336,7 +367,16 @@ def main() -> None:
                 continue
             if (folder / "upstream-health-hold.json").exists():
                 continue
-            proposed = candidate(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
+            sidecar_data = json.loads(metadata_path.read_text())
+            non_installable = _non_installable_availability(sidecar_data)
+            if non_installable is not None:
+                if item_id in by_id:
+                    by_id[item_id].update(
+                        status="governance-blocked",
+                        reason=f"条目当前为 {non_installable}（非 installable），不自动创建草稿 PR；需人工准入后再纳入自动更新",
+                    )
+                continue
+            proposed = candidate(json.loads(entry_path.read_text()), sidecar_data, result)
             if proposed is None:
                 if item_id in by_id and by_id[item_id]['status'] == 'queued':
                     by_id[item_id].update(status="manual-review-required", reason="来源或 provenance 与检查快照不一致")
@@ -344,7 +384,7 @@ def main() -> None:
             branch = f"updates/{item_id}-{result['head'][:12]}"
             # 保留审核者已编辑的候选；已关闭候选也不在下一轮重新创建。
             if any(head.startswith(f"updates/{item_id}-") for head in open_heads):
-                if existing_rechecks < args.limit:
+                if existing_rechecks < recheck_budget:
                     existing_rechecks += 1
                     pr = next(pr for pr in open_prs if pr['headRefName'].startswith(f"updates/{item_id}-"))
                     view_error = None
@@ -353,30 +393,43 @@ def main() -> None:
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         view = None
                         view_error = str(error)
-                    fresh_proposed, fresh_audit, fresh_reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result, candidate_view=view)
+                    fresh_proposed, fresh_audit, fresh_reason = prepare_proposal(json.loads(entry_path.read_text()), sidecar_data, result, candidate_view=view)
+                    rotated = False
                     promoted, promote_note = False, ""
                     if args.publish and fresh_audit and fresh_proposed and not view_error:
-                        try:
-                            promoted, promote_note = promote_verified_draft_pr(
-                                repository, actor, item_id, pr, branch,
-                                entry_path, metadata_path, fresh_proposed, fresh_audit, result,
+                        if pr.get("headRefName") == branch:
+                            try:
+                                promoted, promote_note = promote_verified_draft_pr(
+                                    repository, actor, item_id, pr, branch,
+                                    entry_path, metadata_path, fresh_proposed, fresh_audit, result,
+                                )
+                            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                                promote_note = f"自动转 Ready 失败，保留原草稿 / Auto-promote failed, kept as draft: {error}"
+                        elif pr.get("isDraft"):
+                            try:
+                                rotated, promote_note = rotate_stale_automated_draft_pr(
+                                    repository, item_id, pr, result["head"],
+                                )
+                            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                                promote_note = f"轮换过期草稿失败，保留原草稿 / Stale draft rotation failed: {error}"
+                    if rotated:
+                        open_heads.discard(pr["headRefName"])
+                    else:
+                        default_ok_reason = (
+                            promote_note if promoted else (
+                                promote_note or "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / Trusted-main source re-audited; candidate evidence is separate; PR untouched"
                             )
-                        except (OSError, ValueError, subprocess.SubprocessError) as error:
-                            promote_note = f"自动转 Ready 失败，保留原草稿 / Auto-promote failed, kept as draft: {error}"
-                    default_ok_reason = (
-                        promote_note if promoted else (
-                            promote_note or "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / Trusted-main source re-audited; candidate evidence is separate; PR untouched"
                         )
-                    )
-                    by_id[item_id].update(status="audit-passed" if fresh_audit else "manual-review-required",
-                        reason=("对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: " + fresh_reason) if fresh_reason else default_ok_reason,
-                        findings=getattr(fresh_reason, "findings", []))
-                    if view_error:
-                        by_id[item_id]['findings'].append(dict(id=item_id,path='PR#'+str(pr.get('number')),oldRef=result['ref'],newRef=result['head'],gate='candidate-evidence-read',state='not_checked',origin='unknown',reason='当前 PR 元数据或检查未读取完成 / Candidate metadata/check read incomplete: '+view_error,repair='恢复标准 GitHub 读取后重试；main 重放不代表当前 PR 检查通过。 / Retry standard GitHub reads; main replay is not a candidate validation pass.'))
-                        by_id[item_id].update(status='manual-review-required')
+                        by_id[item_id].update(status="audit-passed" if fresh_audit else "manual-review-required",
+                            reason=("对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: " + fresh_reason) if fresh_reason else default_ok_reason,
+                            findings=getattr(fresh_reason, "findings", []))
+                        if view_error:
+                            by_id[item_id]['findings'].append(dict(id=item_id,path='PR#'+str(pr.get('number')),oldRef=result['ref'],newRef=result['head'],gate='candidate-evidence-read',state='not_checked',origin='unknown',reason='当前 PR 元数据或检查未读取完成 / Candidate metadata/check read incomplete: '+view_error,repair='恢复标准 GitHub 读取后重试；main 重放不代表当前 PR 检查通过。 / Retry standard GitHub reads; main replay is not a candidate validation pass.'))
+                            by_id[item_id].update(status='manual-review-required')
+                        continue
                 else:
                     by_id[item_id].update(status="not-checked", reason="已有 PR，本轮复核预算未覆盖；未修改 / Existing PR exceeds re-audit budget; untouched")
-                continue
+                    continue
             existing = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "all",
                                       "--head", branch, "--json", "number")) if args.publish else []
             if existing:
