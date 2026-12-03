@@ -29,7 +29,7 @@ metadata:
       description: >-
         把本机 OpenClaw 数据目录（~/.openclaw/）中的智能体与技能迁移到 DesireCore：按固定映射（SOUL.md→persona.md、AGENTS.md→principles.md、USER.md/MEMORY.md→memory/、workspace skills→智能体私有技能）经 ManageAgent 创建智能体并复制技能，迁移后逐项核对。Use when 用户要求从 OpenClaw 导入、迁移或搬家智能体与技能（migrate / import from OpenClaw）。需要本机已有 OpenClaw 数据目录；不安装、不运行 OpenClaw。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:9262981efa56f670
+      source_hash: sha256:1afa5bf5e6016987
       translated_by: human
     en-US:
       name: Migrate from OpenClaw
@@ -37,7 +37,7 @@ metadata:
       description: >-
         Migrate agents and skills from the local OpenClaw data directory (~/.openclaw/) into DesireCore using a fixed mapping (SOUL.md→persona.md, AGENTS.md→principles.md, USER.md/MEMORY.md→memory/, workspace skills→agent-private skills): create agents with ManageAgent, copy skills, then verify every item. Use when the user asks to import or migrate agents or skills from OpenClaw. Requires an existing local OpenClaw data directory; does not install or run OpenClaw.
       body: ./SKILL.md
-      source_hash: sha256:9262981efa56f670
+      source_hash: sha256:1afa5bf5e6016987
       translated_by: human
 market:
   icon: >-
@@ -122,7 +122,7 @@ If the workspace directory does not exist, record the agent as "cannot migrate: 
 - Skip a target when its source file does not exist; never invent content. When `SOUL.md` or `AGENTS.md` is missing, omit the `persona` / `principles` parameter so the platform generates its default template, and mention it in the receipt.
 - Pass `persona` / `principles` as Markdown strings whose content is **exactly** the source file: do not rewrite, summarize, translate, or add an L0/L1/L2 structure.
 - Global skill `.openclaw/skills/<directory>/` → DesireCore global skills directory `<DesireCore data directory>/skills/<target directory>/`, copied as a whole directory (including scripts and resources).
-- When the `SKILL.md` frontmatter has no version (neither top-level `version` nor `metadata.version`), add `1.0.0`: write `metadata.version` if the frontmatter has a `metadata` object, otherwise a top-level `version`. Change nothing else.
+- **Global skills only**: when the `SKILL.md` frontmatter has no version (neither top-level `version` nor `metadata.version`), add `1.0.0`: write `metadata.version` if the frontmatter has a `metadata` object, otherwise a top-level `version`. Change nothing else. Agent-private skills are copied as they are, with no version added.
 
 Determine the DesireCore data directory from the current environment (for example from the agent directory returned by `ManageAgent(action="get")`); do not assume it is `~/.desirecore`.
 
@@ -151,7 +151,7 @@ ManageAgent({
    - `avatarGeneration.enabled:false` keeps parity with the source (OpenClaw has no image avatar); drop it only when the user explicitly asks for a generated avatar.
    - When there is an emoji you may add `"config": { "avatar": { "char": "<emoji>" } }`; if the parameter is rejected, retry without it and say so in the receipt.
    - Record the returned agent ID. If one agent fails, record the reason and continue with the next.
-4. **Copy memory and private skills**: copy `USER.md` and `MEMORY.md` into the new agent's `memory/`, and copy the workspace `skills/` directory as a whole into the new agent's `skills/`. Prefer a whole-directory shell copy (macOS/Linux: `cp -R <source> <target>`; Windows PowerShell: `Copy-Item -Recurse -LiteralPath <source> -Destination <target>`); without a shell, copy file by file with Read + Write. If a target file already exists, stop and ask; never overwrite.
+4. **Copy memory and private skills**: copy `USER.md` and `MEMORY.md` into the new agent's `memory/`, and copy the workspace `skills/` directory as a whole into the new agent's `skills/`. Prefer a whole-directory shell copy (macOS/Linux: `cp -R <source> <target>`; Windows PowerShell: `Copy-Item -Recurse -LiteralPath <source> -Destination <target>`); without a shell, copy file by file with Read + Write. If a target file already exists, stop and ask; never overwrite. Leave copied private skills unchanged (no version added).
 5. **Copy global skills**: pick the target directory name per section 4, copy the whole directory, then add the version per section 3.
 6. **Verify**: for every copied or written file, compare the source and target SHA-256 with `FileDigest` (except a `SKILL.md` that received a version; read it instead and confirm the version is the only addition), and use `ManageAgent(action="get")` to confirm each new agent exists with the right name and description. On any mismatch, name the file; never claim success.
 7. **Receipt**: list each item's result in a table (migrated / renamed to … / skipped with reason / failed with reason) together with where it was written, and remind the user that the new agents are ready to chat and that the original OpenClaw directory is untouched; whether to clean it up is the user's decision.
