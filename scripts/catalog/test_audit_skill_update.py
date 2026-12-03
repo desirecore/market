@@ -1141,5 +1141,25 @@ class AuditTests(unittest.TestCase):
                 self.repo, self.entry, self.metadata, {'ref': self.old, 'head': bad_code},
                 '2026-10-31T01:02:03Z', special_review=review)
 
+    def test_static_raster_image_budget_allows_up_to_5mib_while_blocking_large_scripts_and_svg(self):
+        # 2 MiB non-executable PNG is allowed under MAX_STATIC_IMAGE_BYTES (5 MiB)
+        png_path = self.repo / 'skills/sample/assets/preview.png'
+        png_path.parent.mkdir(parents=True, exist_ok=True)
+        png_path.write_bytes(b'\x89PNG\r\n\x1a\n' + b'\x00' * (2 * 1024 * 1024))
+        new_png = self.commit()
+        entry, _, _ = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_png},
+            '2026-10-31T01:02:03Z')
+        self.assertEqual(entry['source']['ref'], new_png)
+
+        # 2 MiB SVG is still blocked under strict 1 MiB MAX_FILE_BYTES (SVG can carry scripts)
+        svg_path = self.repo / 'skills/sample/assets/huge.svg'
+        svg_path.write_bytes(b'<svg>' + b' ' * (2 * 1024 * 1024) + b'</svg>')
+        new_svg = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, r'单文件超过自动审核预算.*huge\.svg'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_svg},
+                '2026-10-31T01:02:03Z')
+
 
 if __name__ == '__main__': unittest.main()
