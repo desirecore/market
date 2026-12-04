@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "LumaRescue",
-        "summary": "AI bad-photo rescue skill — reshapes light, applies master-level composition, restores damage and enhances aesthetics while preserving subject identity and factual content, for Codex/Doubao desktop"
+        "summary": "AI bad-photo rescue skill — reshapes light, applies master-level composition, restores damage and enhances aesthetics while preserving subject identity and factual content, for Codex/Doubao desktop. Note: No open-source license declared upstream yet; installed via source pointer only—please verify usage terms yourself."
       },
       "zh-CN": {
         "name": "LumaRescue 废片拯救",
-        "summary": "AI 废片拯救技能:在保留主体身份与事实内容的前提下,通过光影重塑、大师级构图、照片修复与审美增强把普通照片修成惊艳成片,适配 Codex/豆包桌面版"
+        "summary": "AI 废片拯救技能:在保留主体身份与事实内容的前提下,通过光影重塑、大师级构图、照片修复与审美增强把普通照片修成惊艳成片,适配 Codex/豆包桌面版。注：暂未声明开源许可证，仅作源链接安装，请自行确认使用条款。"
       }
     },
     "category": "creative",
@@ -38,7 +38,9 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-04",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -55,7 +57,7 @@
   },
   "governance": {
     "stewardship": "pointer",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
       "state": "unknown"
     },
@@ -64,6 +66,13 @@
       "name": "justlovemaki",
       "url": "https://github.com/justlovemaki/LumaRescue",
       "verified": false
+    },
+    "temporaryUnknownLicenseException": {
+      "reviewedRef": "14cd76cea24e825e079fa2dfa5c5322002d6dc4e",
+      "reviewedAt": "2026-12-04",
+      "reviewedBy": "mashagua",
+      "reason": "Upstream repository does not declare an open-source license yet; temporarily enabled as source-pointer-only installable at pinned ref 14cd76cea24e with explicit user-facing notice in zh-CN/en-US summaries.",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

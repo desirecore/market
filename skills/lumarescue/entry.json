@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "LumaRescue 废片拯救",
-      "shortDesc": "AI 废片拯救技能:在保留主体身份与事实内容的前提下,通过光影重塑、大师级构图、照片修复与审美增强把普通照片修成惊艳成片,适配 Codex/豆包桌面版"
+      "shortDesc": "AI 废片拯救技能:在保留主体身份与事实内容的前提下,通过光影重塑、大师级构图、照片修复与审美增强把普通照片修成惊艳成片,适配 Codex/豆包桌面版。注：暂未声明开源许可证，仅作源链接安装，请自行确认使用条款。"
     },
     "en-US": {
       "name": "LumaRescue",
-      "shortDesc": "AI bad-photo rescue skill — reshapes light, applies master-level composition, restores damage and enhances aesthetics while preserving subject identity and factual content, for Codex/Doubao desktop"
+      "shortDesc": "AI bad-photo rescue skill — reshapes light, applies master-level composition, restores damage and enhances aesthetics while preserving subject identity and factual content, for Codex/Doubao desktop. Note: No open-source license declared upstream yet; installed via source pointer only—please verify usage terms yourself."
     }
   },
   "maintainer": {
