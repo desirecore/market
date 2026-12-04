@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-04",
+  "notes": "Verified root notice attachment for minimax-image-gen pin 6e39eee2ad39632a21f43ed997983e70594b2b8a (standalone Git subdirectory (minimax-image-gen)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 85fba4abf4c60c5704557b2c76568a3da3323967, clientTree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 9f57ed98d558804a4c2b08280bff66f2f8ddbc527c1b3f595b8634e6d0cf232d). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 1 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "6e39eee2ad39632a21f43ed997983e70594b2b8a",
+    "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
+    "clientTree": "4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-04T06:00:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "9f57ed98d558804a4c2b08280bff66f2f8ddbc527c1b3f595b8634e6d0cf232d",
+    "scopes": [
+      {
+        "path": "minimax-image-gen",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "9f57ed98d558804a4c2b08280bff66f2f8ddbc527c1b3f595b8634e6d0cf232d"
+          }
+        ]
+      }
+    ]
+  }
+}
