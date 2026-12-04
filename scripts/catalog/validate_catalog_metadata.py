@@ -904,11 +904,26 @@ def validate_sidecar(
     governance = sidecar.get("governance")
     provenance = sidecar.get("provenance")
     timestamps = sidecar.get("timestamps")
+    if isinstance(governance, dict) and isinstance(governance.get("temporaryUnknownLicenseException"), dict):
+        license_fact_check = governance.get("license")
+        if isinstance(license_fact_check, dict) and license_fact_check.get("state") == "known":
+            report.add(
+                rel,
+                "installable-evidence",
+                "temporaryUnknownLicenseException must be removed once license.state is known",
+            )
+        if governance.get("availability") != "installable":
+            report.add(
+                rel,
+                "installable-evidence",
+                "temporaryUnknownLicenseException is only valid when governance.availability is installable",
+            )
     if isinstance(governance, dict) and governance.get("availability") == "installable":
         content = provenance.get("content") if isinstance(provenance, dict) else None
         license_fact = governance.get("license")
         reviewed_at = timestamps.get("reviewedAt") if isinstance(timestamps, dict) else None
         compliance = governance.get("compliance")
+        unknown_waiver = governance.get("temporaryUnknownLicenseException")
         maintainer = governance.get("listingMaintainer")
 
         # Builtin Skills are already delivered by the trusted Market bootstrap.
@@ -957,16 +972,47 @@ def validate_sidecar(
 
         if not _content_is_immutable(content):
             report.add(rel, "installable-evidence", "installable content must have an immutable ref or SHA-256 digest")
-        if not isinstance(license_fact, dict) or license_fact.get("state") != "known":
-            report.add(rel, "installable-evidence", "installable content must have a known license")
         if _known_timestamp_value(reviewed_at) is None:
             report.add(rel, "installable-evidence", "installable content must have a known reviewedAt timestamp")
+        content_ref = None
+        if isinstance(content, dict):
+            content_ref = content.get("ref") or content.get("sha256")
+        using_unknown_waiver = (
+            isinstance(license_fact, dict)
+            and license_fact.get("state") == "unknown"
+            and isinstance(unknown_waiver, dict)
+        )
+        if using_unknown_waiver:
+            if governance.get("redistribution") != "source-pointer-only":
+                report.add(
+                    rel,
+                    "installable-evidence",
+                    "temporaryUnknownLicenseException requires governance.redistribution to be source-pointer-only",
+                )
+            if content_ref is not None and unknown_waiver.get("reviewedRef") != content_ref:
+                report.add(
+                    rel,
+                    "installable-evidence",
+                    "temporaryUnknownLicenseException.reviewedRef must match the immutable content ref/digest",
+                )
+            if unknown_waiver.get("reviewedAt") != _known_timestamp_value(reviewed_at):
+                report.add(
+                    rel,
+                    "installable-evidence",
+                    "temporaryUnknownLicenseException.reviewedAt must equal timestamps.reviewedAt",
+                )
+            report.add(
+                rel,
+                "temporary-unknown-license",
+                f"installable under temporary unknown-license waiver ({unknown_waiver.get('reason')})",
+                severity="warning",
+            )
+            return
+        if not isinstance(license_fact, dict) or license_fact.get("state") != "known":
+            report.add(rel, "installable-evidence", "installable content must have a known license")
         if not isinstance(compliance, dict):
             report.add(rel, "installable-evidence", "installable content must include compliance evidence")
         else:
-            content_ref = None
-            if isinstance(content, dict):
-                content_ref = content.get("ref") or content.get("sha256")
             if content_ref is not None and compliance.get("reviewedRef") != content_ref:
                 report.add(rel, "installable-evidence", "compliance.reviewedRef must match the immutable content ref/digest")
             if compliance.get("reviewedAt") != _known_timestamp_value(reviewed_at):

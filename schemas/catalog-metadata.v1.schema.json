@@ -429,6 +429,28 @@
       },
       "additionalProperties": false
     },
+    "temporaryUnknownLicenseException": {
+      "type": "object",
+      "description": "Explicit, pin-bound temporary waiver allowing a source-pointer-only entry whose upstream declares no license yet to be installable while surfacing a visible warning and user-facing notice.",
+      "required": ["reviewedRef", "reviewedAt", "reviewedBy", "reason", "upstreamEndorsed"],
+      "properties": {
+        "reviewedRef": { "type": "string", "minLength": 1 },
+        "reviewedAt": {
+          "type": "string",
+          "oneOf": [
+            { "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            {
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+            }
+          ]
+        },
+        "reviewedBy": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "upstreamEndorsed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
     "governance": {
       "type": "object",
       "required": ["availability", "license", "redistribution"],
@@ -445,6 +467,7 @@
         },
         "branding": { "$ref": "#/$defs/branding" },
         "compliance": { "$ref": "#/$defs/compliance" },
+        "temporaryUnknownLicenseException": { "$ref": "#/$defs/temporaryUnknownLicenseException" },
         "listingMaintainer": { "$ref": "#/$defs/maintainer" },
         "upstreamMaintainer": { "$ref": "#/$defs/maintainer" }
       },

@@ -1043,6 +1043,81 @@ class CatalogMetadataValidatorTests(unittest.TestCase):
         self.assertTrue(any("known reviewedAt" in message for message in evidence))
         self.assertTrue(any("compliance" in message for message in evidence))
 
+    def test_accepts_pin_bound_temporary_unknown_license_waiver_with_warning(self) -> None:
+        entry = json.loads(self.entry_path.read_text(encoding="utf-8"))
+        entry["stewardship"] = "pointer"
+        entry["license"] = "not-declared"
+        entry["redistribution"] = "source-pointer-only"
+        self.entry_path.write_text(json.dumps(entry, indent=2), encoding="utf-8")
+
+        pin = "a" * 40
+        def mutate(payload):
+            payload["timestamps"]["reviewedAt"] = {"state": "known", "value": "2026-12-04", "precision": "day"}
+            payload["provenance"]["content"]["ref"] = pin
+            payload["governance"] = {
+                "stewardship": "pointer",
+                "availability": "installable",
+                "license": unknown(),
+                "redistribution": "source-pointer-only",
+                "temporaryUnknownLicenseException": {
+                    "reviewedRef": pin,
+                    "reviewedAt": "2026-12-04",
+                    "reviewedBy": "mashagua",
+                    "reason": "Upstream has not declared a license yet; temporary source-pointer waiver with notice.",
+                    "upstreamEndorsed": False,
+                },
+            }
+
+        self.rewrite_sidecar(mutate)
+        report = self.validate()
+        self.assertFalse(report.has_errors, report.issues)
+        self.assertTrue(any(issue.rule == "temporary-unknown-license" and issue.severity == "warning" for issue in report.issues))
+
+    def test_rejects_invalid_temporary_unknown_license_waiver_combinations(self) -> None:
+        entry = json.loads(self.entry_path.read_text(encoding="utf-8"))
+        entry["stewardship"] = "pointer"
+        entry["license"] = "not-declared"
+        entry["redistribution"] = "source-pointer-only"
+        self.entry_path.write_text(json.dumps(entry, indent=2), encoding="utf-8")
+
+        pin = "a" * 40
+        base_waiver = {
+            "reviewedRef": pin,
+            "reviewedAt": "2026-12-04",
+            "reviewedBy": "mashagua",
+            "reason": "Temporary source-pointer waiver.",
+            "upstreamEndorsed": False,
+        }
+
+        cases = [
+            # mismatched reviewedRef
+            lambda p: p["governance"]["temporaryUnknownLicenseException"].update(reviewedRef="b" * 40),
+            # mismatched reviewedAt
+            lambda p: p["governance"]["temporaryUnknownLicenseException"].update(reviewedAt="2026-12-03"),
+            # non-source-pointer-only redistribution
+            lambda p: p["governance"].update(redistribution="allowed"),
+            # stale waiver left after license becomes known
+            lambda p: p["governance"].update(license={"state": "known", "value": "MIT", "evidencePath": "LICENSE"}),
+        ]
+        for idx, tweak in enumerate(cases):
+            def mutate(payload, tweak=tweak):
+                payload["timestamps"]["reviewedAt"] = {"state": "known", "value": "2026-12-04", "precision": "day"}
+                payload["provenance"]["content"]["ref"] = pin
+                payload["governance"] = {
+                    "stewardship": "pointer",
+                    "availability": "installable",
+                    "license": unknown(),
+                    "redistribution": "source-pointer-only",
+                    "temporaryUnknownLicenseException": dict(base_waiver),
+                }
+                tweak(payload)
+
+            self.rewrite_sidecar(mutate)
+            report = self.validate()
+            with self.subTest(case=idx):
+                self.assertTrue(report.has_errors, f"case {idx} should fail")
+                self.assertTrue(any(issue.rule == "installable-evidence" for issue in report.issues))
+
     def test_allows_builtin_installation_with_stable_incomplete_governance_warnings(self) -> None:
         self.entry_path.unlink()
         skill_path = self.entry_path.with_name("SKILL.md")
