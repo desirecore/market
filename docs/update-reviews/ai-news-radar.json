@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "id": "ai-news-radar",
+  "candidate": {
+    "ref": "ba9dad7ab4be2504b05f815ea6c189d7bbfad625"
+  },
+  "reason": "安装通知、精确 pin 例外或元数据一致性需处理 / Installed notices, exact-pin exception or metadata consistency needs review: installed-notice-delivery: ."
+}
