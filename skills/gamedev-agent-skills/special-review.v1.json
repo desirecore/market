@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-04",
+  "notes": "Verified root notice attachment for gamedev-agent-skills pin c6ca6c41c839b68319ffc08430b99ab768debc32 (collection (79 selected child directories)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c), NOTICE (SHA-256 2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 79 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-04T06:00:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
+    "scopes": [
+      {
+        "path": "skills/disciplines/ai-behavior-trees-utility-ai",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/audio-design",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/camera-systems",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/create-game-assets",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/dialogue-systems",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/game-ai",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/game-feel",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/game-ui-ux",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/input-systems",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/level-design",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/performance-optimization",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/physics-tuning",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/procedural-gen",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/save-systems",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/shader-programming",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/ebitengine/ebitengine-game",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/card-game",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/fps-shooter",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/platformer",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/puzzle",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/roguelike",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/rpg",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/survival-crafting",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/tower-defense",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/genres/visual-novel",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-2d-movement",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-3d-essentials",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-animation",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-audio",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-csharp",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-export",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-gdscript",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-gdscript-headless-testing",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-multiplayer",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-nodes-scenes",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-physics",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-resources",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-shaders",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-signals-groups",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-tilemap",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/godot/godot-ui-control",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/bevy-ecs",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/defold-core",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/love2d-core",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/pygame-core",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-characters",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-datastores",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-luau",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-networking",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-physics",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-simulator-economy",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-studio-workflow",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/other-engines/roblox-ui",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-animation",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-build-pipeline",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-build-size",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-csharp-scripting",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-input-system",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-navmesh",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-physics",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-scriptableobjects",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unity/unity-tilemap-2d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-behavior-trees",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-blueprints",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-cpp-gameplay",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-enhanced-input",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-niagara",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/unreal/unreal-packaging",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/phaser-arcade-physics",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/phaser-core",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/pixijs-rendering",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/threejs-gltf-loading",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/threejs-materials-lighting",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/threejs-scene-setup",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/game-docs",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/game-jam",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/itch-publish",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/prototype-fast",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/steam-publish",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -23,8 +23,8 @@
     "url": "https://unpkg.luckincoffeecdn.com/@luckin/my-coffee-skill@latest/dist/my-coffee-skill.zip"
   },
   "stewardship": "pointer",
-  "license": "packaged-distribution",
-  "redistribution": "verify-package-terms",
+  "license": "CC-BY-ND-4.0",
+  "redistribution": "allowed",
   "source": {
     "kind": "zip",
     "repoUrl": "https://unpkg.luckincoffeecdn.com/@luckin/my-coffee-skill@0.8.4/dist/my-coffee-skill.zip",
