@@ -39,7 +39,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-05",
+      "value": "2026-12-04",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -58,7 +58,7 @@
   },
   "governance": {
     "stewardship": "community",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
       "state": "known",
       "value": "MIT",
@@ -69,6 +69,14 @@
       "name": "helloianneo",
       "url": "https://github.com/helloianneo/ian-xiaohei-illustrations",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "4102eb807f03bcb6e538a16e8b31b41db8b5b954",
+      "reviewedAt": "2026-12-04",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false,
+      "noticePath": "NOTICE.md"
     }
   },
   "compatibility": {

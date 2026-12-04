@@ -37,7 +37,9 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-04",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -55,15 +57,24 @@
   },
   "governance": {
     "stewardship": "pointer",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
-      "state": "unknown"
+      "state": "known",
+      "value": "CC-BY-ND-4.0",
+      "evidencePath": "my-coffee/LICENSE"
     },
-    "redistribution": "verify-package-terms",
+    "redistribution": "allowed",
     "upstreamMaintainer": {
       "name": "luckin",
       "url": "https://unpkg.luckincoffeecdn.com/@luckin/my-coffee-skill@latest/dist/my-coffee-skill.zip",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "my-coffee/LICENSE",
+      "reviewedRef": "5b079e6c52bc7db188e0a3b8af0b631e63accfa84bbb200e723c24b6da32ff3f",
+      "reviewedAt": "2026-12-04",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

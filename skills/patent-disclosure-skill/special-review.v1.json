@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-04",
+  "notes": "Verified root notice attachment for patent-disclosure-skill pin 491524bd36a3f9f8d2e35caa5b56368b67d88ced (collection (9 selected child directories)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 9 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "491524bd36a3f9f8d2e35caa5b56368b67d88ced",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-04T06:00:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798",
+    "scopes": [
+      {
+        "path": "skills/patent-application",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-chart",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-disclosure",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-docket",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-exam-policy",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-map",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-oa",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-reader",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      },
+      {
+        "path": "skills/patent-search",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
+      }
+    ]
+  }
+}
