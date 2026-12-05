@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/Zleap-AI/SAG-Wiki.git",
-      "ref": "b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a",
+      "ref": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
       "path": "cli/skills/sag"
     }
   },
