@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-05",
+  "notes": "Class C special review of video-talkcraft c3e8c3326bb8add3324dc3e82dd91893adbf508f against the admitted main pin 8ec0f3740868c8cb14e137c19b481d41bb034ea8 (PR #353, availability=installable, license PolyForm-Noncommercial-1.0.0, evidencePath LICENSE, reviewedRef=old SHA, reviewedBy=mashagua, reviewedAt=2026-11-24). Root LICENSE is byte-identical at both pins (git blob 15dce701bd0f9421a562a0e6b49119a910db3cbe); no NOTICE or COPYING. Install scope is the whole repository tree (no source.path). Upstream delta is 5 paths: README.md, README_EN.md and README_JA.md (3 lines each, community-group link text) and assets/wechat-group.jpg replaced by assets/wechat-group.png (529027 bytes, static image under the 5 MiB image budget). No dependency manifest, SKILL.md frontmatter, license or notice change. Draft PR #426 failed with 单文件超过自动审核预算 on demos/_lib/media/v-ocean.webm (first-failure only); the walk also stops on 来源包含符号链接、子模块或不支持的节点. Both sets are pre-existing and identical at both pins and were present when #353 admitted the old pin. excludePaths names the 4 exact symlink entries, unchanged in mode 120000 and blob at both pins: workbench/node_modules (40605cebbe4b9240f518e3bbc8ccde5666c407fe, absolute target outside the repository, dangling on any other machine), workbench/public/cardpreviews (d796aa5d2575e607c879afc6cf9e55c0c49871a8 -> ../../gallery/media), workbench/public/cardthumbs (91dc6a07a96055d1df14f8158cdee49a65be5ebb -> ../../gallery/thumbs) and workbench/tplcards (70846acaa650c124083b61c88c3e25dac8df2753 -> ../template/cards). They are not license, NOTICE or dependency manifests. excludePaths only omits them from this repository's audit walk; it is not an install exclusion and the DesireCore installer still receives them as part of the whole-tree pin. budgetExemptPaths names the 3 exact over-budget regular files, unchanged in path, size and blob at both pins: demos/_lib/media/v-ocean.webm (1517159, a9ba6e47cf258d200ec73dd2c13396ed9ebfffe8), demos/_lib/sfx-samples.js (1764034, 65d3b261ac943daaa9da1115c03f3ccc2f273711, embedded sound-effect sample data) and gallery/index.html (2867944, 00c3e7034291d56d19336aff5afd00b333db2155, generated gallery page); they stay in the audit manifest. Upstream programs were not executed; this is not a render or runtime acceptance, and does not extend to future pins.",
+  "excludePaths": [
+    "workbench/node_modules",
+    "workbench/public/cardpreviews",
+    "workbench/public/cardthumbs",
+    "workbench/tplcards"
+  ],
+  "budgetExemptPaths": [
+    "demos/_lib/media/v-ocean.webm",
+    "demos/_lib/sfx-samples.js",
+    "gallery/index.html"
+  ]
+}
