@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-05T01:59:19Z",
+  "source": {
+    "url": "https://github.com/hugohe3/ppt-master.git",
+    "previousRef": "63a03673d5c3c928e7f52983a2c8ec65bac30002",
+    "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
+    "paths": [
+      "skills/ppt-master"
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
+    "skills/ppt-master/LICENSE": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
+    "skills/ppt-master/scripts/pptx_shapes/data/LICENSE-APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "skills/ppt-master/scripts/pptx_shapes/data/LICENSE-OPEN-XML-SDK-MIT.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+    "skills/ppt-master/scripts/pptx_shapes/data/NOTICE.md": "57f3e499fbf289e2d03a3a494ea69a5cd1685a707ad8f2618e46144ea1ec88cb",
+    "skills/ppt-master/templates/icons/tabler-outline/license-off.svg": "f0e39679636cfc2cf1a33eaf545e0887018b3d079715069d40ba6754e940263c",
+    "skills/ppt-master/templates/icons/tabler-outline/license.svg": "48b185fd6c9f8108bd4590ca1258ec905b74cf0a2358c52b37531dd980fbc47b"
+  },
+  "observedVersions": {
+    "skills/ppt-master": "6.10.0"
+  },
+  "contentManifestSha256": "135ac775c1f8f6aae8bcfe29d78361b7214436828b853385d5b9d8d9b2fef139",
+  "fileCount": 1075,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-05",
+    "excludePaths": [
+      "skills/ppt-master/templates/icons/chunk-filled",
+      "skills/ppt-master/templates/icons/phosphor-duotone",
+      "skills/ppt-master/templates/icons/simple-icons",
+      "skills/ppt-master/templates/icons/tabler-filled",
+      "skills/ppt-master/templates/icons/tabler-outline/[!l]*.svg",
+      "skills/ppt-master/templates/icons/tabler-outline/l[!i]*.svg",
+      "skills/ppt-master/templates/icons/tabler-outline/li[!c]*.svg",
+      "skills/ppt-master/templates/icons/tabler-outline/lic[!e]*.svg"
+    ],
+    "budgetExemptPaths": [
+      "skills/ppt-master/templates/sounds/bigsoundbank/0573.wav"
+    ]
+  }
+}
