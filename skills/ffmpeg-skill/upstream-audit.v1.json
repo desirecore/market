@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-26T07:24:35Z",
+  "reviewedAt": "2026-12-05T01:55:03Z",
   "source": {
     "url": "https://github.com/kajisho5/ffmpeg-skill.git",
-    "previousRef": "c7dad34c846099e7cf606ef943abe5e12d1ab0f9",
-    "ref": "2617bf01f11b021bf487b0005c7db06bb1cb616a",
+    "previousRef": "2617bf01f11b021bf487b0005c7db06bb1cb616a",
+    "ref": "b781b554d9f7df66b5a9ed5d8af388152046bbff",
     "paths": [
       ""
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "7522b29e4d6e90f2a8fab15f07d224b1064c70692a872be9996ac1a88cf474e9"
   },
   "observedVersions": {},
-  "contentManifestSha256": "e9c36b36903f2fdf0cbf48130a911ba90c0536a511521b772e5102cf30e3aed5",
-  "fileCount": 490,
+  "contentManifestSha256": "576a78a158c7019508a65c8d49807f1e50998fda1966120b8a28ce6d78443d78",
+  "fileCount": 565,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -31,7 +31,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-11-26",
+    "reviewedAt": "2026-12-05",
     "excludePaths": [
       "demos/footage/veo_rain.mp4",
       "site/media/showcase_reel_en.mp4",
@@ -47,6 +47,8 @@
       "site/media/reframe_talk.mp4",
       "demos/footage/veo_talk_en.mp4"
     ],
-    "budgetExemptPaths": []
+    "budgetExemptPaths": [
+      "tests/test_contract.py"
+    ]
   }
 }

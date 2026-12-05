@@ -11,12 +11,12 @@
       "en-US": {
         "name": "PPT Master",
         "summary": "Native PowerPoint generation skill with scripts, templates and Python dependencies inside skills/ppt-master. Requires Python and the declared packages; optional model or TTS providers need the operator's own credentials and fees. One bundled wav file is just over 1 MiB.",
-        "description": "Pinned at 63a03673d5c3c928e7f52983a2c8ec65bac30002. The catalog path is the self-contained skills/ppt-master tree, not the whole 13k-file repository (docs/ and projects/ include large examples). Root LICENSE is MIT. skills/ppt-master/templates/sounds/bigsoundbank/0573.wav is about 1.03 MiB. This is not a runtime deck-generation acceptance."
+        "description": "Pinned at bb48b2b114256ae9734f84e8ff18cb050b6d27e0. The catalog path is the self-contained skills/ppt-master tree rather than the whole repository (docs/ and projects/ include large examples). That tree still holds about 13.1k files, of which about 12k are bundled third-party SVG icon sets under templates/icons with their own licenses listed in THIRD_PARTY_NOTICES.md; the market audit walk omits those unchanged icon files, while the install keeps them. Root LICENSE is MIT. skills/ppt-master/templates/sounds/bigsoundbank/0573.wav is about 1.03 MiB. This is not a runtime deck-generation acceptance."
       },
       "zh-CN": {
         "name": "PPT Master",
         "summary": "原生 PowerPoint 生成技能，脚本、模板和 Python 依赖位于 skills/ppt-master。需 Python 及已声明的依赖包；可选的模型或语音服务需自备凭据并承担费用。自带的一个 wav 文件略超过 1 MiB。",
-        "description": "固定版本 63a03673d5c3c928e7f52983a2c8ec65bac30002。目录路径是自包含的 skills/ppt-master，而不是整个约 1.3 万文件的仓库（docs/ 与 projects/ 含大型示例）。根 LICENSE 为 MIT。skills/ppt-master/templates/sounds/bigsoundbank/0573.wav 约 1.03 MiB。此准入不代表幻灯片生成运行验收。"
+        "description": "固定版本 bb48b2b114256ae9734f84e8ff18cb050b6d27e0。目录路径是自包含的 skills/ppt-master，而不是整个仓库（docs/ 与 projects/ 含大型示例）。该目录仍有约 1.31 万个文件，其中约 1.2 万个是 templates/icons 下自带的第三方 SVG 图标集，各自许可列于 THIRD_PARTY_NOTICES.md；市场自动审核遍历省略这些未改动的图标文件，安装时仍完整保留。根 LICENSE 为 MIT。skills/ppt-master/templates/sounds/bigsoundbank/0573.wav 约 1.03 MiB。此准入不代表幻灯片生成运行验收。"
       }
     },
     "category": "productivity",
@@ -27,33 +27,35 @@
     ]
   },
   "release": {
-    "state": "unknown"
+    "state": "known",
+    "version": "6.10.0",
+    "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-24",
-      "precision": "day"
+      "value": "2026-12-05T01:59:19Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-05",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-24",
-      "precision": "day"
+      "value": "2026-12-05T01:59:19Z",
+      "precision": "second"
     }
   },
   "provenance": {
     "content": {
       "kind": "git",
       "url": "https://github.com/hugohe3/ppt-master.git",
-      "ref": "63a03673d5c3c928e7f52983a2c8ec65bac30002",
+      "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
       "path": "skills/ppt-master"
     }
   },
@@ -73,9 +75,9 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "63a03673d5c3c928e7f52983a2c8ec65bac30002",
-      "reviewedAt": "2026-11-24",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
+      "reviewedAt": "2026-12-05",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
