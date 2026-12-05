@@ -11,12 +11,12 @@
       "en-US": {
         "name": "FFmpeg Skill",
         "summary": "Local FFmpeg editing skill and MCP server for cut, captions, reframe and exports. The complete tooling lives at the repo root, so this pin is the whole tree, not only skills/ffmpeg-skill. Requires a local FFmpeg install; no cloud account is required. The pin also contains contributor skills under .claude/skills and demo/site files over 1 MiB.",
-        "description": "Pinned at 2617bf01f11b021bf487b0005c7db06bb1cb616a. Root LICENSE is MIT. skills/ffmpeg-skill contains only a SKILL.md copy; scripts, MCP and binaries are at the repository root, so a path-scoped install would be incomplete. 13 unchanged files under demos/, site/ and assets/ exceed 1 MiB and remain in the whole-tree install; the market audit walk omits only those exact paths. This is not a runtime transcode acceptance."
+        "description": "Pinned at b781b554d9f7df66b5a9ed5d8af388152046bbff. Root LICENSE is MIT. skills/ffmpeg-skill contains only a SKILL.md copy; scripts, MCP and binaries are at the repository root, so a path-scoped install would be incomplete. 13 unchanged files under demos/, site/ and assets/ exceed 1 MiB and remain in the whole-tree install; the market audit walk omits only those exact paths. The contract test file tests/test_contract.py also exceeds 1 MiB and stays in both the audit walk and the install. This is not a runtime transcode acceptance."
       },
       "zh-CN": {
         "name": "FFmpeg Skill",
         "summary": "本地 FFmpeg 剪辑技能与 MCP 服务，用于剪切、字幕、重构图和导出。完整工具位于仓库根目录，因此本固定版本是整棵树，而不仅是 skills/ffmpeg-skill。需本机安装 FFmpeg，不需要云账号。该快照还包含 .claude/skills 下的贡献者技能，以及超过 1 MiB 的演示和站点文件。",
-        "description": "固定版本 2617bf01f11b021bf487b0005c7db06bb1cb616a。根 LICENSE 为 MIT。skills/ffmpeg-skill 仅有一份 SKILL.md 副本；脚本、MCP 和二进制在仓库根目录，若只按该子目录安装会不完整。demos/、site/ 和 assets/ 下有 13 个未改动文件超过 1 MiB，仍随整库安装；市场自动审核树遍历仅省略这些精确路径。此准入不代表转码运行验收。"
+        "description": "固定版本 b781b554d9f7df66b5a9ed5d8af388152046bbff。根 LICENSE 为 MIT。skills/ffmpeg-skill 仅有一份 SKILL.md 副本；脚本、MCP 和二进制在仓库根目录，若只按该子目录安装会不完整。demos/、site/ 和 assets/ 下有 13 个未改动文件超过 1 MiB，仍随整库安装；市场自动审核树遍历仅省略这些精确路径。契约测试文件 tests/test_contract.py 也超过 1 MiB，仍保留在审核遍历和安装内容中。此准入不代表转码运行验收。"
       }
     },
     "category": "media",
@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-26T07:24:35Z",
+      "value": "2026-12-05T01:55:03Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-26",
+      "value": "2026-12-05",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-26T07:24:35Z",
+      "value": "2026-12-05T01:55:03Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/kajisho5/ffmpeg-skill.git",
-      "ref": "2617bf01f11b021bf487b0005c7db06bb1cb616a"
+      "ref": "b781b554d9f7df66b5a9ed5d8af388152046bbff"
     }
   },
   "governance": {
@@ -73,8 +73,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "2617bf01f11b021bf487b0005c7db06bb1cb616a",
-      "reviewedAt": "2026-11-26",
+      "reviewedRef": "b781b554d9f7df66b5a9ed5d8af388152046bbff",
+      "reviewedAt": "2026-12-05",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
