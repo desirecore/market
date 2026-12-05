@@ -161,8 +161,15 @@ def path_matches(name: str, patterns: list[str] | tuple[str, ...] | None) -> boo
     return False
 
 
+IMAGE_EXTENSIONS = STATIC_IMAGE_EXTENSIONS | {'.svg', '.gif', '.ico', '.bmp', '.avif'}
+
+
 def protected_audit_path(path: str) -> bool:
-    name = PurePosixPath(path).name.upper()
+    pure = PurePosixPath(path)
+    # Icon or image assets named after a license (license.svg) are not license text.
+    if pure.suffix.lower() in IMAGE_EXTENSIONS:
+        return False
+    name = pure.name.upper()
     return name.startswith(('LICENSE', 'NOTICE', 'COPYING')) or dependency_file(path)
 
 

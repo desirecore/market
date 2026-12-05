@@ -35,7 +35,8 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     from audit_skill_update import (
         git, blob, safe_path, GENERATOR, MAX_FILE_BYTES, MAX_FILES,
         accept_client_attached_notices, accept_data_only_license_exception,
-        accept_description_and_locales, _has_locale_copy, AuditBlocked,
+        accept_description_and_locales, accept_behavioral_security_review,
+        _has_locale_copy, AuditBlocked,
     )
     old, new = result['ref'], result['head']
     review = special_review or {}
@@ -45,13 +46,31 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                          gate=gate, state=state, origin=origin, reason=reason,
                          repair=repair, evidence=evidence or {},
                          sourceUrl=entry['source']['repoUrl'].removesuffix('.git') + '/compare/' + old + '...' + new))
+    # A single-path install only reads its own subtree, root-level files and a
+    # few named evidence paths; listing an unrelated monorepo would exhaust the
+    # budget without adding evidence. Whole-tree and collection installs still
+    # list the complete tree because their scopes or discovery span it.
+    walk_scope = '' if entry.get('children') else safe_path(entry['source'].get('path', ''))
+    walk_gov = metadata.get('governance', {})
+    walk_extras = sorted({safe_path(p) for p in (
+        (walk_gov.get('license') or {}).get('evidencePath'),
+        walk_gov.get('compliance', {}).get('licenseEvidencePath'),
+        walk_gov.get('compliance', {}).get('noticePath'),
+        '.claude-plugin/plugin.json', '.codex-plugin/plugin.json') if p})
     def files(ref):
         found = {}
-        for record in git(repo, 'ls-tree', '-rz', ref).split(b'\0'):
-            if record:
-                meta, path = record.split(b'\t', 1)
-                mode, kind, oid = meta.decode().split()
-                found[path.decode()] = (mode, kind, oid)
+        def collect(*args, skip_trees=False):
+            for record in git(repo, 'ls-tree', '-z', *args).split(b'\0'):
+                if record:
+                    meta, path = record.split(b'\t', 1)
+                    mode, kind, oid = meta.decode().split()
+                    if not (skip_trees and kind == 'tree'):
+                        found[path.decode()] = (mode, kind, oid)
+        if walk_scope:
+            collect(ref, skip_trees=True)
+            collect('-r', ref, '--', walk_scope, *walk_extras)
+        else:
+            collect('-r', ref)
         if len(found) > 20000:
             raise ValueError('独立诊断仓库文件数超预算 / diagnostic tree exceeds budget')
         return found
@@ -225,11 +244,19 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
             add(path, 'collection-members', 'info' if accepted_members else 'blocked', 'pre_existing' if marker in markers[old] else 'introduced',
                 '登记与解析集合不一致；文件原已存在。 / Declared/discovered mismatch; file already existed.' if marker in markers[old] else '登记与解析集合不一致；本次新增物理文件。 / Declared/discovered mismatch; physical file is newly added.',
                 '逐项审核后同步 children 及两种语言，不把缺项自动准入。 / Review each item and synchronize children and both locales; never auto-admit missing members.')
+        member_scopes = discovered | declared
         for path in sorted(markers[new]):
             if fm_at(new, path) is None:
-                add(path, 'frontmatter-parse', 'blocked', 'pre_existing' if fm_at(old, path) is None and path in markers[old] else 'introduced',
+                pre_existing = fm_at(old, path) is None and path in markers[old]
+                # A historically unparseable SKILL.md outside every member scope
+                # (for example a deliberately malformed test fixture) is never
+                # installed and cannot hide a member; a new or in-scope one can.
+                outside = not any(not scope or path.startswith(scope + '/') for scope in member_scopes)
+                add(path, 'frontmatter-parse', 'info' if pre_existing and outside else 'blocked',
+                    'pre_existing' if pre_existing else 'introduced',
                     'SKILL frontmatter 无法可靠解析。 / SKILL frontmatter cannot be parsed reliably.',
-                    '修正 YAML 后重新发现；这不证明技能是新增加的。 / Fix YAML and rediscover; this does not prove a new skill was added.')
+                    '修正 YAML 后重新发现；这不证明技能是新增加的。 / Fix YAML and rediscover; this does not prove a new skill was added.',
+                    {'insideMemberScope': not outside})
     # Descriptions are semantic, not automatic translations. Unchanged historical
     # English fallbacks are visible but not newly invented failures.
     for scope in scopes:
@@ -318,11 +345,27 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
              'physicalRemoved':sorted(old_installed.keys()-new_installed.keys()),
              'modeChanges':[p for p in changed_paths if p in old_installed and p in new_installed and old_installed[p][0]!=new_installed[p][0]],
              'comparisonComplete':True})
-        if sensitive:
+        behavior_reviewed = set()
+        behavior_error = None
+        if sensitive and review.get('acceptedBehavioralSecurityReview'):
+            try:
+                if accept_behavioral_security_review(review, old, new):
+                    behavior_reviewed = set(review['acceptedBehavioralSecurityReview']['reviewedPaths'])
+            except AuditBlocked as error:
+                behavior_error = str(error)
+        if sensitive and set(sensitive) <= behavior_reviewed:
+            add('.', 'authorization-config-network-review', 'info', 'changed',
+                '授权/凭据/配置/网络相关命名的实现文件发生变化；已由绑定当前旧/新 pin 的只读行为专项复核逐项覆盖。不是安全认证。 / Authorization, credential, configuration or networking paths changed and are each covered by a read-only behavioral review bound to these exact pins. Not a security certification.',
+                '该复核不跨 pin 继承；后续 pin 的同类变化需重新复核。 / The review does not carry to later pins.',
+                {'changedPaths': sensitive,
+                 'reviewDoc': review['acceptedBehavioralSecurityReview'].get('reviewDoc')})
+        elif sensitive:
             add('.', 'authorization-config-network-review', 'manual_review', 'changed',
                 '授权/凭据/配置/网络相关命名的实现文件发生变化；依赖哈希或普通元数据校验不能确认行为边界。这是保守人工复核提示，不是已证实漏洞。 / Implementation paths related by name to authorization, credentials, configuration or networking changed. Dependency hashes or metadata checks cannot establish behavioral bounds. This is a conservative review requirement, not a confirmed vulnerability.',
                 '逐项检查凭据来源/保存、用户同意、网络端点与授权降级；另行记录真实最终 SHA 行为审核，不以依赖专项说明代替。 / Review credential access/storage, user consent, endpoints and authorization fallback; record genuine final-SHA behavioral review, not a dependency-only exception.',
-                {'changedPaths':sensitive})
+                {'changedPaths':sensitive,
+                 'unreviewedPaths':sorted(set(sensitive) - behavior_reviewed),
+                 **({'behavioralReviewError': behavior_error} if behavior_error else {})})
     # Root tooling is reported separately from installed runtime dependencies.
     old_package, new_package = read(old, 'package.json'), read(new, 'package.json')
     if old_package != new_package and new_package:
