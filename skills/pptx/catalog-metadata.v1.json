@@ -10,13 +10,13 @@
     "i18n": {
       "zh-CN": {
         "name": "演示文稿处理",
-        "summary": "在工作台制作演示文稿并导出可编辑 PPTX",
-        "description": "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
+        "summary": "制作和回读工作台演示文稿，按交付需要导出可编辑 PPTX",
+        "description": "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。在工作台保存、回读可编辑源稿和预览版式，需要 PowerPoint 交付时导出可编辑 PPTX。也处理已有 PowerPoint 文件。"
       },
       "en-US": {
         "name": "Presentation Processing",
-        "summary": "Create presentations in the workbench and export an editable PPTX",
-        "description": "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
+        "summary": "Create and reopen workbench presentations, and export editable PPTX",
+        "description": "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
       }
     },
     "category": "productivity",
@@ -30,13 +30,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-01",
+      "value": "2026-12-05",
       "precision": "day"
     },
     "releasePublishedAt": {
