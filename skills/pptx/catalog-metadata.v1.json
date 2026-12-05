@@ -30,7 +30,7 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "versionScheme": "semver"
   },
   "timestamps": {

@@ -2,7 +2,7 @@
 license: "Anthropic Source Available License"
 name: pptx
 description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
-version: 1.0.11
+version: 1.0.12
 type: procedural
 risk_level: low
 status: enabled
@@ -35,14 +35,14 @@ metadata:
       short_desc: "制作和回读工作台演示文稿，按交付需要导出可编辑 PPTX"
       description: "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。在工作台保存、回读可编辑源稿和预览版式，需要 PowerPoint 交付时导出可编辑 PPTX。也处理已有 PowerPoint 文件。"
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:590dbe83884ebc5c
+      source_hash: sha256:aa5abf759bef6a30
       translated_by: human
     en-US:
       name: Presentation Processing
       short_desc: "Create and reopen workbench presentations, and export editable PPTX"
       description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
       body: ./SKILL.md
-      source_hash: sha256:590dbe83884ebc5c
+      source_hash: sha256:aa5abf759bef6a30
       translated_by: human
 market:
   icon: >-
@@ -69,7 +69,7 @@ market:
 
 ## Create and deliver
 
-Honor the requested template, method, and format. The saved workbench source (.slides.json) is already editable. If the request is to save or reopen a workbench presentation, return that source. Include an editable PPTX for PowerPoint or portable delivery when the task calls for it. Use judgment about what to clarify, including the topic, purpose, audience, length, style, and supporting material. Ask in chat when it helps and proceed once you have enough context. A short talk can use about six slides.
+Honor the requested template, method, and format. For an ordinary request such as “make me a PPT,” deliver an editable .pptx by default, even if the user does not name the file format. For PowerPoint or portable delivery, provide the editable PPTX and the editable workbench source (.slides.json). If the user explicitly asks only to save or reopen the workbench source, return that source without exporting a PPTX. Use judgment about what to clarify, including the topic, purpose, audience, length, style, and supporting material. Ask in chat when it helps and proceed once you have enough context. A short talk can use about six slides.
 
 This Skill declares the authorized slide tools and task tracking tools in the same turn. Use the declared CreateSlides contract to save the full draft with title and pages. Each page has id, title, body (empty string), template (cover/content), and objects. Common object fields are id, type (text/rect/roundRect/arrow), x/y/w/h, text, fill, textColor, and fontSize. Once you have enough context, save a short Plan covering the goal, deliverables, and checks. Put slide copy and coordinates in the draft. Then register once with TaskCreate. After registration, batch TaskUpdate(inProgress) before CreateSlides. The tools are declared. Reuse an applicable Plan or task.
 

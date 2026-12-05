@@ -4,7 +4,7 @@
 
 ## 制作与交付
 
-制作 PPT 时采用用户指定的模板、方式和格式。保存的工作台源稿（.slides.json）本身可编辑。任务要求在工作台保存或重新打开演示文稿时，交付这份源稿。任务需要 PowerPoint 文件或可移交的通用格式时，交付可编辑 PPTX。按任务需要了解主题、用途、受众、篇幅、风格和参考材料。需要澄清时可以先在聊天中问，信息足够即可开始。短分享可做约 6 页。
+制作 PPT 时采用用户指定的模板、方式和格式。普通「帮我做个 PPT」请求即使没有指定文件格式，也默认交付可编辑的 .pptx。需要 PowerPoint 文件或可移交的通用格式时，交付可编辑 PPTX 和可继续编辑的工作台源稿（.slides.json）。用户明确只要求保存或重开工作台源稿时，只交付源稿，不额外导出 PPTX。按任务需要了解主题、用途、受众、篇幅、风格和参考材料。需要澄清时可以先在聊天中问，信息足够即可开始。短分享可做约 6 页。
 
 本 Skill 同轮声明已授权的制稿工具和任务记录工具。直接用 CreateSlides 的声明一次保存初稿：传 title 和 pages，每页含 id、title、body（空字符串）、template（cover/content）和 objects。常用对象字段为 id、type（text/rect/roundRect/arrow）、x/y/w/h、text、fill、textColor、fontSize。信息足够后先按通用协议用简短 Plan 记录目标、交付和检查项；页面文案和坐标直接写入初稿。再用 TaskCreate 登记一次。登记后将 TaskUpdate(inProgress) 和 CreateSlides 放在同一批，先更新状态。工具已声明，无需搜索文件或查常用字段。已有 Plan 或任务则沿用。
 
