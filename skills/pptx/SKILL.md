@@ -1,8 +1,8 @@
 ---
 license: "Anthropic Source Available License"
 name: pptx
-description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
-version: 1.0.10
+description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
+version: 1.0.11
 type: procedural
 risk_level: low
 status: enabled
@@ -10,6 +10,7 @@ disable-model-invocation: true
 provides:
   tools:
     - CreateSlides
+    - ReadSlides
     - EditSlides
     - RenderSlides
     - ExportSlides
@@ -22,7 +23,7 @@ tags:
   - office
 metadata:
   author: anthropic
-  updated_at: '2026-12-01'
+  updated_at: '2026-12-05'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -31,17 +32,17 @@ metadata:
       - en-US
     zh-CN:
       name: 演示文稿处理
-      short_desc: "在工作台制作演示文稿并导出可编辑 PPTX"
-      description: "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。用工作台预览并交付可编辑 PPTX。也处理已有 PowerPoint 文件。"
+      short_desc: "制作和回读工作台演示文稿，按交付需要导出可编辑 PPTX"
+      description: "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。在工作台保存、回读可编辑源稿和预览版式，需要 PowerPoint 交付时导出可编辑 PPTX。也处理已有 PowerPoint 文件。"
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:28d10d2cc5f8e24e
+      source_hash: sha256:590dbe83884ebc5c
       translated_by: human
     en-US:
       name: Presentation Processing
-      short_desc: "Create presentations in the workbench and export an editable PPTX"
-      description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Preview in the workbench and deliver an editable PPTX. Also handles existing PowerPoint files."
+      short_desc: "Create and reopen workbench presentations, and export editable PPTX"
+      description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
       body: ./SKILL.md
-      source_hash: sha256:28d10d2cc5f8e24e
+      source_hash: sha256:590dbe83884ebc5c
       translated_by: human
 market:
   icon: >-
@@ -68,9 +69,13 @@ market:
 
 ## Create and deliver
 
-Honor the requested template, method, and format. Default to the workbench source and an editable PPTX. Use judgment about what to clarify, including the topic, purpose, audience, length, style, and supporting material. Ask in chat when it helps and proceed once you have enough context. A short talk can use about six slides.
+Honor the requested template, method, and format. The saved workbench source (.slides.json) is already editable. If the request is to save or reopen a workbench presentation, return that source. Include an editable PPTX for PowerPoint or portable delivery when the task calls for it. Use judgment about what to clarify, including the topic, purpose, audience, length, style, and supporting material. Ask in chat when it helps and proceed once you have enough context. A short talk can use about six slides.
 
 This Skill declares the authorized slide tools and task tracking tools in the same turn. Use the declared CreateSlides contract to save the full draft with title and pages. Each page has id, title, body (empty string), template (cover/content), and objects. Common object fields are id, type (text/rect/roundRect/arrow), x/y/w/h, text, fill, textColor, and fontSize. Once you have enough context, save a short Plan covering the goal, deliverables, and checks. Put slide copy and coordinates in the draft. Then register once with TaskCreate. After registration, batch TaskUpdate(inProgress) before CreateSlides. The tools are declared. Reuse an applicable Plan or task.
+
+## Reopen a saved presentation
+
+To check the saved title or page count, pass the creation receipt’s `file_ref` and `etag` unchanged to `ReadSlides({file_ref, etag, view:"index"})`. Read the title from `title`, the page count from `total_pages`, and the saved path from `file_ref.path`. This checks the saved revision in one read. Visual review and PowerPoint export serve separate deliverables.
 
 ## Layout and preview
 
@@ -78,7 +83,7 @@ Use a consistent grid, palette, and type scale with one focal point per page. Fo
 
 The canvas is 13.33 × 7.50 inches. Keep the upper area clear for the title. Position the right-hand summary below the cover title (for example x=7.8, y=3.8, width 4.6, height 2.55). For four process cards use x=0.7, 3.85, 7, and 10.15 with width 2.45 and arrows in the gaps. Use short labels and wrap at meaningful boundaries. Set object w and h to at least 0.15 inches. For a thin horizontal rule, use type=line with h=0.15 and set its color with fill. The line is drawn at the midpoint of its height. Use six-digit RGB without #.
 
-Preview the entire deck with RenderSlides(path=source path, etag=saved revision, mode=workbench, include_images=true). Each call handles up to four pages. Submit batches for the same revision together in one tool-call batch, such as [1,2,3] and [4,5,6], then review the images together. Check obscured titles, broken words, alignment, and object_outside_canvas. If needed, combine corrections in one EditSlides({file_ref,etag,operations:[{op:"upsertObject",slideId,object}]}) and preview the changed pages. Export with the latest file_ref, source_etag as etag, and output_ref copied with a new path, then batch task completion with delivery of the source and the PPTX. Reuse receipts for new drafts and reread on revision conflict. If the workbench host is unavailable, use the PowerPoint export preview and tell the user.
+For a visual layout review, preview the deck with RenderSlides using the saved file_ref and etag, mode=workbench, and include_images=true. Each call handles up to four pages. Submit batches for the same revision together in one tool-call batch, such as [1,2,3] and [4,5,6], then review the images together. Check obscured titles, broken words, alignment, and object_outside_canvas. If needed, combine corrections in one EditSlides({file_ref,etag,operations:[{op:"upsertObject",slideId,object}]}) and preview the changed pages. For PPTX delivery, export with the latest file_ref and source_etag as etag. For a destination in the same root, copy that file_ref as output_ref and change only its path to the destination .pptx. Attach the files the user needs. Reuse receipts for new drafts and reread on revision conflict. If a requested PowerPoint visual review cannot use the workbench host, use the PowerPoint export preview and tell the user.
 
 ## Existing PowerPoint files
 
