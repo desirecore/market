@@ -172,10 +172,10 @@
   "performance-optimization": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "先测量瓶颈，再比较优化前后的性能数据。"
+        "shortDesc": "先测量瓶颈，再比较优化前后的性能数据；被问到代码为何慢、如何提速时也适用，即使代码直接贴出、修法看似显而易见。"
       },
       "en-US": {
-        "shortDesc": "Optimizes application performance across frontend, backend, queries, and databases."
+        "shortDesc": "Optimizes application performance across frontend, backend, queries, and databases, including when asked why code is slow, even for pasted inline code where the fix looks obvious."
       }
     }
   },
