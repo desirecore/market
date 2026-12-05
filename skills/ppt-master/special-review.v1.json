@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-05",
+  "notes": "Class C special review of ppt-master bb48b2b114256ae9734f84e8ff18cb050b6d27e0 against the admitted main pin 63a03673d5c3c928e7f52983a2c8ec65bac30002 (PR #353, availability=installable, license MIT, evidencePath LICENSE, source.path skills/ppt-master, reviewedRef=old SHA, reviewedBy=mashagua, reviewedAt=2026-11-24). Root LICENSE is byte-identical at both pins (git blob 9c261c3d9a1d3249fa8f18611c950d719d288560). Upstream delta inside the install scope is 2 paths: scripts/project_management/cli.py adds a per-project advisory lock (fcntl.flock on the project directory, msvcrt.locking on Windows) around import-sources, and a new test scripts/tests/test_concurrent_source_import.py; no network, credential, dependency-manifest, SKILL.md frontmatter, license or notice change. Draft PR #406 failed with 单文件超过自动审核预算 on templates/sounds/bigsoundbank/0573.wav (first-failure only); the scope also exceeds the 2000-file audit cap (13099 files on the new pin, 13098 on the old pin). budgetExemptPaths names only that wav (1084718 bytes, blob b409ff958a9c89335a77fa84ffe2e93ac625ba3c, unchanged at both pins and already disclosed in the catalog copy). excludePaths omits only bundled third-party SVG icon snapshots under templates/icons whose git trees are identical at both pins: chunk-filled (641), phosphor-duotone (1518), simple-icons (3675), tabler-filled (1055) and tabler-outline (5138), all .svg with no other file types. tabler-outline is expressed as four globs so that the two icons named license.svg and license-off.svg stay in the walk, because protected_audit_path treats any basename starting with LICENSE as license evidence and refuses to exclude it; they are icon images, not license text. templates/icons/README.md and templates/icons/THIRD_PARTY_NOTICES.md (per-set upstream baselines and licenses) stay in the walk. excludePaths only omits paths from this repository's audit walk; it is not an install exclusion, and the DesireCore installer still installs the full skills/ppt-master tree. Upstream programs were not executed; this is not a deck-generation or runtime acceptance, and does not extend to future pins.",
+  "budgetExemptPaths": [
+    "skills/ppt-master/templates/sounds/bigsoundbank/0573.wav"
+  ],
+  "excludePaths": [
+    "skills/ppt-master/templates/icons/chunk-filled",
+    "skills/ppt-master/templates/icons/phosphor-duotone",
+    "skills/ppt-master/templates/icons/simple-icons",
+    "skills/ppt-master/templates/icons/tabler-filled",
+    "skills/ppt-master/templates/icons/tabler-outline/[!l]*.svg",
+    "skills/ppt-master/templates/icons/tabler-outline/l[!i]*.svg",
+    "skills/ppt-master/templates/icons/tabler-outline/li[!c]*.svg",
+    "skills/ppt-master/templates/icons/tabler-outline/lic[!e]*.svg"
+  ]
+}
