@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-05T01:56:47Z",
+  "source": {
+    "url": "https://github.com/Vincentwei1021/video-talkcraft.git",
+    "previousRef": "8ec0f3740868c8cb14e137c19b481d41bb034ea8",
+    "ref": "c3e8c3326bb8add3324dc3e82dd91893adbf508f",
+    "paths": [
+      ""
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "ebe8b7ad95a04a78e6f233db4ffcfa2c03a1d8cfa2c49d537658b36e81603b7c"
+  },
+  "observedVersions": {},
+  "contentManifestSha256": "efd460a7066d8d881860372f2d1ed7d357d3db4b4e6ccbee84f2524a32cda3ae",
+  "fileCount": 927,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-05",
+    "excludePaths": [
+      "workbench/node_modules",
+      "workbench/public/cardpreviews",
+      "workbench/public/cardthumbs",
+      "workbench/tplcards"
+    ],
+    "budgetExemptPaths": [
+      "demos/_lib/media/v-ocean.webm",
+      "demos/_lib/sfx-samples.js",
+      "gallery/index.html"
+    ]
+  }
+}
