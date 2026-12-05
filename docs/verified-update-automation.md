@@ -174,6 +174,39 @@ now encoded in `schemas/special-review.v1.schema.json` and
    bound to the exact `fromRef`→`toRef` pair and `reviewedPaths` in `special-review.v1.json`.
    This remains a read-only review boundary, not a security certification or runtime acceptance.
 
+### Diagnostic scope boundaries (false-positive fixes, no new exemptions)
+
+`scripts/catalog/update_diagnostics.py` keeps every fail-closed gate, but no longer
+blocks on facts that cannot affect the installed payload:
+
+1. **Single-path installs list only what they read.** When an entry has a
+   `source.path` and no `children`, diagnostics list the selected subtree, root-level
+   files, declared license/notice evidence paths and `.claude-plugin`/`.codex-plugin`
+   manifests instead of the whole repository. A monorepo with more than 20,000
+   unrelated files (for example `openclaw/openclaw`) therefore reaches its real gates
+   instead of stopping at `independent-static-diagnostics: not_checked`. Whole-tree
+   and collection installs still list the complete tree.
+2. **Historic malformed fixtures outside every member scope are informational.**
+   `frontmatter-parse` stays `blocked` for a newly added or in-member unparseable
+   `SKILL.md`. Only a file that was already unparseable at the old pin and lies
+   outside every declared/discovered member scope (such as an upstream test fixture
+   that is malformed on purpose) is reported as `info`, with `insideMemberScope: false`.
+3. **`acceptedBehavioralSecurityReview` is honored by diagnostics.** A valid review
+   bound to the exact `fromRef`→`toRef` whose `reviewedPaths` cover every changed
+   authorization/credential/configuration/network path turns
+   `authorization-config-network-review` into `info`. Missing paths are listed in
+   `unreviewedPaths` and keep the row `manual_review`; an invalid or other-pin review
+   is reported in `behavioralReviewError`.
+4. **Images named after a license are not license evidence.** `protected_audit_path`
+   ignores image extensions (`.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`, `.gif`, `.ico`,
+   `.bmp`, `.avif`), so an icon such as `license.svg` can sit inside an `excludePaths`
+   directory. `LICENSE*`/`NOTICE*`/`COPYING*` text files and dependency manifests stay
+   protected.
+
+Root `NOTICE` delivery is unchanged: the verified client implementations attach only the
+catalog license evidence file, so a client-attach review cannot clear
+`installed-notice-delivery` for a separate root `NOTICE`.
+
 ### Audited carry-forward rules (reducing repetitive Drafts without skipping checks)
 
 To prevent routine updates from repeatedly falling back to Draft when the underlying
