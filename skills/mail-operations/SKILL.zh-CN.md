@@ -40,8 +40,8 @@ mail-operations 是一个**流程型技能（Procedural Skill）**，通过 Desi
 
 ## API 基础信息
 
-- **调用方式**：使用内置工具 `MailOperations`，参数为 `path`（以 `/api/` 开头的相对路径，查询参数直接拼在 path 里）、`method`（默认 `GET`）、`body`（JSON 对象）和 `save_to`（把响应写入文件，见下方「大响应与 `save_to`」；下载附件时必须传，见第 6 节）。工具自动定位本机 Mail Service 并携带访问凭证，Agent 不需要、也不能自行提供 token。
-- **大响应与 `save_to`**：工具返回内容的上限是 100KB。邮件列表、搜索和 `messages/fetch` 的每封邮件都带正文，几十封就可能超限。超限又没传 `save_to` 时，工具截短超长字段（如邮件正文）、把 JSON 按缩进重排后返回，放不下时只保留首尾部分；开头的说明写明响应大小、「不是完整结果」或哪些字段被截短、响应结构（如 `result.messages 20 条，total 411`）以及怎样拿到完整内容。需要完整结果时，用同样的 `path` / `method` / `body` 再调用一次并加上 `save_to`（如 `"./mail-list.json"`），再用 Read 或脚本读取该文件；或减小 `limit` 分页请求。传了 `save_to` 时，完整响应原子写入该文件（8MB 以内的 JSON 按 2 空格缩进重排，更大的按原文写入，回执会注明），工具只返回绝对路径、字节数、SHA-256 与结构摘要；非 2xx 响应不写文件；响应体超过 32MB 时拒绝写入，需减小 `limit`；目标路径须位于允许写入的工作目录内，缺失的父目录自动创建，同名文件直接覆盖。`messages/fetch` 的结果在返回前已经写入本地缓存：它的响应超限时，改用 `GET /{p}/messages`（对应的 `folder`，按 `offset` / `limit` 分页，必要时加 `save_to`）读取本地缓存，不要原样重新补拉。
+- **调用方式**：使用内置工具 `MailOperations`，参数为 `path`（以 `/api/` 开头的相对路径，查询参数直接拼在 path 里）、`method`（默认 `GET`）、`body`（JSON 对象）和 目标路径字段（把响应写入文件，见下方「大响应与目标路径」；下载附件时必须传，见第 6 节）。工具自动定位本机 Mail Service 并携带访问凭证，Agent 不需要、也不能自行提供 token。
+- **大响应与目标路径**：用 `ToolCatalog(query="select:MailOperations")` 核对当前工具声明的目标路径字段。工具返回内容的上限是 100KB。邮件列表、搜索和 `messages/fetch` 的每封邮件都带正文，几十封就可能超限。超限又没传 目标路径字段 时，工具截短超长字段（如邮件正文）、把 JSON 按缩进重排后返回，放不下时只保留首尾部分；开头的说明写明响应大小、「不是完整结果」或哪些字段被截短、响应结构（如 `result.messages 20 条，total 411`）以及怎样拿到完整内容。需要完整结果时，用同样的 `path` / `method` / `body` 再调用一次并加上 目标路径字段（如 `"./mail-list.json"`），再用 Read 或脚本读取该文件；或减小 `limit` 分页请求。传了 目标路径字段 时，完整响应原子写入该文件（8MB 以内的 JSON 按 2 空格缩进重排，更大的按原文写入，回执会注明），工具只返回绝对路径、字节数、SHA-256 与结构摘要；非 2xx 响应不写文件；响应体超过 32MB 时拒绝写入，需减小 `limit`；目标路径须位于允许写入的工作目录内，缺失的父目录自动创建，同名文件直接覆盖。`messages/fetch` 的结果在返回前已经写入本地缓存：它的响应超限时，改用 `GET /{p}/messages`（对应的 `folder`，按 `offset` / `limit` 分页，必要时加 目标路径字段）读取本地缓存，不要原样重新补拉。
 - **路径写法**：下文端点均省略 `/api` 前缀，调用时要补上，例如 `/imap/messages?email=me%40example.com&limit=20` 对应 `path: "/api/imap/messages?email=me%40example.com&limit=20"`。唯一例外是健康检查 `/ping`（不带 `/api`）。
 - **不要直连端口**：不要用 `curl` 访问 `https://127.0.0.1:62000`。端口从 62000 起动态分配（同时运行多个 DesireCore 实例时，62000 可能属于另一个实例），严格能力模式下不带凭证的直连请求一律返回 401。
 - **参数位置**：GET / DELETE 的参数全部放查询串；POST / PUT 按下文表格区分查询串与 body。`messages/fetch`、标记已读/未读、Outlook 单封操作、IMAP 草稿发送等端点的 `email` 必须放在查询串，放进 body 会返回 400 `Missing email parameter`。`/sync` 的 `provider` 与 `email` 都必须放查询串：`provider` 放进 body 返回 400 `Invalid provider`，`email` 放进 body 返回 400 `Email is required`。`method` 缺省为 `GET`，需要请求体的端点（如 `messages/fetch`）要同时传 `method: "POST"`；GET 带 `body` 会在发出前被工具拒绝。
@@ -238,17 +238,16 @@ mail-operations 是一个**流程型技能（Procedural Skill）**，通过 Desi
 
 - `attachmentId` 取自邮件详情的 `attachments[].id`，先调用详情接口拿到附件列表。
 - IMAP：`messageId` 原样用列表返回的 `id`（如 `imap:12345`）；`attachmentId` 原样用 `attachments[].id`（如 `part:2`，也可能是 `"0"` 这样的序号，见第 3 节）；`folder` 可省略，带文件夹键的 `id` 本地没有缓存时传条目的 `imapFolder`（见第 3 节）。
-- **下载附件时必须给 `MailOperations` 传 `save_to`**（目标文件路径）：工具在进程内完成 base64 解码并写入文件，只返回绝对路径、字节数与 SHA-256；不传 `save_to` 时附件响应会被工具拒绝返回。目标路径须位于允许写入的工作目录内。
+- **下载附件时必须给 `MailOperations` 传 目标路径字段**（目标文件路径）：工具在进程内完成 base64 解码并写入文件，只返回绝对路径、字节数与 SHA-256；不传 目标路径字段 时附件响应会被工具拒绝返回。目标路径须位于允许写入的工作目录内。
 - 端点原始响应为 `result: {data: <base64>, size}`；响应超过约 32MB 时工具会拒绝解析，此时按工具错误提示中的流式落盘办法处理，或请用户在邮箱页面手工导出附件。
 
-示例（IMAP）：
+IMAP 示例。调用时还要按 `ToolCatalog(query="select:MailOperations")` 确认的字段名，把目标路径设为 `./attachments/report.pdf`。
 
 ```json
 {
   "path": "/api/imap/attachment",
   "method": "POST",
-  "body": {"email": "me@example.com", "messageId": "imap:12345", "attachmentId": "part:2"},
-  "save_to": "./attachments/report.pdf"
+  "body": {"email": "me@example.com", "messageId": "imap:12345", "attachmentId": "part:2"}
 }
 ```
 

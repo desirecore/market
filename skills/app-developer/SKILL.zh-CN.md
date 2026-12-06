@@ -2,6 +2,9 @@
 
 ## L0：职责
 
+发起调用前，用 `ToolCatalog(query="select:AppAuthoring")` 核对本次声明的安装实例 ID 和写入条件字段。
+
+
 Agent 选择技术栈、构建方法与工作方式；平台核验材料、作用域、发布、运行和协作事实。复用文件、执行、Task/Run 与现有安装 writer，不生成固定业务 DAG，不从安装说明自动执行命令。
 
 ## L1：先读能力与当前上下文
@@ -21,7 +24,7 @@ Agent 选择技术栈、构建方法与工作方式；平台核验材料、作�
 - 原开发服务器/HMR 使用真实授权的 draft 工作目录，由 `AppAuthoring.development_enroll` 的 `owner_request` 传原 prepareRef/draft/terminalId/endpoint 接入。它只用于 live 预览，不能成为正式 startup；可变源码与固定 release 分开。原命令须尊重 owner 注入的 PORT 和 APP_DATA_DIR，初次开发默认值用 shell 的 `${VAR:-default}`，不能写死赋值盖掉预览端口或正式数据根。
 - 个人发布由 `AppAuthoring.prepare_release` 的 `release_request` 固定真实材料：materialRoot 使用能力返回的授权根构造 FileResourceRef。检查候选后，`commit_release` 的 `release_request` 使用完整原 AppReleaseCommitRequest，保留精确 prepareRef、installationId、expectedRevision 与原 submissionId；不能把安装 material 对象简化为产品名称或摘要。旧会话里明确授权的发布可继续，不逐命令重复确认。新目标或超出授权的数据/外部副作用沿现有治理处理。
 - 发布保存与运行可用分开。静态包通过固定映射承载；带服务应用用 `AppAuthoring.runtime_enroll` 固定原执行 owner 的真实 spawn、代际身份和握手；正式运行用 runtime_read/start/stop，不能把 startupPolicy 当长期执行授权。Docker release 声明完整 imageRefs（注册表/repository@sha256），先用 `AppAuthoring.docker_prepare` 获得私有短期 CID/env 文件及实际命令，沿原审批执行后以 docker_enroll 的原 enrollmentRef/terminalId 核验真实 daemon/CID/RepoDigest/挂载/端口。普通用户启动/停止沿当前审批，私有临时预览回收只补偿原批准的 owned CID；候选、正式和预览的数据根与 nonce 分开。unknown 先检查原 CID，不重复创建；缺 adapter 或支持的环境时保留原 Agent 管理并明确原因。端口响应、Docker CLI 退出、PID、历史 observation 或格式检查不能替代运行绑定；失败如实说明“版本已保存，启动待修复”。
-- 写入超时、响应丢失或断线，保留原 mutation/submission/clientRequest ID 与正文；发布用 `AppAuthoring.lookup_release_submission` 的原 installation_id/submission_id 查询，运行和预览分别重读实际状态。unknown 时不创建新 ID 盲重放。修改候选前重读当前版本与数据兼容，迁移中断先观察；代码回退不代表业务数据恢复。
+- 写入超时、响应丢失或断线，保留原 mutation/submission/clientRequest ID 与正文；发布用 `AppAuthoring.lookup_release_submission` 按当前顶层安装实例字段传入原 ID，并传原 `submission_id` 查询，运行和预览分别重读实际状态。unknown 时不创建新 ID 盲重放。修改候选前重读当前版本与数据兼容，迁移中断先观察；代码回退不代表业务数据恢复。
 
 ## L3：网页与 Agent 协作
 
@@ -38,6 +41,6 @@ Agent 选择技术栈、构建方法与工作方式；平台核验材料、作�
 
 个人发布默认私有本机，不隐含上传。用户要求分发后，用 `AppAuthoring.export_release` 的 `owner_request` 导出固定版本的完整白名单，审阅确切文件与目标。业务库、.env、凭据、聊天/Task/Plan、日志、机器路径和安装身份不得进入包；环境模板可以包含名称和说明，不能包含真实值。
 
-需要交给上传工具的 ZIP 时，export_release 另在顶层提供 `export_file_ref`（原工具真实写权限目录中的目标 FileResourceRef），并二选一给 `expected_absent:true` 或原 `expected_etag`。返回的 `archiveFile` 包含实际 fileRef/sha256/size/etag/replayed；核验 sha256 等于 archiveDigest，再交已授权的 GitHub/Gitea 上传工具并核读不可变提交/制品 SHA。响应丢失保留同一目标、条件与完整正文查询/重试，不覆盖未知文件；只有只读 fileRoots 不代表有写权限。随后用 `AppAuthoring.distribution_prepare` 的 `owner_request`，以同一 exportRef、能力返回的 registryTargetIds 中的目标、实际固定来源和 metadata 生成 Registry `manifest.json`、`catalog-metadata.v1.json`、`install.md`。草稿仍未上传、未提交目录；缺少真实目标或上传通道时分别说明不可用。普通 HttpRequest 不自动注入平台凭据，不能读取实例 token 或变更 Origin 绕过 401。目录身份由目标 Provider 注入，个人安装仍是原实例。archiveDigest、releaseDigest、物化 descriptorDigest 分别核验；同版本异内容创建新修订，不覆盖旧固定材料。
+需要交给上传工具的 ZIP 时，export_release 另在顶层提供 `export_file_ref`（原工具真实写权限目录中的目标 FileResourceRef），并在工具当前声明的写入条件中二选一，目标须不存在时传 true，覆盖时填原 `archiveFile.etag`。返回的 `archiveFile` 包含实际 fileRef/sha256/size/etag/replayed；核验 sha256 等于 archiveDigest，再交已授权的 GitHub/Gitea 上传工具并核读不可变提交/制品 SHA。响应丢失保留同一目标、条件与完整正文查询/重试，不覆盖未知文件；只有只读 fileRoots 不代表有写权限。随后用 `AppAuthoring.distribution_prepare` 的 `owner_request`，以同一 exportRef、能力返回的 registryTargetIds 中的目标、实际固定来源和 metadata 生成 Registry `manifest.json`、`catalog-metadata.v1.json`、`install.md`。草稿仍未上传、未提交目录；缺少真实目标或上传通道时分别说明不可用。普通 HttpRequest 不自动注入平台凭据，不能读取实例 token 或变更 Origin 绕过 401。目录身份由目标 Provider 注入，个人安装仍是原实例。archiveDigest、releaseDigest、物化 descriptorDigest 分别核验；同版本异内容创建新修订，不覆盖旧固定材料。
 
 按真实情况分别报告：代码/业务验证、预览、个人发布、启动、来源上传、目录 PR/准入、第二用户安装。候选 4.3 Schema、外仓 PR 或 ZIP 生成都不代表官方市场已开放，也不能代替客户端能力发行或另一设备运行。外部托管/数据库/Git服务的登录、许可、部署及费用由其真实连接和条款决定，缺少时停止相应外部调用。
