@@ -41,9 +41,9 @@ metadata:
       short_desc: 创建、编辑 Markdown 文档（.md），默认文本文档格式
       description: >-
         当用户要求创建、撰写、整理任何书面产物且未指定特定格式时，使用此技能。
-        确保使用 Write 工具写入文件、告知绝对路径、并通过 SendUserMessage 发送附件。
+        确保使用 Write 工具写入文件、告知绝对路径、并通过 SendAudienceMessage 发送附件。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:f6887c65de17363a
+      source_hash: sha256:9534b1fc06007c8e
       translated_by: human
     en-US:
       name: Markdown Document Processing
@@ -51,9 +51,9 @@ metadata:
       description: >-
         Use when the user requests any written deliverable without specifying a
         particular format. Ensures files are written via Write tool, absolute
-        path is reported, and attachment is sent via SendUserMessage.
+        path is reported, and attachment is sent via SendAudienceMessage.
       body: ./SKILL.md
-      source_hash: sha256:f6887c65de17363a
+      source_hash: sha256:9534b1fc06007c8e
       translated_by: human
 market:
   icon: >-
