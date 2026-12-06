@@ -1,14 +1,4 @@
 {
-  "ask-matt": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "判断哪项技能或工作流程适合当前情况。"
-      },
-      "en-US": {
-        "shortDesc": "Ask which skill or flow fits your situation."
-      }
-    }
-  },
   "chief-of-staff": {
     "i18n": {
       "zh-CN": {
@@ -19,13 +9,43 @@
       }
     }
   },
-  "claude-handoff": {
+  "implement-spec": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "将当前对话交接给一个新的后台 Agent，由其立即接手工作。"
+        "shortDesc": "按规格和任务依赖图实现功能；需要宿主支持子 Agent、Git 分支及所选任务跟踪工具。"
       },
       "en-US": {
-        "shortDesc": "Hand the current conversation off to a fresh background agent that picks up the work immediately."
+        "shortDesc": "Implement a specification and its task graph; requires host subagents, Git branches and the chosen issue tracker."
+      }
+    }
+  },
+  "pr": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为拉取请求撰写说明，交代修改内容、验证证据和合并影响。"
+      },
+      "en-US": {
+        "shortDesc": "Write pull request descriptions covering changes, validation evidence and merge impact."
+      }
+    }
+  },
+  "retro": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "回顾编程会话，依据日志与现有检查改进开发环境和工作规则。"
+      },
+      "en-US": {
+        "shortDesc": "Review a coding session using logs and existing checks to improve the development environment and working rules."
+      }
+    }
+  },
+  "ask-matt": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "判断哪项技能或工作流程适合当前情况。"
+      },
+      "en-US": {
+        "shortDesc": "Ask which skill or flow fits your situation."
       }
     }
   },
@@ -69,26 +89,6 @@
       }
     }
   },
-  "git-guardrails-claude-code": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "配置 Claude Code hooks，在危险 Git 命令执行前阻止 push、reset --hard、clean、branch -D 等操作。"
-      },
-      "en-US": {
-        "shortDesc": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute."
-      }
-    }
-  },
-  "grill-me": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "通过持续深入的访谈完善计划或设计。"
-      },
-      "en-US": {
-        "shortDesc": "A relentless interview to sharpen a plan or design."
-      }
-    }
-  },
   "grill-with-docs": {
     "i18n": {
       "zh-CN": {
@@ -96,26 +96,6 @@
       },
       "en-US": {
         "shortDesc": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go."
-      }
-    }
-  },
-  "grilling": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "围绕计划、决策或想法向用户持续深入追问。"
-      },
-      "en-US": {
-        "shortDesc": "Grill the user relentlessly about a plan, decision, or idea."
-      }
-    }
-  },
-  "handoff": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "将当前对话压缩为交接文档，供另一位 Agent 接手。"
-      },
-      "en-US": {
-        "shortDesc": "Compact the current conversation into a handoff document for another agent to pick up."
       }
     }
   },
@@ -129,16 +109,6 @@
       }
     }
   },
-  "implement-spec": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "按规格和任务依赖图实现功能；需要宿主支持子 Agent、Git 分支及所选任务跟踪工具。"
-      },
-      "en-US": {
-        "shortDesc": "Implement a specification and its task graph; requires host subagents, Git branches and the chosen issue tracker."
-      }
-    }
-  },
   "improve-codebase-architecture": {
     "i18n": {
       "zh-CN": {
@@ -146,46 +116,6 @@
       },
       "en-US": {
         "shortDesc": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick."
-      }
-    }
-  },
-  "loop-me": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "围绕当前工作区内拟构建的工作流规格向用户深入追问。"
-      },
-      "en-US": {
-        "shortDesc": "Grill me about specs for the workflows I want to build, within this workspace."
-      }
-    }
-  },
-  "migrate-to-shoehorn": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "将测试文件中的 as 类型断言迁移为 @total-typescript/shoehorn。"
-      },
-      "en-US": {
-        "shortDesc": "Migrate test files from `as` type assertions to @total-typescript/shoehorn."
-      }
-    }
-  },
-  "perfect-docs": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "上游 in-progress（测试中）的文档站规范技能（完美文档站）：定义库文档站的目标形态，包括快速开始、学习、指南与参考，每个事实只写一处，按学习顺序讲解概念，代码示例对照源码核验，覆盖全部导出并维护交叉链接与重定向；用于编写、重组或审计文档站，或添加保持文档与代码一致的检查。"
-      },
-      "en-US": {
-        "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
-      }
-    }
-  },
-  "pr": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "为拉取请求撰写说明，交代修改内容、验证证据和合并影响。"
-      },
-      "en-US": {
-        "shortDesc": "Write pull request descriptions covering changes, validation evidence and merge impact."
       }
     }
   },
@@ -209,26 +139,6 @@
       }
     }
   },
-  "retro": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "回顾编程会话，依据日志与现有检查改进开发环境和工作规则。"
-      },
-      "en-US": {
-        "shortDesc": "Review a coding session using logs and existing checks to improve the development environment and working rules."
-      }
-    }
-  },
-  "scaffold-exercises": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "创建包含章节、习题、答案与讲解且通过 lint 检查的练习目录结构。"
-      },
-      "en-US": {
-        "shortDesc": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting."
-      }
-    }
-  },
   "setup-matt-pocock-skills": {
     "i18n": {
       "zh-CN": {
@@ -239,36 +149,6 @@
       }
     }
   },
-  "setup-pre-commit": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "在当前仓库配置 Husky pre-commit hooks，执行 lint-staged（Prettier）、类型检查与测试。"
-      },
-      "en-US": {
-        "shortDesc": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
-      }
-    }
-  },
-  "setup-ts-deep-modules": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "为 TypeScript 仓库接入 dependency-cruiser，使各包成为实现藏于子目录、仅通过入口文件访问的深模块。"
-      },
-      "en-US": {
-        "shortDesc": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p…"
-      }
-    }
-  },
-  "software-factory": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "上游 in-progress（测试中）、仅显式手动调用的软件工厂设计术语与方法：梳理任务、运行及服务，设置自动校验、独立审查和人工审查制动；设计建议不构成部署、创建触发器或合并代码的授权。"
-      },
-      "en-US": {
-        "shortDesc": "Upstream in-progress, explicitly user-invoked vocabulary and design guide for software factories: maps tasks, runs and services, with automated checks, independent review and human review as brakes. Design guidance does not authorize deployment, trigger creation or merging."
-      }
-    }
-  },
   "tdd": {
     "i18n": {
       "zh-CN": {
@@ -276,26 +156,6 @@
       },
       "en-US": {
         "shortDesc": "Test-driven development."
-      }
-    }
-  },
-  "teach": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "在当前工作区内向用户讲解一项新技能或概念。"
-      },
-      "en-US": {
-        "shortDesc": "Teach the user a new skill or concept, within this workspace."
-      }
-    }
-  },
-  "to-questionnaire": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "将尚无法完全回答的决策转成问卷，交由他人填写。"
-      },
-      "en-US": {
-        "shortDesc": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
       }
     }
   },
@@ -329,16 +189,6 @@
       }
     }
   },
-  "wait-what": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "停止。"
-      },
-      "en-US": {
-        "shortDesc": "Stop."
-      }
-    }
-  },
   "wayfinder": {
     "i18n": {
       "zh-CN": {
@@ -359,6 +209,36 @@
       }
     }
   },
+  "claude-handoff": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将当前对话交接给一个新的后台 Agent，由其立即接手工作。"
+      },
+      "en-US": {
+        "shortDesc": "Hand the current conversation off to a fresh background agent that picks up the work immediately."
+      }
+    }
+  },
+  "loop-me": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "围绕当前工作区内拟构建的工作流规格向用户深入追问。"
+      },
+      "en-US": {
+        "shortDesc": "Grill me about specs for the workflows I want to build, within this workspace."
+      }
+    }
+  },
+  "setup-ts-deep-modules": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为 TypeScript 仓库接入 dependency-cruiser，使各包成为实现藏于子目录、仅通过入口文件访问的深模块。"
+      },
+      "en-US": {
+        "shortDesc": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-p…"
+      }
+    }
+  },
   "writing-beats": {
     "i18n": {
       "zh-CN": {
@@ -366,16 +246,6 @@
       },
       "en-US": {
         "shortDesc": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it."
-      }
-    }
-  },
-  "writing-for-agents": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "为 Agent 编写文档。"
-      },
-      "en-US": {
-        "shortDesc": "Writing documents for agents."
       }
     }
   },
@@ -396,6 +266,136 @@
       },
       "en-US": {
         "shortDesc": "Writing, exploit: shape raw material into an article, paragraph by paragraph."
+      }
+    }
+  },
+  "git-guardrails-claude-code": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "配置 Claude Code hooks，在危险 Git 命令执行前阻止 push、reset --hard、clean、branch -D 等操作。"
+      },
+      "en-US": {
+        "shortDesc": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute."
+      }
+    }
+  },
+  "migrate-to-shoehorn": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将测试文件中的 as 类型断言迁移为 @total-typescript/shoehorn。"
+      },
+      "en-US": {
+        "shortDesc": "Migrate test files from `as` type assertions to @total-typescript/shoehorn."
+      }
+    }
+  },
+  "scaffold-exercises": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建包含章节、习题、答案与讲解且通过 lint 检查的练习目录结构。"
+      },
+      "en-US": {
+        "shortDesc": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting."
+      }
+    }
+  },
+  "setup-pre-commit": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "在当前仓库配置 Husky pre-commit hooks，执行 lint-staged（Prettier）、类型检查与测试。"
+      },
+      "en-US": {
+        "shortDesc": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
+      }
+    }
+  },
+  "grill-me": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过持续深入的访谈完善计划或设计。"
+      },
+      "en-US": {
+        "shortDesc": "A relentless interview to sharpen a plan or design."
+      }
+    }
+  },
+  "grilling": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "围绕计划、决策或想法向用户持续深入追问。"
+      },
+      "en-US": {
+        "shortDesc": "Grill the user relentlessly about a plan, decision, or idea."
+      }
+    }
+  },
+  "handoff": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将当前对话压缩为交接文档，供另一位 Agent 接手。"
+      },
+      "en-US": {
+        "shortDesc": "Compact the current conversation into a handoff document for another agent to pick up."
+      }
+    }
+  },
+  "teach": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "在当前工作区内向用户讲解一项新技能或概念。"
+      },
+      "en-US": {
+        "shortDesc": "Teach the user a new skill or concept, within this workspace."
+      }
+    }
+  },
+  "to-questionnaire": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将尚无法完全回答的决策转成问卷，交由他人填写。"
+      },
+      "en-US": {
+        "shortDesc": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
+      }
+    }
+  },
+  "wait-what": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "停止。"
+      },
+      "en-US": {
+        "shortDesc": "Stop."
+      }
+    }
+  },
+  "writing-for-agents": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为 Agent 编写文档。"
+      },
+      "en-US": {
+        "shortDesc": "Writing documents for agents."
+      }
+    }
+  },
+  "software-factory": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "上游 in-progress（测试中）、仅显式手动调用的软件工厂设计术语与方法：梳理任务、运行及服务，设置自动校验、独立审查和人工审查制动；设计建议不构成部署、创建触发器或合并代码的授权。"
+      },
+      "en-US": {
+        "shortDesc": "Upstream in-progress, explicitly user-invoked vocabulary and design guide for software factories: maps tasks, runs and services, with automated checks, independent review and human review as brakes. Design guidance does not authorize deployment, trigger creation or merging."
+      }
+    }
+  },
+  "perfect-docs": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "上游 in-progress（测试中）的文档站规范技能（完美文档站）：定义库文档站的目标形态，包括快速开始、学习、指南与参考，每个事实只写一处，按学习顺序讲解概念，代码示例对照源码核验，覆盖全部导出并维护交叉链接与重定向；用于编写、重组或审计文档站，或添加保持文档与代码一致的检查。"
+      },
+      "en-US": {
+        "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
       }
     }
   }
