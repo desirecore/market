@@ -29,14 +29,14 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-07-14T03:55:22Z",
-      "precision": "second"
+      "value": "2026-12-06",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"

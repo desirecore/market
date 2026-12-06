@@ -88,7 +88,7 @@ Markdown（.md）是轻量级文本格式。Write 工具直接接受内容写入
 **Write：**
 ```
 Write({
-  file_path: "/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md",
+  path: "notes/progress.md",
   content: "# 项目进度表\n\n| 模块 | 状态 | 负责人 | 截止日期 |\n|------|------|--------|----------|\n| 认证模块 | 已完成 | 张三 | 2026-05-01 |\n| 支付模块 | 进行中 | 李四 | 2026-05-15 |"
 })
 ```

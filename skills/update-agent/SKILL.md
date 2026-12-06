@@ -4,7 +4,7 @@ name: update-agent
 description: >-
   安全更新现有智能体的配置、人格、原则、技能与记忆，输出可审阅 diff 并在确认后应用与提交。Use when 用户要求修改 Agent
   行为、安装/卸载技能、调整配置、回滚变更或修订规则。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
-version: 3.4.0
+version: 3.4.1
 compatibility: "DesireCore ManageAgent; optional avatar generation requires a configured image provider under its own terms and quota, with separate charges; unavailable generation retains the existing avatar."
 type: meta
 risk_level: low
@@ -29,7 +29,7 @@ metadata:
       description: >-
         安全更新现有智能体的配置、人格、原则、技能与记忆，输出可审阅 diff 并在确认后应用与提交。Use when 用户要求修改 Agent 行为、安装/卸载技能、调整配置、回滚变更或修订规则。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:b20d14b1dc7d4afb
+      source_hash: sha256:6d38ff1888d01f79
       translated_by: human
     en-US:
       name: Update Agent
@@ -37,7 +37,7 @@ metadata:
       description: >-
         Safely update an existing Agent's config, persona, principles, skills, and memory, producing reviewable diffs that are applied and committed only after confirmation. Use when the user asks to modify Agent behavior, install/uninstall skills, adjust config, roll back changes, or revise rules. Optional avatar generation requires a configured image service under provider terms/quota and separate charges.
       body: ./SKILL.md
-      source_hash: sha256:b20d14b1dc7d4afb
+      source_hash: sha256:6d38ff1888d01f79
       translated_by: human
 market:
   icon: >-
@@ -129,12 +129,14 @@ Do not call the HTTP API (unreachable under instance auth), do not operate git d
 
 Fields and constraints: `name` (1–50 chars), `description` (≤200), `config.llm` / `config.avatar` (shallow-merge deltas), `avatarImage`, `smartRouting`, and `persona` / `principles` (structured object `{L0, L1:{...}, L2}` or markdown string). Calls:
 
+Use `ToolCatalog(query="select:ManageAgent")` to verify the exact agent ID field in the current declaration. The examples use `agentId`.
+
 ```
-ManageAgent(action='update', id='<agent-id>', name='New Name')
-ManageAgent(action='update', id='<agent-id>', persona={ L1: { personality: ["professional","rigorous"] } })
-ManageAgent(action='update', id='<agent-id>', principles='…full markdown…')
-ManageAgent(action='update', id='<agent-id>', config={ llm: { reasoning: "high" } })
-ManageAgent(action='update', id='<agent-id>', avatarImage={ source: "dc-media://<mediaId>" })
+ManageAgent(action='update', agentId='<agent-id>', name='New Name')
+ManageAgent(action='update', agentId='<agent-id>', persona={ L1: { personality: ["professional","rigorous"] } })
+ManageAgent(action='update', agentId='<agent-id>', principles='…full markdown…')
+ManageAgent(action='update', agentId='<agent-id>', config={ llm: { reasoning: "high" } })
+ManageAgent(action='update', agentId='<agent-id>', avatarImage={ source: "dc-media://<mediaId>" })
 ```
 
 **Merge semantics**: structured persona/principles are **field-level merges** (omitted fields keep their original values — passing only `L1.personality` won't clear L0/role); a markdown string is a **full replacement** (whole-file rewrite); `config.llm` is a **shallow-merge delta**. The merged result is validated against the whole schema; invalid config never lands.

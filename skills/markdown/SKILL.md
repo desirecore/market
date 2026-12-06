@@ -17,7 +17,7 @@ description: >-
   月报、邮件、对比分析、会议记录、散文、文章、作文、md、markdown、report、
   summary、plan、outline、memo、table、list、draft、document、notes、
   write、create、organize。
-version: 1.0.1
+version: 1.0.2
 type: procedural
 risk_level: low
 status: enabled
@@ -43,7 +43,7 @@ metadata:
         当用户要求创建、撰写、整理任何书面产物且未指定特定格式时，使用此技能。
         确保使用 Write 工具写入文件、告知绝对路径、并通过 SendUserMessage 发送附件。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:0000000000000000
+      source_hash: sha256:d0e956616fe503b0
       translated_by: human
     en-US:
       name: Markdown Document Processing
@@ -53,7 +53,7 @@ metadata:
         particular format. Ensures files are written via Write tool, absolute
         path is reported, and attachment is sent via SendUserMessage.
       body: ./SKILL.md
-      source_hash: sha256:2434b01b42d751c0
+      source_hash: sha256:d0e956616fe503b0
       translated_by: human
 market:
   icon: >-
@@ -164,7 +164,7 @@ User: "帮我整理一份项目进度表"
 **Write:**
 ```
 Write({
-  file_path: "/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md",
+  path: "notes/progress.md",
   content: "# 项目进度表\n\n| 模块 | 状态 | 负责人 | 截止日期 |\n|------|------|--------|----------|\n| 认证模块 | 已完成 | 张三 | 2026-05-01 |\n| 支付模块 | 进行中 | 李四 | 2026-05-15 |"
 })
 ```

@@ -90,9 +90,9 @@ If any fetch fails, explicitly tell the user which URL failed and which fallback
 
 按用户原话映射精确请求：
 
-- 「我的 Chrome」→ `BrowserExternalProbe({ requestedBrowser: 'chrome' })`
-- 「我的 Edge」→ `BrowserExternalProbe({ requestedBrowser: 'edge' })`
-- 只说「我的外部/系统浏览器」、没点产品名 → `BrowserExternalProbe({ requestedBrowser: 'any' })`
+- 「我的 Chrome」→ 用 `BrowserExternalProbe`，按声明把浏览器选择字段设为 `chrome`
+- 「我的 Edge」→ 用 `BrowserExternalProbe`，按声明把浏览器选择字段设为 `edge`
+- 只说「我的外部/系统浏览器」、没点产品名 → 用 `BrowserExternalProbe`，按声明把浏览器选择字段设为 `any`
 - 「本地浏览器」语义两可 → 先问是内置浏览器还是用户自己的外部浏览器，再探测
 
 严格按结构化状态处理：
@@ -265,7 +265,7 @@ DesireCore 能驱动**两个**浏览器，它们是平级的选项：
 
 **WebSearch** — discover URLs for an unknown topic:
 ```
-WebSearch(query="latest typescript 5.5 features 2026", max_results=5)
+WebSearch(query="latest typescript 5.5 features 2026")
 ```
 
 Tips:

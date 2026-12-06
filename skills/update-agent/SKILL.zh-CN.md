@@ -67,12 +67,14 @@ ManageAgent 提供白名单校验、结构化字段合并和回执；既有 Agen
 
 字段与约束：`name`（1–50 字符）、`description`（≤200）、`config.llm` / `config.avatar`（增量浅合并）、`avatarImage`、`smartRouting`、`persona` / `principles`（结构化对象 `{L0, L1:{...}, L2}` 或 markdown 字符串）。调用：
 
+先用 `ToolCatalog(query="select:ManageAgent")` 核对本次工具声明的目标 Agent ID 字段。以下示例使用 `agentId`。
+
 ```
-ManageAgent(action='update', id='<agent-id>', name='新名称')
-ManageAgent(action='update', id='<agent-id>', persona={ L1: { personality: ["专业","严谨"] } })
-ManageAgent(action='update', id='<agent-id>', principles='…完整 markdown…')
-ManageAgent(action='update', id='<agent-id>', config={ llm: { reasoning: "high" } })
-ManageAgent(action='update', id='<agent-id>', avatarImage={ source: "dc-media://<mediaId>" })
+ManageAgent(action='update', agentId='<agent-id>', name='新名称')
+ManageAgent(action='update', agentId='<agent-id>', persona={ L1: { personality: ["专业","严谨"] } })
+ManageAgent(action='update', agentId='<agent-id>', principles='…完整 markdown…')
+ManageAgent(action='update', agentId='<agent-id>', config={ llm: { reasoning: "high" } })
+ManageAgent(action='update', agentId='<agent-id>', avatarImage={ source: "dc-media://<mediaId>" })
 ```
 
 **合并语义**：结构化 persona/principles 为**字段级合并**（省略字段保留原值，如只传 `L1.personality` 不会清掉 L0/role）；markdown 字符串为**整体替换**（整篇重写）；`config.llm` 为**增量浅合并**。合并结果整体过 schema 校验，非法配置不落盘。

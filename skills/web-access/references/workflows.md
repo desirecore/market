@@ -49,7 +49,7 @@ Step 7: Add a "Recommendation" paragraph based on user's stated needs
 **Goal**: Build a chronological summary of recent events on a topic.
 
 ```
-Step 1: WebSearch("<topic> news <year>", max_results=10)
+Step 1: WebSearch("<topic> news <year>")
 Step 2: Skim snippets, group by date
 Step 3: WebFetch the 3-5 most substantive articles (parallel)
 Step 4: Build timeline:

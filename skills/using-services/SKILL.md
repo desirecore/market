@@ -6,7 +6,7 @@ description: >-
   catalog, or connect a catalog MCP service to this Agent. For an MCP server
   this Agent already has, skip this skill and search ToolCatalog by the server
   ID. 调用目录里登记的 API、查找本 Agent 尚未接入的现成服务时使用。
-version: 1.1.0
+version: 1.1.1
 type: meta
 risk_level: low
 status: enabled
@@ -40,7 +40,7 @@ metadata:
         Find and call HTTP/MCP services registered in the global Apps & Services catalog, or connect a catalog MCP service to this Agent. For an MCP server this Agent already has, skip this skill and search ToolCatalog by the server ID. Use when the user asks to call an API from the catalog or to find an existing service this Agent has not connected yet.
       body: ./SKILL.md
       translated_by: human
-      source_hash: sha256:1ed16897ea44ed91
+      source_hash: sha256:f444cfc63824d019
 market:
   icon: >-
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 11.5h3.5V6H15"/><path d="M9 12.5h3.5V18H15"/></svg>
@@ -98,9 +98,9 @@ catalog lookup is needed:
    clients have that section), check there first; a missing section does not
    mean the server is not connected.
 2. Search `ToolCatalog` by the server ID, for example
-   `ToolCatalog(query="<server ID>", max_results=20)`. Put only the ID itself in
+   `ToolCatalog(query="<server ID>")`. Put only the ID itself in
    the query, not a wildcard such as `<ID>__*`: the search has no wildcards and
-   would find nothing. If the number of results equals `max_results`, there may
+   would find nothing. If the number of results equals the declared result limit, there may
    be more; raise it and search again.
 3. Once found, use the tool names in the result; do not build names from the
    naming pattern (see Step 4, item 3). If the result marks a tool as not
