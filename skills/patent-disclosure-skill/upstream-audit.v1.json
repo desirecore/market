@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-06T04:07:53Z",
+  "source": {
+    "url": "https://github.com/handsomestWei/patent-disclosure-skill.git",
+    "previousRef": "491524bd36a3f9f8d2e35caa5b56368b67d88ced",
+    "ref": "37c865f769f05c2bddfc8080679d54a9adbbe068",
+    "paths": [
+      "skills/patent-application",
+      "skills/patent-chart",
+      "skills/patent-disclosure",
+      "skills/patent-distill",
+      "skills/patent-docket",
+      "skills/patent-exam-policy",
+      "skills/patent-map",
+      "skills/patent-oa",
+      "skills/patent-reader",
+      "skills/patent-search"
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+  },
+  "observedVersions": {},
+  "contentManifestSha256": "eecb060008a337f955470bed529ad30df09fb2354bd36e2e54d2882c8b216314",
+  "fileCount": 555,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "根许可证/Notice 或合集成员如有变化，已按专项复核记录中的接受哈希或路径集合核对，不代表与旧快照逐字节或成员集合相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-06",
+    "excludePaths": [],
+    "budgetExemptPaths": [
+      "skills/patent-disclosure/tools/vendor/mermaid.min.js"
+    ]
+  }
+}
