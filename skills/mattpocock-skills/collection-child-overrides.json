@@ -388,5 +388,15 @@
         "shortDesc": "Upstream in-progress, explicitly user-invoked vocabulary and design guide for software factories: maps tasks, runs and services, with automated checks, independent review and human review as brakes. Design guidance does not authorize deployment, trigger creation or merging."
       }
     }
+  },
+  "perfect-docs": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "上游 in-progress（测试中）的文档站规范技能（完美文档站）：定义库文档站的目标形态，包括快速开始、学习、指南与参考，每个事实只写一处，按学习顺序讲解概念，代码示例对照源码核验，覆盖全部导出并维护交叉链接与重定向；用于编写、重组或审计文档站，或添加保持文档与代码一致的检查。"
+      },
+      "en-US": {
+        "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
+      }
+    }
   }
 }
