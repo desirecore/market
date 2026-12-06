@@ -29,27 +29,30 @@ markdown 是一个**程序化技能**，作为用户请求书面产物时的默�
 - 文件的完整绝对路径（从 Write 工具返回结果中复制）
 
 模板：
+
 ```
 已为你创建「文档标题」，简要说明内容。
 
 📄 文件位置：`/完整绝对路径/文件名.md`
 ```
 
-**最终步骤 2：** 调用 `SendUserMessage` 将文件作为附件发送。**必须是最后一个动作，之后不再输出任何文字。**
+**最终步骤 2：** 调用 `SendAudienceMessage` 将文件作为附件发送。**必须是最后一个动作，之后不再输出任何文字。**
+
+发送前按当前 SendAudienceMessage 的声明确认正文参数。以下示例使用 `content`，附件路径取自 Write 回执。
 
 ```
-SendUserMessage({
-  message: "📄 点击下方附件打开文件",
+SendAudienceMessage({
+  content: "📄 点击下方附件打开文件",
   attachments: ["/完整绝对路径/文件名.md"]
 })
 ```
 
 #### 正确 vs 错误
 
-- ✅ Write → 文字回复（含绝对路径）→ SendUserMessage（含附件）→ 结束
+- ✅ Write → 文字回复（含绝对路径）→ SendAudienceMessage（含附件）→ 结束
 - ❌ Write → 文字回复中没有绝对路径
-- ❌ Write → 没有调用 SendUserMessage
-- ❌ Write → SendUserMessage → 又输出文字（如"任务完成"）
+- ❌ Write → 没有调用 SendAudienceMessage
+- ❌ Write → SendAudienceMessage → 又输出文字（如"任务完成"）
 - ❌ 没有调用 Write，内容直接输出在对话中
 
 #### 禁止行为
@@ -57,8 +60,8 @@ SendUserMessage({
 - 将完整文档内容直接输出在回复中，不调用 Write 工具
 - 回复"好的，已完成"、"整理好了"、"以下是内容"但未调用 Write
 - 只给文件名（如"报告.md"）不给完整绝对路径
-- 不调用 SendUserMessage 发送附件
-- 在 SendUserMessage 之后再输出任何文字
+- 不调用 SendAudienceMessage 发送附件
+- 在 SendAudienceMessage 之后再输出任何文字
 - 为文档创建/编辑任务写入记忆文件——创建或编辑文档是一次性任务，不是用户偏好或需要记住的事实
 
 ### 概述
@@ -71,9 +74,9 @@ Markdown（.md）是轻量级文本格式。Write 工具直接接受内容写入
 
 1. 确定内容结构（标题、章节、表格）
 2. 确定文件路径：用户指定 > 工作目录
-3. 调用 Write 工具，使用完整绝对路径 + 完整内容
+3. 调用 Write 工具，使用工作目录相对路径或完整绝对路径与完整内容
 4. 输出文字回复：内容摘要 + 绝对路径
-5. 调用 SendUserMessage 发送文件附件（最后一步）
+5. 调用 SendAudienceMessage 发送文件附件（最后一步）
 
 #### 文件命名
 
@@ -93,17 +96,17 @@ Write({
 })
 ```
 
-**最终步骤 1** — 文字回复：
+**最终步骤 1** — 使用 Write 回执中的绝对路径回复：
 ```
 已为你整理好「项目进度表」，包含各模块的当前状态、负责人和截止日期。
 
-📄 文件位置：`/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md`
+📄 文件位置：`/work/notes/progress.md`
 ```
 
-**最终步骤 2** — SendUserMessage（最后一步）：
+**最终步骤 2** — SendAudienceMessage（最后一步）：
 ```
-SendUserMessage({
-  message: "📄 点击下方附件打开文件",
-  attachments: ["/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md"]
+SendAudienceMessage({
+  content: "📄 点击下方附件打开文件",
+  attachments: ["/work/notes/progress.md"]
 })
 ```
