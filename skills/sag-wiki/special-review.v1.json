@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-04",
-  "notes": "Verified root notice attachment for sag-wiki pin b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a (standalone Git subdirectory (cli/skills/sag)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 85fba4abf4c60c5704557b2c76568a3da3323967, clientTree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 735a34d013f65abea13a18ded72eda3362156cdab391fe3e48649730b3aafa2c). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 1 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "reviewedAt": "2026-12-05",
+  "notes": "Upstream update review of sag-wiki 4a708be05d5367bacf4c5e9930eceb3b46588e38 against main pin b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a (install scope cli/skills/sag). Draft PR #449 stopped at 依赖清单有变化 only. Root package.json changed only its version 0.4.6 -> 0.4.8 (version-stripped identity unchanged, 2c428caf...); root package-lock.json changed only the two matching version fields 0.4.6 -> 0.4.8 (git blob fa5e3db62c49fe6d62bb1c8209257a1f3abfd591 -> 35b9a982d44060c81694c19d362f81f134e3d8bb), with no dependency added, removed or re-resolved; acceptedDependencyIdentities binds that blob. Inside the install scope only three reference files changed: references/ignores.md, references/parameters.md and references/setup.md document repeatable --path searches (SAG CLI 0.4.7+) and file-level sag add/remove; SKILL.md frontmatter is unchanged. Root LICENSE is byte-identical (SHA-256 735a34d013f65abea13a18ded72eda3362156cdab391fe3e48649730b3aafa2c), so acceptedClientAttachedNotices continues the audited carry-forward unchanged. The remaining 150+ upstream paths are the SAG Wiki application, tests and build files outside cli/skills/sag. Upstream programs were not executed; not a security certification or runtime acceptance, and does not extend to future pins. Previous review (2026-12-04): Verified root notice attachment for sag-wiki pin b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a (standalone Git subdirectory (cli/skills/sag)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 85fba4abf4c60c5704557b2c76568a3da3323967, clientTree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 735a34d013f65abea13a18ded72eda3362156cdab391fe3e48649730b3aafa2c). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 1 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a",
     "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
@@ -24,5 +24,8 @@
         ]
       }
     ]
+  },
+  "acceptedDependencyIdentities": {
+    "package-lock.json": "35b9a982d44060c81694c19d362f81f134e3d8bb"
   }
 }
