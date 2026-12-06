@@ -12,10 +12,10 @@
   "dingtalk-aitable": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉 AI 表格（多维表）：建表、字段与记录增删改查、筛选排序、批量导入导出、仪表盘图表、高级权限角色及其成员与数据源同步。命令前缀 dws aitable。"
+        "shortDesc": "钉钉 AI 表格（多维表）：管理 Base、数据表、字段、记录、评论、视图（含看板）、应用页面与 Widget、仪表盘和图表，支持基于表格数据的自然语言问数与统计分析、SQL 查询、筛选排序、公式模板、CSV/JSON 导入导出、附件、API Key 和数据源同步。命令前缀 dws aitable。"
       },
       "en-US": {
-        "shortDesc": "DingTalk AI Table (multi-dimensional base): create tables, manage fields and records, filter and sort, bulk import and export, dashboards, advanced-permission roles and their members, and data-source sync. Command prefix: dws aitable."
+        "shortDesc": "DingTalk AI Table (multi-dimensional base): manage bases, tables, fields, records, comments, views including Kanban, app pages and widgets, dashboards and charts; ask natural-language questions and run statistics or SQL over table data, filter and sort, formula templates, CSV/JSON import and export, attachments, API keys and data-source sync. Command prefix: dws aitable."
       }
     }
   },
@@ -72,10 +72,10 @@
   "dingtalk-event": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉事件长连接监听：个人 IM 消息、已读与撤回、表情回应、群成员与群状态变化，以及 OA 审批、VoIP 通话邀请、待办、互动卡片回调与好友事件。命令前缀 dws event。"
+        "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
       },
       "en-US": {
-        "shortDesc": "Long-lived DingTalk event streaming: personal IM messages, read receipts, recalls, reactions, group membership and state changes, plus OA approval, VoIP call invitation, to-do, interactive card callback and friend events. Command prefix: dws event."
+        "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, plus AI Table and document change events. Command prefix: dws event."
       }
     }
   },
@@ -102,10 +102,10 @@
   "dingtalk-misc": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉长尾产品操作，新增 AI 语音外呼及任务状态查询，覆盖审批、白板、脑图、开放平台和组织功能；需相应权限及产品权益。"
+        "shortDesc": "钉钉长尾产品操作：脑图、独立白板、OA 审批、智能合同、考勤、直播、DING、开放平台应用与 MCP、目标管理、日报周报、电子表格、组织大脑、原生 Markdown/HTML、多组织切换与运动步数等；发起钉钉语音电话由 AI 外呼代为通话，并可查外呼任务状态与听记。需相应权限及产品权益。"
       },
       "en-US": {
-        "shortDesc": "Operate long-tail DingTalk products, including AI outbound calls and task status, approvals, whiteboards, mind maps and developer/organization features; requires relevant permissions and product entitlements."
+        "shortDesc": "Operate long-tail DingTalk products: mind maps, standalone whiteboards, OA approvals, smart contracts, attendance, live streams, DING, developer apps and MCP, goals, reports, spreadsheets, HR brain, native Markdown/HTML, multi-org profiles and step counts; DingTalk voice calls go through AI outbound calling, with task status and minutes. Requires relevant permissions and product entitlements."
       }
     }
   },
