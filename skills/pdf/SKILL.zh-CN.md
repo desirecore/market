@@ -29,7 +29,7 @@
 1. 已声明 `ExportDocument` 时，转换请求可直接调用 `ExportDocument(path="/work/report.md", format="pdf")`。用户只问哪个工具能转换 Markdown，或问本次是否可用时，告知用户 `ExportDocument` 可用。
 2. `ExportDocument` 尚未声明且 `ToolCatalog` 可用时，调用 `ToolCatalog(query="select:ExportDocument")`。用户只问可用性时，按查询结果答复。用户请求转换时，仅在目录确认已获授权且 `LoadTools` 可用的情况下，调用 `LoadTools(names=["ExportDocument"])`。工具声明后再调用 `ExportDocument`。
 
-`path` 是输入文件的绝对路径或相对于当前工作目录的路径。用户指定 PDF 文件名或保存位置时传 `output`。省略后在源文件旁生成同名 PDF。要求目标必须是新建文件时传 `overwrite=false`。导出成功后，告知用户回执中的绝对路径。
+`path` 是输入文件的绝对路径或相对于当前工作目录的路径。用户指定 PDF 文件名或保存位置时按当前 `ExportDocument` 声明填写目标路径字段。工具尚未声明且目录可用时，可用 `ToolCatalog` 核对。省略后在源文件旁生成同名 PDF。要求目标必须是新建文件时传 `overwrite=false`。导出成功后，告知用户回执中的绝对路径。
 
 如果 `ExportDocument` 尚未声明且 `ToolCatalog` 不可用，说明当前会话无法核实内置导出工具是否可用。内置转换无法进行时说明限制，仅在用户请求和本次权限允许的情况下采用其他方法。
 

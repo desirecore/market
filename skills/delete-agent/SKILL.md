@@ -4,7 +4,7 @@ name: delete-agent
 description: Archive unused Agents, list local archives and restore them through
   ManageAgent. Only the user can permanently delete an Agent through the
   interface.
-version: 2.7.0
+version: 2.7.1
 type: meta
 risk_level: medium
 status: enabled
@@ -27,7 +27,7 @@ metadata:
       short_desc: 归档或恢复智能体，保留历史并报告团队和调度事项
       description: 通过 ManageAgent 归档不再使用的智能体、查询本机归档与恢复；永久删除仅由用户在界面完成。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:4f5aae9c80b22ee9
+      source_hash: sha256:879f704153c0aabc
       translated_by: ai:gpt-6
       translated_at: '2026-11-16'
     en-US:
@@ -38,7 +38,7 @@ metadata:
         ManageAgent. Only the user can permanently delete an Agent through the
         interface.
       body: ./SKILL.md
-      source_hash: sha256:4f5aae9c80b22ee9
+      source_hash: sha256:879f704153c0aabc
       translated_by: ai:gpt-6
       translated_at: '2026-11-16'
 market:
@@ -77,7 +77,7 @@ Use this for deleting an Agent, recovering an accidental deletion, or inspecting
 
 When the target is unspecified, list candidates with `ManageAgent(action='list')`; use `get` for details. Verify the name and ID, explaining that history is retained and teams it leads are archived too. Do not reconfirm a clearly authorized target; clarify ambiguous targets first. The tool protects built-in Agents, the caller itself, and active Agents. Stop an active target through the interface or wait until it is idle.
 
-Call `ManageAgent(action='delete', id='example-agent')`. Do not ask whether to delete history or pass `deleteRuns=true`: the new tool rejects it. Approval follows the caller's approval mode; do not promise a dialog. Report the actual archive identifier, team and worktree dispositions, and warnings. Unbinding preserves worktrees and branches. Retain `archiveId` for recovery when needed; do not claim archiving reclaims all disk space.
+Read the current `ManageAgent` declaration for the target Agent ID field. Call the `delete` action using that field and the selected Agent ID. Do not ask whether to delete history or pass `deleteRuns=true`: the new tool rejects it. Approval follows the caller's approval mode; do not promise a dialog. Report the actual archive identifier, team and worktree dispositions, and warnings. Unbinding preserves worktrees and branches. Retain `archiveId` for recovery when needed; do not claim archiving reclaims all disk space.
 
 ### List Archives and Restore
 

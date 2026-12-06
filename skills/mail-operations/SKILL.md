@@ -10,7 +10,7 @@ description: >-
   Use when 用户提到 邮件、邮箱、收件箱、发邮件、回复邮件、查邮件、Gmail、
   Outlook、QQ邮箱、163邮箱、附件、标签、草稿、自动回复、邮件规则、
   转发、抄送、未读邮件、收信、发信、邮件同步、邮件搜索。
-version: 1.2.0
+version: 1.2.1
 type: procedural
 risk_level: medium
 status: enabled
@@ -37,7 +37,7 @@ metadata:
       description: >-
         Use this skill whenever the user wants to interact with email. This includes reading inbox, sending emails, replying, searching messages, managing labels and categories, downloading attachments, setting up auto-reply rules, or triggering agents to handle incoming emails. Supports Gmail, Outlook, and IMAP/SMTP (QQ Mail, 163, Yahoo, etc.) through DesireCore's local REST API. Use when 用户提到 邮件、邮箱、收件箱、发邮件、回复邮件、查邮件、Gmail、 Outlook、QQ邮箱、163邮箱、附件、标签、草稿、自动回复、邮件规则、 转发、抄送、未读邮件、收信、发信、邮件同步、邮件搜索。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:0f8d0c1cc15fa36e
+      source_hash: sha256:9de012b546e13272
       translated_by: human
     en-US:
       name: Email Operations
@@ -45,7 +45,7 @@ metadata:
       description: >-
         Use this skill whenever the user wants to interact with email. This includes reading inbox, sending emails, replying, searching messages, managing labels and categories, downloading attachments, setting up auto-reply rules, or triggering agents to handle incoming emails. Supports Gmail, Outlook, and IMAP/SMTP (QQ Mail, 163, Yahoo, etc.) through DesireCore's local REST API. Use when the user mentions email, mailbox, inbox, sending email, replying, checking email, Gmail, Outlook, QQ Mail, 163 Mail, attachments, labels, drafts, auto-reply, email rules, forwarding, CC, unread email, receiving, sending, email sync, or email search.
       body: ./SKILL.md
-      source_hash: sha256:0f8d0c1cc15fa36e
+      source_hash: sha256:9de012b546e13272
       translated_by: human
       translated_at: '2026-10-28'
 market:
@@ -106,8 +106,8 @@ Users can reach the email management interface via:
 
 ## API Basics
 
-- **How to call**: use the built-in `MailOperations` tool. Its parameters are `path` (a relative path starting with `/api/`, with query parameters appended directly to it), `method` (default `GET`), `body` (a JSON object), and `save_to` (writes the response to a file, see "Large responses and `save_to`" below; required when downloading an attachment, see section 6). The tool locates the local Mail Service and attaches the access credential automatically; the Agent neither needs nor can supply a token.
-- **Large responses and `save_to`**: the tool returns at most 100 KB. Message list, search, and `messages/fetch` responses carry the body of every message, so a few dozen messages can exceed the limit. When the limit is exceeded and no `save_to` is given, the tool shortens overlong fields (such as message bodies) and re-indents the JSON before returning it, keeping only the head and tail when it still does not fit; a leading notice states the response size, that it is "not the complete result" or which fields were shortened, the response structure (e.g. `result.messages 20 条，total 411`), and how to get the full content. When you need the complete result, call again with the same `path` / `method` / `body` plus `save_to` (e.g. `"./mail-list.json"`) and read that file with Read or a script, or page with a smaller `limit`. With `save_to`, the complete response is written to the file atomically (JSON up to 8 MB is re-indented with 2 spaces; larger responses are written as is, and the receipt says so), and the tool returns only the absolute path, byte count, SHA-256, and a structure summary; non-2xx responses are not written; a response body over 32 MB is refused, so reduce `limit`; the target path must be inside a writable working directory, missing parent directories are created, and an existing file with the same name is overwritten. The result of `messages/fetch` is already written to the local cache before it is returned: when its response exceeds the limit, read the local cache with `GET /{p}/messages` (the matching `folder`, paged by `offset` / `limit`, with `save_to` if needed) instead of running the same fetch again.
+- **How to call**: use the built-in `MailOperations` tool. Its parameters are `path` (a relative path starting with `/api/`, with query parameters appended directly to it), `method` (default `GET`), `body` (a JSON object), and the destination field (writes the response to a file, see "Large responses and file destinations" below; required when downloading an attachment, see section 6). The tool locates the local Mail Service and attaches the access credential automatically; the Agent neither needs nor can supply a token.
+- **Large responses and file destinations**: consult `ToolCatalog(query="select:MailOperations")` for the exact destination-path key. the tool returns at most 100 KB. Message list, search, and `messages/fetch` responses carry the body of every message, so a few dozen messages can exceed the limit. When the limit is exceeded and no the destination field is given, the tool shortens overlong fields (such as message bodies) and re-indents the JSON before returning it, keeping only the head and tail when it still does not fit; a leading notice states the response size, that it is "not the complete result" or which fields were shortened, the response structure (e.g. `result.messages 20 条，total 411`), and how to get the full content. When you need the complete result, call again with the same `path` / `method` / `body` plus the destination field (e.g. `"./mail-list.json"`) and read that file with Read or a script, or page with a smaller `limit`. With the destination field, the complete response is written to the file atomically (JSON up to 8 MB is re-indented with 2 spaces; larger responses are written as is, and the receipt says so), and the tool returns only the absolute path, byte count, SHA-256, and a structure summary; non-2xx responses are not written; a response body over 32 MB is refused, so reduce `limit`; the target path must be inside a writable working directory, missing parent directories are created, and an existing file with the same name is overwritten. The result of `messages/fetch` is already written to the local cache before it is returned: when its response exceeds the limit, read the local cache with `GET /{p}/messages` (the matching `folder`, paged by `offset` / `limit`, with the destination field if needed) instead of running the same fetch again.
 - **Path form**: the endpoints below omit the `/api` prefix; add it when calling. For example, `/imap/messages?email=me%40example.com&limit=20` becomes `path: "/api/imap/messages?email=me%40example.com&limit=20"`. The only exception is the health check `/ping` (no `/api`).
 - **Do not connect to the port directly**: do not `curl` `https://127.0.0.1:62000`. The port is allocated dynamically starting at 62000 (when several DesireCore instances run, 62000 may belong to another instance), and in strict capability mode direct requests without the credential always return 401.
 - **Parameter location**: GET / DELETE parameters always go in the query string; for POST / PUT follow the tables below. The `email` of endpoints such as `messages/fetch`, mark as read/unread, Outlook single-message operations, and IMAP draft send must be in the query string; putting it in the body returns 400 `Missing email parameter`. For `/sync`, both `provider` and `email` must be in the query string: `provider` in the body returns 400 `Invalid provider`, and `email` in the body returns 400 `Email is required`. `method` defaults to `GET`; endpoints that take a request body (such as `messages/fetch`) also need `method: "POST"`, and the tool refuses a GET with a `body` before sending it.
@@ -304,17 +304,16 @@ To run a full-text search on the Gmail server by body or sender, use the `query`
 
 - `attachmentId` comes from `attachments[].id` in the message detail; call the detail endpoint first to get the attachment list.
 - IMAP: use the list's `id` as is (e.g. `imap:12345`) as `messageId`; use `attachments[].id` as is as `attachmentId` (e.g. `part:2`, or an index such as `"0"`, see section 3); `folder` may be omitted; when an `id` with a folder key is not cached locally, pass the entry's `imapFolder` (see section 3).
-- **Always pass `save_to` to `MailOperations` when downloading an attachment** (the target file path): the tool decodes the base64 in process and writes the file, returning only the absolute path, byte count, and SHA-256; without `save_to` the tool refuses to return the attachment response. The target path must be inside a writable working directory.
+- **Always pass the destination field to `MailOperations` when downloading an attachment** (the target file path): the tool decodes the base64 in process and writes the file, returning only the absolute path, byte count, and SHA-256; without the destination field the tool refuses to return the attachment response. The target path must be inside a writable working directory.
 - The endpoint's raw response is `result: {data: <base64>, size}`; the tool refuses to parse responses larger than about 32 MB — in that case follow the streaming-to-disk method given in the tool's error message, or ask the user to export the attachment manually from the Emails page.
 
-Example (IMAP):
+IMAP example. Alongside these fields, set the destination field named by `ToolCatalog(query="select:MailOperations")` to `./attachments/report.pdf`.
 
 ```json
 {
   "path": "/api/imap/attachment",
   "method": "POST",
-  "body": {"email": "me@example.com", "messageId": "imap:12345", "attachmentId": "part:2"},
-  "save_to": "./attachments/report.pdf"
+  "body": {"email": "me@example.com", "messageId": "imap:12345", "attachmentId": "part:2"}
 }
 ```
 

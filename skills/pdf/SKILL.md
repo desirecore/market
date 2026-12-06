@@ -9,7 +9,7 @@ description: >-
   on scanned PDFs.
   适用于 Markdown 转 PDF、查找内置 PDF 导出工具、创建、读取、合并、拆分 PDF、
   填写表单、添加水印、提取文字和扫描识别。
-version: 1.0.3
+version: 1.0.4
 type: procedural
 risk_level: low
 status: enabled
@@ -34,7 +34,7 @@ metadata:
       description: >-
         使用 DesireCore 内置 ExportDocument 将 Markdown 导出为 PDF，也可查询本次会话能否使用该工具。支持创建 PDF、提取文字、表格和图片、合并、拆分、旋转、添加水印、填写表单、加密和解密，以及扫描件 OCR。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:ed191f48b08a9e77
+      source_hash: sha256:cb6c3d2d26b75789
       translated_by: human
     en-US:
       name: PDF Document Processing
@@ -42,7 +42,7 @@ metadata:
       description: >-
         Export Markdown to PDF with the built-in ExportDocument tool and check its availability in the current DesireCore session. Supports creating PDFs, extracting text, tables, and images, merging, splitting, rotation, watermarks, form filling, encryption and decryption, and OCR on scanned PDFs.
       body: ./SKILL.md
-      source_hash: sha256:ed191f48b08a9e77
+      source_hash: sha256:cb6c3d2d26b75789
       translated_by: human
 market:
   icon: >-
@@ -93,7 +93,7 @@ For an existing UTF-8 Markdown file, prefer DesireCore's built-in `ExportDocumen
 1. If `ExportDocument` is already declared, call `ExportDocument(path="/work/report.md", format="pdf")` for a conversion. If the user only asks which tool can convert Markdown or whether it is available, report that `ExportDocument` is available.
 2. If `ExportDocument` is undeclared and `ToolCatalog` is available, call `ToolCatalog(query="select:ExportDocument")`. For an availability question, report what the catalog confirms. For a conversion, call `LoadTools(names=["ExportDocument"])` only when the catalog confirms authorization and `LoadTools` is available. Call `ExportDocument` after it is declared.
 
-`path` is the input file's absolute path or a path relative to the working directory. For a specified PDF name or destination, pass `output`. When omitted, the result is a same-named PDF beside the source. Set `overwrite=false` when the destination must be new. Report the absolute path from the export result.
+`path` is the input file's absolute path or a path relative to the working directory. For a specified PDF name or destination, use the destination-path field in the current `ExportDocument` declaration. If the tool has not been declared yet, check its schema with `ToolCatalog` when available. When omitted, the result is a same-named PDF beside the source. Set `overwrite=false` when the destination must be new. Report the absolute path from the export result.
 
 If `ExportDocument` is undeclared and `ToolCatalog` is unavailable, explain that you cannot verify the exporter's availability in this session. If the built-in conversion cannot proceed, explain the limitation and use another method only if the request and current permissions allow it.
 
