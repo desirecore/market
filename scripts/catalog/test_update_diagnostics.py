@@ -520,3 +520,96 @@ def test_stale_short_desc_description_locale_review_does_not_pass(case):
     with pytest.raises(AuditBlocked):
         audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new},
                         '2026-10-31T01:02:03Z', special_review=review)
+
+
+def test_single_path_install_ignores_unrelated_monorepo_files(case):
+    # Many files outside the selected path must not exhaust the diagnostic budget.
+    unrelated = case.repo/'packages/huge'
+    unrelated.mkdir(parents=True)
+    for index in range(20001):
+        (unrelated/f'f{index}.txt').write_text('')
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    rows=findings(case)
+    assert not any(r['gate']=='independent-static-diagnostics' for r in rows)
+    delta=next(r for r in rows if r['gate']=='installed-content-delta')
+    assert delta['evidence']['changedPaths']==['skills/sample/scripts/tool.py']
+
+
+def test_single_path_install_still_reads_root_and_plugin_evidence(case):
+    case.write('NOTICE','Possibly applicable root notice')
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    row=next(r for r in findings(case) if r['gate']=='installed-notice-delivery')
+    assert row['state']=='manual_review'
+
+
+def _malformed_fixture(case, marker):
+    case.entry['children']=[{'id':'sample','path':'skills/sample'}]
+    case.write(marker,'---\nname: broken\ndescription: Invalid: YAML\n---\nBody\n')
+
+
+def test_preexisting_malformed_fixture_outside_members_is_info(case):
+    marker='tools/format-check/tests/bad-skill/SKILL.md'
+    _malformed_fixture(case, marker)
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    row=next(r for r in findings(case) if r['gate']=='frontmatter-parse')
+    assert row['state']=='info' and row['origin']=='pre_existing'
+    assert row['evidence']['insideMemberScope'] is False
+
+
+def test_new_malformed_skill_outside_members_still_blocks(case):
+    case.entry['children']=[{'id':'sample','path':'skills/sample'}]
+    case.write('tools/format-check/tests/bad-skill/SKILL.md','---\nname: broken\ndescription: Invalid: YAML\n---\nBody\n')
+    row=next(r for r in findings(case) if r['gate']=='frontmatter-parse')
+    assert row['state']=='blocked' and row['origin']=='introduced'
+
+
+def test_preexisting_malformed_skill_inside_member_still_blocks(case):
+    marker='skills/sample/nested/SKILL.md'
+    _malformed_fixture(case, marker)
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    row=next(r for r in findings(case) if r['gate']=='frontmatter-parse')
+    assert row['state']=='blocked'
+    assert row['evidence']['insideMemberScope'] is True
+
+
+def _behavior_review(old, new, paths):
+    return {'schemaVersion': 1, 'reviewedBy': 'mashagua', 'reviewedAt': '2026-12-05',
+            'notes': 'Read-only behavioral review of the exact delta.',
+            'acceptedBehavioralSecurityReview': {
+                'fromRef': old, 'toRef': new,
+                'reviewDoc': 'docs/reviews/sample-behavior.md', 'reviewedPaths': paths}}
+
+
+def test_bound_behavior_review_covering_all_sensitive_paths_is_info(case):
+    case.write('skills/sample/scripts/cookie_extract.py','implementation')
+    new=case.commit()
+    review=_behavior_review(case.old, new, ['skills/sample/scripts/cookie_extract.py'])
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='authorization-config-network-review')
+    assert row['state']=='info'
+    assert row['evidence']['reviewDoc']=='docs/reviews/sample-behavior.md'
+
+
+def test_behavior_review_missing_a_sensitive_path_stays_manual(case):
+    case.write('skills/sample/scripts/cookie_extract.py','implementation')
+    case.write('skills/sample/scripts/auth_safety.py','implementation')
+    new=case.commit()
+    review=_behavior_review(case.old, new, ['skills/sample/scripts/cookie_extract.py'])
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='authorization-config-network-review')
+    assert row['state']=='manual_review'
+    assert row['evidence']['unreviewedPaths']==['skills/sample/scripts/auth_safety.py']
+
+
+def test_behavior_review_for_another_pin_stays_manual(case):
+    case.write('skills/sample/scripts/cookie_extract.py','implementation')
+    new=case.commit()
+    review=_behavior_review(case.old, case.old, ['skills/sample/scripts/cookie_extract.py'])
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='authorization-config-network-review')
+    assert row['state']=='manual_review'
+    assert '不可跨版本继承' in row['evidence']['behavioralReviewError']

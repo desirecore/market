@@ -206,6 +206,22 @@ class AuditTests(unittest.TestCase):
         with self.assertRaisesRegex(AuditBlocked, '排除列表'):
             audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new}, '2026-10-31T01:02:03Z', special_review=review)
 
+    def test_license_named_image_is_not_protected_evidence(self):
+        from audit_skill_update import protected_audit_path
+        self.assertFalse(protected_audit_path('skills/sample/icons/license.svg'))
+        self.assertFalse(protected_audit_path('skills/sample/icons/License-Off.PNG'))
+        self.assertTrue(protected_audit_path('skills/sample/LICENSE'))
+        self.assertTrue(protected_audit_path('skills/sample/LICENSE.md'))
+        self.assertTrue(protected_audit_path('NOTICE.txt'))
+        self.assertTrue(protected_audit_path('skills/sample/package.json'))
+        self.write('skills/sample/icons/license.svg', '<svg/>')
+        self.write('skills/sample/icons/star.svg', '<svg/>')
+        self._rebind_old(self.commit())
+        self.write('skills/sample/scripts/tool.py', 'print("new fixture")\n')
+        new = self.commit()
+        review = {'schemaVersion': 1, 'excludePaths': ['skills/sample/icons']}
+        audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new}, '2026-10-31T01:02:03Z', special_review=review)
+
     def test_budget_exempt_allows_known_oversize_file(self):
         big = 'skills/sample/data/index.json'
         self.write(big, 'x' * (1024 * 1024 + 50))
