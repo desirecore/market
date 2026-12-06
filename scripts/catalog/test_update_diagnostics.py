@@ -613,3 +613,66 @@ def test_behavior_review_for_another_pin_stays_manual(case):
     row=next(r for r in rows if r['gate']=='authorization-config-network-review')
     assert row['state']=='manual_review'
     assert '不可跨版本继承' in row['evidence']['behavioralReviewError']
+
+
+def _collection_notice_case(case):
+    import hashlib
+    (case.repo/'skills/sample/LICENSE').unlink()
+    case.write('NOTICE','Project required notice\n')
+    case.entry['children']=[{'id':'sample','path':'skills/sample'}]
+    case.metadata['governance']['compliance']['noticePath']='NOTICE'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    new=case.commit()
+    license_sha=hashlib.sha256((case.repo/'LICENSE').read_bytes()).hexdigest()
+    notice_sha=hashlib.sha256((case.repo/'NOTICE').read_bytes()).hexdigest()
+    review=_client_attach_review(case, new, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices'].update(
+        clientCommit='28128a15b3abd76e1529b983ca8a921bdfe9ff30',
+        clientTree='e8c1321e6a098eb905f4646b2027bc7b2259ca6b')
+    return new, review, notice_sha
+
+
+def test_collection_readback_of_root_notice_delivers_it(case):
+    new, review, notice_sha = _collection_notice_case(case)
+    review['acceptedClientAttachedNotices']['scopes'][0]['attached'].append(
+        {'name':'NOTICE','sourceName':'NOTICE','sha256':notice_sha})
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='installed-notice-delivery')
+    assert row['state']=='info'
+    assert row['evidence']['requiredNoticeSha256']==notice_sha
+    assert row['evidence']['clientCommit']=='28128a15b3abd76e1529b983ca8a921bdfe9ff30'
+
+
+def test_collection_readback_without_notice_still_blocks(case):
+    new, review, _ = _collection_notice_case(case)
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='installed-notice-delivery')
+    assert row['state']=='blocked'
+
+
+def test_collection_readback_with_stale_notice_hash_still_blocks(case):
+    new, review, _ = _collection_notice_case(case)
+    review['acceptedClientAttachedNotices']['scopes'][0]['attached'].append(
+        {'name':'NOTICE','sourceName':'NOTICE','sha256':'0'*64})
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='installed-notice-delivery')
+    assert row['state']=='blocked'
+
+
+def test_standalone_readback_cannot_claim_root_notice_delivery(case):
+    import hashlib
+    (case.repo/'skills/sample/LICENSE').unlink()
+    case.write('NOTICE','Project required notice\n')
+    case.metadata['governance']['compliance']['noticePath']='NOTICE'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    new=case.commit()
+    license_sha=hashlib.sha256((case.repo/'LICENSE').read_bytes()).hexdigest()
+    notice_sha=hashlib.sha256((case.repo/'NOTICE').read_bytes()).hexdigest()
+    review=_client_attach_review(case, new, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices']['scopes'][0]['attached'].append(
+        {'name':'NOTICE','sourceName':'NOTICE','sha256':notice_sha})
+    rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
+    row=next(r for r in rows if r['gate']=='installed-notice-delivery')
+    assert row['state']=='blocked'

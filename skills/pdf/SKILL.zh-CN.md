@@ -4,26 +4,38 @@
 
 ## L0：一句话摘要
 
-读取、创建、合并、拆分和填写 PDF 文档，支持 OCR 识别和命令行工具。
+将 Markdown 导出为 PDF，读取、创建、合并、拆分和填写 PDF 文档，支持 OCR 识别。
 
 ## L1：概述与使用场景
 
 ### 能力描述
 
-pdf 是一个**流程型技能（Procedural Skill）**，提供 PDF 文档的完整处理能力。基于 Python 库（pypdf、pdfplumber、reportlab）和命令行工具（qpdf、pdftotext、pdftk），支持文本提取、表格提取、合并拆分、旋转、水印、加密、表单填写和 OCR 识别。
+在 DesireCore 中，内置 `ExportDocument` 工具可以将 Markdown 文件转为 PDF。下文的 Python 库（pypdf、pdfplumber、reportlab）和命令行工具（qpdf、pdftotext、pdftk）用于内容提取、合并拆分、旋转、加水印、加密、填写表单、OCR 识别和其他 PDF 创建任务。
 
 ### 使用场景
 
 - 用户需要从 PDF 中提取文本或表格数据
 - 用户需要合并多个 PDF 或拆分页面
+- 用户需要将 Markdown 文件导出为 PDF，或想知道哪个内置工具能转换
 - 用户需要创建新的 PDF 文档
 - 用户需要填写 PDF 表单、添加水印或加密
 
 ## L2：详细规范
 
+### 将 Markdown 文件导出为 PDF
+
+输入是现有的 UTF-8 Markdown 文件时，优先使用本次可用的 DesireCore 内置工具 `ExportDocument`。这条路径无需 Python 或 Shell 命令。
+
+1. 已声明 `ExportDocument` 时，转换请求可直接调用 `ExportDocument(path="/work/report.md", format="pdf")`。用户只问哪个工具能转换 Markdown，或问本次是否可用时，告知用户 `ExportDocument` 可用。
+2. `ExportDocument` 尚未声明且 `ToolCatalog` 可用时，调用 `ToolCatalog(query="select:ExportDocument")`。用户只问可用性时，按查询结果答复。用户请求转换时，仅在目录确认已获授权且 `LoadTools` 可用的情况下，调用 `LoadTools(names=["ExportDocument"])`。工具声明后再调用 `ExportDocument`。
+
+`path` 是输入文件的绝对路径或相对于当前工作目录的路径。用户指定 PDF 文件名或保存位置时按当前 `ExportDocument` 声明填写目标路径字段。工具尚未声明且目录可用时，可用 `ToolCatalog` 核对。省略后在源文件旁生成同名 PDF。要求目标必须是新建文件时传 `overwrite=false`。导出成功后，告知用户回执中的绝对路径。
+
+如果 `ExportDocument` 尚未声明且 `ToolCatalog` 不可用，说明当前会话无法核实内置导出工具是否可用。内置转换无法进行时说明限制，仅在用户请求和本次权限允许的情况下采用其他方法。
+
 ## Prerequisites
 
-### Python 3（必需）
+### Python 3（执行 Python 操作时需要）
 
 在执行任何 Python 操作之前，先检测 Python 是否可用：
 

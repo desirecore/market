@@ -18,7 +18,7 @@
 
 画布 13.33 × 7.50 英寸。给标题保留上方空间。封面右侧摘要放在标题下方（如 x=7.8、y=3.8，宽 4.6、高 2.55）。四个流程卡用 x=0.7、3.85、7、10.15，宽 2.45，箭头放在间隔。短标签，按词意显式换行。对象 w 和 h 均至少 0.15 英寸。细横线用 type=line、h=0.15，通过 fill 设置线色，线绘制在高度的中间。颜色为不带 # 的六位 RGB。
 
-需要审阅版式时，用 RenderSlides 传保存回执的 file_ref、etag，以及 mode=workbench、include_images=true，预览全稿。每批最多 4 页；同版本多批可以在同一次工具调用批次提交，例如六页发 [1,2,3] 和 [4,5,6]，等图齐后统一审阅。检查标题遮挡、断字、对齐和 object_outside_canvas。发现问题时，用一次 EditSlides({file_ref,etag,operations:[{op:"upsertObject",slideId,object}]}) 合并修订，复看变动页。交付 PPTX 时，用最后的 file_ref 与 source_etag（作为 etag）导出。若导出文件与源稿位于同一工作区根目录，将该 file_ref 复制为 output_ref，只把 path 改为目标 .pptx。按用户需要交付相应文件。自建稿沿用回执，遇到版本冲突再回读。需要审阅 PowerPoint 版式而工作台宿主缺失时，可用 PowerPoint 导出预览并向用户说明。
+需要审阅版式时，用 RenderSlides 传保存回执的 file_ref、etag，以及 mode=workbench、include_images=true，预览全稿。每批最多 4 页；同版本多批可以在同一次工具调用批次提交，例如六页发 [1,2,3] 和 [4,5,6]，等图齐后统一审阅。检查标题遮挡、断字、对齐和 object_outside_canvas。发现问题时，用一次 EditSlides({file_ref,etag,operations:[{op:"upsertObject",slideId,object}]}) 合并修订，复看变动页。交付 PPTX 时，用最后的 file_ref 与 etag导出。若导出文件与源稿位于同一工作区根目录，将该 file_ref 复制为 output_ref，只把 path 改为目标 .pptx。按用户需要交付相应文件。自建稿沿用回执，遇到版本冲突再回读。需要审阅 PowerPoint 版式而工作台宿主缺失时，可用 PowerPoint 导出预览并向用户说明。
 
 ## 已有 PowerPoint 文件
 

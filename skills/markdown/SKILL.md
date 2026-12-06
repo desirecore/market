@@ -17,7 +17,7 @@ description: >-
   月报、邮件、对比分析、会议记录、散文、文章、作文、md、markdown、report、
   summary、plan、outline、memo、table、list、draft、document、notes、
   write、create、organize。
-version: 1.0.1
+version: 1.0.2
 type: procedural
 risk_level: low
 status: enabled
@@ -41,9 +41,9 @@ metadata:
       short_desc: 创建、编辑 Markdown 文档（.md），默认文本文档格式
       description: >-
         当用户要求创建、撰写、整理任何书面产物且未指定特定格式时，使用此技能。
-        确保使用 Write 工具写入文件、告知绝对路径、并通过 SendUserMessage 发送附件。
+        确保使用 Write 工具写入文件、告知绝对路径、并通过 SendAudienceMessage 发送附件。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:0000000000000000
+      source_hash: sha256:9534b1fc06007c8e
       translated_by: human
     en-US:
       name: Markdown Document Processing
@@ -51,9 +51,9 @@ metadata:
       description: >-
         Use when the user requests any written deliverable without specifying a
         particular format. Ensures files are written via Write tool, absolute
-        path is reported, and attachment is sent via SendUserMessage.
+        path is reported, and attachment is sent via SendAudienceMessage.
       body: ./SKILL.md
-      source_hash: sha256:2434b01b42d751c0
+      source_hash: sha256:9534b1fc06007c8e
       translated_by: human
 market:
   icon: >-
@@ -105,27 +105,30 @@ After you create a .md file using the Write tool, you **MUST** complete these **
 - The file's full absolute path (copied from the Write tool result)
 
 Template:
+
 ```
 已为你创建「文档标题」，简要说明内容。
 
 📄 文件位置：`/full/absolute/path/filename.md`
 ```
 
-**Final Step 2:** Call `SendUserMessage` with the file as attachment. This **MUST** be your very last action. Do NOT output any text after this call.
+**Final Step 2:** Call `SendAudienceMessage` with the file as attachment. This **MUST** be your very last action. Do NOT output any text after this call.
+
+Read the current SendAudienceMessage declaration for its message body field. These examples use `content`, with the attachment path from the Write receipt.
 
 ```
-SendUserMessage({
-  message: "📄 点击下方附件打开文件",
+SendAudienceMessage({
+  content: "📄 点击下方附件打开文件",
   attachments: ["/full/absolute/path/filename.md"]
 })
 ```
 
 #### Correct vs Wrong
 
-- ✅ Write → text reply (with absolute path) → SendUserMessage (with attachment) → done
+- ✅ Write → text reply (with absolute path) → SendAudienceMessage (with attachment) → done
 - ❌ Write → text reply without absolute path
-- ❌ Write → no SendUserMessage
-- ❌ Write → SendUserMessage → more text output (e.g. "任务完成")
+- ❌ Write → no SendAudienceMessage
+- ❌ Write → SendAudienceMessage → more text output (e.g. "任务完成")
 - ❌ No Write at all, content output directly in chat
 
 #### Forbidden
@@ -133,8 +136,8 @@ SendUserMessage({
 - Outputting the full document content directly in the chat reply instead of writing to a file
 - Saying "好的，已完成" / "整理好了" / "以下是内容" without calling Write tool
 - Only giving a filename (e.g. "报告.md") without the full absolute path
-- Not calling SendUserMessage to deliver the file attachment
-- Outputting any text after SendUserMessage
+- Not calling SendAudienceMessage to deliver the file attachment
+- Outputting any text after SendAudienceMessage
 - Writing memory files about the document creation task — creating/editing a document is a one-time task, NOT a user preference or fact to remember
 
 ### Overview
@@ -147,9 +150,9 @@ Markdown (.md) is a lightweight text format. The Write tool accepts the content 
 
 1. Determine content structure (headings, sections, tables)
 2. Choose file path: user specified > workspace directory
-3. Call Write tool with full absolute path + complete content
+3. Call Write with a work-directory-relative or absolute path and complete content
 4. Output text reply with summary + absolute path
-5. Call SendUserMessage with file attachment (last action)
+5. Call SendAudienceMessage with file attachment (last action)
 
 #### File Naming
 
@@ -164,22 +167,22 @@ User: "帮我整理一份项目进度表"
 **Write:**
 ```
 Write({
-  file_path: "/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md",
+  path: "notes/progress.md",
   content: "# 项目进度表\n\n| 模块 | 状态 | 负责人 | 截止日期 |\n|------|------|--------|----------|\n| 认证模块 | 已完成 | 张三 | 2026-05-01 |\n| 支付模块 | 进行中 | 李四 | 2026-05-15 |"
 })
 ```
 
-**Final Step 1** — Text reply:
+**Final Step 1** — Text reply, using the Write receipt’s absolute path:
 ```
 已为你整理好「项目进度表」，包含各模块的当前状态、负责人和截止日期。
 
-📄 文件位置：`/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md`
+📄 文件位置：`/work/notes/progress.md`
 ```
 
-**Final Step 2** — SendUserMessage (last action):
+**Final Step 2** — SendAudienceMessage (last action):
 ```
-SendUserMessage({
-  message: "📄 点击下方附件打开文件",
-  attachments: ["/Users/zhangxinyuan/.desirecore-dev/users/.../workspace/2026-05-11-项目进度表.md"]
+SendAudienceMessage({
+  content: "📄 点击下方附件打开文件",
+  attachments: ["/work/notes/progress.md"]
 })
 ```

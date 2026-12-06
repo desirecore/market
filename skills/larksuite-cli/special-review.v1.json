@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-22",
-  "notes": "Class C special review of larksuite-cli c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2. Root MIT LICENSE is byte-identical to a92db8779c0959bc14beb69d82fb262123cfb79b (sha256 c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee). Collection membership 28 → 25: removed only the compatibility stub skills lark-minutes, lark-vc, and lark-vc-agent, which contained no business logic and instructed agents to follow lark-meeting. No new members. Accepted SKILL.md description updates: lark-apps runtime domain *.aiforce.cloud → *.feishuapp.com; lark-event adds Drive doc comment notices. Root package.json identity is unchanged after stripping version (1.0.98 → 1.0.100); accepted the matching package-lock.json version-only bump. go.mod and go.sum are unchanged. This does not bundle or install the Lark CLI binary; operator-installed lark-cli and OAuth prerequisites remain.",
+  "reviewedAt": "2026-12-06",
+  "notes": "Upstream update review of larksuite-cli 71f8b946 (from main pin c5fbf1a5; draft #436). Collection inventory is unchanged at 25 members; acceptedCollectionPaths, acceptedFrontmatterSha256 and acceptedDependencyIdentities carry over and still match. Since market #455, the deliberately malformed upstream test fixtures under scripts/skill-format-check/tests/ are informational; the only remaining blocker was installed-project-notice for all 25 children (each child directory lacks the root MIT LICENSE). Install-copy readback: the collection child staging path of DesireCore v10.0.219 (stageMarketSkillDirectory with attachNoticeFilesFrom = fetched collection root; skill-staging.ts blob c7cb8a19, source-fetch.ts 92ec3b35, source-cache.ts 20c61ba0, identical to tag v10.0.219) was executed against pin 71f8b946f483575999994023b31453eddf8110e8 for all 25 child scopes at 2026-12-06T08:42:03Z; per-scope contentDigest is recorded and every staged copy received LICENSE (sourceName LICENSE, SHA-256 c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee), the only root notice file at this pin. Verified implementation 28128a15 (tree e8c1321e) is an ancestor of v10.0.219; for collection children without a colliding top-level notice the attach behaviour is equivalent. Root LICENSE is byte-identical at both pins. Upstream programs were not executed; the Lark CLI binary is not bundled or installed and OAuth prerequisites are unchanged; not a security certification or runtime acceptance, and does not extend to future pins. Previous review (2026-11-22): Class C special review of larksuite-cli c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2. Root MIT LICENSE is byte-identical to a92db8779c0959bc14beb69d82fb262123cfb79b (sha256 c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee). Collection membership 28 → 25: removed only the compatibility stub skills lark-minutes, lark-vc, and lark-vc-agent, which contained no business logic and instructed agents to follow lark-meeting. No new members. Accepted SKILL.md description updates: lark-apps runtime domain *.aiforce.cloud → *.feishuapp.com; lark-event adds Drive doc comment notices. Root package.json identity is unchanged after stripping version (1.0.98 → 1.0.100); accepted the matching package-lock.json version-only bump. go.mod and go.sum are unchanged. This does not bundle or install the Lark CLI binary; operator-installed lark-cli and OAuth prerequisites remain.",
   "acceptedCollectionPaths": [
     "skills/lark-approval",
     "skills/lark-apps",
@@ -36,5 +36,292 @@
   },
   "acceptedDependencyIdentities": {
     "package-lock.json": "59038756146712699f98c2709a3469ae90e04313"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "71f8b946f483575999994023b31453eddf8110e8",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.219",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-06T08:42:03Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee",
+    "scopes": [
+      {
+        "path": "skills/lark-approval",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "0fe841c517b83d1b8aa7f30f3a50922430834aa2783d8db00992a907d581e425"
+      },
+      {
+        "path": "skills/lark-apps",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "c28cb0d17c44e471c724cda3e7c0b4bf59f5dc95285d5bb834ae926bfd64b6dc"
+      },
+      {
+        "path": "skills/lark-attendance",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "b36c7b8d68fd0fcba9635b327bba9ad85eaad89da93c9ec7868e4123c485fc13"
+      },
+      {
+        "path": "skills/lark-base",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "e70ed360855446c1913cfa5b994cd16e352c87baca5324c8570457ca02d769ad"
+      },
+      {
+        "path": "skills/lark-calendar",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "0cadda8ed3f03818eb674ffe6a06919b2632701b64486ed68358f1651b03725c"
+      },
+      {
+        "path": "skills/lark-contact",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "55aa0a982aeabe54ab0d741677e5c99e441504b72a4e603745b17668407903a4"
+      },
+      {
+        "path": "skills/lark-doc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "a912f4c4c35b66838fcd8df7f6bdee7200e2957ded3e9b1eb57bd8992442f0b8"
+      },
+      {
+        "path": "skills/lark-drive",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "1a47d5d88d1f3b24775ba5f242d0d5d0df555cb4f1a4dd79d9d78fc511143512"
+      },
+      {
+        "path": "skills/lark-event",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "7b4cc8899b4ec55d261e1ba3c084c154098d936523382836c802cb1ae8644aa8"
+      },
+      {
+        "path": "skills/lark-im",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "b431162b4a9f83cfab0d5664bb945f3e357e35a0e981137816bd97cf18da562f"
+      },
+      {
+        "path": "skills/lark-mail",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "2feb780ad5807f8845d71aab81d5adc418b100cdeb92383fe595f101fdfe0e81"
+      },
+      {
+        "path": "skills/lark-markdown",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "df5baf90b86e1507bcf5ad6b2f93db17649cbc934d46d3e367a02f628518ca13"
+      },
+      {
+        "path": "skills/lark-meeting",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "ba6e43a06c5483270d92e1a2570344321e776ad35a0a48bb0ad6cc02ad1ef104"
+      },
+      {
+        "path": "skills/lark-note",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "72bf438b3b9ee9dbec62320c6c6cafd6f2a42f17597d1a8e104e8b80506bdba2"
+      },
+      {
+        "path": "skills/lark-okr",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "0306d25defb34bbe53f761b4351316593c28395559d7d3efd2853face59c4a1f"
+      },
+      {
+        "path": "skills/lark-openapi-explorer",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "ca0fe09a6b152976d110a0d5f6decb0d48b1e69f94e686bbfa620d60be11fbfe"
+      },
+      {
+        "path": "skills/lark-shared",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "8816e790cb3be85081fd5a2020a5baa5c21f40f13a481060b34f463ef4abfd10"
+      },
+      {
+        "path": "skills/lark-sheets",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "cc612d558c94ea103f85960f59cab43e16d82282e6907771b6dfe116b8d7d976"
+      },
+      {
+        "path": "skills/lark-skill-maker",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "ccd8b258e9ed63c6f8a0f4e6cd7fc7ccc108a6304af3794e0b6bba02ebee0c0d"
+      },
+      {
+        "path": "skills/lark-slides",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "e39d533eb5bde61654dae14fbf4364896c0478724af4bc5ef2199176b5ab9a21"
+      },
+      {
+        "path": "skills/lark-task",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "71d73ac0a3d36b249c65c10478fbcde44b919c496c894387cc90038c22ae09cc"
+      },
+      {
+        "path": "skills/lark-whiteboard",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "17f8e47ab26aa545ce84ff11f986cbddf031ba8e7848d2beb4383a9d8ffcef64"
+      },
+      {
+        "path": "skills/lark-wiki",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "c1dcf4556f65c412d3a7fb5be5c2a66c2b1385f6795cb21c1c0f67f22ce49efb"
+      },
+      {
+        "path": "skills/lark-workflow-meeting-summary",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "3d02e74910cbf7ec4706c22fa62cd7cd867fcea14649a469156d031a51c087c0"
+      },
+      {
+        "path": "skills/lark-workflow-standup-report",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+          }
+        ],
+        "contentDigest": "321bff2fb074db20a8ae3d9dead709d50b0f99417a8e57ba21ef0e622310045c"
+      }
+    ]
   }
 }

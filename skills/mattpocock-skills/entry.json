@@ -31,7 +31,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/mattpocock/skills.git",
     "repoBranch": "main",
-    "ref": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "ref": "f72828b1963140a33111a18bb3c4c64ebac305bc"
   },
   "children": [
     {
@@ -307,6 +307,18 @@
         },
         "en-US": {
           "shortDesc": "Grill me about specs for the workflows I want to build, within this workspace."
+        }
+      }
+    },
+    {
+      "id": "perfect-docs",
+      "path": "skills/in-progress/perfect-docs",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "上游 in-progress（测试中）的文档站规范技能（完美文档站）：定义库文档站的目标形态，包括快速开始、学习、指南与参考，每个事实只写一处，按学习顺序讲解概念，代码示例对照源码核验，覆盖全部导出并维护交叉链接与重定向；用于编写、重组或审计文档站，或添加保持文档与代码一致的检查。"
+        },
+        "en-US": {
+          "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
         }
       }
     },
