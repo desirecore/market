@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-26T01:26:14Z",
+  "reviewedAt": "2026-12-06T12:22:28Z",
   "source": {
     "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-    "previousRef": "df0fb53b5dcc8de64d49cfe0cce900eef4bc1d15",
-    "ref": "deac28acaf510955d8c9b3fc0318764f625c35d6",
+    "previousRef": "deac28acaf510955d8c9b3fc0318764f625c35d6",
+    "ref": "d16ee1e45cafd9a3b60dea8d4b2fcac5e941ad7c",
     "paths": [
       "skills/multi/dingtalk-aicard",
       "skills/multi/dingtalk-aisearch",
@@ -41,17 +41,19 @@
     "skills/multi/dingtalk-aicard/references/protocol/NOTICE": "1416e46cd8e91578bbbd57fe24a5fb35d6548f5dedd875295426a6556cfb2784"
   },
   "observedVersions": {},
-  "contentManifestSha256": "45ed0b09ffbd743a585f1ed4cd057d748c297b404822bcb0d64dac6c9696b8a0",
-  "fileCount": 418,
+  "contentManifestSha256": "d612195ddb62d57c1fe81b0276f22490dd697abd3587fbb6e300ec2b59342711",
+  "fileCount": 421,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
-    "安装范围内的 Notice 如有变化，已按专项复核记录中绑定的快照、路径和哈希核对，且新文件必须完整保留旧 Notice 字节；不代表与旧快照逐字节相同，也不接受嵌套许可证变更。"
+    "安装范围内的 Notice 如有变化，已按专项复核记录中绑定的快照、路径和哈希核对，且新文件必须完整保留旧 Notice 字节；不代表与旧快照逐字节相同，也不接受嵌套许可证变更。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
+    "上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-06",
     "excludePaths": [],
     "budgetExemptPaths": []
   }

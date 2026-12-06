@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-22",
-  "notes": "Special review of exact PR #310 target df0fb53b5dcc8de64d49cfe0cce900eef4bc1d15 from admitted pin 38d49e4e68997bca23621a272a27b0fbbfbed668, not later a0de865. Root Apache-2.0 LICENSE and root NOTICE are unchanged (LICENSE sha256 1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd; NOTICE sha256 b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80). Nested protocol LICENSE/NOTICE unchanged. Collection membership remains 16 skills/multi members. skills/multi/dingtalk-aicard/NOTICE is a regular file and a strict prefix-preserving append: previous sha256 01f9592938bc715d5243ba968e38375027100d96da8639f33944a466a50908bd, new sha256 e43a7a76036ed7bba29bc4a004881844fa70826ac7490b474983c746ce562ef1. Existing A2UI/Apache attribution is retained; the appended text is Unicode License V3 / SPDX Unicode-3.0 for the identifier table in CLI-internal internal/card/a2ui/assets.json. Two SKILL.md descriptions also change (AI Card charts; miscellaneous AI outbound calls) and are accepted below. Operator-installed DWS CLI, OAuth, entitlements, outbound-call permission and charges remain prerequisites; no CLI binary is bundled. This review does not execute upstream code and is not a security or runtime certification.",
+  "reviewedAt": "2026-12-06",
+  "notes": "Upstream update review of dingtalk-cli d16ee1e4 (from main pin deac28ac; draft #462). Collection inventory unchanged at 16 members. Install-copy readback bound to this exact pin (no carry-forward): the collection child staging path of DesireCore v10.0.219 (stageMarketSkillDirectory with attachNoticeFilesFrom = fetched collection root; skill-staging.ts blob c7cb8a19, source-fetch.ts 92ec3b35, source-cache.ts 20c61ba0, identical to tag v10.0.219) was executed against d16ee1e45cafd9a3b60dea8d4b2fcac5e941ad7c for all 16 child scopes at 2026-12-06T11:16:01Z. Every staged copy received the root Apache-2.0 LICENSE (SHA-256 1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd) and the declared root NOTICE (SHA-256 b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80); in skills/multi/dingtalk-aicard, which ships its own LICENSE and NOTICE, the client kept those files and attached the root ones as LICENSE.collection-root and NOTICE.collection-root, so no judgment on the child texts' equivalence is relied on. Per-scope contentDigest is recorded. Three upstream descriptions changed (dingtalk-aitable: Kanban views and natural-language analysis over table data; dingtalk-event: employee position/department and AI Table/document change events; dingtalk-misc: DingTalk voice calls routed to AI outbound calling); acceptedFrontmatterSha256 and acceptedDescriptionAndLocales bind the new frontmatter and the rewritten zh-CN/en-US shortDesc (collection-child-overrides.json, entry children and catalog mirrors) to these pins. Verified implementation 28128a15 is an ancestor of v10.0.219 and the collision handling there is the same uniqueAttachedNoticeName fallback. Upstream programs were not executed; dws CLI and DingTalk accounts remain operator prerequisites; not a security certification or runtime acceptance. Previous review: Special review of exact PR #310 target df0fb53b5dcc8de64d49cfe0cce900eef4bc1d15 from admitted pin 38d49e4e68997bca23621a272a27b0fbbfbed668, not later a0de865. Root Apache-2.0 LICENSE and root NOTICE are unchanged (LICENSE sha256 1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd; NOTICE sha256 b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80). Nested protocol LICENSE/NOTICE unchanged. Collection membership remains 16 skills/multi members. skills/multi/dingtalk-aicard/NOTICE is a regular file and a strict prefix-preserving append: previous sha256 01f9592938bc715d5243ba968e38375027100d96da8639f33944a466a50908bd, new sha256 e43a7a76036ed7bba29bc4a004881844fa70826ac7490b474983c746ce562ef1. Existing A2UI/Apache attribution is retained; the appended text is Unicode License V3 / SPDX Unicode-3.0 for the identifier table in CLI-internal internal/card/a2ui/assets.json. Two SKILL.md descriptions also change (AI Card charts; miscellaneous AI outbound calls) and are accepted below. Operator-installed DWS CLI, OAuth, entitlements, outbound-call permission and charges remain prerequisites; no CLI binary is bundled. This review does not execute upstream code and is not a security or runtime certification.",
   "acceptedScopedNotice": {
     "fromRef": "38d49e4e68997bca23621a272a27b0fbbfbed668",
     "toRef": "df0fb53b5dcc8de64d49cfe0cce900eef4bc1d15",
@@ -16,6 +16,335 @@
   },
   "acceptedFrontmatterSha256": {
     "skills/multi/dingtalk-aicard": "48fe8a3ec30baf4db260993d60576748d15521af1104ee49a888eb86c4345b43",
-    "skills/multi/dingtalk-misc": "a18e98f855c9d89847d7b30a823a32e9c495abde419a38516cc88cf7944cdd5e"
+    "skills/multi/dingtalk-misc": "e5697ebe90f0ca24a4e831ad571cbcbdbd0b3f2de0ed7a4b04e40d76608fd90a",
+    "skills/multi/dingtalk-aitable": "9b1aa88f3fdca6361cd7c951c10238fe9bbc0c12bd5228a6f1adf8c3670c6206",
+    "skills/multi/dingtalk-event": "2b6e7a01e23aed9ac2b0961f5ce32afabcfaa8bb0a6704491433c6d6678a5b32"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "d16ee1e45cafd9a3b60dea8d4b2fcac5e941ad7c",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.219",
+    "observedAt": "2026-12-06T11:16:01Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd",
+    "scopes": [
+      {
+        "path": "skills/multi/dingtalk-aicard",
+        "attached": [
+          {
+            "name": "LICENSE.collection-root",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE.collection-root",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "b0c21560ca52ef56ed944d9d256a1788b5758b9bea9f23e5584921ea39249b0a"
+      },
+      {
+        "path": "skills/multi/dingtalk-aisearch",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "0ee1b4d28eb702de2fc2fe400640ce8676fdddbf8f3abd4cdcd498e5d89b9fbf"
+      },
+      {
+        "path": "skills/multi/dingtalk-aitable",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "212d0fa2845b134bc86174f3997fc6e8e275e837342f3b993a5f6ddecb937505"
+      },
+      {
+        "path": "skills/multi/dingtalk-calendar",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "64e2bd71362c498aa193f972fd9c59bcff05d864bfd1c4f07fff39186dab16ac"
+      },
+      {
+        "path": "skills/multi/dingtalk-chat",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "7f79e3e0af6111efd92e2be93f3888a11fbab333c6a1da9d9e391222ba4dba14"
+      },
+      {
+        "path": "skills/multi/dingtalk-contact",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "daa55525b4aab9df4cab0267dcca295241d3ac0460363362ba5d0d1bb3f47f0a"
+      },
+      {
+        "path": "skills/multi/dingtalk-doc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "7c38242ac8f16a6ba36199e216c7b06731fc5bd6289ad5076a815e061cc0b130"
+      },
+      {
+        "path": "skills/multi/dingtalk-drive",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "4741ef166d6ae104fc814bf14790f89f1524dc909206aedfe0f64e5582de90b4"
+      },
+      {
+        "path": "skills/multi/dingtalk-event",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "0fe99073690844a0ee66275eb603b189405fe0480e1af4b0b3a7c44105533dc0"
+      },
+      {
+        "path": "skills/multi/dingtalk-mail",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "0bfb2b6598183a0febe379982e83ba549c1065b78528915c2c919ed884e1d43c"
+      },
+      {
+        "path": "skills/multi/dingtalk-minutes",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "65d5e44087dffe64abecdb42e75b21d8038c97e6679e68d9145615db19db4e23"
+      },
+      {
+        "path": "skills/multi/dingtalk-misc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "371a154d7e16ff836a66b64ee3b136f1c7fccc9f61f9a9c7452cf1ff76d76259"
+      },
+      {
+        "path": "skills/multi/dingtalk-shared",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "a34ad20acd4b8b648acd9be6acf44c5849c3fb8291169f25f77c4c9b6bdbfd13"
+      },
+      {
+        "path": "skills/multi/dingtalk-tag",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "8824fbf6e6eae9386f8f510f26d655beefc17297abe8a4e0e6c45d3834e26f22"
+      },
+      {
+        "path": "skills/multi/dingtalk-todo",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "253dc896ebe4a015101d30d4bc562d7a2053d038938b580336eb59c3ef08fd94"
+      },
+      {
+        "path": "skills/multi/dingtalk-wiki",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
+          }
+        ],
+        "contentDigest": "0c95209953e1c1ad93e9fd5b9627a2891d080dc91c05e6b093688683a46b9a52"
+      }
+    ]
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "deac28acaf510955d8c9b3fc0318764f625c35d6",
+    "toRef": "d16ee1e45cafd9a3b60dea8d4b2fcac5e941ad7c",
+    "files": [
+      {
+        "path": "skills/multi/dingtalk-aitable",
+        "oldDescription": "钉钉 AI 表格（多维表）业务操作。Use when 用户需要操作 AI 表格/多维表/Base/Table、应用模式/App 页面/Widget、建表、查写记录、字段、记录评论、评论回复、访问密钥（API Key）、SQL/PostgreSQL/SELECT/JOIN、筛选、排序、公式、模板、批量导入 CSV 或 JSON、导出、仪表盘、图表、上传附件、数据源配置与同步、按任务 ID 查询同步状态或审批数据同步。普通请求以完成明确的业务操作为主；当用户明确要求 CLI 契约评审、核对 aitable 合成 JSON 回执、dry-run、命令参数、Help/Schema 契约或恢复方案时，必须加载本 Skill。只评审 aitable 合成 JSON 回执也必须加载本 Skill；“不要执行线上业务”不等于免除本机离线契约核对，不能按通用 JSON 经验直接作答。这是本机 Help/Schema 契约核对，不是仓库源码审查，不从源码搜索开始；先加载正文确定入口与规则，不能仅凭摘要执行；以用户原文指定的核对入口为准，Skill 参数不得扩大范围。不做电子表格单元格读写或单元格批注（走 dingtalk-misc）、文档编辑（走 dingtalk-doc）；听记待办入表先用 dingtalk-minutes 提取，再由本 skill 写入。",
+        "newDescription": "管理和分析钉钉 AI 表格（多维表），包括 Base、数据表、字段、记录、评论、视图、应用页面、Widget、看板/Kanban 视图、仪表盘和图表；支持基于 AI 表格数据的自然语言问数、统计分析、SQL 查询、筛选排序、公式模板、CSV/JSON 导入导出、附件、API Key 和数据源同步。Use when 用户操作 AI 表格，或核对 aitable 命令参数、Help/Schema、dry-run、合成回执及写入恢复契约；SQL/PostgreSQL 仅在 AI 表格语境下适用。CLI 契约评审中，只评审 aitable 合成 JSON 回执也必须加载本 Skill；“不要执行线上业务”不等于免除本机离线契约核对，不能按通用 JSON 经验直接作答。这是本机 Help/Schema 契约核对，不是仓库源码审查，不从源码搜索开始；先加载正文确定入口与规则，不能仅凭摘要执行；以用户原文指定的核对入口为准，Skill 参数不得扩大范围。记录输入草稿（含附件文件/链接模式）、写入恢复或合成回执契约评审中，用户指定唯一 Schema 命令时，加载本 Skill 正文后，“可以读取指南”只授予读取许可，不要求先查找或读取；下一步直接执行获准 Schema 命令一次并答复，资料不足只说明缺口。不以定位或读取附加指南为前置步骤，不追加 shell。在线电子表格单元格与批注走 dingtalk-misc，文档编辑走 dingtalk-doc；听记待办先由 dingtalk-minutes 提取再入表。",
+        "newFrontmatterSha256": "9b1aa88f3fdca6361cd7c951c10238fe9bbc0c12bd5228a6f1adf8c3670c6206",
+        "locales": {
+          "en-US": {
+            "shortDesc": "DingTalk AI Table (multi-dimensional base): manage bases, tables, fields, records, comments, views including Kanban, app pages and widgets, dashboards and charts; ask natural-language questions and run statistics or SQL over table data, filter and sort, formula templates, CSV/JSON import and export, attachments, API keys and data-source sync. Command prefix: dws aitable.",
+            "previousShortDesc": "DingTalk AI Table (multi-dimensional base): create tables, manage fields and records, filter and sort, bulk import and export, dashboards, advanced-permission roles and their members, and data-source sync. Command prefix: dws aitable.",
+            "sha256": "ebb5e351e3fa0968cb0cf896d2cba5130d5f464e9541e4769c1b954b0d4adb43"
+          },
+          "zh-CN": {
+            "shortDesc": "钉钉 AI 表格（多维表）：管理 Base、数据表、字段、记录、评论、视图（含看板）、应用页面与 Widget、仪表盘和图表，支持基于表格数据的自然语言问数与统计分析、SQL 查询、筛选排序、公式模板、CSV/JSON 导入导出、附件、API Key 和数据源同步。命令前缀 dws aitable。",
+            "previousShortDesc": "钉钉 AI 表格（多维表）：建表、字段与记录增删改查、筛选排序、批量导入导出、仪表盘图表、高级权限角色及其成员与数据源同步。命令前缀 dws aitable。",
+            "sha256": "8ee199c9a951ce7d40dde04cf19f0f904f97bcf56fdf3cc70fa09379cda5703a"
+          }
+        }
+      },
+      {
+        "path": "skills/multi/dingtalk-event",
+        "oldDescription": "企业自建应用三方事件发送（dws event send），以及钉钉个人 IM、OA 审批、VoIP 通话邀请、待办、日历、互动卡片、好友与听记事件长连接监听。Use when 用户说监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出，监听审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/好友添加成功、听记创建/纪要生成，或互动卡片回调，以及应用事件发现、和事件Schema 查询、实时消费。命令前缀：dws event。",
+        "newDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出，监听审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、收到的 VoIP 通话邀请、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/好友添加成功、员工职位/部门变更、听记创建/纪要生成，互动卡片回调、AI 表格记录/字段/视图/数据表/仪表盘创建修改删除、文档节点/评论/成员/共享范围事件，应用事件发现、Schema 查询与消费。前缀：dws event。",
+        "newFrontmatterSha256": "2b6e7a01e23aed9ac2b0961f5ce32afabcfaa8bb0a6704491433c6d6678a5b32",
+        "locales": {
+          "en-US": {
+            "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, plus AI Table and document change events. Command prefix: dws event.",
+            "previousShortDesc": "Long-lived DingTalk event streaming: personal IM messages, read receipts, recalls, reactions, group membership and state changes, plus OA approval, VoIP call invitation, to-do, interactive card callback and friend events. Command prefix: dws event.",
+            "sha256": "69b1570fa0f13fbe272833788fb08f88b5b058da2815eca420e5faa6be6a31c6"
+          },
+          "zh-CN": {
+            "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调，以及 AI 表格和文档的变更事件。命令前缀 dws event。",
+            "previousShortDesc": "钉钉事件长连接监听：个人 IM 消息、已读与撤回、表情回应、群成员与群状态变化，以及 OA 审批、VoIP 通话邀请、待办、互动卡片回调与好友事件。命令前缀 dws event。",
+            "sha256": "f904907920eb076f8711c8a7508bbf60909d9d86a5ef51f4affb657e5d385dcf"
+          }
+        }
+      },
+      {
+        "path": "skills/multi/dingtalk-misc",
+        "oldDescription": "独立脑图的带内容创建与主题读写使用 dws mind；空白脑图走 wiki，听记内置思维导图走 minutes。 钉钉独立白板（白板文件）的创建、绘图、保存和修改；文档内嵌白板仅在已有承载文档 nodeId 和 partId 时提供图形内容读写（dws whiteboard）。两类目标相互独立，不互相推断或切换；文档内白板卡片容器不属于本 skill。长尾产品集合技能，覆盖低频钉钉产品：AI语音外呼/电话外呼/语音通话/打电话/外呼任务状态与听记/OA审批查询与处理/法务智能合同/考勤/直播/DING紧急消息/开放平台应用与MCP开发/Agoal目标管理/日志日报周报/电子表格/开放平台文档搜索与OpenAPI逃生舱/DWS技能市场安装/组织大脑Hrbrain/原生Markdown/原生HTML/PAT行为授权/多组织profile/企业运动健康钉钉运动步数榜与运动比赛。Use when 用户提到上述任一产品，尤其是 Agoal/目标管理/战略解码/经营合约及字段配置/计分卡/OKR/目标规则与周期/个人目标/目标模板/周月报规则提交统计/按时/迟交/未提交/跟催，或查询/创建合同台账、批量导入合同、按听记起草合同、归档合同、管理合同项目/相对方/账款，或查待审批/同意拒绝转交撤销审批/打卡/排班/日报周报内容填报/独立白板带内容创建/独立白板节点读写/已有 nodeId 和 partId 的文档内嵌白板图形内容读写/单元格读写/搜索安装技能/开发者后台应用/企业内部应用/查应用状态或能否删除/应用管理成员及角色汇总/应用版本历史/企业内部应用机器人配置、消息模式或在线状态/本机机器人连接器/Stream连接/MCP服务或工具/发布或调试MCP/搜索MCP市场/获取或调用已发布MCP/把OpenAPI、Swagger、Postman、curl或HTTP接口做成MCP或给Agent使用/未封装OpenAPI/llms.txt/dws api/人才池/员工档案/职业历程/绩效/原生.md文件/Markdown版本比较/本地草稿diff/Markdown评论/原生.html文件/新建HTML页面/PAT授权/切换组织/跨组织/profile 等相关操作，或查询企业步数榜开通状态/企业步数概况/员工部门步数排行/多日步数明细/创建步数跑步综合运动挑战赛/比赛配置规则期次/开赛群播报/比赛报名参与达标趋势统计等相关操作。周报/月报内容填报属于 report；规则级按时、迟交、未提交统计与人员跟催属于 Agoal；带审批人、抄送人或审批流的日报、周报、简报提交属于 OA 审批。未来审批任务或实例变化的实时监听不属于本 skill，应使用 dingtalk-event。命中后由本 skill 的「产品索引表」定位具体子产品和命令前缀，再按对应子产品说明执行。",
+        "newDescription": "独立脑图带内容创建与主题读写走 dws mind，空白脑图走 wiki，听记内置思维导图走 minutes。钉钉独立白板（白板文件）可创建、绘图、保存和修改。文档内嵌白板仅在已有承载文档 nodeId 和 partId 时提供图形内容读写（dws whiteboard）。两类目标相互独立，不互相推断或切换。文档内白板卡片容器走 dingtalk-doc。适用场景包括独立白板节点读写和已有 nodeId 和 partId 的文档内嵌白板图形内容读写。还覆盖 OA审批查询与处理/法务智能合同/考勤/直播/DING紧急消息/开放平台应用与MCP开发/Agoal目标管理/日志日报周报/电子表格/开放平台文档搜索与OpenAPI逃生舱/DWS技能市场安装/组织大脑Hrbrain/原生Markdown/原生HTML/PAT行为授权/多组织profile/企业运动健康、步数榜与运动比赛。触发词包括 Agoal/目标管理/战略解码/经营合约/计分卡/OKR/目标规则周期/目标模板/周月报规则统计，合同台账/批量导入/按听记起草/合同归档，查待审批/同意/拒绝/转交/撤销审批，打卡/排班、单元格读写、搜索安装技能、企业内部应用/应用成员与角色/应用版本/机器人配置与状态/本机机器人连接器/Stream连接、MCP服务或工具/发布与调试MCP/MCP市场与动态调用/OpenAPI或Swagger或Postman或curl转MCP、未封装OpenAPI/llms.txt/dws api、人才池/员工档案/职业历程/绩效、原生.md文件/Markdown版本比较/本地草稿diff/Markdown评论、原生.html文件、新建HTML页面、切换组织/跨组织/profile，以及企业步数与排行/步数或跑步挑战赛/报名与达标统计。周报/月报内容填报走 report。规则级按时、迟交、未提交统计及人员跟催走 Agoal。带审批人、抄送人或审批流的日报、周报、简报提交走 OA 审批。审批任务或实例的实时监听走 dingtalk-event。发起钉钉语音通话、钉钉语音电话或用钉钉给某人打电话走 AI语音外呼（outbound-call），由 AI 助手代为通话，也可查外呼任务状态与听记。",
+        "newFrontmatterSha256": "e5697ebe90f0ca24a4e831ad571cbcbdbd0b3f2de0ed7a4b04e40d76608fd90a",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Operate long-tail DingTalk products: mind maps, standalone whiteboards, OA approvals, smart contracts, attendance, live streams, DING, developer apps and MCP, goals, reports, spreadsheets, HR brain, native Markdown/HTML, multi-org profiles and step counts; DingTalk voice calls go through AI outbound calling, with task status and minutes. Requires relevant permissions and product entitlements.",
+            "previousShortDesc": "Operate long-tail DingTalk products, including AI outbound calls and task status, approvals, whiteboards, mind maps and developer/organization features; requires relevant permissions and product entitlements.",
+            "sha256": "a69ae73df27afb520ab3619f84593f28197f26f1ce617a6e620f9640904b8f11"
+          },
+          "zh-CN": {
+            "shortDesc": "钉钉长尾产品操作：脑图、独立白板、OA 审批、智能合同、考勤、直播、DING、开放平台应用与 MCP、目标管理、日报周报、电子表格、组织大脑、原生 Markdown/HTML、多组织切换与运动步数等；发起钉钉语音电话由 AI 外呼代为通话，并可查外呼任务状态与听记。需相应权限及产品权益。",
+            "previousShortDesc": "钉钉长尾产品操作，新增 AI 语音外呼及任务状态查询，覆盖审批、白板、脑图、开放平台和组织功能；需相应权限及产品权益。",
+            "sha256": "3ce15020d889f858b94dfe37946a54e87ebb27907ba5fe54c603b8af244de401"
+          }
+        }
+      }
+    ]
   }
 }
