@@ -209,7 +209,26 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                         if normalized(required) in normalized(read(ref, path)):
                             return True
                 return False
-            if not notice_delivered(new):
+            # Collection child installs attach every root LICENSE*/NOTICE*/COPYING* file
+            # (client attachNoticeFilesFrom -> listRootNoticeFiles); a verified install
+            # readback that lists this exact notice for this scope proves delivery.
+            # Standalone installs attach only the catalog license evidence, so they never
+            # qualify here.
+            attached_notice = None
+            if entry.get('children') and scope in attached_scopes:
+                digest = hashlib.sha256(read(new, notice)).hexdigest()
+                for item in (review.get('acceptedClientAttachedNotices') or {}).get('scopes', []):
+                    if item.get('path') == scope and any(
+                            a.get('sourceName') == notice and a.get('sha256') == digest for a in item.get('attached', [])):
+                        attached_notice = digest
+            if attached_notice:
+                add(scope, 'installed-notice-delivery', 'info', 'pre_existing' if not notice_delivered(old) else 'changed',
+                    '源子目录未携带该 NOTICE；已按绑定当前 pin 的合集客户端安装回读，证明安装副本附带了相同哈希的根 NOTICE。 / The child directory lacks this NOTICE; collection-client install readback bound to this pin proves the staged copy carries the same root NOTICE bytes.',
+                    '该接受不跨 pin 继承；NOTICE 字节或安装范围变化需重新回读。 / Does not carry to a later pin; any NOTICE byte or scope change needs a new readback.',
+                    {'requiredNoticePath': notice, 'requiredNoticeSha256': attached_notice,
+                     'declaredByCompliance': notice == declared_notice,
+                     'clientCommit': (review.get('acceptedClientAttachedNotices') or {}).get('clientCommit')})
+            elif not notice_delivered(new):
                 add(scope, 'installed-notice-delivery', 'blocked' if notice == declared_notice else 'manual_review',
                     'pre_existing' if not notice_delivered(old) else 'introduced',
                     '声明的 NOTICE 或仓库根 NOTICE 未证明随所选目录交付；未声明的根 NOTICE 适用性需保守人工确认。 / A declared or root NOTICE is not proven delivered with the selected directory; applicability of an undeclared root NOTICE requires conservative human review.',

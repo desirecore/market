@@ -2,15 +2,14 @@
 license: "Anthropic Source Available License"
 name: pdf
 description: >-
-  Use this skill whenever the user wants to do anything with PDF files. This
-  includes reading or extracting text/tables from PDFs, combining or merging
-  multiple PDFs into one, splitting PDFs apart, rotating pages, adding
-  watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs,
-  extracting images, and OCR on scanned PDFs to make them searchable. If the
-  user mentions a .pdf file or asks to produce one, use this skill. Use when
-  用户提到 PDF、读取PDF、合并PDF、拆分PDF、填写表单、加水印、提取文字、
-  扫描识别。
-version: 1.0.2
+  Export Markdown to PDF with DesireCore's built-in ExportDocument tool or check
+  whether it is available in the current session. Use for creating PDFs, reading
+  or extracting text, tables, and images, merging or splitting PDFs, rotating
+  pages, adding watermarks, filling forms, encrypting or decrypting PDFs, and OCR
+  on scanned PDFs.
+  适用于 Markdown 转 PDF、查找内置 PDF 导出工具、创建、读取、合并、拆分 PDF、
+  填写表单、添加水印、提取文字和扫描识别。
+version: 1.0.3
 type: procedural
 risk_level: low
 status: enabled
@@ -22,7 +21,7 @@ tags:
   - ocr
 metadata:
   author: anthropic
-  updated_at: '2026-04-13'
+  updated_at: '2026-12-06'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -31,21 +30,20 @@ metadata:
       - en-US
     zh-CN:
       name: PDF 文档处理
-      short_desc: 读取、创建、合并、拆分和填写 PDF 文档
+      short_desc: 导出 Markdown 为 PDF，读取、创建、合并、拆分和填写 PDF 文档
       description: >-
-        Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill. Use when 用户提到 PDF、读取PDF、合并PDF、拆分PDF、填写表单、加水印、提取文字、 扫描识别。
+        使用 DesireCore 内置 ExportDocument 将 Markdown 导出为 PDF，也可查询本次会话能否使用该工具。支持创建 PDF、提取文字、表格和图片、合并、拆分、旋转、添加水印、填写表单、加密和解密，以及扫描件 OCR。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:15805c1921ac2c1e
+      source_hash: sha256:ed191f48b08a9e77
       translated_by: human
     en-US:
       name: PDF Document Processing
-      short_desc: Read, create, merge, split, and fill PDF documents
+      short_desc: Export Markdown to PDF and read, create, merge, split, and fill PDFs
       description: >-
-        Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill. Use when the user mentions PDF, reading PDFs, merging PDFs, splitting PDFs, filling forms, adding watermarks, extracting text, or OCR.
+        Export Markdown to PDF with the built-in ExportDocument tool and check its availability in the current DesireCore session. Supports creating PDFs, extracting text, tables, and images, merging, splitting, rotation, watermarks, form filling, encryption and decryption, and OCR on scanned PDFs.
       body: ./SKILL.md
-      source_hash: sha256:15805c1921ac2c1e
-      translated_by: ai:claude-opus-4-7
-      translated_at: '2026-05-03'
+      source_hash: sha256:ed191f48b08a9e77
+      translated_by: human
 market:
   icon: >-
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0
@@ -70,26 +68,38 @@ market:
 
 ## L0: One-Sentence Summary
 
-Read, create, merge, split, and fill PDF documents, with OCR support and command-line tools.
+Export Markdown to PDF, and read, create, merge, split, and fill PDFs with OCR support.
 
 ## L1: Overview and Use Cases
 
 ### Capability Description
 
-pdf is a **Procedural Skill** that provides full PDF document processing capabilities. Built on Python libraries (pypdf, pdfplumber, reportlab) and command-line tools (qpdf, pdftotext, pdftk), it supports text extraction, table extraction, merging/splitting, rotation, watermarking, encryption, form filling, and OCR.
+In DesireCore, the built-in `ExportDocument` tool converts Markdown files to PDF. The Python libraries (pypdf, pdfplumber, reportlab) and command-line tools (qpdf, pdftotext, pdftk) below cover extraction, merging, splitting, rotation, watermarks, encryption, forms, OCR, and other PDF creation.
 
 ### Use Cases
 
 - The user needs to extract text or table data from a PDF
 - The user needs to merge multiple PDFs or split pages
+- The user wants to export a Markdown file to PDF or find a built-in tool for it
 - The user needs to create a new PDF document
 - The user needs to fill PDF forms, add watermarks, or encrypt PDFs
 
 ## L2: Detailed Specification
 
+### Export a Markdown file to PDF
+
+For an existing UTF-8 Markdown file, prefer DesireCore's built-in `ExportDocument` when available. This path needs no Python or shell commands.
+
+1. If `ExportDocument` is already declared, call `ExportDocument(path="/work/report.md", format="pdf")` for a conversion. If the user only asks which tool can convert Markdown or whether it is available, report that `ExportDocument` is available.
+2. If `ExportDocument` is undeclared and `ToolCatalog` is available, call `ToolCatalog(query="select:ExportDocument")`. For an availability question, report what the catalog confirms. For a conversion, call `LoadTools(names=["ExportDocument"])` only when the catalog confirms authorization and `LoadTools` is available. Call `ExportDocument` after it is declared.
+
+`path` is the input file's absolute path or a path relative to the working directory. For a specified PDF name or destination, pass `output`. When omitted, the result is a same-named PDF beside the source. Set `overwrite=false` when the destination must be new. Report the absolute path from the export result.
+
+If `ExportDocument` is undeclared and `ToolCatalog` is unavailable, explain that you cannot verify the exporter's availability in this session. If the built-in conversion cannot proceed, explain the limitation and use another method only if the request and current permissions allow it.
+
 ## Prerequisites
 
-### Python 3 (required)
+### Python 3 (required for Python operations)
 
 Before performing any Python operation, check that Python is available:
 
