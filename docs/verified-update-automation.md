@@ -203,9 +203,17 @@ blocks on facts that cannot affect the installed payload:
    directory. `LICENSE*`/`NOTICE*`/`COPYING*` text files and dependency manifests stay
    protected.
 
-Root `NOTICE` delivery is unchanged: the verified client implementations attach only the
-catalog license evidence file, so a client-attach review cannot clear
-`installed-notice-delivery` for a separate root `NOTICE`.
+Root `NOTICE` delivery depends on the install type, because the verified client
+implementations differ:
+
+- **Standalone installs** attach only the catalog license evidence file
+  (`governance.license.evidencePath`). A client-attach review cannot clear
+  `installed-notice-delivery` for a separate root `NOTICE`, even if a readback lists one.
+- **Collection child installs** attach every root `LICENSE*`/`NOTICE*`/`COPYING*` file
+  (`attachNoticeFilesFrom` → `listRootNoticeFiles`). When the valid
+  `acceptedClientAttachedNotices` readback for a child scope lists the root notice with
+  `sourceName` equal to its path and the SHA-256 of its bytes at the new pin, the row is
+  `info`. A missing entry or a stale hash keeps it `blocked`.
 
 ### Audited carry-forward rules (reducing repetitive Drafts without skipping checks)
 

@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/handsomestWei/patent-disclosure-skill.git",
     "repoBranch": "main",
-    "ref": "491524bd36a3f9f8d2e35caa5b56368b67d88ced"
+    "ref": "37c865f769f05c2bddfc8080679d54a9adbbe068"
   },
   "children": [
     {
@@ -68,6 +68,18 @@
         },
         "zh-CN": {
           "shortDesc": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。"
+        }
+      }
+    },
+    {
+      "id": "patent-distill",
+      "path": "skills/patent-distill",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Patent distillation: merges several disclosures, filings or published full texts into one writing-style profile, and per case extracts claim-selection reasoning from the disclosure-versus-claims comparison into a strategy note and playbook.yaml. Learns style and how protection points are cut, never copies sample facts, and does not download full texts; place files in the workspace first. Not user-invocable; called by the collection's root router or drafting flow."
+        },
+        "zh-CN": {
+          "shortDesc": "专利蒸馏：把多份交底书、申请文件或公开全文合并成一份文风档案，并按案件从交底与权利要求的对照中提炼权要选择思路，生成各案的策略观察与 playbook.yaml。只学写法与保护点切分，不抄样本事实，不代为下载全文；需先把文件放到工作区。不可直接点选，由合集根路由或写作流程调用。"
         }
       }
     },

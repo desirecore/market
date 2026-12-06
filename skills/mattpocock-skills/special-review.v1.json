@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-27",
-  "notes": "Honest install-copy readback after desirecore#6426 landed on dev as 28128a15b3abd76e1529b983ca8a921bdfe9ff30. stageMarketSkillDirectory attached the root MIT LICENSE (SHA-256 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5) into all 39 selected child copies at pin d65391149dbb5fe76478e76fa8d5122b2aa5a70e. Source child directories still lack LICENSE. Also recorded human review of the new chief-of-staff upstream description against updated zh-CN/en-US shortDesc and catalog summaries, and of the root package.json/package-lock.json change that adds yaml@^2.9.1 plus the check-frontmatter script. This is not a license exception and does not automatically extend to a later pin.",
+  "reviewedAt": "2026-12-06",
+  "notes": "Upstream update review of mattpocock-skills f72828b1 (from main pin d6539114; supersedes stale draft #447 at 72188b29). The collection gains one member, skills/in-progress/perfect-docs (40 members; acceptedCollectionPaths updated); its frontmatter identity is bound in acceptedFrontmatterSha256 and reviewed bilingual shortDesc is stored in collection-child-overrides.json and mirrored to the catalog child (childCount 39 -> 40). No other member's stable frontmatter changed. The previous acceptedDescriptionAndLocales record was bound to 5863806d -> d6539114 and is removed because no listed description changed at this pin. Install-copy readback: the collection child staging path of DesireCore v10.0.219 (stageMarketSkillDirectory with attachNoticeFilesFrom = fetched collection root; skill-staging.ts blob c7cb8a19, source-fetch.ts 92ec3b35, source-cache.ts 20c61ba0, identical to tag v10.0.219) was executed against pin f72828b1963140a33111a18bb3c4c64ebac305bc for all 40 child scopes at 2026-12-06T04:05:32Z; per-scope contentDigest is recorded; the 25 children unchanged since d6539114 reproduce their previous contentDigest exactly and the 14 differing ones are exactly the children upstream changed; every staged copy received LICENSE (sourceName LICENSE, SHA-256 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5). Verified implementation 28128a15 (tree e8c1321e) is an ancestor of v10.0.219; for collection children without a colliding top-level notice the attach behaviour is equivalent (later changes: case-insensitive collision naming, COPYFILE_EXCL, lock records attachedNotices). Upstream programs were not executed; not a security certification or runtime acceptance, and does not extend to future pins. Previous review: Honest install-copy readback after desirecore#6426 landed on dev as 28128a15b3abd76e1529b983ca8a921bdfe9ff30. stageMarketSkillDirectory attached the root MIT LICENSE (SHA-256 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5) into all 39 selected child copies at pin d65391149dbb5fe76478e76fa8d5122b2aa5a70e. Source child directories still lack LICENSE. Also recorded human review of the new chief-of-staff upstream description against updated zh-CN/en-US shortDesc and catalog summaries, and of the root package.json/package-lock.json change that adds yaml@^2.9.1 plus the check-frontmatter script. This is not a license exception and does not automatically extend to a later pin.",
   "acceptedClientAttachedNotices": {
-    "sourceRef": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
+    "sourceRef": "f72828b1963140a33111a18bb3c4c64ebac305bc",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
-    "clientReleaseTag": "v10.0.214",
+    "clientReleaseTag": "v10.0.219",
     "allowCarryForwardWhenUnchanged": true,
-    "observedAt": "2026-11-26T16:04:23Z",
+    "observedAt": "2026-12-06T04:05:32Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
     "scopes": [
@@ -22,7 +22,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "cec219fd1ff9ff2fd3a83ac5b73cb13bb34ded59f20287c0391c0e53c8397ecf"
+        "contentDigest": "b7b537af87ad501a70ac28ea0cdb8f1f1fbdf5a331694311193eb26b1853794a"
       },
       {
         "path": "skills/engineering/code-review",
@@ -33,7 +33,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "9b77e5bead9fb56f0aff048aadc9fe5c0b18833934a061138b20ab5e3d5e4a86"
+        "contentDigest": "46672bf23c6cfc5b969c6fc79339a574532551a5e0609e1c56962baabbb4f399"
       },
       {
         "path": "skills/engineering/codebase-design",
@@ -66,7 +66,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "70dd344f8e044ad835552505f497bb12e45bb8ae0482acc3b6791ab480a913e0"
+        "contentDigest": "46b689cf9f2c458a96abb7563cc9d14e3461ef772060776beda8285ed3486580"
       },
       {
         "path": "skills/engineering/grill-with-docs",
@@ -88,7 +88,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "a1ded8b02f8facc417da1545d8dfe23932ee0a94962c7b46f31095c5ef7b8553"
+        "contentDigest": "b2eef042efd2d2561fbbb733405f05b3ef14e69c1b706ed35c0bd2e9b56915a0"
       },
       {
         "path": "skills/engineering/implement-spec",
@@ -99,7 +99,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "5cea4e4c6fd35ef98678e23d15097f982d35ae8ac840d2b54de890eeb5c2527a"
+        "contentDigest": "657fbcef0c605dbbe5b273b637b89d823d08a4518a1ad5f69a1642bbde2d36b4"
       },
       {
         "path": "skills/engineering/improve-codebase-architecture",
@@ -110,7 +110,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "bbb7660408dfe7d2815ba679f508b6ec715e591813e8ea7876a61adc9640de15"
+        "contentDigest": "dc9b28da50f6f22efd8630a46a5d7cab71b31b2e7625bc2d4c5f87d9da54953a"
       },
       {
         "path": "skills/engineering/pr",
@@ -132,7 +132,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "d459ced298b38f03e525d8aacc14e41d09e2b383d7285ffa989a2085ff0dd0bf"
+        "contentDigest": "886c1e5b025c3728a376b9c07df346d1e6ee0f29db4e71349b9b10f5ffdaf304"
       },
       {
         "path": "skills/engineering/research",
@@ -154,7 +154,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "ae8c327f090ff8a5c598d237e654f5f790e0464611e46bcd5e03f5a2bcb1e98f"
+        "contentDigest": "25b4c3207bd7278694c2e533c2a3acfa76dab51de44c605423c1820b4f721e54"
       },
       {
         "path": "skills/engineering/setup-matt-pocock-skills",
@@ -165,7 +165,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "51fd930c3c6ca41d9177278bf79ee1558fd2b39be42f7b501b38cdef81d25a14"
+        "contentDigest": "faa5d53d0aabdde93ec28d75876194fef8e49480e92c290507f23e7b6584fd4d"
       },
       {
         "path": "skills/engineering/tdd",
@@ -198,7 +198,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "11446d1096c00c213e6f6b3b82dc503b0c4c9f517652c48dfefcc563fe31b6fe"
+        "contentDigest": "a9797af18076243cb1b74e44fd31e0a214e44de9aea55e74c246afbad533a656"
       },
       {
         "path": "skills/engineering/triage",
@@ -220,7 +220,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "8dc19c3894c1af898b466b483c6ac5acedb5bd444c98dd5abc18dfcef202dad6"
+        "contentDigest": "1e765622fa245e99a2e0860190559eb6669b6618249c28b2c230aaf5e7a823f0"
       },
       {
         "path": "skills/engineering/wizard",
@@ -231,7 +231,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "c69fd704fd563801fa66a45d6bdbe923434cdc55939398f5d4e161b524c4c35f"
+        "contentDigest": "4c32c5ba19fe5ef1bfe5b5486d12a558cda301e3fb84c4b8de39bf8649429498"
       },
       {
         "path": "skills/in-progress/chief-of-staff",
@@ -265,6 +265,17 @@
           }
         ],
         "contentDigest": "ab0df6427692424292c44a7cfad43ff295fe4417d9cdcf0baea1b084c4ce6a75"
+      },
+      {
+        "path": "skills/in-progress/perfect-docs",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+          }
+        ],
+        "contentDigest": "3f54846930ca7f0574cce3901115dfe8596cca1a2b6484b436fea7fb52941ea3"
       },
       {
         "path": "skills/in-progress/setup-ts-deep-modules",
@@ -385,7 +396,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "ba50cb0c9abb6ad1a72a82a98cf39654ab908bfbb763eed5e1f283d441cf89ec"
+        "contentDigest": "12d24856b07439d38e19fd5637da89757aed157fcb1278bfb0324e9328340361"
       },
       {
         "path": "skills/productivity/handoff",
@@ -396,7 +407,7 @@
             "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
           }
         ],
-        "contentDigest": "893aa6a802b951c610f7e0cb23dbc7f5a23591e6266cb6524b3543d61f9f6009"
+        "contentDigest": "0370b0872cc6c27cd18ca530accf217b2a98b95756a635bef520abb3174b9128"
       },
       {
         "path": "skills/productivity/teach",
@@ -468,6 +479,7 @@
     "skills/in-progress/chief-of-staff",
     "skills/in-progress/claude-handoff",
     "skills/in-progress/loop-me",
+    "skills/in-progress/perfect-docs",
     "skills/in-progress/setup-ts-deep-modules",
     "skills/in-progress/software-factory",
     "skills/in-progress/writing-beats",
@@ -487,34 +499,11 @@
   ],
   "acceptedFrontmatterSha256": {
     "skills/in-progress/chief-of-staff": "a7e51a294e73a8b36aa90d1d90ad281e397bf7b5e9cbc544469b52de09409242",
-    "skills/in-progress/software-factory": "e95fca3691f1ad75d5b6e5d85543e30f8ad7125c9ba7f1c7ccfcd910386bc0c1"
+    "skills/in-progress/software-factory": "e95fca3691f1ad75d5b6e5d85543e30f8ad7125c9ba7f1c7ccfcd910386bc0c1",
+    "skills/in-progress/perfect-docs": "f45b677e11b32afd4716b9639a394a39898dd4552b39c03d86f916009b31912e"
   },
   "acceptedDependencyIdentities": {
     "package-lock.json": "2787482775ab39d301710ce8b78ce1bb3730a98b",
     "package.json": "405ad26c331e1f345de2221f2d8883083f0b9d4f29bc5aba06e683c6c866c235"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-    "toRef": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
-    "files": [
-      {
-        "path": "skills/in-progress/chief-of-staff",
-        "oldDescription": "Pursue a long-running goal in a single session by co-ordinating subagents.",
-        "newDescription": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
-        "newFrontmatterSha256": "a7e51a294e73a8b36aa90d1d90ad281e397bf7b5e9cbc544469b52de09409242",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "上游 in-progress（测试中）、仅显式手动调用的统筹技能：将工作委派给新上下文后台子 Agent，主会话保留问答，并把有日期与提交依据的知识写入约定的 wiki，供后续会话续接；任务遇到阻力时先提议环境改进，用户接受后再执行。重复任务可在宿主支持时提议定期运行，仍需用户授权；需要子 Agent 能力及另行授权的 wiki、Git 和任务跟踪工具访问。",
-            "sha256": "7b40587f7c8af877c5ed81aa0da8c515b832ab1288f6763872e5dcfd529ecdc4",
-            "previousShortDesc": "上游 in-progress（测试中）技能，仅在用户显式手动调用时运行：在单个长会话中作为统筹者，把工作分派给后台子 Agent，在与用户约定的文件夹中维护注明日期的 Markdown 知识库，并在宿主支持时建议定期计划，持续推进长期目标；需要宿主支持子 Agent。"
-          },
-          "en-US": {
-            "shortDesc": "Upstream in-progress, explicitly user-invoked coordination skill: delegates work to fresh-context background subagents, keeps the conversation in the main session, and records dated, commit-cited knowledge in an agreed wiki for later sessions. After friction, offers environment changes before acting on acceptance. May propose recurring work where the host supports it; wiki, Git, tracker writes and schedules still require user authorization.",
-            "sha256": "a7d31b3e19d3656d3fbe57a490a8d788ba788e5854f86c9f66f221276043bf55",
-            "previousShortDesc": "Upstream in-progress skill that runs only when the user invokes it explicitly: acts as a chief of staff in one long session, delegating work to background subagents, keeping a dated Markdown wiki in a folder agreed with the user and suggesting recurring schedules where the host supports them; requires host subagent support."
-          }
-        }
-      }
-    ]
   }
 }
