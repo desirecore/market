@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "id": "ai-news-radar",
+  "candidate": {
+    "ref": "0b4312e72d7363b6f0fa2bec85b874d72d91ebda"
+  },
+  "reason": "upstream changed a locally patched file: classic/index.html; manual three-way reconciliation required"
+}
