@@ -10,13 +10,13 @@
     "i18n": {
       "zh-CN": {
         "name": "PDF 文档处理",
-        "summary": "读取、创建、合并、拆分和填写 PDF 文档",
-        "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill. Use when 用户提到 PDF、读取PDF、合并PDF、拆分PDF、填写表单、加水印、提取文字、 扫描识别。"
+        "summary": "导出 Markdown 为 PDF，读取、创建、合并、拆分和填写 PDF 文档",
+        "description": "使用 DesireCore 内置 ExportDocument 将 Markdown 导出为 PDF，也可查询本次会话能否使用该工具。支持创建 PDF、提取文字、表格和图片、合并、拆分、旋转、添加水印、填写表单、加密和解密，以及扫描件 OCR。"
       },
       "en-US": {
         "name": "PDF Document Processing",
-        "summary": "Read, create, merge, split, and fill PDF documents",
-        "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill. Use when the user mentions PDF, reading PDFs, merging PDFs, splitting PDFs, filling forms, adding watermarks, extracting text, or OCR."
+        "summary": "Export Markdown to PDF and read, create, merge, split, and fill PDFs",
+        "description": "Export Markdown to PDF with the built-in ExportDocument tool and check its availability in the current DesireCore session. Supports creating PDFs, extracting text, tables, and images, merging, splitting, rotation, watermarks, form filling, encryption and decryption, and OCR on scanned PDFs."
       }
     },
     "category": "productivity",
@@ -29,14 +29,14 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-05-04T16:26:33Z",
-      "precision": "second"
+      "value": "2026-12-06",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
