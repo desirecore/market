@@ -29,7 +29,7 @@ metadata:
       description: >-
         把本机 OpenClaw 数据目录（~/.openclaw/）中的智能体与技能迁移到 DesireCore：按固定映射（SOUL.md→persona.md、AGENTS.md→principles.md、USER.md/MEMORY.md→memory/、workspace skills→智能体私有技能）经 ManageAgent 创建智能体并复制技能，迁移后逐项核对。Use when 用户要求从 OpenClaw 导入、迁移或搬家智能体与技能（migrate / import from OpenClaw）。需要本机已有 OpenClaw 数据目录；不安装、不运行 OpenClaw。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:d6f7d46d2ceb94eb
+      source_hash: sha256:d066bffc342aaa71
       translated_by: human
     en-US:
       name: Migrate from OpenClaw
@@ -37,7 +37,7 @@ metadata:
       description: >-
         Migrate agents and skills from the local OpenClaw data directory (~/.openclaw/) into DesireCore using a fixed mapping (SOUL.md→persona.md, AGENTS.md→principles.md, USER.md/MEMORY.md→memory/, workspace skills→agent-private skills): create agents with ManageAgent, copy skills, then verify every item. Use when the user asks to import or migrate agents or skills from OpenClaw. Requires an existing local OpenClaw data directory; does not install or run OpenClaw.
       body: ./SKILL.md
-      source_hash: sha256:d6f7d46d2ceb94eb
+      source_hash: sha256:d066bffc342aaa71
       translated_by: human
 market:
   icon: >-
@@ -123,7 +123,7 @@ If the workspace directory does not exist, record the agent as "cannot migrate: 
 - Pass `persona` / `principles` as Markdown strings whose content is **exactly** the source file: do not rewrite, summarize, translate, or add an L0/L1/L2 structure.
 - Global skill `.openclaw/skills/<directory>/` → DesireCore global skills directory `<DesireCore data directory>/skills/<target directory>/`, imported as a whole directory (including scripts and resources).
 - Skill directories (private and global) are always imported with `ImportLocalSkill`: the platform copies them into a temporary directory in the same parent directory, checks `SKILL.md`, publishes by renaming, and deletes the temporary directory on failure. Never copy skill directories file by file with the shell or file tools.
-- **Global skills only**: after a successful import, when the published `SKILL.md` frontmatter has no version (neither top-level `version` nor `metadata.version`), add `1.0.0` with `Edit`: write `metadata.version` if the frontmatter has a `metadata` object, otherwise a top-level `version`. Change nothing else. Agent-private skills are imported as they are, with no version added.
+- **Global skills only**: after a successful import, when the published `SKILL.md` frontmatter has no version (neither top-level `version` nor `metadata.version`), add `1.0.0` with `Edit`: write `metadata.version` if the frontmatter has a `metadata` object, otherwise a top-level `version`. Change nothing else. If `Edit` is refused (for example, a restricted file-access profile does not allow writing the global skills directory), do not retry or work around it; record the item as "imported, version not added", not as a failure. Agent-private skills are imported as they are, with no version added.
 
 Determine the DesireCore data directory from the current environment (for example from the agent directory returned by `ManageAgent(action="get")`); do not assume it is `~/.desirecore`.
 
@@ -135,7 +135,7 @@ Determine the DesireCore data directory from the current environment (for exampl
 
 ### 5. Procedure
 
-1. **Scan**: read `openclaw.json`, each workspace's `IDENTITY.md` / `SOUL.md`, and list the global skills directory.
+1. **Scan**: read `openclaw.json`, each workspace's `IDENTITY.md` / `SOUL.md`, and list the global skills directory. An interrupted run of version 1.0.0 of this Skill may have left `.<name>.openclaw-import-<random>` directories in the DesireCore global skills directory (or in the `skills/` of agents created by an earlier migration): check once by listing dot-directories with the shell (macOS/Linux: `ls -a <directory>`; Windows PowerShell: `Get-ChildItem -Force -LiteralPath <directory>`); tell the user, delete them once the user agrees, and record them as "cleaned up" in the receipt. Never delete dot-directories with any other prefix.
 2. **Preview and confirm**: show a table of migratable agents (name, emoji, description, which mapped files the workspace has, number of private skills) and global skills (name, description, target directory name, whether renamed, files that will be skipped). Detect agent conflicts with `ManageAgent(action="list")`; check each global skill with `ImportLocalSkill(action="check", scope="global")`, pick the next name per section 4 on `conflict` and check again, and mark `rejected` items with their reason. Let the user choose what to migrate; create nothing before the user has chosen explicitly.
 3. **Create agents** (one at a time):
 
@@ -173,9 +173,9 @@ ImportLocalSkill({
 
 For a private skill, set `scope` to `"agent"` and add `"agent_id": "<new agent ID>"`; `skill_id` may be omitted when it equals the source directory name.
 
-- The receipt is JSON: `imported` means success; handle `conflict` per section 4; `rejected` carries a `reason`; do not retry with the same arguments, and record it in the receipt. `import` goes through approval according to the current approval mode.
+- The receipt is JSON: `imported` means success; handle `conflict` per section 4; `rejected` carries a `reason`; do not retry with the same arguments, and record it in the receipt. On `reason=invalid_skill_id` (the source directory name has characters other than letters, digits, `-` and `_`), retry once with a valid `skill_id` and give the new name in the receipt. `import` goes through approval according to the current approval mode.
 - When the source is outside what the current session may read (`reason=read_scope_denied`), authorize the directory that holds the source skill with `ManageWorkDirs(action="add")` first and retry: `.openclaw/skills/` for global skills, and the agent's workspace for private skills (a workspace may be configured outside `.openclaw/`).
-- The tool does not copy symbolic links, `.git`, `node_modules`, or likely credential files such as `.env` and private keys; the receipt's `skipped` lists each one. Do not copy those files separately.
+- The tool does not copy symbolic links, `.git`, `node_modules`, local runtime state such as `.venv`, or likely credential files such as `.env` and private keys; the receipt's `skipped` lists each one. Do not copy those files separately.
 
 ### 6. Boundaries
 

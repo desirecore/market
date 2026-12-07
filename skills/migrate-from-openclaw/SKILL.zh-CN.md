@@ -72,7 +72,7 @@
 - `persona` / `principles` 传 Markdown 字符串，内容与源文件**完全一致**：不改写、不总结、不翻译、不补 L0/L1/L2 结构。
 - 全局技能 `.openclaw/skills/<目录名>/` → DesireCore 全局技能目录 `<DesireCore 数据目录>/skills/<目标目录名>/`，整目录导入（含脚本与资源）。
 - 技能目录（私有和全局）一律经 `ImportLocalSkill` 导入：平台在同一父目录的临时目录里复制、检查 `SKILL.md` 后改名发布，失败时删除临时目录。不要用 Shell 或文件工具逐个复制技能目录。
-- 只对**全局技能**：导入成功后，已发布的 `SKILL.md` frontmatter 没有版本号（顶层 `version` 和 `metadata.version` 都没有）时用 `Edit` 补 `1.0.0`：frontmatter 有 `metadata` 对象就写成 `metadata.version`，否则写顶层 `version`。其他内容不改。智能体私有技能原样导入，不补版本号。
+- 只对**全局技能**：导入成功后，已发布的 `SKILL.md` frontmatter 没有版本号（顶层 `version` 和 `metadata.version` 都没有）时用 `Edit` 补 `1.0.0`：frontmatter 有 `metadata` 对象就写成 `metadata.version`，否则写顶层 `version`。其他内容不改。`Edit` 被拒（例如受限的文件访问档位不允许写全局技能目录）时不重试、不改用其他方式，回执记为「已导入、未补版本号」，不算失败。智能体私有技能原样导入，不补版本号。
 
 DesireCore 数据目录的位置以当前环境为准（例如通过 `ManageAgent(action="get")` 返回的智能体目录推断），不要假设一定是 `~/.desirecore`。
 
@@ -84,7 +84,7 @@ DesireCore 数据目录的位置以当前环境为准（例如通过 `ManageAgen
 
 ### 5. 执行流程
 
-1. **扫描**：读取 `openclaw.json`、各工作区的 `IDENTITY.md` / `SOUL.md`，列出全局技能目录。
+1. **扫描**：读取 `openclaw.json`、各工作区的 `IDENTITY.md` / `SOUL.md`，列出全局技能目录。本技能 1.0.0 版中断时可能在 DesireCore 全局技能目录（或上次迁移创建的智能体的 `skills/`）里留下 `.<名>.openclaw-import-<随机串>` 目录：用 Shell 列出含点开头的目录检查一次（macOS/Linux：`ls -a <目录>`；Windows PowerShell：`Get-ChildItem -Force -LiteralPath <目录>`），发现后告诉用户，用户同意后删除并在回执记为「已清理」；不要删除其他前缀的点目录。
 2. **预览并确认**：用表格列出可迁移的智能体（名称、表情、描述、工作区里有哪些映射文件、私有技能数量）和全局技能（名称、描述、目标目录名、是否改名、会跳过的文件）。智能体重名用 `ManageAgent(action="list")` 判断；每个全局技能用 `ImportLocalSkill(action="check", scope="global")` 检查，`conflict` 时按第 4 节换名再检查，`rejected` 的标出原因。让用户选择要迁移的项目；用户没有明确选择前不要创建任何东西。
 3. **创建智能体**（逐个）：
 
@@ -122,9 +122,9 @@ ImportLocalSkill({
 
 私有技能把 `scope` 换成 `"agent"` 并加 `"agent_id": "<新智能体 ID>"`；`skill_id` 与来源目录名相同时可省略。
 
-- 回执是 JSON：`imported` 为成功；`conflict` 按第 4 节处理；`rejected` 带 `reason`，不重试同一参数，记入回执。`import` 会提交审批，按当前审批模式处理。
+- 回执是 JSON：`imported` 为成功；`conflict` 按第 4 节处理；`rejected` 带 `reason`，不重试同一参数，记入回执；`reason=invalid_skill_id` 时（来源目录名含字母、数字、`-`、`_` 以外的字符）改用一个合法的 `skill_id` 重试一次，回执写明新名称。`import` 会提交审批，按当前审批模式处理。
 - 来源超出当前会话可读范围时（`reason=read_scope_denied`），先用 `ManageWorkDirs(action="add")` 授权来源技能所在的目录再重试：全局技能为 `.openclaw/skills/`，私有技能为该智能体的工作区（工作区可能配置在 `.openclaw/` 之外）。
-- 工具不复制符号链接、`.git`、`node_modules` 与 `.env`、私钥等疑似凭据的文件，回执 `skipped` 逐条列出；不要另行复制这些文件。
+- 工具不复制符号链接、`.git`、`node_modules`、`.venv` 等本机运行状态与 `.env`、私钥等疑似凭据的文件，回执 `skipped` 逐条列出；不要另行复制这些文件。
 
 ### 6. 边界
 
