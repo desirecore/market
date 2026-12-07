@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-06T01:26:54Z",
+      "value": "2026-12-07T01:28:34Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-06",
+      "value": "2026-12-07",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-06T01:26:54Z",
+      "value": "2026-12-07T01:28:34Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/zarazhangrui/follow-builders.git",
-      "ref": "376a083d23decf06c592b4325318947cd1a53afe"
+      "ref": "9b57390a59287161423c1486b0203f64a91d089b"
     }
   },
   "governance": {
@@ -70,8 +70,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "README.md",
-      "reviewedRef": "376a083d23decf06c592b4325318947cd1a53afe",
-      "reviewedAt": "2026-12-06",
+      "reviewedRef": "9b57390a59287161423c1486b0203f64a91d089b",
+      "reviewedAt": "2026-12-07",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
