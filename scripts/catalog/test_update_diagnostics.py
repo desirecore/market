@@ -754,3 +754,22 @@ def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
         with pytest.raises(AuditBlocked):
             audit_snapshots(case.repo, case.entry, case.metadata, result,
                             '2026-12-09T00:00:00Z', special_review=review)
+
+
+def test_declared_notice_inside_whole_tree_install_is_delivered(case):
+    case.entry['source'].pop('path')
+    case.metadata['provenance']['content'].pop('path', None)
+    case.write('UPSTREAM.md','Upstream provenance and attribution\n')
+    case.metadata['governance']['compliance']['noticePath']='UPSTREAM.md'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    assert not any(r['gate']=='installed-notice-delivery' for r in findings(case))
+
+
+def test_declared_root_notice_outside_selected_path_still_blocks(case):
+    case.write('UPSTREAM.md','Upstream provenance and attribution\n')
+    case.metadata['governance']['compliance']['noticePath']='UPSTREAM.md'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    row=next(r for r in findings(case) if r['gate']=='installed-notice-delivery')
+    assert row['state']=='blocked'
