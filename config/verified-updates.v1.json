@@ -16,7 +16,7 @@
       "adapter": "local-git",
       "repoUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
       "branch": "master",
-      "ref": "3c663ddab7da78e62365e1ee0e58f34cc9cef09a",
+      "ref": "46255e555f5b0c3b2f1fb8b0aa2bcc906585c49c",
       "files": {
         "LICENSE": {
           "upstream": "LICENSE",
@@ -39,7 +39,7 @@
           "installedMode": "100644"
         },
         "UPSTREAM.md": {
-          "installedSha256": "b93549fa54b8c61a45f5d09b9680367041595593ef3dd27c7674c8f36ffcf16e",
+          "installedSha256": "9fdfa7e5fcf30a71af488e03d8a9d248c496c663b33eed6012db3d1f76d94f20",
           "installedMode": "100644"
         },
         "agents/openai.yaml": {
@@ -163,10 +163,10 @@
           "installedMode": "100644"
         },
         "classic/index.html": {
-          "upstream": "classic/index.html",
-          "upstreamSha256": "1383f8a4a3443186b9d208e3044cbd97d4098d8833caa0346560696c180d365e",
+          "upstreamSha256": "68bd2ab9a4556caaf577000450ff97413df9fd17c0f1881c5784b34692860776",
           "installedSha256": "176ff8dcaabb2cb46734f2ee22216a324a854635762172f542448447ee60028c",
-          "installedMode": "100644"
+          "installedMode": "100644",
+          "upstream": "classic/index.html"
         },
         "docs/GPT_HANDOFF.md": {
           "upstream": "docs/GPT_HANDOFF.md",
@@ -199,10 +199,10 @@
           "installedMode": "100644"
         },
         "index.html": {
-          "upstream": "index.html",
-          "upstreamSha256": "1baa31cfc81f54ce74102b58c2ff354c60c3943e77d17cddd44c874a27805fcf",
+          "upstreamSha256": "b4541b39e0d8526b0582d49040ef6fdaa1fffb7a20bb76580eef3a64778bd801",
           "installedSha256": "1baa31cfc81f54ce74102b58c2ff354c60c3943e77d17cddd44c874a27805fcf",
-          "installedMode": "100644"
+          "installedMode": "100644",
+          "upstream": "index.html"
         },
         "personas/README.md": {
           "upstream": "personas/README.md",
