@@ -48,7 +48,7 @@ market:
     verified: true
   compatible_agents: []
   channel: latest
-  required_client_version: 10.0.220
+  required_client_version: 10.0.221
 ---
 
 # migrate-from-openclaw Skill
