@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-06T04:03:46Z",
+  "reviewedAt": "2026-12-07T01:28:53Z",
   "source": {
     "url": "https://github.com/mattpocock/skills.git",
-    "previousRef": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
-    "ref": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "previousRef": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "ref": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
     "paths": [
       "skills/engineering/ask-matt",
       "skills/engineering/code-review",
@@ -60,8 +60,8 @@
     "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
   },
   "observedVersions": {},
-  "contentManifestSha256": "aa63c26db60e783ab847ea908066fac66b411be615615dfe7397d18c4cfa2eba",
-  "fileCount": 119,
+  "contentManifestSha256": "b755c28a888030bcb21f7961052c94d555a84ee1e2f98a6c59d6508a3feb6def",
+  "fileCount": 118,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
