@@ -29,7 +29,7 @@ metadata:
       description: >-
         把本机 OpenClaw 数据目录（~/.openclaw/）中的智能体与技能迁移到 DesireCore：按固定映射（SOUL.md→persona.md、AGENTS.md→principles.md、USER.md/MEMORY.md→memory/、workspace skills→智能体私有技能）经 ManageAgent 创建智能体并复制技能，迁移后逐项核对。Use when 用户要求从 OpenClaw 导入、迁移或搬家智能体与技能（migrate / import from OpenClaw）。需要本机已有 OpenClaw 数据目录；不安装、不运行 OpenClaw。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:fb9deaa89dd6af2d
+      source_hash: sha256:d6f7d46d2ceb94eb
       translated_by: human
     en-US:
       name: Migrate from OpenClaw
@@ -37,7 +37,7 @@ metadata:
       description: >-
         Migrate agents and skills from the local OpenClaw data directory (~/.openclaw/) into DesireCore using a fixed mapping (SOUL.md→persona.md, AGENTS.md→principles.md, USER.md/MEMORY.md→memory/, workspace skills→agent-private skills): create agents with ManageAgent, copy skills, then verify every item. Use when the user asks to import or migrate agents or skills from OpenClaw. Requires an existing local OpenClaw data directory; does not install or run OpenClaw.
       body: ./SKILL.md
-      source_hash: sha256:fb9deaa89dd6af2d
+      source_hash: sha256:d6f7d46d2ceb94eb
       translated_by: human
 market:
   icon: >-
@@ -174,7 +174,7 @@ ImportLocalSkill({
 For a private skill, set `scope` to `"agent"` and add `"agent_id": "<new agent ID>"`; `skill_id` may be omitted when it equals the source directory name.
 
 - The receipt is JSON: `imported` means success; handle `conflict` per section 4; `rejected` carries a `reason`; do not retry with the same arguments, and record it in the receipt. `import` goes through approval according to the current approval mode.
-- When the source is outside what the current session may read (`reason=read_scope_denied`), authorize `.openclaw/` with `ManageWorkDirs(action="add")` first and retry.
+- When the source is outside what the current session may read (`reason=read_scope_denied`), authorize the directory that holds the source skill with `ManageWorkDirs(action="add")` first and retry: `.openclaw/skills/` for global skills, and the agent's workspace for private skills (a workspace may be configured outside `.openclaw/`).
 - The tool does not copy symbolic links, `.git`, `node_modules`, or likely credential files such as `.env` and private keys; the receipt's `skipped` lists each one. Do not copy those files separately.
 
 ### 6. Boundaries

@@ -123,7 +123,7 @@ ImportLocalSkill({
 私有技能把 `scope` 换成 `"agent"` 并加 `"agent_id": "<新智能体 ID>"`；`skill_id` 与来源目录名相同时可省略。
 
 - 回执是 JSON：`imported` 为成功；`conflict` 按第 4 节处理；`rejected` 带 `reason`，不重试同一参数，记入回执。`import` 会提交审批，按当前审批模式处理。
-- 来源超出当前会话可读范围时（`reason=read_scope_denied`），先用 `ManageWorkDirs(action="add")` 授权 `.openclaw/` 再重试。
+- 来源超出当前会话可读范围时（`reason=read_scope_denied`），先用 `ManageWorkDirs(action="add")` 授权来源技能所在的目录再重试：全局技能为 `.openclaw/skills/`，私有技能为该智能体的工作区（工作区可能配置在 `.openclaw/` 之外）。
 - 工具不复制符号链接、`.git`、`node_modules` 与 `.env`、私钥等疑似凭据的文件，回执 `skipped` 逐条列出；不要另行复制这些文件。
 
 ### 6. 边界
