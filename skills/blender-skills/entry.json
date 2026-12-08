@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Blender Skills",
-      "shortDesc": "94 个面向生产管线的 Blender 专项技能合集（收录 .claude/skills 副本，不含重复的 .cursor 树），覆盖从体块到引擎导出。需本机 Blender 与另行配置的 Blender MCP。准入暂停为仅收录：现行 DesireCore 合集安装器只复制所选子路径，不会把仓库根目录的 MIT LICENSE 附进子项安装产物。"
+      "shortDesc": "94 个面向生产管线的 Blender 专项技能合集（收录 .claude/skills 副本，不含重复的 .cursor 树），覆盖从体块到引擎导出。需本机 Blender 与另行配置的 Blender MCP。"
     },
     "en-US": {
       "name": "Blender Skills",
-      "shortDesc": "Catalog collection of 94 specialist Blender skills (.claude/skills copy, not the duplicate .cursor tree) for pipelines from blockout to engine export. Needs local Blender and a separately configured Blender MCP server. Admission is paused at listing-only: the current DesireCore collection installer copies only each selected child path and does not attach the repository-root MIT LICENSE."
+      "shortDesc": "Catalog collection of 94 specialist Blender skills (.claude/skills copy, not the duplicate .cursor tree) for pipelines from blockout to engine export. Needs local Blender and a separately configured Blender MCP server."
     }
   },
   "maintainer": {
