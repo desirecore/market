@@ -11,15 +11,15 @@
     "hacker-news",
     "web"
   ],
-  "latestVersion": "4.6.0",
+  "latestVersion": "4.9.0",
   "i18n": {
     "zh-CN": {
       "name": "近 30 天研究",
-      "shortDesc": "研究近 30 天的公开讨论。需 Python 与所选信源工具。TikTok / Instagram 可用自备付费 API，或用搜索服务与 yt-dlp 读取公开元数据；可选 SSH 路由、账号及浏览器会话须由用户配置并授权。"
+      "shortDesc": "聚合过去 30 天内 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHub 与网页讨论，内置 doctor 诊断失效或缺失数据源。需 Python 3.12+，可选渠道需另行授权命令行工具、API 密钥或浏览器登录态。"
     },
     "en-US": {
       "name": "Last 30 Days",
-      "shortDesc": "Research public discussions from the last 30 days. Requires Python and selected source tools. TikTok and Instagram use the operator's paid API or public discovery and yt-dlp. Any optional SSH route, account or browser session requires separate setup and authorization."
+      "shortDesc": "Research the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web; built-in doctor diagnoses broken or missing sources. Requires Python 3.12+; optional sources use separately authorized CLIs, API keys or browser sessions."
     }
   },
   "maintainer": {
@@ -36,6 +36,6 @@
     "repoUrl": "https://github.com/mvanhorn/last30days-skill.git",
     "repoBranch": "main",
     "path": "skills/last30days",
-    "ref": "7c2e1c2b099b13abd4397910168c4f53e638bb21"
+    "ref": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7"
   }
 }
