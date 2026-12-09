@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-09",
+  "notes": "Reviewed openclaw/openclaw 6ddf5a6106c1 -> 2f50492cab75 for nano-pdf (skills/nano-pdf). Only 1 line in skills/nano-pdf/SKILL.md changed (documentation wording/quoting fix; zero code, frontmatter, or permission changes). Root monorepo dependency manifest changes (Dockerfile, docker-compose.yml, package.json, pnpm-lock.yaml) do not alter this Markdown skill runtime prerequisites. Verified root MIT LICENSE (SHA-256 9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4, unchanged) and zero top-level notice collisions in skills/nano-pdf; bound to DesireCore v10.0.214 verified standalone notice attachment (clientCommit 85fba4abf4c60c5704557b2c76568a3da3323967, clientTree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) with allowCarryForwardWhenUnchanged=true.",
+  "acceptedDependencyIdentities": {
+    "Dockerfile": "4bb142d00b260230a425999a0ff92ccfd5480e58",
+    "docker-compose.yml": "93f3213276258c0df70a3ec70e51fa0646b6c709",
+    "package.json": "749dd35397a107862c22de559541993082ddfcc1f98099b2ecf3f442361b783b",
+    "pnpm-lock.yaml": "9747b84fca3d6a58b107bacd0f1c8dd0c59d25c8"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "2f50492cab7532ecb920867db9329cfe3dd65235",
+    "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
+    "clientTree": "4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-09T14:20:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+    "scopes": [
+      {
+        "path": "skills/nano-pdf",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4"
+          }
+        ]
+      }
+    ]
+  }
+}
