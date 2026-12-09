@@ -209,7 +209,15 @@ CLIENT_COLLECTION_NOTICE_IMPLEMENTATIONS = {
 # desirecore/desirecore#6429 (squashed into dev): the standalone Git-subdirectory
 # path copies the exact catalog-evidenced notice and records it in the lock.
 # This is source-implementation provenance, not a released-package or install receipt.
+# v10.0.220 tagged source includes #7602's separate catalog-declared
+# root NOTICE attachment alongside the primary LICENSE. This proves the
+# implementation, not delivery; the diagnostic still requires exact readback.
+CLIENT_STANDALONE_DUAL_NOTICE_RELEASES = {
+    '109679f985346a1b01837a48cb3ee930a76c9d71': ('f23ce58f991b00e9c294f733642640fdc8b5d990', 'v10.0.220'),
+}
+
 CLIENT_STANDALONE_NOTICE_IMPLEMENTATIONS = {
+    **{commit: tree for commit, (tree, _) in CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.items()},
     '85fba4abf4c60c5704557b2c76568a3da3323967': '4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81',
 }
 
@@ -283,6 +291,9 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     implementations = (CLIENT_COLLECTION_NOTICE_IMPLEMENTATIONS if is_collection
                        else CLIENT_STANDALONE_NOTICE_IMPLEMENTATIONS)
     expected_tree = implementations.get(client_commit)
+    dual_notice = None if is_collection else CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(client_commit)
+    if dual_notice and (carry_forward or source_ref != new or client_release_tag != dual_notice[1]):
+        raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
     if expected_tree is None:
         raise AuditBlocked('客户端附加通知专项复核的客户端提交不在已核验实现清单中（安装类型不匹配或提交未核验）')
     if not is_collection:
