@@ -212,6 +212,9 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                 required = read(ref, notice)
                 if not required:
                     return False
+                # A notice file that itself lies inside the install scope is copied with it.
+                if not scope or notice.startswith(scope + '/'):
+                    return True
                 for path in trees[ref]:
                     parent = str(PurePosixPath(path).parent)
                     parent = '' if parent == '.' else parent
