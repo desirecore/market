@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "gemini-demolab"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "en-US": {
+        "name": "Gemini DemoLab",
+        "summary": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
+      },
+      "zh-CN": {
+        "name": "Gemini DemoLab 技能合集",
+        "summary": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 3 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
+      }
+    },
+    "category": "creative",
+    "tags": [
+      "gemini",
+      "frontend",
+      "research",
+      "parallax",
+      "skill-collection"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-09T09:20:00Z",
+      "precision": "second"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-09",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-08T16:46:51Z",
+      "precision": "second"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/google-gemini/demolab.git",
+      "ref": "482f4ef68d6faf4daca4443aca7a63d073f8f21d"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "Apache-2.0",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "allowed",
+    "upstreamMaintainer": {
+      "name": "Google Gemini",
+      "url": "https://github.com/google-gemini/demolab",
+      "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+      "reviewedAt": "2026-12-09",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "deep-research benefits from host parallel subagent support and web search/browsing; nano-banana-parallax helper scripts require Node.js >= 22 with @google/genai, sharp, and playwright installed separately by the operator."
+      },
+      {
+        "kind": "connection",
+        "value": "nano-banana-parallax image generation requires the operator's own Gemini API credentials and service entitlements; DesireCore does not provide, license, or pay for third-party APIs."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill",
+    "collection": {
+      "role": "parent",
+      "childCount": 3,
+      "children": [
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "deep-research",
+            "parentId": "gemini-demolab"
+          },
+          "path": "skills/deep-research",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "deep-research",
+                "summary": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information."
+              },
+              "zh-CN": {
+                "name": "deep-research",
+                "summary": "通过并行派发子 Agent 独立检索、分析与综合信息，围绕复杂主题开展深度多代理研究。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "gemini-frontend-design",
+            "parentId": "gemini-demolab"
+          },
+          "path": "skills/gemini-frontend-design",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "gemini-frontend-design",
+                "summary": "Design and build polished websites and web apps tailored to the brief."
+              },
+              "zh-CN": {
+                "name": "gemini-frontend-design",
+                "summary": "按需求设计与构建高完成度的网站和 Web 应用界面。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "nano-banana-parallax",
+            "parentId": "gemini-demolab"
+          },
+          "path": "skills/nano-banana-parallax",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "nano-banana-parallax",
+                "summary": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA."
+              },
+              "zh-CN": {
+                "name": "nano-banana-parallax",
+                "summary": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-09",
+  "notes": "Verified root Apache-2.0 LICENSE attachment for gemini-demolab pin 482f4ef68d6faf4daca4443aca7a63d073f8f21d (collection of 3 selected child directories: skills/deep-research, skills/gemini-frontend-design, skills/nano-banana-parallax). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice file LICENSE (11358 bytes, SHA-256 c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 3 install scopes and no root NOTICE file. allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.214",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-09T09:20:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "scopes": [
+      {
+        "path": "skills/deep-research",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+          }
+        ]
+      },
+      {
+        "path": "skills/gemini-frontend-design",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+          }
+        ]
+      },
+      {
+        "path": "skills/nano-banana-parallax",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+          }
+        ]
+      }
+    ]
+  }
+}
