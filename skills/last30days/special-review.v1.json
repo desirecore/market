@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-29",
-  "notes": "Read-only license-delivery and behavioral security review of Last30Days pin 7c2e1c2b099b13abd4397910168c4f53e638bb21 against 331025e662756ca51e86dfddcf59969f6dba25a0. DesireCore#6429 (commit 85fba4abf4c60c5704557b2c76568a3da3323967, tree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) is shipped unchanged in official release DesireCore v10.0.214 (commit b92537657ea2ff8717e0c3000edb1104292b0225) and attaches root MIT LICENSE (1070 bytes, SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) into skills/last30days while preserving nested vendor bird-search LICENSE. Reviewed 43-commit security-hardening delta (agentcookie.py, auth_safety.py, chrome_cookies.py, cookie_extract.py, env.py, permission_preflight.py, reddit_envelope.py, x_envelope.py, bird-search/lib/cookies.js, .skillignore): all changes tighten consent gating, loopback-only CDP, in-process decryption, token/secret scrubbing, TOCTOU file checks, and public-subreddit allowlisting. Root pyproject.toml and uv.lock match acceptedDependencyIdentities. Detailed review: docs/reviews/last30days-pr360-7c2e1c2b099b.md. No upstream code was executed; not a security certification or runtime acceptance, and does not extend to future pins.",
+  "reviewedAt": "2026-12-09",
+  "notes": "Read-only license-delivery, dependency, description, and behavioral security review of Last30Days 7c2e1c2b099b -> f9dadcaf1797 (replacing draft #477). Root MIT LICENSE is byte-identical and carries forward verified DesireCore v10.0.214 standalone attachment. Root pyproject.toml only bumps version 4.6.0 -> 4.9.0 (no new runtime dependencies; pyproject.toml/uv.lock bound in acceptedDependencyIdentities). Reviewed all 5 security-flagged files (chrome_cookies.py, cookie_extract.py, env.py, http.py, permission_preflight.py) in docs/reviews/last30days-pr477-f9dadcaf1797.md: changes harden loopback provider-key proxy bypass and URL log scrubbing and add Ardia browser + optional config knobs without weakening consent gates. Updated bilingual shortDesc/summary to match shortened upstream SKILL.md description.",
   "acceptedDependencyIdentities": {
-    "pyproject.toml": "b2c07f01993df4d5fa0a2c7296266c1092bad227",
-    "uv.lock": "60bde91fdf2d51abf52ee14380505a12f3a7174b"
+    "pyproject.toml": "070d7d34a125507e2f2ce513e8c5ad896ecd405a",
+    "uv.lock": "2d30c92f2cf71127e6cc3c2afbce4c11008df6a9"
   },
   "excludePaths": [
     "skills/last30days/assets"
@@ -30,6 +30,45 @@
           }
         ]
       }
+    ]
+  },
+  "acceptedFrontmatterSha256": {
+    "skills/last30days": "f355b650deb9c518184a108653cd090a8e2d6575e71ff20b027f3f3646c825c5"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "7c2e1c2b099b13abd4397910168c4f53e638bb21",
+    "toRef": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
+    "files": [
+      {
+        "path": "skills/last30days",
+        "oldDescription": "Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. Includes a doctor health check to diagnose broken or missing sources.",
+        "newDescription": "Research the last 30 days; doctor diagnoses broken sources.",
+        "newFrontmatterSha256": "f355b650deb9c518184a108653cd090a8e2d6575e71ff20b027f3f3646c825c5",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Research the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web; built-in doctor diagnoses broken or missing sources. Requires Python 3.12+; optional sources use separately authorized CLIs, API keys or browser sessions.",
+            "sha256": "a7c9e9f8f59bc7c65e28518398e68affd858f0d1a3101de07d5c76240dfb15e6",
+            "previousShortDesc": "Research public discussions from the last 30 days. Requires Python and selected source tools. TikTok and Instagram use the operator's paid API or public discovery and yt-dlp. Any optional SSH route, account or browser session requires separate setup and authorization."
+          },
+          "zh-CN": {
+            "shortDesc": "聚合过去 30 天内 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHub 与网页讨论，内置 doctor 诊断失效或缺失数据源。需 Python 3.12+，可选渠道需另行授权命令行工具、API 密钥或浏览器登录态。",
+            "sha256": "be13121027cede16418ca1583d4097d89ff365ebebfa3061543478a1430050a7",
+            "previousShortDesc": "研究近 30 天的公开讨论。需 Python 与所选信源工具。TikTok / Instagram 可用自备付费 API，或用搜索服务与 yt-dlp 读取公开元数据；可选 SSH 路由、账号及浏览器会话须由用户配置并授权。"
+          }
+        }
+      }
+    ]
+  },
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "7c2e1c2b099b13abd4397910168c4f53e638bb21",
+    "toRef": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
+    "reviewDoc": "docs/reviews/last30days-pr477-f9dadcaf1797.md",
+    "reviewedPaths": [
+      "skills/last30days/scripts/lib/chrome_cookies.py",
+      "skills/last30days/scripts/lib/cookie_extract.py",
+      "skills/last30days/scripts/lib/env.py",
+      "skills/last30days/scripts/lib/http.py",
+      "skills/last30days/scripts/lib/permission_preflight.py"
     ]
   }
 }
