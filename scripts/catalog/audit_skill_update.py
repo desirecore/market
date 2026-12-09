@@ -558,7 +558,11 @@ def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: st
     changed: dict[str, tuple[dict, dict]] = {}
     for scope in install_scopes:
         marker = f'{scope}/SKILL.md' if scope else 'SKILL.md'
-        before = GENERATOR.skill_frontmatter(repo, marker, old)
+        try:
+            before = GENERATOR.skill_frontmatter(repo, marker, old)
+        except RuntimeError:
+            # Newly added collection member did not exist at old pin; handled by collection-members / frontmatter review.
+            continue
         after = GENERATOR.skill_frontmatter(repo, marker, new)
         if not isinstance(before, dict) or not isinstance(after, dict):
             continue

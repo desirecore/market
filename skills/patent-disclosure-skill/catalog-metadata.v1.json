@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-06T04:07:53Z",
+      "value": "2026-12-09T14:40:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-06",
+      "value": "2026-12-09",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-06T04:07:53Z",
+      "value": "2026-12-09T14:40:00Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/handsomestWei/patent-disclosure-skill.git",
-      "ref": "37c865f769f05c2bddfc8080679d54a9adbbe068"
+      "ref": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f"
     }
   },
   "governance": {
@@ -73,8 +73,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
-      "reviewedAt": "2026-12-06",
+      "reviewedRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
+      "reviewedAt": "2026-12-09",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -98,7 +98,7 @@
     "kind": "skill",
     "collection": {
       "role": "parent",
-      "childCount": 10,
+      "childCount": 11,
       "children": [
         {
           "identity": {
@@ -162,11 +162,11 @@
             "i18n": {
               "en-US": {
                 "name": "patent-disclosure",
-                "summary": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, do lightweight novelty checks and drafting, and plan a protective 1+N portfolio."
+                "summary": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, and perform lightweight novelty checks and drafting."
               },
               "zh-CN": {
                 "name": "patent-disclosure",
-                "summary": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。"
+                "summary": "中国专利交底书：挖掘发明、实用新型与外观设计专利点，完成轻量查新与交底成文（1+N 保护型布局已独立拆至 patent-layout）。"
               }
             },
             "tags": []
@@ -242,6 +242,31 @@
               "zh-CN": {
                 "name": "patent-exam-policy",
                 "summary": "给交底用的政策简报：对照国知局近期口径，说明对交底写法/本稿的影响，并提示申请书式。技能进化仅为旁路，默认只改交底包，须另点名才改文件。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "patent-layout",
+            "parentId": "patent-disclosure-skill"
+          },
+          "path": "skills/patent-layout",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "patent-layout",
+                "summary": "Protective 1+N patent layout: decompose core technology, map design-around routes, build a tech-effect matrix, emit a single-file HTML plan, and dispatch filing briefs after confirmation. Must be invoked by name."
+              },
+              "zh-CN": {
+                "name": "patent-layout",
+                "summary": "保护型 1+N 专利布局：分解 → 突围 → 功效矩阵 → 立项，出单文件 HTML 布局页，确认后为每件出分件简报并派工交底包。须显式触发。"
               }
             },
             "tags": []

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-06",
-  "notes": "Upstream update review of patent-disclosure-skill 37c865f7 (from main pin 491524bd; draft #448). The collection gains one member, skills/patent-distill (10 members; acceptedCollectionPaths updated); its frontmatter identity (user-invocable: false) is bound in acceptedFrontmatterSha256 and reviewed bilingual shortDesc is stored in collection-child-overrides.json and mirrored to the catalog child (childCount 9 -> 10). No other member's stable frontmatter changed. budgetExemptPaths names skills/patent-disclosure/tools/vendor/mermaid.min.js only: the vendored mermaid 11.4.1 bundle (2571900 bytes, git blob b01ad01a2a…) is byte-identical at both pins, documented in tools/vendor/README.md, and stays in the audit manifest and the install. Install-copy readback: the collection child staging path of DesireCore v10.0.219 (stageMarketSkillDirectory with attachNoticeFilesFrom = fetched collection root; skill-staging.ts blob c7cb8a19, source-fetch.ts 92ec3b35, source-cache.ts 20c61ba0, identical to tag v10.0.219) was executed against pin 37c865f769f05c2bddfc8080679d54a9adbbe068 for all 10 child scopes at 2026-12-06T04:05:37Z; per-scope contentDigest is recorded and every staged copy received LICENSE (sourceName LICENSE, SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798). Verified implementation 28128a15 (tree e8c1321e) is an ancestor of v10.0.219; for collection children without a colliding top-level notice the attach behaviour is equivalent. Root LICENSE is byte-identical at both pins. Upstream programs were not executed; not a security certification or runtime acceptance, and does not extend to future pins. Previous review: Verified root notice attachment for patent-disclosure-skill pin 491524bd36a3f9f8d2e35caa5b56368b67d88ced (collection (9 selected child directories)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 9 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "reviewedAt": "2026-12-09",
+  "notes": "Upstream update review of patent-disclosure-skill 37c865f7 -> f5ed3c20 (replacing draft #492). The collection gains skills/patent-layout (10 -> 11 members; extracted from patent-disclosure 1+N layout), narrows patent-disclosure description accordingly (bilingual overrides updated in collection-child-overrides.json), carries identical optional crawl requirements (skills/patent-layout/tools/crawl/requirements-cnipa.txt), and adds read-only CNIPA public column fetcher skills/patent-exam-policy/tools/cnipa_http.py + offline test test_cnipa_http.py (reviewed in docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md). Root MIT LICENSE (SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798) is byte-identical across both pins with zero colliding top-level notice files across all 11 child scopes. budgetExemptPaths keeps skills/patent-disclosure/tools/vendor/mermaid.min.js unchanged.",
   "acceptedClientAttachedNotices": {
-    "sourceRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
+    "sourceRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
     "clientReleaseTag": "v10.0.219",
     "allowCarryForwardWhenUnchanged": true,
-    "observedAt": "2026-12-06T04:05:37Z",
+    "observedAt": "2026-12-09T14:40:00Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798",
     "scopes": [
@@ -21,8 +21,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "9882d34212527e61077427d38e0bbdff9e12ca83ee78dbc90045e9a510d207ee"
+        ]
       },
       {
         "path": "skills/patent-chart",
@@ -32,8 +31,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "8d0dc09a0ff6160affd880d7c3952dfe850a0d4cfb6adc0e424bcdddbdc60634"
+        ]
       },
       {
         "path": "skills/patent-disclosure",
@@ -43,8 +41,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "280becff13cd3b167fdc552f95a0ef68392fbaf4fe67d7c1d1c273ebaac7f192"
+        ]
       },
       {
         "path": "skills/patent-distill",
@@ -54,8 +51,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "f43c8889cd8d21c2835474cb4baa5ec65c4057efa85067130e2800b479fa2af0"
+        ]
       },
       {
         "path": "skills/patent-docket",
@@ -65,8 +61,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "ef70c71d551ba34c6e6026136aa33b8ce79a0b2068cc9746e0b8dbd4b867c450"
+        ]
       },
       {
         "path": "skills/patent-exam-policy",
@@ -76,8 +71,17 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "d1acffb278ffdc6b8ba40bfd86dc76c2e44eff951920157e850ef465396c54d5"
+        ]
+      },
+      {
+        "path": "skills/patent-layout",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
+          }
+        ]
       },
       {
         "path": "skills/patent-map",
@@ -87,8 +91,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "a21e7339bf6935e5c1f7feb893396115c0d68bf57e7033f86d556f34dbf3bab2"
+        ]
       },
       {
         "path": "skills/patent-oa",
@@ -98,8 +101,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "65aa54456db2970424e5b0fd07140bdf91d0ee07eb1487632a9e5bf1b3b42fbf"
+        ]
       },
       {
         "path": "skills/patent-reader",
@@ -109,8 +111,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "8e4f98efeb2e1e60d36b99bda2f4dd1f9040580e3731f2ad8fab96a0e599ef66"
+        ]
       },
       {
         "path": "skills/patent-search",
@@ -120,8 +121,7 @@
             "sourceName": "LICENSE",
             "sha256": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
           }
-        ],
-        "contentDigest": "b1af3516836d3ff6b5d3c44dc9180c629c6eed96012d48ac209269351f2125c5"
+        ]
       }
     ]
   },
@@ -132,15 +132,53 @@
     "skills/patent-distill",
     "skills/patent-docket",
     "skills/patent-exam-policy",
+    "skills/patent-layout",
     "skills/patent-map",
     "skills/patent-oa",
     "skills/patent-reader",
     "skills/patent-search"
   ],
+  "acceptedDependencyIdentities": {
+    "skills/patent-layout/tools/crawl/requirements-cnipa.txt": "4342b51520527dbdcea2b2b080b0cc0854596ea0"
+  },
   "budgetExemptPaths": [
     "skills/patent-disclosure/tools/vendor/mermaid.min.js"
   ],
   "acceptedFrontmatterSha256": {
-    "skills/patent-distill": "42d1aa5bd91daf9156ab133aaf46af2a24e231409c2d6e590afb1815699fb340"
+    "skills/patent-disclosure": "1fd9527c462260c71a97b40c00dc4a9fc0ec6eb8eab0c2f4f9a7a9f6704ecc84",
+    "skills/patent-layout": "49325613538e9d3419ad66576b56d5ebd3387572b01dc3bc400755c1f697dff9"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
+    "toRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
+    "files": [
+      {
+        "path": "skills/patent-disclosure",
+        "oldDescription": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。",
+        "newDescription": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文。",
+        "newFrontmatterSha256": "1fd9527c462260c71a97b40c00dc4a9fc0ec6eb8eab0c2f4f9a7a9f6704ecc84",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, and perform lightweight novelty checks and drafting.",
+            "sha256": "811a9df39c311fef9d8aab8b0980c210d96de7a8110107829577a1d331c79671",
+            "previousShortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, do lightweight novelty checks and drafting, and plan a protective 1+N portfolio."
+          },
+          "zh-CN": {
+            "shortDesc": "中国专利交底书：挖掘发明、实用新型与外观设计专利点，完成轻量查新与交底成文（1+N 保护型布局已独立拆至 patent-layout）。",
+            "sha256": "00a516b06eb8fb4a3a35d2f650ccc2d0f85d303d0669f69cc86b779a223b61e0",
+            "previousShortDesc": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。"
+          }
+        }
+      }
+    ]
+  },
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
+    "toRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
+    "reviewDoc": "docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md",
+    "reviewedPaths": [
+      "skills/patent-exam-policy/tests/test_cnipa_http.py",
+      "skills/patent-exam-policy/tools/cnipa_http.py"
+    ]
   }
 }
