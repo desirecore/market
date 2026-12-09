@@ -16,6 +16,10 @@ Copyright (c) 2026 LearnPrompt. The 1,068-byte upstream MIT [LICENSE](LICENSE) i
 - The classic reader service-status links are normalized for its existing base href. Optional persona scoring and its three prompt files are included; it requires separately authorized provider configuration and is not part of the offline news-generation test. Legacy reader pages are not shipped.
 - The optional reader loads GSAP 3.13.0 from jsDelivr with upstream integrity metadata; this third-party CDN dependency is not vendored and requires network access.
 
+## Reviewed later upstream commits (not adopted)
+
+Upstream was reviewed through `46255e555f5b0c3b2f1fb8b0aa2bcc906585c49c`. Apart from regenerated `data/` snapshots (not installed), the only change after `3c663ddab7da78e62365e1ee0e58f34cc9cef09a` adds a Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js` with an upstream site token) to `index.html`, `classic/index.html`, `en/index.html` and `legacy/index.html`, plus its upstream test. This edition intentionally does not adopt the beacon so that the local reader pages make no third-party analytics requests. `index.html` and `classic/index.html` therefore stay byte-identical to the versions listed below, and `config/verified-updates.v1.json` records the newer upstream hashes as reviewed while keeping the installed hashes unchanged. All other package files are still byte-identical to the pinned source.
+
 ## Imported source manifest
 
 | Upstream path | Package path | Source bytes | Source SHA-256 | Changes |
