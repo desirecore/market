@@ -15,8 +15,8 @@ description: >-
   新闻、网址、URL、找一下、搜一下、查一下、小红书、B站、微博、飞书、Twitter、
   推特、X、知乎、公众号、已登录、登录状态。
 license: MIT
-version: 3.7.3
-compatibility: Requires a DesireCore build with the bundled external-browser Playwright runtime; Chrome/Edge/Chromium remains separately installed. Builds advertising BrowserExternalLaunch can start it through tool approval in an isolated profile; older builds require manual CDP startup.
+version: 3.7.4
+compatibility: Requires DesireCore v10.0.181+. Chrome/Edge/Chromium is separately installed. Only advanced external CDP interaction requires the edition's bundled Playwright runtime. Simple opening in a ready external browser needs no Python. Builds advertising BrowserExternalLaunch support approved startup in an isolated profile; older builds require manual CDP startup.
 type: procedural
 risk_level: low
 status: enabled
@@ -45,7 +45,7 @@ provides:
     - LocalBookmarks
 metadata:
   author: desirecore
-  updated_at: '2026-11-02'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -55,16 +55,16 @@ metadata:
     zh-CN:
       name: 联网访问
       short_desc: 联网搜索、网页抓取、内置受管浏览器登录态访问与取文、研究调研工作流
-      description: 联网访问工具包——搜索公开页面、Jina 优化抓取、内置受管浏览器完成登录态访问与取文，以及用户点名时接管他自己的 Chrome/Edge/Chromium。 外部浏览器需单独安装并满足其使用条款；提供启动工具的客户端可经审批启动，旧客户端需手动开启调试。 支持新客户端按显式路径审批启动系统浏览器；原生启动与 CDP 自动化就绪分别核验，依赖从随包资产离线准备。
+      description: 联网访问工具包——搜索公开页面、Jina 优化抓取、内置受管浏览器完成登录态访问与取文，以及用户点名时接管他自己的 Chrome/Edge/Chromium。 外部浏览器需单独安装并满足其使用条款；提供启动工具的客户端可经审批启动，旧客户端需手动开启调试。 新客户端支持按显式路径审批启动系统浏览器。只有高级 CDP 交互需要发行版随附的离线运行时；外部浏览器已就绪时，简单打开无需该运行时。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:05f6a4d107ba0552
+      source_hash: sha256:fa47935cfa976ebb
       translated_by: human
     en-US:
       name: Web Access
       short_desc: Web search, page fetching, logged-in access via the governed built-in browser, research workflows
-      description: A web-access toolkit — search public pages, fetch heavy pages via Jina Reader, reach and read logged-in sites through the governed built-in browser, and drive the user's named Chrome/Edge/Chromium over CDP on request. The external browser is separately installed and subject to its usage terms; clients with the launch tool support approved startup, while older clients require manual debugging startup. New clients support approved native launch by explicit executable path; native startup and CDP automation readiness are verified separately, with automation dependencies prepared from bundled offline assets.
+      description: A web-access toolkit — search public pages, fetch heavy pages via Jina Reader, reach and read logged-in sites through the governed built-in browser, and drive the user's named Chrome/Edge/Chromium over CDP on request. The external browser is separately installed and subject to its usage terms; clients with the launch tool support approved startup, while older clients require manual debugging startup. New clients support approved native launch by explicit executable path. Only advanced CDP interaction requires the edition's bundled offline runtime. Simple opening works in a ready external browser without that runtime.
       body: ./SKILL.md
-      source_hash: sha256:05f6a4d107ba0552
+      source_hash: sha256:fa47935cfa976ebb
       translated_by: human
 market:
   icon: >-
@@ -133,7 +133,7 @@ When you call `Skill('web-access')`, the following tools are injected into the c
 
 > **Important**: before `Skill('web-access')` is called, none of these tools appear in the LLM tools list — default conversations don't pay their token cost. See [references/browser-tools.md](references/browser-tools.md).
 >
-> **Removed in v2.1**: `BrowserListTabs` / `BrowserNavigate` / `BrowserEval` / `BrowserClick` / `BrowserScreenshot` / `BrowserScroll` / `BrowserSetFiles` / `BrowserCloseTab` and the cdp-proxy behind them are retired. Calling them now returns "该旧 BrowserXxx/cdp-proxy 入口已停用". This skill version requires client v10.0.181+ with the bundled external-browser runtime; `page.extract-text` / `page.element` / `page.wait` / inline wait blocks / cross-origin iframe snapshots were introduced in v10.0.112+, and `BrowserScript` needs a build containing S17/S18.
+> **Removed in v2.1**: `BrowserListTabs` / `BrowserNavigate` / `BrowserEval` / `BrowserClick` / `BrowserScreenshot` / `BrowserScroll` / `BrowserSetFiles` / `BrowserCloseTab` and the cdp-proxy behind them are retired. Calling them now returns "该旧 BrowserXxx/cdp-proxy 入口已停用". This skill version requires client v10.0.181+; `page.extract-text` / `page.element` / `page.wait` / inline wait blocks / cross-origin iframe snapshots were introduced in v10.0.112+, and `BrowserScript` needs a build containing S17/S18.
 
 ### Use Cases
 
@@ -148,7 +148,7 @@ When you call `Skill('web-access')`, the following tools are injected into the c
 - **Layered progression**: from lightweight search to heavy JS rendering to logged-in access — pick on demand; plus the user's own browser whenever they name it
 - **Token optimization**: Jina Reader cuts token usage by 50–80% by default; `page.extract-text`'s maxBytes/cursor paging keeps even long logged-in articles under control
 - **Logged-in session reuse**: where the Host has granted `browser.import.*`, BrowserImport brings the user's Cookies into an isolated Space — no re-login required
-- **Zero user package installation**: the built-in browser needs no Python/Playwright; the external route uses the client-bundled runtime and a separately installed, user-started Chromium browser, only after explicit user intent
+- **Zero user package installation**: the built-in browser and simple external opening need no Python/Playwright. Advanced external CDP uses the edition's bundled offline runtime with a separately installed Chromium browser, only after explicit user intent
 
 ## L2: Detailed Specification
 
@@ -168,7 +168,11 @@ Only clients whose declared Launch schema includes system and executablePath acc
 
 `system` returns `launched` with `automation="native"`: this proves process creation only, not navigation or automation readiness. Choose an available approved desktop-control method and verify the real window; do not pass this receipt to BrowserAct/BrowserScript or claim task completion. For compatible custom Chromium installations, clients accepting `executablePath` can launch the selected executable with its matching CDP family and isolated profile. Inspect the receipt and fresh Probe before interaction. Never silently replace a named product.
 
-For advanced CDP interaction, use Probe's returned `automationRuntime.pythonExecutable`. The client prepares its interpreter and wheels from fixed bundled assets independently of Hatch/Volta and system Python. If unavailable, report the structured deployment error. Do not try system Python, online pip/npm installation or an invented internal session. Missing packaged assets require installation repair; opening a login page is not evidence that automation is ready.
+For advanced CDP interaction, call `BrowserExternalProbe` with `prepareAutomationRuntime: true`. Require browser `status: ready` and `automationRuntime.status: ready` with a returned `automationRuntime.pythonExecutable`. This path is the only interpreter for import and attach. Opening a login page establishes page navigation only.
+
+- `automationRuntime.error: EXTERNAL_BROWSER_NOT_BUNDLED`: tell the user that this edition does not bundle the runtime for advanced external-browser interaction. Stop this Playwright route. If simple opening is requested or accepted, use the default probe and `BrowserExternalOpen` in the same ready browser. For an advanced action, use another available method only within the user's intent and authorization, such as approved desktop control of that same browser. Ask before switching to the built-in browser if the user named an external one.
+- Missing packaged files (`EXTERNAL_BROWSER_PREPARATION_profile-missing`, `EXTERNAL_BROWSER_PYTHON_ASSET_MISSING`) are installation problems. Report the exact error and suggest repairing the installation. For another preparation failure or absent runtime receipt, report the actual limitation and stop the Playwright route.
+- `host_unavailable` is the browser status for an unavailable desktop host. Follow the host guidance below.
 
 **The remainder of this prerequisite section applies only to the CDP route.** Native system launch follows the section above and does not require a ready CDP endpoint or a Python runtime. The built-in browser has no external prerequisites.
 
@@ -185,7 +189,7 @@ Handle the structured result exactly:
 
 | status | Required response |
 |---|---|
-| `ready` | For a simple open/navigation, call `BrowserExternalOpen` with the returned exact browser id and port. For advanced click/read/extract interaction, continue with isolated Playwright `connect_over_cdp`. Name the detected external browser honestly. For `any`, the already-ready endpoint is the prepared choice even if other products are installed |
+| `ready` | For a simple open/navigation, call `BrowserExternalOpen` with the returned exact browser id and port. For advanced click/read/extract interaction, continue with isolated Playwright `connect_over_cdp` only after the advanced runtime receipt is also ready. Name the detected external browser honestly. For `any`, the already-ready endpoint is the prepared choice even if other products are installed |
 | `browser_not_installed` | Say the requested browser was not detected; this does not prove absence. Use authorized read-only OS registration/shortcut inspection for nonstandard installations. If its executable is found, use the supported explicit-path launch mode. Ask before substituting another product unless the user already authorized that choice |
 | `debug_port_closed` | On a client advertising `BrowserExternalLaunch`, call it with the exact chosen browser, port and URL through the existing approval flow; probe again after success. Do not ask the user to type a command. On older clients without this tool, offer the manual display-only fallback |
 | `browser_choice_required` | Multiple installations need a selection. If the user delegated the choice, select a listed installation; otherwise ask. CDP selections use an exact probe; system selections use the returned executable path for approved native launch |
@@ -199,8 +203,8 @@ only the detected native executable with a client-owned isolated profile, waits 
 and returns `opened` with `started`, process id and profile when a new process was started.
 A rejected approval must not start a process. Port mismatch, missing browser or startup failure must
 be reported faithfully; never switch products automatically. Existing ready endpoints may be reused.
-After launch, probe again with `prepareAutomationRuntime: true` before advanced interaction and use
-its returned prepared interpreter. Keep the user's browser window open after completing the task.
+After launch, probe again with `prepareAutomationRuntime: true` before advanced interaction and apply
+the same browser and runtime readiness checks. Keep the user's browser window open after completing the task.
 
 `launchCommand` remains a display-only manual fallback; never execute it through shell tools.
 Older clients reporting `requiredAction: wait_for_user_to_launch_browser` require a manual fallback.
@@ -218,7 +222,7 @@ Only close the page you opened. Full recipes in [references/cdp-browser.md](refe
 
 For the CDP route, when the requested action is only to open or navigate to an HTTP(S) URL:
 
-1. Call `BrowserExternalProbe` and require `ready`.
+1. Call `BrowserExternalProbe` with its default settings and require browser `ready`.
 2. In the same runtime session, call `BrowserExternalOpen` with `browser: detectedBrowser.id`, the exact probe `port`, and the URL.
 3. Do not call Bash, PowerShell, Python, pip, or Playwright for this simple action.
 
@@ -232,23 +236,12 @@ Only for advanced interaction after a `ready` probe, identify the current OS **b
 
 1. **For advanced interaction, call `BrowserExternalProbe` with `prepareAutomationRuntime: true` and require both browser `status: ready` and `automationRuntime.status: ready`. Use the returned `automationRuntime.pythonExecutable`.** Simple opening/navigation uses the default probe and does not wait for Python.
 
-   **Use the application-prepared venv at `<DESIRECORE_HOME>/runtime/external-browser-playwright`.**
-   DesireCore prepares its Python, Playwright and dependencies from the installation package, including offline.
-   Do not create a workspace venv or select system/global Python.
-2. Use only this venv interpreter with `-B` for import and attach. Do not run pip installation,
-   change package indexes/proxies, or run `playwright install`. Missing runtime files indicate a client
-   preparation failure: report the exact error rather than asking the user to install dependencies.
-   A missing dependency is separate from browser readiness: report it explicitly and do not attach yet.
-3. On Unix-like hosts, use Bash paths and shell syntax. On Windows, every command in this flow must use
-   the `PowerShell` tool and the venv's `Scripts\python.exe`; do not call the `Bash` tool. Use a
-   PowerShell here-string plus `[IO.File]::WriteAllText(...)` to create the temporary `.py` file.
+2. Use that exact returned path with `-B` for import and attach. If the path is absent, stop the Playwright route. Do not derive a path from the data directory, reuse an old interpreter, select system Python, create a venv, install with pip/npm, change indexes/proxies, or run `playwright install`.
+3. Use Bash syntax on Unix-like hosts and the `PowerShell` tool on Windows. Use a PowerShell here-string plus `[IO.File]::WriteAllText(...)` to create the temporary `.py` file on Windows.
    **Never send `cat <<EOF`, `/tmp/...`, or another POSIX heredoc to PowerShell.**
-4. Invoke the virtual environment's platform-specific Python (`bin/python` on Unix,
-   `Scripts\python.exe` on Windows), remove only the temporary script you created, and leave the
-   external browser running.
+4. Remove only the temporary script you created and leave the external browser running.
 
-If the platform cannot be determined or the prepared runtime is unavailable, stop and report
-the missing prerequisite. Do not improvise a cross-shell command and do not fall back to BrowserManage.
+If the platform cannot be determined or the runtime is unavailable, stop the Playwright route and report the specific limitation. Do not improvise a cross-shell command or silently substitute BrowserManage.
 
 ---
 
@@ -264,7 +257,7 @@ User intent
   │     └─→ L3-external first, whether the verb is search/read/open/click:
   │          BrowserExternalProbe(exact requested browser), then only on `ready`:
   │            simple open/navigation → BrowserExternalOpen(exact detected browser + port + URL)
-  │            advanced search/read/click/extract → isolated Playwright connect_over_cdp()
+  │            advanced search/read/click/extract → advanced Probe + runtime ready + returned interpreter → isolated Playwright connect_over_cdp()
   │          Closed port → approved BrowserExternalLaunch opens the URL, then re-probe for advanced interaction.
   │          For other non-ready statuses, follow the guidance and wait; never route to WebSearch/WebFetch/Jina/built-in browser
   │
@@ -349,7 +342,7 @@ When what they asked for and what you're giving differ, the wording has to make 
 | L1 | Public, static | `WebFetch` | Low |
 | L2 | JS-heavy, long articles, token savings | `Bash curl r.jina.ai` | **Lowest** (Markdown pre-cleaned) |
 | **L3** | **Login-gated navigation, interaction & extraction (PRIMARY)** | **built-in browser (BrowserManage / BrowserAct / BrowserSnapshot / BrowserScript)** | Medium |
-| L3-external | **User named their own browser**, or explicitly accepted this route after you explained why it is needed | Simple open/navigation: Probe → Open when ready, or approved BrowserExternalLaunch when closed; advanced interaction: approved launch if closed → ready probe → platform-native shell (`PowerShell` on Windows) + DesireCore isolated venv + Playwright `connect_over_cdp` (see references/cdp-browser.md) | Medium |
+| L3-external | **User named their own browser**, or explicitly accepted this route after you explained why it is needed | Simple open/navigation: Probe → Open when ready, or approved BrowserExternalLaunch when closed; advanced interaction: approved launch if closed → advanced Probe with browser and runtime ready → returned interpreter via platform-native shell (`PowerShell` on Windows) + Playwright `connect_over_cdp` (see references/cdp-browser.md) | Medium |
 
 **Default priority**: L1 for simple public pages → L2 for heavy → **L3 for login-gated (body text and in-site API data included)**.
 
