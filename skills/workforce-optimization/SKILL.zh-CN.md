@@ -6,13 +6,12 @@
 
 把自然语言人效需求转成可审阅、可恢复的版本化制品，只通过使用方自备且已获有效许可的 MindOpt 部署及受治理 Connector 执行已确认的 LP/MILP，并在交付前独立重算验收。
 
-> **外部依赖——安装前必读：** MindOpt 是需要独立安装或部署，并按[官方 MindOpt 许可证条款](https://opt.aliyun.com/doc/mindopt/latest/cn/html/installation/license.html)取得有效许可证的第三方求解器软件。适用商业许可的场景需另行购买，社区许可是否适用以官方条款为准。客户端、本技能和 `MindOptSolve` 均不包含 MindOpt 软件、许可证、算力托管、采购或运行费用。
+> **外部依赖——安装前必读：** MindOpt 是需要独立安装或部署，并按[官方 MindOpt 许可证条款](https://opt.aliyun.com/doc/mindopt/latest/cn/html/installation/license.html)取得有效许可证的第三方求解器软件。适用商业许可的场景需另行购买，社区许可是否适用以官方条款为准。使用方需在客户端和本技能之外取得 MindOpt 软件、许可证、算力托管与相关服务，并承担适用费用。
 
 ## L1
 
-- `MindOptSolve` 只能视为连接使用方或运维方所提供 MindOpt 服务的受治理 Connector/Adapter；不得把 MindOpt 求解器本体描述为客户端已包含或内置的 Tool。
-- 平台保留个人会话直接调用 `MindOptSolve` 和 compile 临时覆盖参数，只是本技能团队治理流程之外的向后兼容、非 decision-grade 专家路径。不得把未绑定的个人调用描述成已审阅、已由真人确认、可恢复或 decision-grade；团队运行必须使用受保护的 `OptimizationSolve`，并把求解限制写入 committed specification。
-- 在承诺或发起真实求解前，必须验证外部 Connector 已配置且 ready、所需 capabilities 可用，并确认该部署具备当前用途所需的有效许可证。仅发现 `MindOptSolve` Tool 名称，不能证明求解器已经安装、授权、可达或完成付费。
+- 新的个人求解走下文编译流程。过渡期内，只要客户端仍提供 `MindOptSolve`，已有个人集成可以继续按原有审批规则调用。编译临时覆盖参数继续遵循原有审批和执行规则。历史调用和回执保留原工具名及哈希。未绑定的个人执行按实际调用和回执说明。审阅、真人确认、恢复保证或决策级状态须有相应的受治理记录。团队运行必须使用受保护的 `OptimizationSolve`，并把求解限制写入已提交的规格。
+- 在承诺或发起真实求解前，必须验证外部 Connector 已配置且 ready、所需 capabilities 可用，并确认该部署具备当前用途所需的有效许可证。工具注册只表明调用入口存在。
 - 外部依赖不可用时，必须说明具体缺少的前置条件并在调用求解器前停止。仍可完成需求澄清，并交付供后续执行的 `SceneSpec`、`DataContract` 和 `OptimizationSpec`，但不得伪造 `SolveResult`，也不得宣称可行、最优或收益。
 - 自然语言入口在路由或建模前必须按用户当前对话语言完整读取框架：中文使用 `references/requirement-clarification-framework.zh-CN.md`，英文使用 `references/requirement-clarification-framework.md`，据此识别真实决策、必问项和条件触发项。技能 metadata 默认语言不覆盖用户语言；固定事实门尾注也使用相应语言版本。
 - Skill 激活状态按当前服务进程生命期和父 Agent 活动轮次隔离。应用/服务重启或重试 fork 后，当前入口 Agent 必须先重新加载本技能，再检查隐藏的优化工具或委派阶段 Owner；委派前用 `ToolCatalog` 核实 `TeamArtifact` 及该阶段所需优化工具。子 Agent 自行加载 Skill 不能扩大从尚未激活父 Agent 继承的工具上限。不得持久化激活状态、扩大默认工具、切换来源/scope 绕过上限，也不得在能力缺失时要求子 Agent 伪造工件。
@@ -49,7 +48,7 @@
   6. 入口 Agent 使用精确 artifact ID、精确 revision 和语义绑定调用 `DecisionWorkspace(action="link_artifact")`；受治理证据禁止解析到可变 `latest`。
   7. 将已链接 revision 提交同伴审阅；独立 reviewer 在执行前检查业务到模型覆盖、单位、变量族、可行性逻辑、来源证据、缺口以及 stale/rejected 排除。
      用户确认精确来源/规则/用例后，对当前 revision/hash 调用 DecisionWorkspace(action="check_semantics")，检查完整有界报告。缺数据、未知 evaluator、超预算或未确认用例均是阻断，不是通过。审计-only revision 变化不机械重绑；业务语义不变时保持原 model-input snapshot。
-  8. 依次调用 `OptimizationCompile` 和 `OptimizationSolve`；两者产生副作用前都必须通过平台 DecisionWorkspace execution guard。`MindOptSolve` 只保留兼容 Connector 名称，不得被直接调用来绕过受保护求解路径。
+  8. 依次调用 `OptimizationCompile` 和 `OptimizationSolve`。两者产生副作用前都必须通过平台 DecisionWorkspace execution guard。不得用个人 `MindOptSolve` 入口绕过此保护。
   9. 与求解 Owner 不同的验证 Owner 调用 `OptimizationValidate`，基于原始变量独立重算变量域、硬约束、目标值、基线差和 IIS 可追溯性。
      此后才发布并关联真实 SolveResult 和 ValidationReport，不得提前发布猜测结果。DeliveryBundle 必须保留精确证据链及其真人批准状态。
   10. 精确链接链通过审阅和独立验收后，用户只能通过平台专用真人批准控件批准；任何 Agent 或 Specialist 都不得生成该批准。
@@ -57,6 +56,16 @@
 - 通用模型先用 `OptimizationCompile` 严格编译，再通过受保护的 `OptimizationSolve` 求解一次；保留真实 status、原始变量、objective、request/job ID、HTTPS transport、所选引擎证据和不可行时的 IIS。
 - 验证 Owner 必须调用 `OptimizationValidate`，基于原始变量独立重算变量域、硬约束、目标值、基线差和 IIS 可追溯性。
 - 已结算且成功的 Tool 调用是权威事实；系统中断后只能综合持久化结果，不得重复执行 Tool。
+
+### 个人求解迁移
+
+对已确认的个人 LP/MILP 求解，先加载本技能并通过 `ToolCatalog` 核对可用工具签名。迁移使用原始 `OptimizationSpec`。只有旧连接器 ID 和原始 SolverRequest 时，还需查明对应引擎并找回原始规格。
+
+1. 用 `OptimizationEngineCatalog(refresh=true)` 刷新已启用引擎的就绪结果，从中选择所需引擎。从 `engines[].manifest.engine_id` 取引擎 ID，并确认 `snapshot.ready=true`、协议和能力兼容。继续核对连接器、适用许可证及审批。
+2. 用 `OptimizationCompile(spec=<original OptimizationSpec>, envelope=true)` 将 v1 规格编译为通用信封。
+3. 客户端支持 `compiled_request_ref`，且同一个 Run 的编译输出最后一块带 `result_ref` 时，调用 `OptimizationSolve(compiled_request_ref=<compile result_ref>, engine_id=<catalog engine_id>)`。任一条件不满足且客户端支持内联入参时，调用 `OptimizationSolve(compiled_request=<complete compile envelope>, engine_id=<catalog engine_id>)`。二选一，完整信封原样传入。
+
+数学优化已停用时，如实说明并等待用户开启。客户端缺少以上工具或签名时，新建或迁移个人求解须先升级。过渡期内，已建立的个人集成可在仍提供 `MindOptSolve` 的旧客户端继续使用原连接器，每次新提交都遵循客户端现有审批策略。保留 `OptimizationSolve` 回执中的请求 ID、作业 ID 和引擎身份。已有的 `MindOptSolve` 回执按原字段作为历史证据读取。
 
 ## L2
 
