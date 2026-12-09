@@ -8,7 +8,7 @@
 
 ## L1：概述
 
-本技能只是操作知识：来源目录怎么读、文件映射到哪里、重名怎么处理、迁移后怎么核对。创建智能体一律经 `ManageAgent(action="create")`，读取与复制文件使用当前会话可用的文件工具；每一步的权限与审批由平台按当前审批模式处理，不要尝试绕过或改用 HTTP 接口。
+本技能只是操作知识：来源目录怎么读、文件映射到哪里、重名怎么处理、迁移后怎么核对。创建智能体一律经 `ManageAgent(action="create")`，技能目录一律经 `ImportLocalSkill` 导入，其他文件用当前会话可用的文件工具读取与复制；每一步的权限与审批由平台按当前审批模式处理，不要尝试绕过或改用 HTTP 接口。
 
 迁移是**复制**：不修改、不删除 `~/.openclaw/` 下的任何文件；已存在的 DesireCore 智能体与技能也不覆盖。
 
@@ -66,25 +66,26 @@
 | `AGENTS.md` | `principles.md` | 全文原样作为 `ManageAgent` 的 `principles` 字符串 |
 | `USER.md` | `memory/USER.md` | 创建后逐字节复制 |
 | `MEMORY.md` | `memory/MEMORY.md` | 创建后逐字节复制 |
-| `skills/` 下的每个技能子目录 | `skills/<子目录名>/`（该智能体私有技能） | 创建后逐个复制，见第 5 节「技能目录的复制方式」 |
+| `skills/` 下的每个技能子目录 | `skills/<子目录名>/`（该智能体私有技能） | 创建后逐个导入，见第 5 节「技能目录的导入」 |
 
 - 源文件不存在就跳过对应目标，不要编造内容。`SOUL.md` 或 `AGENTS.md` 不存在时省略 `persona` / `principles` 参数，由平台生成默认模板，并在回执里说明。
 - `persona` / `principles` 传 Markdown 字符串，内容与源文件**完全一致**：不改写、不总结、不翻译、不补 L0/L1/L2 结构。
-- 全局技能 `.openclaw/skills/<目录名>/` → DesireCore 全局技能目录 `<DesireCore 数据目录>/skills/<目标目录名>/`，整目录复制（含脚本与资源）。
-- 技能目录（私有和全局）一律先复制到同一父目录下的临时目录，检查通过后改名发布，不直接写到最终位置，见第 5 节「技能目录的复制方式」。
-- 只对**全局技能**：`SKILL.md` frontmatter 没有版本号（顶层 `version` 和 `metadata.version` 都没有）时补 `1.0.0`：frontmatter 有 `metadata` 对象就写成 `metadata.version`，否则写顶层 `version`。其他内容不改。智能体私有技能原样复制，不补版本号。
+- 全局技能 `.openclaw/skills/<目录名>/` → DesireCore 全局技能目录 `<DesireCore 数据目录>/skills/<目标目录名>/`，整目录导入（含脚本与资源）。
+- 技能目录（私有和全局）一律经 `ImportLocalSkill` 导入：平台在同一父目录的临时目录里复制、检查 `SKILL.md` 后改名发布，失败时删除临时目录。不要用 Shell 或文件工具逐个复制技能目录。
+- 只对**全局技能**：导入成功后，已发布的 `SKILL.md` frontmatter 没有版本号（顶层 `version` 和 `metadata.version` 都没有）时用 `Edit` 补 `1.0.0`：frontmatter 有 `metadata` 对象就写成 `metadata.version`，否则写顶层 `version`。其他内容不改。`Edit` 被拒（例如受限的文件访问档位不允许写全局技能目录）时不重试、不改用其他方式，回执记为「已导入、未补版本号」，不算失败。智能体私有技能原样导入，不补版本号。
 
 DesireCore 数据目录的位置以当前环境为准（例如通过 `ManageAgent(action="get")` 返回的智能体目录推断），不要假设一定是 `~/.desirecore`。
 
 ### 4. 重名处理
 
 - **智能体**：不要传 `id`。`ManageAgent` 会从名称生成目录 ID，已被占用时自动加 `-2`、`-3` 后缀；以返回结果中的 ID 为准。显示名称保持 OpenClaw 中的名称。
-- **全局技能**：目标目录名默认与来源目录名相同；已存在时依次改用 `<名>-openclaw`、`<名>-openclaw-2`、`<名>-openclaw-3`……直到不存在。绝不覆盖或合并已有目录。
+- **全局技能**：目标目录名默认与来源目录名相同；`ImportLocalSkill` 返回 `status=conflict` 时依次改用 `skill_id=<名>-openclaw`、`<名>-openclaw-2`、`<名>-openclaw-3`……直到不再冲突。工具本身不覆盖、不合并已有目录。
+- **私有技能**：新建的智能体里一般不会重名；返回 `conflict` 时停下询问，不改名。
 
 ### 5. 执行流程
 
-1. **扫描**：读取 `openclaw.json`、各工作区的 `IDENTITY.md` / `SOUL.md`，列出全局技能目录。
-2. **预览并确认**：用表格列出可迁移的智能体（名称、表情、描述、工作区里有哪些映射文件、私有技能数量）和全局技能（名称、描述、目标目录名、是否改名）。用 `ManageAgent(action="list")` 与列出全局技能目录判断重名，并标出。让用户选择要迁移的项目；用户没有明确选择前不要创建任何东西。
+1. **扫描**：读取 `openclaw.json`、各工作区的 `IDENTITY.md` / `SOUL.md`，列出全局技能目录。本技能 1.0.0 版中断时可能在 DesireCore 全局技能目录（或上次迁移创建的智能体的 `skills/`）里留下 `.<名>.openclaw-import-<随机串>` 目录：用 Shell 列出含点开头的目录检查一次（macOS/Linux：`ls -a <目录>`；Windows PowerShell：`Get-ChildItem -Force -LiteralPath <目录>`），发现后告诉用户，用户同意后删除并在回执记为「已清理」；不要删除其他前缀的点目录。
+2. **预览并确认**：用表格列出可迁移的智能体（名称、表情、描述、工作区里有哪些映射文件、私有技能数量）和全局技能（名称、描述、目标目录名、是否改名、会跳过的文件）。智能体重名用 `ManageAgent(action="list")` 判断；每个全局技能用 `ImportLocalSkill(action="check", scope="global")` 检查，`conflict` 时按第 4 节换名再检查，`rejected` 的标出原因。让用户选择要迁移的项目；用户没有明确选择前不要创建任何东西。
 3. **创建智能体**（逐个）：
 
 ```
@@ -101,23 +102,29 @@ ManageAgent({
    - `avatarGeneration.enabled:false` 保持与来源一致（OpenClaw 没有图片头像）；用户明确要求生成头像时再去掉。
    - 有表情时可加 `"config": { "avatar": { "char": "<表情>" } }`；参数被拒就去掉重试，并在回执说明未设置。
    - 记录返回的智能体 ID。某个智能体失败时记录原因，继续处理下一个。
-4. **复制记忆与私有技能**：把 `USER.md`、`MEMORY.md` 复制到新智能体目录的 `memory/`（macOS/Linux：`cp <源> <目标>`；Windows PowerShell：`Copy-Item -LiteralPath <源> -Destination <目标>`；没有 Shell 时用 Read + Write），目标已存在同名文件时停下询问，不覆盖。工作区 `skills/` 下的每个子目录按下面「技能目录的复制方式」逐个复制到新智能体目录的 `skills/`；`skills/` 下不是目录的条目不复制，在回执中列出。私有技能复制后不做任何修改（不补版本号）。
-5. **复制全局技能**：按第 4 节确定目标目录名，按下面「技能目录的复制方式」复制，在临时目录里按第 3 节补版本号后再发布。
-6. **核对**：对每个复制或写入的文件，用 `FileDigest` 比较来源与已发布目标的 SHA-256（补过版本号的 `SKILL.md` 除外，改为读取确认只多了版本号），确认每个技能目标目录下直接就是 `SKILL.md`（没有多套一层目录），并用 `ManageAgent(action="get")` 确认每个新智能体存在且名称、描述正确。不一致时说明是哪个文件，不要假装成功。
-7. **回执**：用表格列出每个项目的结果和产出位置。技能目录逐项写明：**成功**（发布到…，改过名的写明新名称）、**拒绝**（检查未通过的原因，临时目录已删除）、**已清理**（删除了哪个临时目录、为什么）；其他项目写已迁移 / 跳过及原因 / 失败及原因。提醒用户：新智能体可以直接对话；OpenClaw 原目录未改动，确认无误后由用户自行决定是否清理。
+4. **复制记忆与导入私有技能**：把 `USER.md`、`MEMORY.md` 复制到新智能体目录的 `memory/`（macOS/Linux：`cp <源> <目标>`；Windows PowerShell：`Copy-Item -LiteralPath <源> -Destination <目标>`；没有 Shell 时用 Read + Write），目标已存在同名文件时停下询问，不覆盖。工作区 `skills/` 下的每个子目录按下面「技能目录的导入」逐个导入新智能体（`scope="agent"`，`agent_id` 为第 3 步返回的 ID）；`skills/` 下不是目录的条目不导入，在回执中列出。私有技能导入后不做任何修改（不补版本号）。
+5. **导入全局技能**：按第 4 节确定目标目录名，按下面「技能目录的导入」导入（`scope="global"`），成功后按第 3 节补版本号。
+6. **核对**：对每个复制或写入的文件，用 `FileDigest` 比较来源与目标的 SHA-256（补过版本号的 `SKILL.md` 除外，改为读取确认只多了版本号）；技能目录只核对导入回执 `skipped` 以外的文件。用 `ManageAgent(action="get")` 确认每个新智能体存在且名称、描述正确。不一致时说明是哪个文件，不要假装成功。
+7. **回执**：用表格列出每个项目的结果和产出位置。技能目录逐项写明：**成功**（发布到…，改过名的写明新名称，跳过了哪些文件）、**拒绝**（回执的 `reason` 与说明；`staging.removed` 为 `true` 时写临时目录已删除，为 `false` 时写明它的位置）、**已清理**（回执 `staleStaging` 里 `state=removed` 的遗留临时目录）；其他项目写已迁移 / 跳过及原因 / 失败及原因。提醒用户：新智能体可以直接对话；OpenClaw 原目录未改动，确认无误后由用户自行决定是否清理。
 
-#### 技能目录的复制方式
+#### 技能目录的导入
 
-每个技能目录（全局技能逐个；私有技能为工作区 `skills/` 下的每个子目录）按以下顺序处理，处理完一个再处理下一个：
+`ImportLocalSkill` 不在默认工具集里，第一次使用前用 `LoadTools(names=["ImportLocalSkill"])` 加载。每个技能目录（全局技能逐个；私有技能为工作区 `skills/` 下的每个子目录）处理完一个再处理下一个：
 
-1. **查残留**：在复制之前，用 Shell 列出目标父目录里以 `.<目标目录名>.openclaw-import-` 开头的目录（macOS/Linux：`ls -a <父目录>`；Windows PowerShell：`Get-ChildItem -Force -LiteralPath <父目录>`）。文件搜索工具可能不返回以点开头的目录，不能用它的结果判断没有残留。它们是之前中断留下的临时目录，告诉用户，用户同意后删除并在回执记为「已清理」。不删除其他前缀的点目录（例如平台自己的 `.<名>.import-…`、`.<名>.install-…` 临时目录）。
-2. **复制到临时目录**：临时目录与目标在**同一父目录**，名称为 `.<目标目录名>.openclaw-import-<随机串>`（随机串用 8 位以上字母数字）。以点开头的目录不会被技能发现读到，复制到一半时不会出现半成品技能。macOS/Linux：`cp -R <源目录> <临时目录>`；Windows PowerShell：`Copy-Item -Recurse -LiteralPath <源目录> -Destination <临时目录>`；没有 Shell 时用 Read + Write 逐个文件写进临时目录。
-3. **检查**：临时目录里必须有普通文件 `SKILL.md`，开头是以 `---` 行开始和结束的 YAML frontmatter，能解析，且 `description` 非空。不满足就**拒绝**：删除这个临时目录，不发布，回执写明原因。检查通过后，全局技能按第 3 节在临时目录里补版本号；私有技能不改。
-4. **发布**：先确认目标目录不存在。已存在时不覆盖：全局技能按第 4 节换下一个名称，私有技能停下询问。然后在同一父目录内改名发布，改名后确认确实发布到了目标：
-   - macOS/Linux：`test ! -e <目标目录> && mv <临时目录> <目标目录>`（Linux 可加 `-T`，目标已存在且非空时直接失败）。检查和改名之间如果有别的程序先建了目标目录，`mv` 会把临时目录移进去而不报错，所以改名后必须确认 `<目标目录>/SKILL.md` 存在、`<目标目录>/<临时目录名>` 不存在。临时目录被移进了目标时，用 `mv <目标目录>/<临时目录名> <临时目录>` 移回原处，再按上面的重名规则处理。
-   - Windows PowerShell：用 `Test-Path -LiteralPath <目标目录>` 确认目标不存在后，执行 `Rename-Item -LiteralPath <临时目录> -NewName <目标目录名>`。目标已存在时 `Rename-Item` 报错而不会把临时目录移进去，此时按重名规则处理。不要用 `Move-Item` 发布：目标是已有目录时它会把临时目录移进去。报文件被占用或拒绝访问时，等几秒重试，最多 3 次；仍失败就按第 5 步清理，并在回执里请用户关闭占用该目录的程序（如编辑器、文件管理器、杀毒扫描）后重新迁移这一项。
-   - 不要改用复制覆盖。
-5. **失败清理**：复制、检查或发布任何一步失败时，只删除本次创建的这个临时目录（macOS/Linux：`rm -rf -- <临时目录>`；Windows PowerShell：`Remove-Item -Recurse -Force -LiteralPath <临时目录>`），删除前核对路径以 `.<目标目录名>.openclaw-import-` 开头、且就是本次创建的那个。不碰目标目录和其他任何目录。删除也失败时在回执中写明临时目录的位置。
+```
+ImportLocalSkill({
+  "action": "import",
+  "source_path": "<来源技能目录的绝对路径>",
+  "scope": "global",
+  "skill_id": "<目标目录名>"
+})
+```
+
+私有技能把 `scope` 换成 `"agent"` 并加 `"agent_id": "<新智能体 ID>"`；`skill_id` 与来源目录名相同时可省略。
+
+- 回执是 JSON：`imported` 为成功；`conflict` 按第 4 节处理；`rejected` 带 `reason`，不重试同一参数，记入回执；`reason=invalid_skill_id` 时（来源目录名含字母、数字、`-`、`_` 以外的字符）改用一个合法的 `skill_id` 重试一次，回执写明新名称。`import` 会提交审批，按当前审批模式处理。
+- 来源超出当前会话可读范围时（`reason=read_scope_denied`），先用 `ManageWorkDirs(action="add")` 授权来源技能所在的目录再重试：全局技能为 `.openclaw/skills/`，私有技能为该智能体的工作区（工作区可能配置在 `.openclaw/` 之外）。
+- 工具不复制符号链接、`.git`、`node_modules`、`.venv` 等本机运行状态与 `.env`、私钥等疑似凭据的文件，回执 `skipped` 逐条列出；不要另行复制这些文件。
 
 ### 6. 边界
 
