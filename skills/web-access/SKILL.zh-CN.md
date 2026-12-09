@@ -44,7 +44,7 @@ web-access 是一个**流程型技能（Procedural Skill）**，提供四层互�
 
 > **重要**：未调用 Skill('web-access') 之前，这些工具**不会**出现在 LLM 的 tools 列表里——默认对话不消耗其 token。详见 [references/browser-tools.md](references/browser-tools.md)。
 >
-> **v2.1 已移除**：`BrowserListTabs` / `BrowserNavigate` / `BrowserEval` / `BrowserClick` / `BrowserScreenshot` / `BrowserScroll` / `BrowserSetFiles` / `BrowserCloseTab` 及其背后的 cdp-proxy 已停用，调用会返回「该旧 BrowserXxx/cdp-proxy 入口已停用」。本技能版本要求带预置外部浏览器运行时的客户端 v10.0.181+；`page.extract-text` / `page.element` / `page.wait` / 内联 wait 块 / 跨源 iframe 快照自 v10.0.112 起可用，`BrowserScript` 需包含 S17/S18 的更新版本。
+> **v2.1 已移除**：`BrowserListTabs` / `BrowserNavigate` / `BrowserEval` / `BrowserClick` / `BrowserScreenshot` / `BrowserScroll` / `BrowserSetFiles` / `BrowserCloseTab` 及其背后的 cdp-proxy 已停用，调用会返回「该旧 BrowserXxx/cdp-proxy 入口已停用」。本技能版本要求客户端 v10.0.181+；`page.extract-text` / `page.element` / `page.wait` / 内联 wait 块 / 跨源 iframe 快照自 v10.0.112 起可用，`BrowserScript` 需包含 S17/S18 的更新版本。
 
 ### 使用场景
 
@@ -59,7 +59,7 @@ web-access 是一个**流程型技能（Procedural Skill）**，提供四层互�
 - **分层递进**：从轻量搜索到重度 JS 渲染到登录态访问，按需选择；用户点名时还可直接用他自己的浏览器
 - **Token 优化**：Jina Reader 默认减少 50-80% Token 消耗；`page.extract-text` 的 maxBytes/cursor 分页让登录态长文也可控
 - **登录态复用**：Host 授予 `browser.import.*` 时用 BrowserImport 把 Cookie 导入隔离 Space，不必重新登录
-- **用户无需安装依赖包**：内置浏览器不要求 Python/Playwright；外部路线使用客户端预置运行时，外部 Chromium 浏览器本身仍需单独安装、支持新启动工具的客户端可经工具审批自动启动调试，且仅在明确用户意图后使用
+- **用户无需安装依赖包**：内置浏览器和简单外部打开无需 Python/Playwright；高级外部 CDP 才使用发行版随附的离线运行时。外部 Chromium 浏览器需单独安装，支持启动工具的客户端可以经审批启动，且仅在明确用户意图后使用
 
 ## L2：详细规范
 
@@ -79,7 +79,11 @@ If any fetch fails, explicitly tell the user which URL failed and which fallback
 
 `system` 返回 `launched` 和 `automation="native"` 只证明创建进程，不证明页面加载或自动化就绪。Agent 应选择可用且获授权的桌面控制方式并核对真实窗口；不得把该回执交给 BrowserAct/BrowserScript，也不得据此声称任务完成。兼容的自定义 Chromium 安装可以在支持 executablePath 的客户端中，按匹配的 CDP 协议族与独立 Profile 启动指定可执行文件，核对回执并重新 Probe 后再交互。不得静默替换用户点名的产品。
 
-高级 CDP 操作只能使用 Probe 返回的 `automationRuntime.pythonExecutable`。客户端从随包固定资产准备解释器与 wheel，不依赖 Hatch/Volta 或系统 Python。不可用时如实报告结构化部署错误；不要尝试系统 Python、联网 pip/npm 安装或杜撰内置会话。包内资产缺失须修复安装；成功打开登录页不证明自动化已就绪。
+高级 CDP 交互先调用 `BrowserExternalProbe` 并设置 `prepareAutomationRuntime: true`。只有浏览器 `status: ready`、`automationRuntime.status: ready` 且返回 `automationRuntime.pythonExecutable` 时，才用该路径执行 import 和 attach。成功打开登录页只证明页面已打开。
+
+- `automationRuntime.error: EXTERNAL_BROWSER_NOT_BUNDLED`：说明此发行版未随附外部浏览器高级交互运行时，停止 Playwright 路线。用户请求或接受简单打开时，使用默认 Probe 和 `BrowserExternalOpen` 继续在同一个已就绪的外部浏览器打开网页。需要高级操作时，只能在用户意图和授权范围内选择其他可用方法，例如对同一浏览器使用已授权的桌面控制。用户点名外部浏览器时，改用内置浏览器前先征得同意。
+- 应随附的文件缺失（`EXTERNAL_BROWSER_PREPARATION_profile-missing`、`EXTERNAL_BROWSER_PYTHON_ASSET_MISSING`）属于安装故障。报告具体错误并建议修复安装。遇到其他准备失败或缺少运行时回执时，如实报告具体限制并停止 Playwright 路线。
+- `host_unavailable` 是桌面宿主不可用时的浏览器状态，按下表的宿主规则处理。
 
 **只有走 L3-external 时才需要。** 内置浏览器零前置条件。
 
@@ -99,7 +103,7 @@ If any fetch fails, explicitly tell the user which URL failed and which fallback
 
 | status | 必须采取的动作 |
 |---|---|
-| `ready` | 简单打开/导航调用 `BrowserExternalOpen`，参数使用返回的精确浏览器 id 与端口；点击、读取、提取等高级交互才继续隔离 Playwright `connect_over_cdp`。如实说出检测到的外部浏览器；`any` 已有 ready 端口时，即使还安装了其他产品，也以该端口作为用户已准备的选择 |
+| `ready` | 简单打开/导航调用 `BrowserExternalOpen`，参数使用返回的精确浏览器 id 与端口；点击、读取、提取等高级交互须等运行时回执也就绪，再使用隔离 Playwright `connect_over_cdp`。如实说出检测到的外部浏览器；`any` 已有 ready 端口时，即使还安装了其他产品，也以该端口作为用户已准备的选择 |
 | `browser_not_installed` | 明确说未检测到，不等于证明未安装；可用已授权只读工具检查系统登记和桌面快捷方式等非标准安装。找到路径后按客户端支持的显式路径模式启动；替换产品须用户授权，已授权自由选择时无需重复询问 |
 | `debug_port_closed` | 客户端提供 BrowserExternalLaunch 时，按用户点名的精确浏览器、端口与 URL 经现有审批启动并打开网页，成功后重新 Probe；不要求用户输入命令。旧客户端没有该工具时才提供只展示的手动备用方式 |
 | `browser_choice_required` | 多个安装需要选择。用户已委派选择时自主选取已列安装，否则询问；CDP 选择再精确探测，system 选择按返回路径审批原生启动 |
@@ -109,7 +113,7 @@ If any fetch fails, explicitly tell the user which URL failed and which fallback
 
 CDP 模式下，`BrowserExternalProbe` 保持只读；受审批的副作用由 `BrowserExternalLaunch` 完成。只传用户点名的精确 browser、loopback port 与 HTTP(S) URL；宿主检测原生路径并使用客户端独立 Profile，验证 CDP 后才宣称 opened。拒绝审批时不启动；端口不匹配、未安装或启动失败须如实报告，不自动换浏览器。已 ready 的端点可验真后复用。
 
-启动成功后，高级交互重新 Probe 并设置 `prepareAutomationRuntime: true`，取得预置解释器后填写/点击/提取。完成后保留外部窗口供用户查看。登录仍由用户在该独立 Profile 完成，不访问日常浏览器 Profile。
+启动成功后，高级交互重新 Probe 并设置 `prepareAutomationRuntime: true`，沿用浏览器与运行时的就绪检查。完成后保留外部窗口供用户查看。登录仍由用户在该独立 Profile 完成，不访问日常浏览器 Profile。
 
 `launchCommand` 仍是仅展示的手动备用建议，不得交给 shell 执行。旧客户端返回 `requiredAction: wait_for_user_to_launch_browser` 时走手动备用；新客户端的 `request_approved_browser_launch` 可进入受审批启动工具。Probe 返回端口关闭本身不执行或授予启动。
 
@@ -120,7 +124,7 @@ CDP 模式下，`BrowserExternalProbe` 保持只读；受审批的副作用由 `
 
 在 CDP 路线中，当用户只要求打开或导航到一个 HTTP(S) URL：
 
-1. 调用 `BrowserExternalProbe`，且必须得到 `ready`。
+1. 以默认参数调用 `BrowserExternalProbe`，且必须得到浏览器 `ready`。
 2. 在同一 runtime session 调用 `BrowserExternalOpen`，传入 `browser: detectedBrowser.id`、probe 的精确 `port` 与 URL。
 3. 这个简单动作不得调用 Bash、PowerShell、Python、pip 或 Playwright。
 
@@ -132,13 +136,13 @@ ready grant 有短时、一次性、精确 browser+port 绑定。宿主会在同
 
 仅在 probe 返回 `ready` 后需要高级交互时，创建或执行 attach 脚本前**必须先确认当前操作系统**：
 
-1. **使用客户端已准备的 `<DESIRECORE_HOME>/runtime/external-browser-playwright` 专属 venv**。推荐 Python、Playwright 和依赖从安装包离线准备，用户不需要手动安装；不得另建工作区 venv 或选用系统/全局 Python。Chrome/Edge/Chromium 本身仍需单独安装；支持 BrowserExternalLaunch 的客户端可经工具审批原生启动 CDP。
-2. import 与 attach 只调用这个 venv 的解释器并加 `-B`；不得执行 pip 安装、切换索引/代理或 `playwright install`。运行时缺失属于客户端准备失败：报告原始错误，不要求用户安装依赖；依赖状态与浏览器 ready 状态分别报告。
-3. Unix-like 主机使用 Bash 路径和语法；Windows 的整个流程必须使用 `PowerShell` 工具和 venv 的 `Scripts\python.exe`，不得调用 `Bash` 工具。以 PowerShell here-string 和
-   `[IO.File]::WriteAllText(...)` 创建临时 `.py`。**绝不能把 `cat <<EOF`、`/tmp/...` 或其他 POSIX heredoc 交给 PowerShell。**
-4. 调用 venv 对应平台的 Python（Unix 为 `bin/python`，Windows 为 `Scripts\python.exe`），只删除本轮创建的临时脚本，外部浏览器保持运行。
+1. 调用高级 Probe，要求浏览器和 `automationRuntime` 同时为 `ready`，并且回执包含 `automationRuntime.pythonExecutable`。普通打开使用默认 Probe，直接检查浏览器状态。
+2. import 和 attach 只调用回执里的精确路径并加 `-B`。路径未返回时停止 Playwright 路线。不得从数据目录拼路径、复用旧解释器、选用系统 Python、新建 venv、用 pip/npm 安装依赖、切换索引或代理，或运行 `playwright install`。
+3. Unix-like 主机用 Bash 语法，Windows 使用 `PowerShell` 工具。在 Windows 以 PowerShell here-string 和 `[IO.File]::WriteAllText(...)` 创建临时 `.py`。
+   **绝不能把 `cat <<EOF`、`/tmp/...` 或其他 POSIX heredoc 交给 PowerShell。**
+4. 只删除本轮创建的临时脚本，外部浏览器保持运行。
 
-无法判断平台或客户端预置运行时不可用时，停止并报告缺失前置；不得即兴混用 shell，也不得回落 BrowserManage。
+无法判断平台或运行时不可用时，停止 Playwright 路线并说明具体限制。不得混用 shell，也不得静默改用 BrowserManage。
 
 ---
 
@@ -153,7 +157,7 @@ User intent
   │     └─→ 不论动词是搜索、读取、打开还是点击，都优先走 L3-external：
   │          BrowserExternalProbe（精确点名产品），仅 `ready` 后：
   │            简单打开/导航 → BrowserExternalOpen（精确 detected browser + port + URL）
-  │            高级搜索/读取/点击/提取 → 隔离 Playwright connect_over_cdp()
+  │            高级搜索/读取/点击/提取 → 高级 Probe + 运行时 ready + 回执解释器 → 隔离 Playwright connect_over_cdp()
   │          端口关闭 → 经审批 BrowserExternalLaunch 启动并打开，再为高级交互重新 Probe。
   │          其它非 ready 状态按提示处理并等待；绝不能改走 WebSearch、WebFetch、Jina 或内置浏览器
   │
@@ -234,7 +238,7 @@ DesireCore 能驱动**两个**浏览器，它们是平级的选项：
 | L1 | Public, static | `WebFetch` | Low |
 | L2 | JS-heavy, long articles, token savings | `Bash curl r.jina.ai` | **Lowest** (Markdown pre-cleaned) |
 | **L3** | **登录态导航、交互与取文 (PRIMARY)** | **内置受管浏览器（BrowserManage / BrowserAct / BrowserSnapshot / BrowserScript）** | Medium |
-| L3-external | **用户点名要用他自己的浏览器**，或 Agent 解释原因后用户明确同意改走此路径 | 简单打开/导航：Probe 后 ready 用 Open，端口关闭则经审批用 BrowserExternalLaunch 打开；高级交互：启动后 ready probe → 平台原生 shell（Windows 必须 PowerShell）+ DesireCore 隔离 venv + Playwright `connect_over_cdp`（见 references/cdp-browser.md） | Medium |
+| L3-external | **用户点名要用他自己的浏览器**，或 Agent 解释原因后用户明确同意改走此路径 | 简单打开/导航：Probe 后 ready 用 Open，端口关闭则经审批用 BrowserExternalLaunch 打开；高级交互：按需审批启动 → 高级 Probe 确认浏览器与运行时就绪 → 通过平台原生 shell（Windows 用 PowerShell）运行回执解释器 + Playwright `connect_over_cdp`（见 references/cdp-browser.md） | Medium |
 
 **Default priority**: L1 for simple public pages → L2 for heavy → **L3 for login-gated（含正文与站内接口取数）**。
 
@@ -497,4 +501,4 @@ Read [references/browser-tools.md](references/browser-tools.md) for the full bui
 7. BrowserManage(close_session)
 ```
 
-高级外部浏览器交互前，调用 `BrowserExternalProbe` 并设置 `prepareAutomationRuntime: true`，要求浏览器 `status: ready` 与 `automationRuntime.status: ready` 同时成立，使用返回的 `automationRuntime.pythonExecutable`。简单打开或导航使用默认探测，不等待 Python；运行时不可用时如实报告客户端准备错误。
+高级外部浏览器交互前，调用 `BrowserExternalProbe` 并设置 `prepareAutomationRuntime: true`，要求浏览器 `status: ready` 与 `automationRuntime.status: ready` 同时成立，使用返回的 `automationRuntime.pythonExecutable`。简单打开或导航使用默认探测，无需等待 Python。运行时不可用时，按上文区分发行版省略和部署故障。

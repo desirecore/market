@@ -444,7 +444,14 @@ def render_markdown(results: list[dict]) -> str:
     for r in results:
         counts[ORDER[worst(r)]] += 1
     summary = " · ".join(f"{s}: {n}" for s, n in counts.items() if n)
-    out = [f"已检查 {len(results)} 个外部条目 / Checked {len(results)} external entries. {summary}", ""]
+    out = [
+        f"已检查 {len(results)} 个外部条目 / Checked {len(results)} external entries. {summary}",
+        "",
+        "摘要按最高优先级状态对每个条目计数一次；明细列出所有发现，同一条目可能出现多次。 / "
+        "The summary counts each entry once by its highest-priority status. "
+        "The tables list all findings, so an entry can appear more than once.",
+        "",
+    ]
     sections = [
         ("失效——安装失败 / Broken — installation fails", BROKEN),
         ("无法访问——网络错误、状态未知 / Unreachable — network error, status unknown", ("unreachable",)),
