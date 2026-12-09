@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "专利交底技能合集",
-      "shortDesc": "中文专利技能合集，用于交底、检索、阅读、专利地图和审查意见辅助。不是法律意见；申请事务仍需具备资质的专业人员。准入暂停为仅收录：现行 DesireCore 合集安装器只复制所选子路径，不会把仓库根目录的 MIT LICENSE 附进子项安装产物。"
+      "shortDesc": "中文专利技能合集，用于交底、检索、阅读、专利地图和审查意见辅助。不是法律意见；申请事务仍需具备资质的专业人员。"
     },
     "en-US": {
       "name": "Patent Disclosure Skills",
-      "shortDesc": "Catalog collection of Chinese patent skills for disclosure, search, reading, mapping and office-action assistance. Not legal advice; filing still needs a qualified professional. Admission is paused at listing-only: the current DesireCore collection installer copies only each selected child path and does not attach the repository-root MIT LICENSE."
+      "shortDesc": "Catalog collection of Chinese patent skills for disclosure, search, reading, mapping and office-action assistance. Not legal advice; filing still needs a qualified professional."
     }
   },
   "maintainer": {
