@@ -13,7 +13,7 @@ description: >-
   cross-cutting environment question. 使用场景：用户提到 环境配置、PATH、
   容器、Docker、Podman、WSL、WSL2、办公依赖、系统工具，或不确定属于 Python /
   Node.js 时的入口指引。
-version: 2.0.7
+version: 2.0.8
 type: procedural
 risk_level: low
 status: enabled
@@ -28,7 +28,7 @@ tags:
   - router
 metadata:
   author: desirecore
-  updated_at: '2026-11-01'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -39,17 +39,17 @@ metadata:
       name: 开发环境综合配置
       short_desc: 开发环境综合入口（容器 / WSL / 办公依赖 / 系统工具）
       description: >-
-        Use this skill as a router/index when the user faces a development environment question that spans multiple domains: containers (Docker/Podman), WSL2 on Windows, office-skill dependencies (DOCX/PDF/XLSX/ PPTX), or system tools (LibreOffice/Poppler/Pandoc/Tesseract). For pure Python issues use python-runtime skill; for pure Node.js issues use nodejs-runtime skill. Triggers include: "setup environment", "PATH", "WSL", "WSL2", "docker not found", "podman", "container", "office dependency", "LibreOffice", "poppler", "pandoc", "tesseract", or any cross-cutting environment question. 使用场景：用户提到 环境配置、PATH、 容器、Docker、Podman、WSL、WSL2、办公依赖、系统工具，或不确定属于 Python / Node.js 时的入口指引。
+        跨领域开发环境问题的入口：Docker/Podman 容器、WSL2、办公技能依赖、LibreOffice/Pandoc/Tesseract 等系统工具和 PATH。纯 Python 问题用 python-runtime，纯 Node.js 用 nodejs-runtime；拿不准时先用本技能诊断。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:748e754b5537ea01
+      source_hash: sha256:d4475df3bf966047
       translated_by: human
     en-US:
       name: Dev Environment Setup
       short_desc: Unified dev environment entry (container / WSL / office deps / system tools)
       description: >-
-        Use this skill as a router/index when the user faces a development environment question that spans multiple domains: containers (Docker/Podman), WSL2 on Windows, office-skill dependencies (DOCX/PDF/XLSX/ PPTX), or system tools (LibreOffice/Poppler/Pandoc/Tesseract). For pure Python issues use python-runtime skill; for pure Node.js issues use nodejs-runtime skill. Triggers include: "setup environment", "PATH", "WSL", "WSL2", "docker not found", "podman", "container", "office dependency", "LibreOffice", "poppler", "pandoc", "tesseract", or any cross-cutting environment question. Use when the user mentions environment setup, PATH, containers, Docker, Podman, WSL, WSL2, office dependencies, system tools, or needs an entry-point guide when uncertain whether the issue belongs to Python or Node.js.
+        Entry point for cross-cutting dev-environment questions: Docker/Podman containers, WSL2, office-skill dependencies, system tools such as LibreOffice, Pandoc, and Tesseract, and PATH. Use python-runtime for pure Python and nodejs-runtime for pure Node.js issues; start here to diagnose when unsure.
       body: ./SKILL.md
-      source_hash: sha256:748e754b5537ea01
+      source_hash: sha256:d4475df3bf966047
       translated_by: human
       translated_at: '2026-06-09'
 market:

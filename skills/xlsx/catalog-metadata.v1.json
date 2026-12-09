@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "电子表格处理",
         "summary": "创建、编辑和处理 Excel 电子表格（.xlsx）",
-        "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved. Use when 用户提到 Excel、 电子表格、xlsx、表格处理、公式计算、数据清洗、图表、CSV导入导出。"
+        "description": "读取、编辑或新建电子表格文件（.xlsx/.csv 等）：公式、格式、图表、数据清洗与表格格式转换。用户提到 Excel、电子表格或 CSV 时使用；交付物是 Word、HTML 报告、脚本或数据库时不用。"
       },
       "en-US": {
         "name": "Spreadsheet Processing",
         "summary": "Create, edit, and process Excel spreadsheets (.xlsx)",
-        "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved. Use when the user mentions Excel, spreadsheets, xlsx, table processing, formula computation, data cleaning, charts, or CSV import/export."
+        "description": "Read, edit, or create spreadsheet files (.xlsx/.csv and similar): formulas, formatting, charts, data cleaning, and tabular format conversion. Use when the user mentions Excel, spreadsheets, or CSV; not when the deliverable is a Word document, HTML report, script, or database."
       }
     },
     "category": "productivity",
@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-28",
+      "value": "2026-12-09",
       "precision": "day"
     },
     "releasePublishedAt": {

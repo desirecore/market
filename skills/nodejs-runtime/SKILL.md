@@ -14,7 +14,7 @@ description: >-
   "yarn", "volta", "nvm", "fnm", "nodejs version", "package-lock", or any
   Node.js / npm runtime error. 使用场景：用户需要 安装 Node.js、安装 npm、
   pnpm、yarn、配置全局包、解决 EACCES、PATH 问题、镜像/代理配置。
-version: 1.0.5
+version: 1.0.6
 type: procedural
 risk_level: low
 status: enabled
@@ -30,7 +30,7 @@ tags:
   - environment
 metadata:
   author: desirecore
-  updated_at: '2026-11-01'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -41,17 +41,17 @@ metadata:
       name: Node.js 运行时管理
       short_desc: Node.js / npm / pnpm / yarn 安装与多版本（DesireCore Volta 优先）
       description: >-
-        Use this skill when the user needs to install, upgrade, or troubleshoot Node.js, npm, pnpm, yarn, and JavaScript/TypeScript runtime environments. Covers four-tier fallback strategy: (1) DesireCore HTTP API for in-app installation, (2) DesireCore built-in Volta CLI for Node.js + package manager version management, (3) system package managers (brew/apt/dnf/winget/NodeSource), (4) community nvm/fnm as last resort. Also covers global package management, npm registry/proxy configuration, EACCES permission errors, and PATH troubleshooting. Triggers include: "install node", "node not found", "npm not found", "npm EACCES", "pnpm", "yarn", "volta", "nvm", "fnm", "nodejs version", "package-lock", or any Node.js / npm runtime error. 使用场景：用户需要 安装 Node.js、安装 npm、 pnpm、yarn、配置全局包、解决 EACCES、PATH 问题、镜像/代理配置。
+        安装、升级或排查 Node.js、npm、pnpm、yarn，优先用内置 Volta；也处理全局包、镜像代理、EACCES 和 PATH。用户提到 node/npm 找不到、切换 Node 版本，或其他技能报告 Node.js 不可用时使用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:33f778ab7c9fd66a
+      source_hash: sha256:690917dc667c13f2
       translated_by: human
     en-US:
       name: Node.js Runtime Management
       short_desc: Node.js / npm / pnpm / yarn install and multi-version (DesireCore Volta first)
       description: >-
-        Use this skill when the user needs to install, upgrade, or troubleshoot Node.js, npm, pnpm, yarn, and JavaScript/TypeScript runtime environments. Covers four-tier fallback strategy: (1) DesireCore HTTP API for in-app installation, (2) DesireCore built-in Volta CLI for Node.js + package manager version management, (3) system package managers (brew/apt/dnf/winget/NodeSource), (4) community nvm/fnm as last resort. Also covers global package management, npm registry/proxy configuration, EACCES permission errors, and PATH troubleshooting. Triggers include: "install node", "node not found", "npm not found", "npm EACCES", "pnpm", "yarn", "volta", "nvm", "fnm", "nodejs version", "package-lock", or any Node.js / npm runtime error. Use cases: the user needs to install Node.js, install npm, pnpm, yarn, configure global packages, resolve EACCES, PATH issues, registry mirror / proxy configuration.
+        Install, upgrade, or troubleshoot Node.js, npm, pnpm, and yarn, preferring the built-in Volta; also covers global packages, registry mirrors and proxies, EACCES, and PATH. Use for "node/npm not found", Node version switching, or when another skill reports Node.js unavailable.
       body: ./SKILL.md
-      source_hash: sha256:33f778ab7c9fd66a
+      source_hash: sha256:690917dc667c13f2
       translated_by: human
       translated_at: '2026-11-01'
 market:
