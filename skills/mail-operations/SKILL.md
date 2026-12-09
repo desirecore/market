@@ -10,7 +10,7 @@ description: >-
   Use when 用户提到 邮件、邮箱、收件箱、发邮件、回复邮件、查邮件、Gmail、
   Outlook、QQ邮箱、163邮箱、附件、标签、草稿、自动回复、邮件规则、
   转发、抄送、未读邮件、收信、发信、邮件同步、邮件搜索。
-version: 1.2.1
+version: 1.2.2
 type: procedural
 risk_level: medium
 status: enabled
@@ -24,7 +24,7 @@ tags:
   - smtp
 metadata:
   author: desirecore
-  updated_at: '2026-10-28'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -35,17 +35,17 @@ metadata:
       name: 邮箱操作
       short_desc: 邮件收发、搜索、标签管理、自动规则与智能体邮件处理
       description: >-
-        Use this skill whenever the user wants to interact with email. This includes reading inbox, sending emails, replying, searching messages, managing labels and categories, downloading attachments, setting up auto-reply rules, or triggering agents to handle incoming emails. Supports Gmail, Outlook, and IMAP/SMTP (QQ Mail, 163, Yahoo, etc.) through DesireCore's local REST API. Use when 用户提到 邮件、邮箱、收件箱、发邮件、回复邮件、查邮件、Gmail、 Outlook、QQ邮箱、163邮箱、附件、标签、草稿、自动回复、邮件规则、 转发、抄送、未读邮件、收信、发信、邮件同步、邮件搜索。
+        收发和管理邮件：收件箱、发信、回复、搜索、标签、附件、草稿、自动回复规则，以及让智能体处理来信。支持 Gmail、Outlook 和 IMAP/SMTP 邮箱（QQ、163 等）。用户提到邮件或邮箱时使用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:9de012b546e13272
+      source_hash: sha256:a88df62be6c4277a
       translated_by: human
     en-US:
       name: Email Operations
       short_desc: Email send/receive, search, label management, auto-rules, and Agent-driven email handling
       description: >-
-        Use this skill whenever the user wants to interact with email. This includes reading inbox, sending emails, replying, searching messages, managing labels and categories, downloading attachments, setting up auto-reply rules, or triggering agents to handle incoming emails. Supports Gmail, Outlook, and IMAP/SMTP (QQ Mail, 163, Yahoo, etc.) through DesireCore's local REST API. Use when the user mentions email, mailbox, inbox, sending email, replying, checking email, Gmail, Outlook, QQ Mail, 163 Mail, attachments, labels, drafts, auto-reply, email rules, forwarding, CC, unread email, receiving, sending, email sync, or email search.
+        Read and manage email: inbox, sending, replying, search, labels, attachments, drafts, auto-reply rules, and Agent handling of incoming mail. Supports Gmail, Outlook, and IMAP/SMTP mailboxes (QQ Mail, 163, and more). Use when the user mentions email or a mailbox.
       body: ./SKILL.md
-      source_hash: sha256:9de012b546e13272
+      source_hash: sha256:a88df62be6c4277a
       translated_by: human
       translated_at: '2026-10-28'
 market:
