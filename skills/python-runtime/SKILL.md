@@ -14,7 +14,7 @@ description: >-
   version", "pip command not found", or any Python-related runtime error.
   使用场景：用户需要 安装 Python、安装 pip、配置虚拟环境、管理多版本、
   解决 PEP 668、import 失败、PATH 问题、SSL 证书错误等。
-version: 1.0.4
+version: 1.0.5
 type: procedural
 risk_level: low
 status: enabled
@@ -31,7 +31,7 @@ tags:
   - environment
 metadata:
   author: desirecore
-  updated_at: '2026-11-01'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -42,17 +42,17 @@ metadata:
       name: Python 运行时管理
       short_desc: Python 安装、多版本与虚拟环境（DesireCore Hatch 优先）
       description: >-
-        Use this skill when the user needs to install, upgrade, or troubleshoot Python and pip environments. Covers four-tier fallback strategy: (1) DesireCore HTTP API for in-app installation, (2) DesireCore built-in Hatch CLI for Python version management, (3) system package managers (brew/apt/dnf/winget), (4) community pyenv as last resort. Also covers virtual environments (venv/pipx/conda), PEP 668 externally-managed errors, and import / PATH troubleshooting. Triggers include: "install python", "pip not found", "python not found", "PEP 668", "externally-managed", "venv", "virtualenv", "pipx", "conda", "miniconda", "pyenv", "hatch", "python version", "pip command not found", or any Python-related runtime error. 使用场景：用户需要 安装 Python、安装 pip、配置虚拟环境、管理多版本、 解决 PEP 668、import 失败、PATH 问题、SSL 证书错误等。
+        安装、升级或排查 Python 与 pip，优先用内置 Hatch；也处理虚拟环境（venv/conda）、PEP 668、import 失败、PATH 和 SSL 证书。用户提到 python/pip 找不到、切换 Python 版本，或其他技能报告 Python 不可用时使用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:6d530a7932ec82f6
+      source_hash: sha256:3d97955b2ff178b1
       translated_by: human
     en-US:
       name: Python Runtime Management
       short_desc: Python install, multi-version, and virtual envs (DesireCore Hatch first)
       description: >-
-        Use this skill when the user needs to install, upgrade, or troubleshoot Python and pip environments. Covers four-tier fallback strategy: (1) DesireCore HTTP API for in-app installation, (2) DesireCore built-in Hatch CLI for Python version management, (3) system package managers (brew/apt/dnf/winget), (4) community pyenv as last resort. Also covers virtual environments (venv/pipx/conda), PEP 668 externally-managed errors, and import / PATH troubleshooting. Triggers include: "install python", "pip not found", "python not found", "PEP 668", "externally-managed", "venv", "virtualenv", "pipx", "conda", "miniconda", "pyenv", "hatch", "python version", "pip command not found", or any Python-related runtime error. Use when the user needs to install Python, install pip, configure virtual environments, manage multiple versions, resolve PEP 668, import failures, PATH issues, SSL certificate errors, etc.
+        Install, upgrade, or troubleshoot Python and pip, preferring the built-in Hatch; also covers virtual environments (venv/conda), PEP 668, import failures, PATH, and SSL certificates. Use for "python/pip not found", Python version switching, or when another skill reports Python unavailable.
       body: ./SKILL.md
-      source_hash: sha256:6d530a7932ec82f6
+      source_hash: sha256:3d97955b2ff178b1
       translated_by: human
       translated_at: '2026-11-01'
 market:
