@@ -429,6 +429,23 @@ class UpstreamHealthTests(unittest.TestCase):
         text = CHECKER.render_markdown(results)
         self.assertLess(text.index("Broken"), text.index("Updates available"))
 
+    def test_markdown_distinguishes_entry_counts_from_findings(self) -> None:
+        results = [
+            {"id": "a", "kind": "skill", "url": "u", "issues": [
+                {"status": "upstream-path-change", "detail": "path one"},
+                {"status": "upstream-path-change", "detail": "path two"},
+                {"status": "outdated", "detail": "updated"},
+            ]},
+            {"id": "b", "kind": "skill", "url": "u", "issues": [{"status": "ok", "detail": ""}]},
+        ]
+        text = CHECKER.render_markdown(results)
+        summary, _, explanation, *_ = text.splitlines()
+        self.assertIn("Checked 2 external entries. upstream-path-change: 1 · ok: 1", summary)
+        self.assertIn("摘要按最高优先级状态", explanation)
+        self.assertIn("The tables list all findings", explanation)
+        self.assertEqual(text.count("| `upstream-path-change` | [skill/a]"), 2)
+        self.assertEqual(text.count("| `outdated` | [skill/a]"), 1)
+
     def test_markdown_links_outdated_entry_to_upstream_compare(self) -> None:
         ref, head = "a19a171" + "0" * 33, "94f06c1" + "0" * 33
         results = [{"id": "a", "kind": "skill", "url": "https://github.com/o/r.git", "ref": ref, "head": head,
