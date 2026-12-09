@@ -15,7 +15,7 @@ The probe distinguishes these cases before Playwright is involved:
 - a non-CDP service owns the port (`invalid_cdp_endpoint`)
 - desktop host cannot be inspected (`host_unavailable`)
 
-Only `ready` permits `BrowserExternalOpen` or advanced `connect_over_cdp`. An alternative browser is a suggestion requiring user approval, never an automatic fallback.
+Browser `ready` permits simple `BrowserExternalOpen`. For advanced `connect_over_cdp`, probe with `prepareAutomationRuntime: true` and require browser and runtime `ready` plus the returned `automationRuntime.pythonExecutable`. An alternative browser requires user approval.
 
 ---
 
@@ -306,7 +306,7 @@ print(clean_md)
 
 ### `connect_over_cdp` fails after a `ready` probe
 
-Do not guess that the browser is merely closed. Call `BrowserExternalProbe` again:
+Do not guess that the browser is merely closed. Call `BrowserExternalProbe` again with `prepareAutomationRuntime: true`:
 
 - `debug_port_closed` → on a client advertising BrowserExternalLaunch, request that approved native launch with the exact browser, port and URL, then re-probe; on older clients only, show the manual fallback and wait;
   `commandPolicy: display_only_never_execute` forbids passing it to Bash, PowerShell, a terminal,
@@ -314,7 +314,8 @@ Do not guess that the browser is merely closed. Call `BrowserExternalProbe` agai
 - `browser_mismatch` → report the actual/requested products and ask the user to correct or approve the change
 - `browser_not_installed` → report that exact installation fact; alternatives require explicit approval
 - `invalid_cdp_endpoint` → tell the user the port is not a valid CDP endpoint
-- still `ready` → report the Playwright attach failure separately; do not switch to the built-in browser
+- browser `ready`, runtime unavailable → follow the runtime receipt below
+- browser and runtime still `ready` → report the Playwright attach failure separately; do not switch to the built-in browser
 
 Released 10.0.128 clients can include `launchCommand` on other statuses for compatibility. Never
 execute it from any status. Only display it for `debug_port_closed`; ignore it for every other status.
@@ -323,19 +324,19 @@ execute it from any status. Only display it for `debug_port_closed`; ignore it f
 
 The approved external Chromium browser is running but no windows are open. Ask the user to open at least one tab and navigate anywhere.
 
-### Playwright not installed
+### Advanced runtime unavailable
 
-DesireCore prepares `<DESIRECORE_HOME>/runtime/external-browser-playwright` from the installation
-package using its bundled Python and complete local wheel profile. No user package installation,
-network index, or browser download is needed. Chrome/Edge/Chromium remains separately installed,
-subject to its own terms, and started with CDP through approved BrowserExternalLaunch when available (manual fallback on older builds). Run the import-only check with the prepared
-interpreter. Missing files or import errors are client preparation failures: report the original
-error and do not install packages, create another venv, or attach until the runtime is available.
+`EXTERNAL_BROWSER_NOT_BUNDLED` means this edition omits the advanced runtime. Report that distinction and stop Playwright. If the user requests or accepts simple opening, use a default `BrowserExternalProbe` and `BrowserExternalOpen` in the same ready external browser. An advanced action needs an available method within the user's intent and authorization, such as approved desktop control of that same browser. Ask before changing a named browser. `host_unavailable` reports a desktop-host limitation. Missing packaged files (`EXTERNAL_BROWSER_PREPARATION_profile-missing`, `EXTERNAL_BROWSER_PYTHON_ASSET_MISSING`) are installation failures. Report the actual error and suggest repairing the installation.
+
+Run the import-only check below only after a fresh advanced Probe returns browser and runtime `ready` and provides `automationRuntime.pythonExecutable`. Use that exact path for both import and attach. If it is absent, stop Playwright. Do not use a guessed path, a previous interpreter, system Python, a new venv, pip/npm installs, or `playwright install`. Chrome/Edge/Chromium remains a separately installed browser subject to its own terms.
 
 #### Unix-like hosts
 
+Substitute the exact returned path as a Bash string literal. Escape any single quote in the path using Bash quoting rules.
+
 ```bash
-"<DESIRECORE_HOME>/runtime/external-browser-playwright/bin/python" -B -c 'import playwright.sync_api, bs4' || {
+python='<exact automationRuntime.pythonExecutable from the ready Probe>'
+"$python" -B -c 'import playwright.sync_api, bs4' || {
   echo 'The bundled external-browser runtime is unavailable' >&2
   exit 1
 }
@@ -344,14 +345,10 @@ error and do not install packages, create another venv, or attach until the runt
 
 #### Windows hosts
 
-Use the `PowerShell` tool. Resolve `<DESIRECORE_HOME>` from the current DesireCore instance; do not
-guess another instance's directory. Never use the `Bash` tool, bare `python`, bare `pip`,
-`pip --user`, or a global interpreter. Import and attach use the prepared venv's `Scripts\python.exe`
-with `-B`. Keep stdout UTF-8 when returning text, or use JSON ASCII escapes to avoid code-page confusion.
+Use the `PowerShell` tool. Substitute the exact returned path as a single-quoted PowerShell literal, doubling any embedded single quote. Invoke it with `-B`. Keep stdout UTF-8 when returning text, or use JSON ASCII escapes to avoid code-page confusion.
 
 ```powershell
-$venv = Join-Path '<DESIRECORE_HOME>' 'runtime\external-browser-playwright'
-$python = Join-Path $venv 'Scripts\python.exe'
+$python = '<exact automationRuntime.pythonExecutable from the ready Probe>'
 if (-not (Test-Path -LiteralPath $python)) {
     throw 'The client-prepared external-browser runtime is missing.'
 }
@@ -366,6 +363,7 @@ To run an attach script on Windows, do not send a Bash heredoc to PowerShell. Us
 PowerShell here-string and explicit UTF-8 write:
 
 ```powershell
+$python = '<exact automationRuntime.pythonExecutable from the ready Probe>'
 $scriptPath = Join-Path $env:TEMP ("desirecore-external-cdp-{0}.py" -f [guid]::NewGuid().ToString('N'))
 $script = @'
 # Paste the reviewed Python attach script here.
@@ -420,6 +418,6 @@ ask before changing the execution route.
 
 CDP is specifically the "right tool" for: **small number of pages + login required + human-like behavior needed**.
 
-Before advanced interaction, probe with `prepareAutomationRuntime: true`; require `automationRuntime.status: ready` and use its returned `pythonExecutable`. Ordinary external URL opening does not require this runtime.
+Before advanced interaction, probe with `prepareAutomationRuntime: true`. Require browser and runtime `ready`, and use the returned `automationRuntime.pythonExecutable`. Ordinary external URL opening requires only the browser's ready receipt.
 
 For a closed debugging port on a client advertising BrowserExternalLaunch, use that governed tool with the exact browser, port and requested URL through approval. Do not execute the display-only launchCommand through PowerShell/Bash. After launch, obtain browser and automation runtime readiness from Probe before attaching. The browser product remains separately installed; the tool does not download it.
