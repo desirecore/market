@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "游戏开发 Agent 技能合集",
-      "shortDesc": "79 个原创游戏开发 Agent 技能合集，覆盖 Godot、Unity、Unreal 等引擎。引擎运行时不随目录分发。准入暂停为仅收录：现行 DesireCore 合集安装器只复制所选子路径，不会把仓库根目录的 Apache-2.0 LICENSE 与 NOTICE 附进子项安装产物。"
+      "shortDesc": "79 个原创游戏开发 Agent 技能合集，覆盖 Godot、Unity、Unreal 等引擎。引擎运行时不随目录分发。"
     },
     "en-US": {
       "name": "Game Dev Agent Skills",
-      "shortDesc": "Catalog collection of 79 original game-dev agent skills for Godot, Unity, Unreal and other engines. Engine runtimes are not bundled. Admission is paused at listing-only: the current DesireCore collection installer copies only each selected child path and does not attach the repository-root Apache-2.0 LICENSE and NOTICE."
+      "shortDesc": "Catalog collection of 79 original game-dev agent skills for Godot, Unity, Unreal and other engines. Engine runtimes are not bundled."
     }
   },
   "maintainer": {
