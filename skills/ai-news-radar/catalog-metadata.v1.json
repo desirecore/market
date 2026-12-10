@@ -42,7 +42,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-07",
+      "value": "2026-12-09",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -81,7 +81,7 @@
       "licenseEvidencePath": "LICENSE",
       "noticePath": "UPSTREAM.md",
       "reviewedRef": "46255e555f5b0c3b2f1fb8b0aa2bcc906585c49c",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

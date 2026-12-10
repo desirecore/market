@@ -161,11 +161,11 @@
             "i18n": {
               "en-US": {
                 "name": "nano-banana-parallax",
-                "summary": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA."
+                "summary": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Optional cloud image generation sends prompts and any selected reference images to the Google Gemini API, which stores interactions by default. Use only material approved for upload to that service."
               },
               "zh-CN": {
                 "name": "nano-banana-parallax",
-                "summary": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。"
+                "summary": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。 可选的云端生图会将提示词和所选参考图发送至 Google Gemini API；当前固定版本使用 Google 的默认设置，交互记录默认会保存。请仅使用允许上传至该服务的素材。"
               }
             },
             "tags": []
