@@ -35,6 +35,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     from audit_skill_update import (
         git, blob, safe_path, GENERATOR, MAX_FILE_BYTES, MAX_FILES,
         accept_client_attached_notices, accept_data_only_license_exception,
+        CLIENT_STANDALONE_DUAL_NOTICE_RELEASES, is_root_notice_filename,
         accept_description_and_locales, accept_behavioral_security_review,
         _has_locale_copy, AuditBlocked,
     )
@@ -192,6 +193,16 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                  'oldDeliveredPaths': old_paths, 'newDeliveredPaths': new_paths,
                  'proof': 'bounded static scan of direct notice/README/SKILL files; not runtime acceptance'})
     declared_notice = gov.get('compliance', {}).get('noticePath')
+    accepted = review.get('acceptedClientAttachedNotices') or {}
+    floor = entry.get('requiredClientVersion')
+    dual_notice_release = (CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(accepted.get('clientCommit'))
+                           if attached_scopes else None)
+    dual_notice_floor = (dual_notice_release is not None and accepted.get('clientReleaseTag') == dual_notice_release[1]
+                         and floor == dual_notice_release[1].removeprefix('v')
+                         and floor == (metadata.get('compatibility') or {}).get('requiredClientVersion'))
+    def install_readback(scope):
+        return next((item['attached'] for item in accepted.get('scopes', []) if item['path'] == scope), [])
+
     notice_paths = {p for p in trees[new] if '/' not in p and PurePosixPath(p).name.upper().startswith('NOTICE')}
     if declared_notice:
         notice_paths.add(safe_path(declared_notice))
@@ -201,6 +212,9 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                 required = read(ref, notice)
                 if not required:
                     return False
+                # A notice file that itself lies inside the install scope is copied with it.
+                if not scope or notice.startswith(scope + '/'):
+                    return True
                 for path in trees[ref]:
                     parent = str(PurePosixPath(path).parent)
                     parent = '' if parent == '.' else parent
@@ -209,30 +223,46 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                         if normalized(required) in normalized(read(ref, path)):
                             return True
                 return False
-            # Collection child installs attach every root LICENSE*/NOTICE*/COPYING* file
-            # (client attachNoticeFilesFrom -> listRootNoticeFiles); a verified install
-            # readback that lists this exact notice for this scope proves delivery.
-            # Standalone installs attach only the catalog license evidence, so they never
-            # qualify here.
             attached_notice = None
-            if entry.get('children') and scope in attached_scopes:
-                digest = hashlib.sha256(read(new, notice)).hexdigest()
-                for item in (review.get('acceptedClientAttachedNotices') or {}).get('scopes', []):
-                    if item.get('path') == scope and any(
-                            a.get('sourceName') == notice and a.get('sha256') == digest for a in item.get('attached', [])):
+            if scope in attached_scopes:
+                readback = install_readback(scope)
+                if entry.get('children'):
+                    # Preserve existing collection-child attachment behavior.
+                    digest = hashlib.sha256(read(new, notice)).hexdigest()
+                    if any(a['sourceName'] == notice and a['sha256'] == digest for a in readback):
                         attached_notice = digest
+                elif (dual_notice_floor and notice == declared_notice and notice != evidence_path
+                      and license_info.get('state') == 'known' and license_info.get('evidencePath') == evidence_path
+                      and accepted.get('noticeRootPath') == evidence_path
+                      and is_root_notice_filename(notice)):
+                    # Require a regular root file and the installed/source names
+                    # to match both declarations exactly. read() is budgeted.
+                    mode, kind, _ = trees[new].get(notice, (None, None, None))
+                    raw_notice = read(new, notice) if kind == 'blob' and mode in ('100644', '100755') else b''
+                    if raw_notice:
+                        digest = hashlib.sha256(raw_notice).hexdigest()
+                        delivered = {(a['name'], a['sourceName'], a['sha256']) for a in readback}
+                        required = {(evidence_path, evidence_path, accepted['noticeSha256']), (notice, notice, digest)}
+                        if required <= delivered:
+                            attached_notice = digest
             if attached_notice:
                 add(scope, 'installed-notice-delivery', 'info', 'pre_existing' if not notice_delivered(old) else 'changed',
-                    '源子目录未携带该 NOTICE；已按绑定当前 pin 的合集客户端安装回读，证明安装副本附带了相同哈希的根 NOTICE。 / The child directory lacks this NOTICE; collection-client install readback bound to this pin proves the staged copy carries the same root NOTICE bytes.',
+                    '源子目录未携带该 NOTICE；已按绑定当前 pin 的客户端安装回读，证明安装副本附带了相同哈希的根 NOTICE。 / The child directory lacks this NOTICE; client install readback bound to this pin proves the staged copy carries the same root NOTICE bytes.',
                     '该接受不跨 pin 继承；NOTICE 字节或安装范围变化需重新回读。 / Does not carry to a later pin; any NOTICE byte or scope change needs a new readback.',
                     {'requiredNoticePath': notice, 'requiredNoticeSha256': attached_notice,
                      'declaredByCompliance': notice == declared_notice,
                      'clientCommit': (review.get('acceptedClientAttachedNotices') or {}).get('clientCommit')})
             elif not notice_delivered(new):
+                repair = ('确认适用范围并保留完整通知；不能以根文件存在替代真实安装副本携带。 / '
+                          'Establish applicability and preserve complete notices; root-file existence is not installed delivery.')
+                if not entry.get('children') and notice == declared_notice and is_root_notice_filename(notice):
+                    repair += (' 独立技能如依赖客户端附带根 NOTICE，两份目录元数据须有与已核验正式包一致的版本门槛（当前支持 10.0.220），'
+                               '并提供精确 pin 的实装回读。 / Standalone attachment needs matching stable client floors '
+                               'matching the verified release (currently 10.0.220) and exact-pin install readback.')
                 add(scope, 'installed-notice-delivery', 'blocked' if notice == declared_notice else 'manual_review',
                     'pre_existing' if not notice_delivered(old) else 'introduced',
                     '声明的 NOTICE 或仓库根 NOTICE 未证明随所选目录交付；未声明的根 NOTICE 适用性需保守人工确认。 / A declared or root NOTICE is not proven delivered with the selected directory; applicability of an undeclared root NOTICE requires conservative human review.',
-                    '确认适用范围并保留完整通知；不能以根文件存在替代真实安装副本携带。 / Establish applicability and preserve complete notices; root-file existence is not installed delivery.',
+                    repair,
                     {'requiredNoticePath':notice,'requiredNoticeSha256':hashlib.sha256(read(new,notice)).hexdigest(),
                      'declaredByCompliance':notice == declared_notice})
     # Use the exact parser used by collection discovery, not a hand-written YAML substitute.

@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Last 30 Days",
-        "summary": "Research public discussions from the last 30 days. Requires Python and selected source tools. TikTok and Instagram use the operator's paid API or public discovery and yt-dlp. Any optional SSH route, account or browser session requires separate setup and authorization."
+        "summary": "Research the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web; built-in doctor diagnoses broken or missing sources. Requires Python 3.12+; optional sources use separately authorized CLIs, API keys or browser sessions."
       },
       "zh-CN": {
         "name": "近 30 天研究",
-        "summary": "研究近 30 天的公开讨论。需 Python 与所选信源工具。TikTok / Instagram 可用自备付费 API，或用搜索服务与 yt-dlp 读取公开元数据；可选 SSH 路由、账号及浏览器会话须由用户配置并授权。"
+        "summary": "聚合过去 30 天内 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHub 与网页讨论，内置 doctor 诊断失效或缺失数据源。需 Python 3.12+，可选渠道需另行授权命令行工具、API 密钥或浏览器登录态。"
       }
     },
     "category": "research",
@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "4.6.0",
+    "version": "4.9.0",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25T01:26:49Z",
+      "value": "2026-12-10T07:18:07Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-25",
+      "value": "2026-12-10",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-25T01:26:49Z",
+      "value": "2026-12-10T07:18:07Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/mvanhorn/last30days-skill.git",
       "path": "skills/last30days",
-      "ref": "7c2e1c2b099b13abd4397910168c4f53e638bb21"
+      "ref": "7b4eb89f74979945734c6c8601ef25f78e5ce476"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "7c2e1c2b099b13abd4397910168c4f53e638bb21",
-      "reviewedAt": "2026-11-25",
+      "reviewedRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+      "reviewedAt": "2026-12-10",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

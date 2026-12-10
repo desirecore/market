@@ -1,0 +1,32 @@
+{
+  "deep-research": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过并行派发子 Agent 独立检索、分析与综合信息，围绕复杂主题开展深度多代理研究。"
+      },
+      "en-US": {
+        "shortDesc": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information."
+      }
+    }
+  },
+  "gemini-frontend-design": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "按需求设计与构建高完成度的网站和 Web 应用界面。"
+      },
+      "en-US": {
+        "shortDesc": "Design and build polished websites and web apps tailored to the brief."
+      }
+    }
+  },
+  "nano-banana-parallax": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。 可选的云端生图会将提示词和所选参考图发送至 Google Gemini API；当前固定版本使用 Google 的默认设置，交互记录默认会保存。请仅使用允许上传至该服务的素材。"
+      },
+      "en-US": {
+        "shortDesc": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Optional cloud image generation sends prompts and any selected reference images to the Google Gemini API, which stores interactions by default. Use only material approved for upload to that service."
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "statuses": ["outdated"],
+  "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
+  "head": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
+  "reviewedAt": "2026-12-09",
+  "reason": "Retain the previously reviewed PPT Master snapshot pending review of reference-image handling in a newer exact upstream snapshot. Confirm installed scope and notice evidence independently before lifting this hold."
+}

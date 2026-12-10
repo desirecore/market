@@ -1,0 +1,76 @@
+{
+  "id": "gemini-demolab",
+  "name": "Gemini DemoLab",
+  "category": "creative",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3l2.2 6.2L20.5 11.5l-6.3 2.3L12 20l-2.2-6.2L3.5 11.5l6.3-2.3L12 3z\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"18.5\" cy=\"5.5\" r=\"1.2\" fill=\"#2563EB\"/></svg>",
+  "tags": [
+    "gemini",
+    "frontend",
+    "research",
+    "parallax",
+    "skill-collection"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "Gemini DemoLab 技能合集",
+      "shortDesc": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 3 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
+    },
+    "en-US": {
+      "name": "Gemini DemoLab",
+      "shortDesc": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
+    }
+  },
+  "maintainer": {
+    "name": "Google Gemini",
+    "verified": false,
+    "account": "google-gemini",
+    "url": "https://github.com/google-gemini/demolab"
+  },
+  "stewardship": "community",
+  "license": "Apache-2.0",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/google-gemini/demolab.git",
+    "repoBranch": "main",
+    "ref": "482f4ef68d6faf4daca4443aca7a63d073f8f21d"
+  },
+  "children": [
+    {
+      "id": "deep-research",
+      "path": "skills/deep-research",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "通过并行派发子 Agent 独立检索、分析与综合信息，围绕复杂主题开展深度多代理研究。"
+        },
+        "en-US": {
+          "shortDesc": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information."
+        }
+      }
+    },
+    {
+      "id": "gemini-frontend-design",
+      "path": "skills/gemini-frontend-design",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "按需求设计与构建高完成度的网站和 Web 应用界面。"
+        },
+        "en-US": {
+          "shortDesc": "Design and build polished websites and web apps tailored to the brief."
+        }
+      }
+    },
+    {
+      "id": "nano-banana-parallax",
+      "path": "skills/nano-banana-parallax",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。 可选的云端生图会将提示词和所选参考图发送至 Google Gemini API；当前固定版本使用 Google 的默认设置，交互记录默认会保存。请仅使用允许上传至该服务的素材。"
+        },
+        "en-US": {
+          "shortDesc": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Optional cloud image generation sends prompts and any selected reference images to the Google Gemini API, which stores interactions by default. Use only material approved for upload to that service."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-10",
+  "notes": "Exact-pin review of blog-repurpose 354442348815 -> cb1e6b6006a9. Root LICENSE is unchanged complete MIT. Root NOTICE only adds SIL OFL 1.1 attribution for README scene fonts and is accepted at its new SHA-256. Root pyproject.toml and uv.lock identities are the new git blobs; requirements.txt is unchanged. The selected install tree has no path changes. Install-copy readback at 2026-12-10T07:17:28Z ran attachRootNoticeFiles from DesireCore v10.0.220 commit 109679f985346a1b01837a48cb3ee930a76c9d71 and recorded LICENSE and NOTICE on skills/blog-repurpose with no name collision. Requires client 10.0.220 and compliance.noticePath NOTICE. Not a license exception, security certification, or extension to a later pin. See docs/reviews/blog-repurpose-cb1e6b6006a9.md.",
+  "acceptedDependencyIdentities": {
+    "pyproject.toml": "eb495bae546eaeb6653bef7c0a4b835015df63d3",
+    "uv.lock": "0a1026a3b229b7ffcd95d32882e6ae762dfc6dba"
+  },
+  "acceptedRootEvidenceSha256": {
+    "NOTICE": "18d9dd8799d951a5e797db486fa5db0b78b0599616728bc39f9629a307d8f999"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-10T07:17:28Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "1ed335ede0a9219040a4c72bfe8d9a8fe4d7315b0e99b9e23ce240d267ce82a9",
+    "scopes": [
+      {
+        "path": "skills/blog-repurpose",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1ed335ede0a9219040a4c72bfe8d9a8fe4d7315b0e99b9e23ce240d267ce82a9"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "18d9dd8799d951a5e797db486fa5db0b78b0599616728bc39f9629a307d8f999"
+          }
+        ]
+      }
+    ]
+  }
+}

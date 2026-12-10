@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-29",
-  "notes": "Read-only license-delivery and behavioral security review of Last30Days pin 7c2e1c2b099b13abd4397910168c4f53e638bb21 against 331025e662756ca51e86dfddcf59969f6dba25a0. DesireCore#6429 (commit 85fba4abf4c60c5704557b2c76568a3da3323967, tree 4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81) is shipped unchanged in official release DesireCore v10.0.214 (commit b92537657ea2ff8717e0c3000edb1104292b0225) and attaches root MIT LICENSE (1070 bytes, SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) into skills/last30days while preserving nested vendor bird-search LICENSE. Reviewed 43-commit security-hardening delta (agentcookie.py, auth_safety.py, chrome_cookies.py, cookie_extract.py, env.py, permission_preflight.py, reddit_envelope.py, x_envelope.py, bird-search/lib/cookies.js, .skillignore): all changes tighten consent gating, loopback-only CDP, in-process decryption, token/secret scrubbing, TOCTOU file checks, and public-subreddit allowlisting. Root pyproject.toml and uv.lock match acceptedDependencyIdentities. Detailed review: docs/reviews/last30days-pr360-7c2e1c2b099b.md. No upstream code was executed; not a security certification or runtime acceptance, and does not extend to future pins.",
+  "reviewedAt": "2026-12-10",
+  "notes": "Read-only review of last30days f9dadcaf1797 -> 7b4eb89f7497. Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) and keeps the verified DesireCore v10.0.214 standalone attach carry-forward. pyproject.toml and uv.lock blobs are unchanged. SKILL.md frontmatter, including the description, is unchanged, so the previous pin-bound description-and-locales record is not extended and is omitted. The only authorization-config-network filename change is skills/last30days/scripts/lib/env.py, which adds podcast/podcasts exclude-source aliases. docs/reviews/last30days-7b4eb89f7497.md also records the new podcasts.py YouTube search path (no new API key, --no-cookies-from-browser) and the isolated_youtube_block_scope helper. Not a security certification and not extended to a later pin.",
   "acceptedDependencyIdentities": {
-    "pyproject.toml": "b2c07f01993df4d5fa0a2c7296266c1092bad227",
-    "uv.lock": "60bde91fdf2d51abf52ee14380505a12f3a7174b"
+    "pyproject.toml": "070d7d34a125507e2f2ce513e8c5ad896ecd405a",
+    "uv.lock": "2d30c92f2cf71127e6cc3c2afbce4c11008df6a9"
   },
   "excludePaths": [
     "skills/last30days/assets"
@@ -30,6 +30,19 @@
           }
         ]
       }
+    ]
+  },
+  "acceptedFrontmatterSha256": {
+    "skills/last30days": "f355b650deb9c518184a108653cd090a8e2d6575e71ff20b027f3f3646c825c5"
+  },
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
+    "toRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+    "reviewDoc": "docs/reviews/last30days-7b4eb89f7497.md",
+    "reviewedPaths": [
+      "skills/last30days/scripts/lib/env.py",
+      "skills/last30days/scripts/lib/podcasts.py",
+      "skills/last30days/scripts/lib/youtube_yt.py"
     ]
   }
 }
