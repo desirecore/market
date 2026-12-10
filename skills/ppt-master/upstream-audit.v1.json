@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-09T01:28:24Z",
+  "reviewedAt": "2026-12-05T01:59:19Z",
   "source": {
     "url": "https://github.com/hugohe3/ppt-master.git",
-    "previousRef": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
-    "ref": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
+    "previousRef": "63a03673d5c3c928e7f52983a2c8ec65bac30002",
+    "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
     "paths": [
       "skills/ppt-master"
     ]
@@ -27,9 +27,9 @@
     "skills/ppt-master/templates/icons/tabler-outline/license.svg": "48b185fd6c9f8108bd4590ca1258ec905b74cf0a2358c52b37531dd980fbc47b"
   },
   "observedVersions": {
-    "skills/ppt-master": "6.11.0"
+    "skills/ppt-master": "6.10.0"
   },
-  "contentManifestSha256": "449044356f74e0d7601a396613a0c506f0e37311e765d1d10bdb007ccf0ee7e9",
+  "contentManifestSha256": "135ac775c1f8f6aae8bcfe29d78361b7214436828b853385d5b9d8d9b2fef139",
   "fileCount": 1075,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

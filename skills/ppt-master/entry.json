@@ -31,8 +31,8 @@
     "kind": "git",
     "repoUrl": "https://github.com/hugohe3/ppt-master.git",
     "repoBranch": "main",
-    "ref": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
+    "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
     "path": "skills/ppt-master"
   },
-  "latestVersion": "6.11.0"
+  "latestVersion": "6.10.0"
 }
