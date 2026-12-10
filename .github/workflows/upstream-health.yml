@@ -69,8 +69,14 @@ jobs:
           else
             echo 'Maintainer authentication not configured: audit-only, no bot-authored PR fallback.' >> "$GITHUB_STEP_SUMMARY"
           fi
-          uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" --limit 5 --coverage-file coverage.json
-          uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" --limit 5 --report-file tracked-results.json
+          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" --limit 5 --coverage-file coverage.json; then
+            uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" --limit 5 --report-file tracked-results.json
+          else
+            proposal_status=$?
+            # Continue to collect tracked evidence, but never publish after an unresolved failure.
+            uv run --quiet scripts/catalog/publish_tracked_updates.py --limit 5 --report-file tracked-results.json || true
+            exit "$proposal_status"
+          fi
       - name: 展示所有技能的覆盖与阻碍
         if: always()
         run: |
