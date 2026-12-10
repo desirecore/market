@@ -6,6 +6,7 @@
 """Discover configured ZIP/Web/local updates; default is read-only planning."""
 import argparse
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -20,6 +21,29 @@ class Publication(str):
         obj = super().__new__(cls, url)
         obj.blocked_reason = reason
         return obj
+
+
+MAX_VALIDATOR_DIAGNOSTIC = 6000
+VALIDATOR_TOTALS = re.compile(r"^\d+ error\(s\), \d+ warning\(s\)\.")
+
+
+def validator_diagnostic(output: bytes) -> str:
+    """Keep flagged errors before the warning tail in blocked review evidence."""
+    decoded = output.decode('utf-8', errors='replace')
+    lines = [line.strip() for line in decoded.splitlines() if line.strip()]
+    errors = [line for line in lines if line.startswith(('[ERROR]', 'ERROR:', '::error::'))]
+    totals = next((line for line in reversed(lines) if VALIDATOR_TOTALS.match(line)), '')
+    if not errors:
+        # For subprocess failures without structured output, retain the original
+        # diagnostic tail (e.g. a traceback), not a claim of validator success.
+        return decoded[-MAX_VALIDATOR_DIAGNOSTIC:]
+    suffix = '\n' + totals[:500] if totals else ''
+    detail = '\n'.join(errors)
+    remaining = MAX_VALIDATOR_DIAGNOSTIC - len(suffix)
+    if len(detail) > remaining:
+        marker = '\n[additional validator error text omitted]'
+        detail = detail[:remaining - len(marker)] + marker
+    return detail + suffix
 
 
 def publish(root, item_id, target, changes, reason=None):
@@ -55,7 +79,7 @@ def publish(root, item_id, target, changes, reason=None):
                                 p.unlink(missing_ok=True)
                             else:
                                 p.write_bytes(baseline)
-                        reason = '目录/本地化失败，保留旧准入；失败后其余校验未完成。 / Repository/i18n validation failed; old admission retained and later validators did not complete. Command: ' + ' '.join(cmd) + '\n' + (result.stdout + result.stderr).decode('utf-8', errors='replace')[-6000:]
+                        reason = '目录/本地化失败，保留旧准入；失败后其余校验未完成。 / Repository/i18n validation failed; old admission retained and later validators did not complete. Command: ' + ' '.join(cmd) + '\n' + validator_diagnostic(result.stdout + b'\n' + result.stderr)
                         path = f'docs/update-reviews/{item_id}.json'
                         changes = {path: encoded({'schemaVersion':1,'status':'blocked','id':item_id,'candidate':target,'reason':reason})}
                         p = checkout / path
