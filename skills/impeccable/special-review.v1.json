@@ -1,17 +1,44 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-26",
-  "notes": "Class C special review of impeccable 2fc5e1459efbbf06d92c7306517c286bf12490cf (from b49177d32788f2dc585c42831d845dacf1ebed2c). Root Apache-2.0 LICENSE (blob bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9, SHA-256 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812) and NOTICE.md (blob 03538a22d990f52223c976eba9d80dc1ff9e422f, SHA-256 01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115) are byte-identical to the old pin. Auto-verify failed because root dependency identities changed: package.json optionalDependencies @impeccable/cli-* 0.1.27 → 0.1.31 (manifest version 4.10.0 → 4.11.1 is ignored for identity); Cargo.toml workspace.package version 0.1.27 → 0.1.31; Cargo.lock only bumps the 20 workspace crate versions 0.1.27 → 0.1.31, with no third-party dependency graph change. No dependency file was added or removed; none exist under the install path plugin/skills/impeccable. mashagua reviewed and accepted this engine pin bump. In install scope, scripts/VERSION and engine-checksums.txt move in lockstep to 0.1.31 with new SHA-256 digests; launchers add download-error detail and stale-part cleanup but still refuse unverified downloads. SKILL.md stable frontmatter is unchanged aside from version 4.10.0 → 4.11.1. font-index.json remains 1,100,013 bytes, blob 9d2029971df232a72ff6584d264c104490521742, typography runtime data, and stays budget-exempt. Catalog keeps the existing first-run download and optional OpenAI API cost warnings.",
+  "reviewedAt": "2026-12-10",
+  "notes": "Exact-pin read-only review of impeccable 2fc5e1459efb -> 2c8eadfe116f. Root Apache-2.0 LICENSE and NOTICE.md are byte-identical to the previous pin. Root dependency changes are workspace-only version bumps from 0.1.31 to 0.1.35: package.json optionalDependencies @impeccable/cli-* 0.1.31 -> 0.1.35, Cargo.toml workspace version 0.1.31 -> 0.1.35 plus internal crates impeccable-shot and impeccable-distill, and Cargo.lock matching those internal crates with no third-party dependency graph change. In plugin/skills/impeccable, SKILL.md bumps version 4.11.1 -> 4.13.1, scripts/VERSION and scripts/engine-checksums.txt move in lockstep to 0.1.35, launchers enforce version checks on ~/.impeccable/bin/impeccable and harden Windows CWD lookup via NoDefaultCurrentDirectoryInExePath (#1735), and live-browser.js adds a 5-line toast for manual_edit_apply_unavailable. font-index.json stays budget-exempt. Install-copy readback at 2026-12-10T14:15:56Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE.md attached on plugin/skills/impeccable in skills.lock and on disk with matching SHA-256 and no name collision. Requires client 10.0.220 and compliance.noticePath NOTICE.md. Does not carry forward to later pins. No upstream code was executed. See docs/reviews/impeccable-2c8eadfe116f.md.",
   "budgetExemptPaths": [
     "plugin/skills/impeccable/scripts/data/font-index.json"
   ],
   "acceptedDependencyIdentities": {
-    "Cargo.lock": "b80d1239c2254d3909e6f9510ff9530054515abe",
-    "Cargo.toml": "eb97ee5043857818b944f8bfeeca48b7833ae14d",
-    "package.json": "7841cdaa6d4e5c6180aee70d719e4f07dde1b728f8c254e998d8e91110c55679"
+    "Cargo.lock": "fa7e07aebbe96ab2b604c49e37fe71e07b4fbb6e",
+    "Cargo.toml": "8e4e1834cf459b41c04b5bc7a63ca11e615d5231",
+    "package.json": "9300cfcb5290bdbeb9ddc99d78968d64ab41b5d3f6944e7728d97c281cdf8c5d"
   },
   "acceptedFrontmatterSha256": {
     "plugin/skills/impeccable": "b1807ab57d0cfa49ed367575ca1425c1747c9d01edc48f3a10714cc3862eb209"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-10T14:15:56Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+    "scopes": [
+      {
+        "path": "plugin/skills/impeccable",
+        "contentDigest": "faf583fa5f55e107b59b79bef13147cb024d1d5866cd17b1f41460782bf3e6e3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+          },
+          {
+            "name": "NOTICE.md",
+            "sourceName": "NOTICE.md",
+            "sha256": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115"
+          }
+        ]
+      }
+    ]
   }
 }
