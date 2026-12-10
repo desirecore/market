@@ -106,6 +106,8 @@ def main():
                     row.update(status='held',reason='保留已审核暂缓决定 / Reviewed hold retained')
                     print(item_id, 'held; not advancing')
                     continue
+                if not args.publish:
+                    attempted+=1
                 target=discover_target(ROOT,item_id,track)
                 row['newRef']=target.get('ref') or target.get('sha256') or '尚未取得不可变 pin / immutable pin not obtained'
                 metadata=json.loads((ROOT/'skills'/item_id/'catalog-metadata.v1.json').read_text())
@@ -127,9 +129,9 @@ def main():
                     attempted+=1
                     publication_attempted=True
                     publication=publish(ROOT,item_id,target,changes)
-                if getattr(publication,'blocked_reason',None):
-                    row.update(status='manual-review-required',reason=publication.blocked_reason)
-                print(publication)
+                    if getattr(publication,'blocked_reason',None):
+                        row.update(status='manual-review-required',reason=publication.blocked_reason)
+                    print(publication)
             except (AuditBlocked, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 reason=str(exc) if isinstance(exc,AuditBlocked) else 'discovery/fetch/validation failed: '+type(exc).__name__
                 row.update(status='manual-review-required',reason='人工待审，保留旧准入 / Manual review; old admission retained: '+reason,findings=getattr(exc,'findings',[]))

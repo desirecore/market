@@ -122,6 +122,28 @@ def run(*args: str, cwd: Path = ROOT) -> str:
 
 
 
+def remote_branch_tip(branch: str, cwd: Path) -> str | None:
+    """Return an exact remote tip; only ls-remote's no-match status means absent."""
+    ref = f"refs/heads/{branch}"
+    try:
+        raw = run("git", "ls-remote", "--exit-code", "--refs", "origin", ref, cwd=cwd)
+    except subprocess.CalledProcessError as error:
+        if error.returncode == 2:
+            return None
+        raise
+    head, sep, reported_ref = raw.partition("\t")
+    if not sep or reported_ref != ref or not SHA.fullmatch(head):
+        raise ValueError("unexpected exact remote ref response")
+    return head
+
+
+def push_new_branch(branch: str, cwd: Path) -> None:
+    # An empty expected value means the ref must not exist. This guards the
+    # lookup/push race even if an existing branch could be fast-forwarded.
+    ref = f"refs/heads/{branch}"
+    run("git", "push", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}", cwd=cwd)
+
+
 def read_existing_candidate(repository, item_id, pr):
     """Static data only. Never check out, import or execute the candidate."""
     head = pr.get('headRefOid', '')
@@ -346,6 +368,7 @@ def main() -> None:
     results = json.loads(args.results.read_text())
     rows = coverage(results, ROOT)
     by_id = {row["id"]: row for row in rows}
+    publish_incomplete = False
     try:
         open_heads = set()
         open_prs = []
@@ -438,6 +461,24 @@ def main() -> None:
             if count >= args.limit:
                 continue
             count += 1
+            if args.publish:
+                try:
+                    remote_head = remote_branch_tip(branch, ROOT)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason="远端分支状态未知，未写入 / Remote ref lookup failed; no write attempted",
+                    )
+                    publish_incomplete = True
+                    continue
+                if remote_head is not None:
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason=f"既有分支 {branch} @ {remote_head} 无匹配 PR；保留现状待核对 / "
+                               f"Existing branch {branch} @ {remote_head} has no matching PR; preserved for reconciliation",
+                    )
+                    publish_incomplete = True
+                    continue
             proposed, audit, reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
             if proposed is None:
                 by_id[item_id].update(status="manual-review-required", reason=reason)
@@ -449,6 +490,7 @@ def main() -> None:
             with tempfile.TemporaryDirectory(prefix="market-update-") as tmp:
                 checkout = Path(tmp) / "checkout"
                 run("git", "worktree", "add", "--detach", str(checkout), "HEAD")
+                phase = "local-prepare"
                 try:
                     run("git", "switch", "-c", branch, cwd=checkout)
                     for path, data in zip((entry_path, metadata_path), proposed):
@@ -488,7 +530,9 @@ def main() -> None:
                     run("git", "add", "--", *paths, cwd=checkout)
                     run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                         "commit", "-m", f"chore(market): 提议更新 {item_id} 上游快照", cwd=checkout)
-                    run("git", "push", "origin", f"HEAD:refs/heads/{branch}", cwd=checkout)
+                    phase = "push"
+                    push_new_branch(branch, checkout)
+                    phase = "prepare-pr"
                     body = Path(tmp) / "body.md"
                     findings = json.dumps(audit, ensure_ascii=False, indent=2) if audit else reason
                     body.write_text(
@@ -506,15 +550,23 @@ def main() -> None:
                                "--title", f"chore(market): 更新 {item_id} 上游快照", "--body-file", str(body)]
                     if not audit:
                         command.append("--draft")
+                    phase = "create-pr"
                     run(*command, cwd=checkout)
 
                 except subprocess.CalledProcessError:
-                    by_id[item_id].update(status="publish-failed", reason="本地校验、提交、推送或 PR API 失败；未宣称已发布")
-                    raise
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason=f"发布阶段 {phase} 失败，未确认 PR / Publication failed at {phase}; PR not confirmed",
+                    )
+                    if phase not in ("push", "create-pr"):
+                        raise
+                    publish_incomplete = True
                 finally:
                     run("git", "worktree", "remove", "--force", str(checkout))
     finally:
         write_coverage(rows, args.coverage_file)
+    if publish_incomplete:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

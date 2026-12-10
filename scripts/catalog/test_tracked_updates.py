@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 import pytest
 import tracked_updates as t
+import publish_tracked_updates as publisher
 import merge_verified_updates as m
 from audit_skill_update import git
 from automated_review import validate_record
@@ -359,3 +360,27 @@ def test_absent_inapplicable_language_jobs_do_not_block_but_present_failures_do(
     assert not m.checks_pass(baseline + [{**check('CodeQL'), 'conclusion':'failure'}], [], mandatory)
     assert not m.checks_pass(baseline + [{**check('Analyze (python)'), 'conclusion':'failure'}], [], mandatory)
     assert not m.checks_pass(baseline + [{**check('CodeQL'), 'status':'in_progress'}], [], mandatory)
+
+
+def test_audit_only_publisher_is_bounded_and_never_writes(tmp_path):
+    ids = ('first', 'second', 'third')
+    cfg = {'tracking': {item: {'adapter': 'local-git', 'ref': 'a' * 40} for item in ids}}
+    for item in ids:
+        folder = tmp_path / 'skills' / item
+        folder.mkdir(parents=True)
+        (folder / 'catalog-metadata.v1.json').write_text('{}')
+    report = tmp_path / 'tracked-results.json'
+    with patch.object(publisher, 'ROOT', tmp_path), \
+         patch.object(publisher, 'load_config', return_value=cfg), \
+         patch.object(publisher, 'discover_target', return_value={'ref': 'b' * 40}) as discover, \
+         patch.object(publisher, 'plan', return_value=({}, {'source': {'ref': 'b' * 40}})) as plan, \
+         patch.object(publisher, 'publish') as publish, \
+         patch.object(publisher, 'check_identity') as identity, \
+         patch('sys.argv', ['publisher', '--limit', '2', '--report-file', str(report)]):
+        publisher.main()
+    publish.assert_not_called()
+    identity.assert_not_called()
+    assert discover.call_count == plan.call_count == 2
+    rows = json.loads(report.read_text())
+    assert [(row['id'], row['status']) for row in rows] == [
+        ('first', 'audit-passed'), ('second', 'audit-passed'), ('third', 'not-checked')]
