@@ -17,6 +17,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+from coverage_step_summary import MAX_INLINE_BYTES, render
+
+
 CHECKER_PATH = Path(__file__).with_name("check_upstream_health.py")
 SPEC = importlib.util.spec_from_file_location("market_upstream_health", CHECKER_PATH)
 assert SPEC is not None and SPEC.loader is not None
@@ -27,6 +30,49 @@ SPEC.loader.exec_module(CHECKER)
 
 def sh(*args: str, cwd: Path) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+class CoverageStepSummaryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.report = Path(tmp.name) / "coverage.md"
+
+    def test_under_cap_is_byte_identical(self) -> None:
+        data = "## 核验 / Coverage\n\n正常。\n".encode()
+        self.report.write_bytes(data)
+        self.assertEqual(render(self.report), data)
+
+    def test_exact_cap_is_byte_identical(self) -> None:
+        data = b"x" * MAX_INLINE_BYTES
+        self.report.write_bytes(data)
+        self.assertEqual(render(self.report), data)
+
+    def test_over_cap_points_to_same_run_without_claiming_upload(self) -> None:
+        data = b"x" * (MAX_INLINE_BYTES + 1)
+        self.report.write_bytes(data)
+        run_url = "https://github.com/example/market/actions/runs/123"
+        summary = render(self.report, run_url).decode()
+        self.assertIn(run_url, summary)
+        self.assertIn("921,601 bytes", summary)
+        self.assertIn("audit-results", summary)
+        self.assertIn("If upload succeeds", summary)
+        self.assertLess(len(summary.encode()), MAX_INLINE_BYTES)
+        self.assertEqual(self.report.read_bytes(), data)
+
+    def test_multibyte_report_uses_byte_count(self) -> None:
+        text = "核验" * 160_000
+        data = text.encode()
+        self.assertLess(len(text), MAX_INLINE_BYTES)
+        self.report.write_bytes(data)
+        self.assertIn(b"960,000 bytes", render(self.report))
+        self.assertEqual(self.report.read_bytes(), data)
+
+    def test_missing_is_distinct_from_overflow(self) -> None:
+        summary = render(self.report).decode()
+        self.assertIn("was not generated", summary)
+        self.assertNotIn("audit-results", summary)
+        self.assertFalse(self.report.exists())
 
 
 class UpstreamHealthTests(unittest.TestCase):
