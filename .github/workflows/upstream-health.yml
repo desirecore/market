@@ -74,7 +74,7 @@ jobs:
       - name: 展示所有技能的覆盖与阻碍
         if: always()
         run: |
-          if [ -f coverage.md ]; then cat coverage.md >> "$GITHUB_STEP_SUMMARY"; else echo '覆盖报告未生成，来源核验未完成。' >> "$GITHUB_STEP_SUMMARY"; fi
+          python3 -B scripts/catalog/coverage_step_summary.py >> "$GITHUB_STEP_SUMMARY"
 
       - name: 双语审核报告与跟踪 issue / Bilingual audit report and tracking issue
         if: always() && steps.check.outcome == 'success'
