@@ -10,6 +10,7 @@ from unittest.mock import patch
 import pytest
 import tracked_updates as t
 import publish_tracked_updates as publisher
+from publish_tracked_updates import validator_diagnostic, MAX_VALIDATOR_DIAGNOSTIC
 import merge_verified_updates as m
 from audit_skill_update import git
 from automated_review import validate_record
@@ -190,9 +191,16 @@ def test_server_must_enforce_up_to_date_exact_base():
     assert not m.strict_updates_required([rule])
 
 
-def local_fixture(tmp_path):
+def local_fixture(tmp_path, version=None):
     source=tmp_path/'source';source.mkdir();git(source,'init','--quiet')
-    for p,b in payload().items():
+    files=payload()
+    if version is not None:
+        files['SKILL.md'] = files['SKILL.md'].replace(
+            b'description: Sample fixture\n',
+            f'description: Sample fixture\nversion: "{version}"\n'.encode(),
+        )
+
+    for p,b in files.items():
         f=source/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
     def commit():
         git(source,'add','--all')
@@ -202,7 +210,7 @@ def local_fixture(tmp_path):
     old=commit()
     root=tmp_path/'market';folder=root/'skills'/'sample';folder.mkdir(parents=True)
     mapping={}
-    for p,b in payload().items():
+    for p,b in files.items():
         f=folder/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
         mapping[p]={'upstream':p,'upstreamSha256':t.digest(b),'installedSha256':t.digest(b),'installedMode':'100644'}
     meta=metadata(old,'git');meta['provenance']['content']['url']='https://github.com/example/project.git'
@@ -226,6 +234,60 @@ def test_local_upstream_change_preserves_unmodified_market_wrapper(tmp_path):
     assert wrapper.read_text()=='market-only wrapper'
     assert next_track['ref']==head and updated['governance']['compliance']['reviewedRef']==head
     assert not report['identicalInstalledPayload']
+
+
+
+def test_local_data_only_update_preserves_unchanged_literal_calver(tmp_path):
+    source,root,track,meta,commit,fetch_local=local_fixture(tmp_path, '2026.12.01')
+    meta['release'] = {'state':'known','version':'2026.12.01','versionScheme':'calver'}
+    published = {'state':'known','value':'2026-12-01','precision':'day'}
+    meta['timestamps'] = {'releasePublishedAt': published}
+    (source/'data').mkdir()
+    (source/'data/ignored.json').write_text('{}')
+    head=commit()
+    with patch.object(t,'git',side_effect=fetch_local):
+        changes,updated,report,_=t.local_plan(root,'sample',track,meta,{'ref':head})
+    assert changes == {}
+    assert updated['release'] == meta['release']
+    assert updated['timestamps']['releasePublishedAt'] == published
+    assert report['observedVersions'][''] == '2026.12.1'
+    assert report['identicalInstalledPayload']
+    assert validate_record(updated, report) == []
+
+
+def test_local_actual_version_change_is_not_masked_as_unchanged(tmp_path):
+    source,root,track,meta,commit,fetch_local=local_fixture(tmp_path, '2026.12.01')
+    meta['release'] = {'state':'known','version':'2026.12.01','versionScheme':'calver'}
+    skill = source/'SKILL.md'
+    skill.write_bytes(skill.read_bytes().replace(b'2026.12.01', b'2026.12.02'))
+    head=commit()
+    with patch.object(t,'git',side_effect=fetch_local):
+        changes,updated,report,_=t.local_plan(root,'sample',track,meta,{'ref':head})
+    assert b'2026.12.02' in changes['skills/sample/SKILL.md']
+    assert updated['release'] != meta['release']
+    assert report['observedVersions'][''] == '2026.12.2'
+    assert not report['identicalInstalledPayload']
+
+
+def test_validator_diagnostic_keeps_errors_before_long_warning_tail():
+    output = ('[ERROR] release.version mismatch\n[ERROR] release.versionScheme mismatch\n'
+              + '[WARN ] unrelated warning\n' * 1200 + '\n2 error(s), 1200 warning(s).\n')
+    result = validator_diagnostic(output.encode())
+    assert '[ERROR] release.version mismatch' in result
+    assert '[ERROR] release.versionScheme mismatch' in result
+    assert '2 error(s), 1200 warning(s).' in result
+    assert '[WARN ]' not in result
+
+
+def test_validator_diagnostic_is_bounded_with_and_without_structured_errors():
+    structured = '[ERROR] ' + '核' * 5000 + '\n[ERROR] ' + '验' * 6000 + '\n2 error(s), 1 warning(s).'
+    result = validator_diagnostic(structured.encode())
+    assert len(result) <= MAX_VALIDATOR_DIAGNOSTIC
+    assert '[additional validator error text omitted]' in result
+    assert result.endswith('2 error(s), 1 warning(s).')
+    other = 'x' * 10000 + '\nTraceback fallback'
+    assert validator_diagnostic(other.encode()).endswith('Traceback fallback')
+    assert len(validator_diagnostic(other.encode())) <= MAX_VALIDATOR_DIAGNOSTIC
 
 
 def test_local_patch_conflict_blocks_without_overwrite(tmp_path):

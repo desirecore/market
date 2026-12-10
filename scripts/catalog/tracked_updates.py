@@ -347,6 +347,19 @@ def local_plan(root, item_id, track, metadata, target=None):
         raise AuditBlocked('local package exceeds total audit budget')
     content = {**origin, 'ref': head}
     updated, report = audit_payload(None, metadata, old_files, new_files, track['ref'], head, content)
+    # The audit's normalized observation is not the local package's published
+    # literal CalVer. Preserve release metadata only when its inline file is
+    # byte-identical. Changed version inputs still go through the normal gate.
+    release = metadata.get('release', {})
+    if (release.get('state') == 'known' and release.get('versionScheme') == 'calver'
+            and report.get('observedVersions', {}).get('')
+            and 'SKILL.md' in old_files and old_files['SKILL.md'] == new_files['SKILL.md']):
+        updated['release'] = copy.deepcopy(release)
+        release_time = metadata.get('timestamps', {}).get('releasePublishedAt')
+        if release_time is None:
+            updated['timestamps'].pop('releasePublishedAt', None)
+        else:
+            updated['timestamps']['releasePublishedAt'] = copy.deepcopy(release_time)
     next_track['ref'] = head
     changes = {f'skills/{item_id}/{p}': b for p, b in new_files.items() if b != old_files[p]}
     return changes, updated, report, next_track
