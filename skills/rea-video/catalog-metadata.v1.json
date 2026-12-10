@@ -35,7 +35,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25T01:27:03Z",
+      "value": "2026-12-10T14:40:16Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-25",
+      "value": "2026-12-10",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-25T01:27:03Z",
+      "value": "2026-12-10T14:40:16Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/JuneYaooo/rea-video.git",
       "path": "skills/rea-video",
-      "ref": "fc69e194bdb4da91f72420c58debbc38eee647f5"
+      "ref": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de"
     }
   },
   "governance": {
@@ -82,8 +82,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "fc69e194bdb4da91f72420c58debbc38eee647f5",
-      "reviewedAt": "2026-11-25",
+      "reviewedRef": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
+      "reviewedAt": "2026-12-10",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -109,7 +109,8 @@
         "kind": "runtime",
         "value": "更新后的 CLI 需要 videomd 1.2+。可选 capsule-cinema 复刻使用其独立 Python 3.12 环境，先 dry-run，再经用户批准生成。 / The updated CLI requires videomd 1.2+. Optional capsule-cinema generation uses its own Python 3.12 environment. Review a dry run and obtain approval before paid execution."
       }
-    ]
+    ],
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill",

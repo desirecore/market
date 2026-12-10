@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-25T01:27:03Z",
+  "reviewedAt": "2026-12-10T14:40:16Z",
   "source": {
     "url": "https://github.com/JuneYaooo/rea-video.git",
-    "previousRef": "a124acd4a02b3a9b72b9e7dedca5d1bfcda2a7b8",
-    "ref": "fc69e194bdb4da91f72420c58debbc38eee647f5",
+    "previousRef": "fc69e194bdb4da91f72420c58debbc38eee647f5",
+    "ref": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
     "paths": [
       "skills/rea-video"
     ]
@@ -22,16 +22,17 @@
     "NOTICE": "abffceeef67cb20d0fd6cf997eec7c7ac4b2de19f389a08b67a1f75bc7dd025b"
   },
   "observedVersions": {},
-  "contentManifestSha256": "946d83279260218c51abbb10cc97e717d1b5601ae3907efdf4a4055ea40350c4",
-  "fileCount": 15,
+  "contentManifestSha256": "392170fdc7e7183b985484b2d4f46a4bd64500f65aa9fa9ed4f9769fbf41cb4c",
+  "fileCount": 16,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
-    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。"
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
   ],
   "specialReview": {
-    "reviewedBy": "DesireCore",
-    "reviewedAt": "2026-11-24",
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-10",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
