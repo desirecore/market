@@ -28,13 +28,13 @@
   },
   "release": {
     "state": "known",
-    "version": "6.11.0",
+    "version": "6.10.0",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-09T01:28:24Z",
+      "value": "2026-12-05T01:59:19Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-09",
+      "value": "2026-12-05",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-09T01:28:24Z",
+      "value": "2026-12-05T01:59:19Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/hugohe3/ppt-master.git",
-      "ref": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
+      "ref": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
       "path": "skills/ppt-master"
     }
   },
@@ -75,8 +75,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
-      "reviewedAt": "2026-12-09",
+      "reviewedRef": "bb48b2b114256ae9734f84e8ff18cb050b6d27e0",
+      "reviewedAt": "2026-12-05",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
