@@ -91,9 +91,35 @@ def publish(root, item_id, target, changes, reason=None):
                             'commit','-m',f'chore(market): review tracked {item_id} update'], cwd=checkout, check=True, capture_output=True)
             subprocess.run(['git','push','origin',f'HEAD:refs/heads/{branch}'], cwd=checkout, check=True, capture_output=True)
             body = Path(tmp) / 'body.md'
-            body.write_text(f'Configured upstream update for `{item_id}`.\n\n'
-                + ('Blocked: '+reason if reason else 'Pinned old/new payloads passed the existing license, prerequisite and metadata delta audit. This is not runtime/security certification.')
-                + '\n\nMarket wrappers and patches are preserved. Content-changing updates require an exact-head human maintainer no-expansion review; identical installed payloads need no additional behavioral clearance. The separate trusted gate always reaudits bytes and checks.\n')
+            target_desc = target.get('ref') or target.get('sha256') or json.dumps(target, ensure_ascii=False)
+            changed_list = '、'.join(f'`{p}`' for p in sorted(changes))
+            if reason:
+                body.write_text(
+                    f'## 改了什么 / What Changed\n'
+                    f'配置来源 `{item_id}` 跟踪更新检查受阻，保留旧准入并记录草稿审查证据（涉及文件：{changed_list}）。\n\n'
+                    f'## 修改前 / Before\n- 保持当前 `main` 已准入版本与审核回执不变。\n\n'
+                    f'## 修改后 / After\n- 候选目标：`{target_desc}`（自动校验未通过，未替换已准入载荷，保持草稿）。\n\n'
+                    f'## 影响了什么 / Impact\n'
+                    f'- **影响范围**：仅写入草稿审查记录（{changed_list}），不影响线上已安装技能。\n'
+                    f'- **未改变项 / 边界**：Market wrappers and patches are preserved; old admission retained.\n\n'
+                    f'## 怎么验证 / Verification\nBlocked: {reason}\n',
+                    encoding='utf-8',
+                )
+            else:
+                body.write_text(
+                    f'## 改了什么 / What Changed\n'
+                    f'更新配置跟踪来源 `{item_id}` 至候选快照 `{target_desc}`（涉及文件：{changed_list}）。\n\n'
+                    f'## 修改前 / Before\n- 当前 `main` 登记的旧跟踪快照。\n\n'
+                    f'## 修改后 / After\n- 新跟踪快照：`{target_desc}`（保留市场封装与补丁）。\n\n'
+                    f'## 影响了什么 / Impact\n'
+                    f'- **影响范围**：`skills/{item_id}` 及 `config/verified-updates.v1.json`。\n'
+                    f'- **未改变项 / 边界**：Market wrappers and patches are preserved. Content-changing updates require an exact-head human maintainer no-expansion review; identical installed payloads need no additional behavioral clearance. The separate trusted gate always reaudits bytes and checks.\n\n'
+                    f'## 怎么验证 / Verification\n'
+                    f'- Pinned old/new payloads passed the existing license, prerequisite and metadata delta audit.\n'
+                    f'- 本地目录、i18n 与翻译新鲜度校验通过（`validate_catalog_metadata.py --require-complete`、`validate-i18n.py`、`translate.py --check`）。\n'
+                    f'- 未执行项：This is not runtime/security certification.\n',
+                    encoding='utf-8',
+                )
             args = ['pr','create','--repo','desirecore/market','--base','main','--head',branch,
                     '--title',f'chore(market): review {item_id} tracked upstream','--body-file',str(body)]
             if reason:
