@@ -104,24 +104,86 @@ def publish(root, item_id, target, changes, reason=None):
             subprocess.run(['git','worktree','remove','--force',str(checkout)], cwd=root, check=True)
 
 
+def _parse_id_filter(raw: str | None) -> set[str] | None:
+    if not raw or not raw.strip():
+        return None
+    ids = set()
+    for token in raw.split(','):
+        item = token.strip()
+        if not item:
+            continue
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', item):
+            raise ValueError(f'invalid skill id: {item}')
+        ids.add(item)
+    return ids or None
+
+
+def _catalog_updated_sort_key(root: Path, item_id: str) -> tuple[str, str]:
+    metadata_path = root / 'skills' / item_id / 'catalog-metadata.v1.json'
+    timestamp = ''
+    if metadata_path.is_file():
+        try:
+            data = json.loads(metadata_path.read_text())
+            timestamps = data.get('timestamps') or {}
+            for field in ('catalogUpdatedAt', 'reviewedAt'):
+                entry = timestamps.get(field)
+                if isinstance(entry, dict) and isinstance(entry.get('value'), str) and entry['value']:
+                    timestamp = entry['value']
+                    break
+        except (OSError, ValueError):
+            pass
+    return (timestamp, item_id)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--publish', action='store_true')
-    parser.add_argument('--limit', type=int, default=5)
+    parser.add_argument('--limit', type=int, default=0, help='Max ready PRs per run; 0 = unlimited')
+    parser.add_argument('--draft-limit', type=int, default=-1, help='Max new blocked Draft PRs per run; 0 = unlimited, -1 = same as --limit')
+    parser.add_argument('--only-ready', action='store_true', help='Skip creating blocked Draft PRs while still recording full report')
+    parser.add_argument('--ids', default='', help='Optional comma-separated skill IDs to process')
+    parser.add_argument('--order', choices=('oldest-updated', 'alphabetical'), default='oldest-updated')
     parser.add_argument('--report-file', type=Path, help='Exact outcomes, including blocked and not-checked entries')
     args=parser.parse_args()
-    if args.limit < 1:
-        parser.error('--limit must be positive')
+    if args.limit < 0:
+        parser.error('--limit must be >= 0')
+    if args.draft_limit < -1:
+        parser.error('--draft-limit must be >= -1')
+    try:
+        id_filter = _parse_id_filter(args.ids)
+    except ValueError as error:
+        parser.error(str(error))
     if args.publish:
         check_identity()
     cfg=load_config(ROOT)
-    attempted=0
+    ready_cap = None if args.limit == 0 else args.limit
+    separate_draft_quota = args.draft_limit >= 0
+    if args.only_ready:
+        draft_cap = 0
+    elif args.draft_limit == 0:
+        draft_cap = None
+    elif args.draft_limit > 0:
+        draft_cap = args.draft_limit
+    else:
+        draft_cap = ready_cap
+    ready_count=0
+    draft_count=0
     rows=[]
+    tracking_items = list(cfg['tracking'].items())
+    if args.order == 'oldest-updated':
+        tracking_items.sort(key=lambda kv: _catalog_updated_sort_key(ROOT, kv[0]))
     try:
-        for item_id, track in cfg['tracking'].items():
+        for item_id, track in tracking_items:
             row={'id':item_id,'status':'not-checked','reason':'预算未覆盖，未检查 / Not checked within budget','oldRef':track.get('ref','未读取 / not read'),'newRef':'未读取 / not read'}
             rows.append(row)
-            if attempted >= args.limit:
+            if id_filter is not None and item_id not in id_filter:
+                row.update(status='not-checked', reason='未在本次 --ids 筛选范围内 / Excluded by --ids filter')
+                continue
+            if not separate_draft_quota and ready_cap is not None and (ready_count + draft_count) >= ready_cap:
+                continue
+            ready_full = ready_cap is not None and ready_count >= ready_cap
+            draft_full = draft_cap is not None and draft_count >= draft_cap
+            if ready_full and draft_full:
                 continue
             target=None
             publication_attempted=False
@@ -130,8 +192,6 @@ def main():
                     row.update(status='held',reason='保留已审核暂缓决定 / Reviewed hold retained')
                     print(item_id, 'held; not advancing')
                     continue
-                if not args.publish:
-                    attempted+=1
                 target=discover_target(ROOT,item_id,track)
                 row['newRef']=target.get('ref') or target.get('sha256') or '尚未取得不可变 pin / immutable pin not obtained'
                 metadata=json.loads((ROOT/'skills'/item_id/'catalog-metadata.v1.json').read_text())
@@ -149,22 +209,35 @@ def main():
                 changes,report=result
                 row.update(status='audit-passed',reason='静态核验通过，不代表运行或安全认证 / Static verification passed, not runtime/security acceptance',newRef=report['source']['ref'])
                 print(item_id,'audited',report['source']['ref'])
+                if ready_full:
+                    continue
                 if args.publish:
-                    attempted+=1
                     publication_attempted=True
                     publication=publish(ROOT,item_id,target,changes)
                     if getattr(publication,'blocked_reason',None):
                         row.update(status='manual-review-required',reason=publication.blocked_reason)
+                        if publication not in ('already-open', 'already-proposed'):
+                            draft_count+=1
+                    elif publication not in ('already-open', 'already-proposed'):
+                        ready_count+=1
                     print(publication)
+                else:
+                    ready_count+=1
             except (AuditBlocked, ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
                 reason=str(exc) if isinstance(exc,AuditBlocked) else 'discovery/fetch/validation failed: '+type(exc).__name__
                 row.update(status='manual-review-required',reason='人工待审，保留旧准入 / Manual review; old admission retained: '+reason,findings=getattr(exc,'findings',[]))
                 print(item_id,'BLOCKED:',reason)
                 if args.publish and target is not None and not publication_attempted:
-                    attempted+=1
+                    if args.only_ready or (draft_cap is not None and draft_count >= draft_cap):
+                        continue
                     path=f'docs/update-reviews/{item_id}.json'
                     changes={path:encoded({'schemaVersion':1,'status':'blocked','id':item_id,'candidate':target,'reason':reason})}
-                    print(publish(ROOT,item_id,target,changes,reason))
+                    publication=publish(ROOT,item_id,target,changes,reason)
+                    if publication not in ('already-open', 'already-proposed'):
+                        draft_count+=1
+                    print(publication)
+                elif not args.publish and not args.only_ready:
+                    draft_count+=1
     finally:
         if args.report_file:
             args.report_file.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
