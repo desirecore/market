@@ -898,8 +898,14 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         accepted = review.get('acceptedDependencyIdentities') or {}
         if not isinstance(accepted, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in accepted.items()):
             raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
-        if set(old_dependencies) - set(new_dependencies):
-            raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+        removed_deps = set(old_dependencies) - set(new_dependencies)
+        if removed_deps:
+            accepted_removed = review.get('acceptedRemovedDependencyPaths')
+            if (not isinstance(accepted_removed, list)
+                    or any(not isinstance(p, str) or not p for p in accepted_removed)
+                    or len(accepted_removed) != len(set(accepted_removed))
+                    or set(accepted_removed) != removed_deps):
+                raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
         expected = {
             path: dependency_acceptance_key(value)
             for path, value in new_dependencies.items()

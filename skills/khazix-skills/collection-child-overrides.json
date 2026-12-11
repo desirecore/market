@@ -1,4 +1,14 @@
 {
+  "agent-cast": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "按需编排本机已安装的其他 AI 编程助手（Claude、Codex、Gemini 或 ACP 工具）进行出方案、评审、派活与多模型协作。"
+      },
+      "en-US": {
+        "shortDesc": "Invoke other locally installed AI coding assistants (Claude, Codex, Gemini, or ACP tools) on demand for planning, review, delegation, and multi-model collaboration."
+      }
+    }
+  },
   "leader": {
     "i18n": {
       "zh-CN": {
