@@ -318,6 +318,25 @@ class CandidateTests(unittest.TestCase):
         self.assertLess(len(truncated), 65536)
         self.assertIn("audit-results", truncated)
 
+    def test_standard_five_section_pr_body_for_ready_and_draft(self):
+        required_sections = (
+            "## 改了什么 / What Changed",
+            "## 修改前 / Before",
+            "## 修改后 / After",
+            "## 影响了什么 / Impact",
+            "## 怎么验证 / Verification",
+        )
+        ready_body = proposer._format_pr_body(
+            "sample", self.old, self.new, ["skills/sample/entry.json"], {"reviewer": "automated:test"}
+        )
+        draft_body = proposer._format_pr_body(
+            "sample", self.old, self.new, ["skills/sample/entry.json"], None, "blocked-reason"
+        )
+        for heading in required_sections:
+            self.assertIn(heading, ready_body)
+            self.assertIn(heading, draft_body)
+        self.assertIn("blocked-reason", draft_body)
+
     def test_non_installable_listing_only_entry_skips_draft_pr_creation(self):
         self.sidecar["governance"]["availability"] = "listing-only"
         result = self.exercise_publish(audited=False)
