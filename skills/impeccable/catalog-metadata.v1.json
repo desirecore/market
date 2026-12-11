@@ -27,13 +27,13 @@
   },
   "release": {
     "state": "known",
-    "version": "4.11.1",
+    "version": "4.13.1",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-26T07:24:26Z",
+      "value": "2026-12-10T14:40:17Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-26",
+      "value": "2026-12-10",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-26T07:24:26Z",
+      "value": "2026-12-10T14:40:17Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/pbakaus/impeccable.git",
       "path": "plugin/skills/impeccable",
-      "ref": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
+      "ref": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5"
     }
   },
   "governance": {
@@ -74,10 +74,11 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
-      "reviewedAt": "2026-11-26",
+      "reviewedRef": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+      "reviewedAt": "2026-12-10",
       "reviewedBy": "automated:source-license-metadata-v1",
-      "upstreamEndorsed": false
+      "upstreamEndorsed": false,
+      "noticePath": "NOTICE.md"
     }
   },
   "compatibility": {
@@ -101,7 +102,8 @@
         "kind": "permission",
         "value": "The optional design-detector hook is written into agent settings (project hook files, or ~/.claude/settings.json for a user-scope Claude install) only when the operator turns it on, and then runs the engine unsandboxed, with the agent's environment and network access, after UI edits; it adds reminders and does not block edits. Desktop-app audits attach to an operator-launched app's local DevTools port; keep it on 127.0.0.1 and prefer test profiles and data."
       }
-    ]
+    ],
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill"

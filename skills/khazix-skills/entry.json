@@ -32,9 +32,21 @@
     "kind": "git",
     "repoUrl": "https://github.com/KKKKhazix/khazix-skills.git",
     "repoBranch": "main",
-    "ref": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb"
+    "ref": "d7d6b2b20e6372e9be012d57897b7113d49b4f96"
   },
   "children": [
+    {
+      "id": "agent-cast",
+      "path": "agent-cast",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "按需编排本机已安装的其他 AI 编程助手（Claude、Codex、Gemini 或 ACP 工具）进行出方案、评审、派活与多模型协作。"
+        },
+        "en-US": {
+          "shortDesc": "Invoke other locally installed AI coding assistants (Claude, Codex, Gemini, or ACP tools) on demand for planning, review, delegation, and multi-model collaboration."
+        }
+      }
+    },
     {
       "id": "aihot",
       "path": "aihot",
