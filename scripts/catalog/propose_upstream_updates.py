@@ -185,6 +185,54 @@ def write_coverage(rows, destination):
 MAX_PR_BODY_CHARS = 60000
 
 
+def _format_pr_body(
+    item_id: str,
+    old_ref: str,
+    new_ref: str,
+    paths: list[str],
+    audit: dict | None,
+    reason: str = "",
+    *,
+    promoted: bool = False,
+) -> str:
+    file_list = "、".join(f"`{p}`" for p in paths)
+    if audit:
+        summary = (
+            f"将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`（已有草稿 PR 按最新 `main` 规则重审通过并转为 Ready）。"
+            if promoted else
+            f"将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`。"
+        )
+        after_line = f"- 上游 pin：`{new_ref}`（自动来源、许可与结构化元数据核验通过，已生成机器审计回执 `upstream-audit.v1.json`）。"
+        impact_line = (
+            f"- **影响范围**：`skills/{item_id}` 目录元数据与固定上游快照（涉及文件：{file_list}）。\n"
+            "- **未改变项 / 边界**：不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并；非结构化依赖和行为变化仍需结合 PR 差异复核。"
+        )
+        verify_block = (
+            "- 自动静态核验：通过（`automated:source-license-metadata-v1`）。\n"
+            "- 仓库校验：`validate_catalog_metadata.py --require-complete`、`validate-i18n.py`、`translate.py --check`（及合集校验，如适用）通过。\n"
+            "- 未执行项：未运行上游代码或客户端实装（Automated source/license/metadata verification, not a security certification or runtime acceptance. No auto-merge.）。\n\n"
+            "```json\n" + json.dumps(audit, ensure_ascii=False, indent=2) + "\n```\n"
+        )
+    else:
+        summary = f"提议将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`（自动核验未通过，保持草稿）。"
+        after_line = f"- 候选 pin：`{new_ref}`（自动核验阻断，保留旧审核回执与草稿，不能据此发布新版）。"
+        impact_line = (
+            f"- **影响范围**：仅草稿候选（涉及文件：{file_list}），未更新审核通过回执。\n"
+            "- **未改变项 / 边界**：保留原可信 `main` 审核回执，不执行上游代码，不自动合并。"
+        )
+        verify_block = (
+            "- 自动静态核验：未通过（Automated source/license/metadata verification blocked; kept as draft. No auto-merge.）。\n\n"
+            + str(reason) + "\n"
+        )
+    return _truncate_pr_body(
+        f"## 改了什么 / What Changed\n{summary}\n\n"
+        f"## 修改前 / Before\n- 上游 pin：`{old_ref}`\n\n"
+        f"## 修改后 / After\n{after_line}\n\n"
+        f"## 影响了什么 / Impact\n{impact_line}\n\n"
+        f"## 怎么验证 / Verification\n{verify_block}"
+    )
+
+
 def _truncate_pr_body(text: str, limit: int = MAX_PR_BODY_CHARS) -> str:
     """Keep PR body safely below GitHub's 65,536-character API limit."""
     if len(text) <= limit:
@@ -304,13 +352,7 @@ def promote_verified_draft_pr(
 
             body = Path(tmp) / "body.md"
             body.write_text(
-                _truncate_pr_body(
-                    f"`{item_id}` 上游快照：`{result['ref']}` → `{result['head']}`\n\n"
-                    "已有草稿 PR 已按最新 `main` 策略与专项复核记录重审通过，已同步 `main` 并转为 Ready；审核身份和记录明确标为机器。已运行目录与本条目元数据校验。\n"
-                    "不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并。非结构化依赖和行为变化仍需结合 PR 差异复核。\n\n"
-                    "Automated source/license/metadata re-verification passed under latest main; synced with main and promoted from draft. Not a security certification or runtime acceptance. No auto-merge.\n\n"
-                    + "```json\n" + json.dumps(audit, ensure_ascii=False, indent=2) + "\n```\n"
-                ),
+                _format_pr_body(item_id, result["ref"], result["head"], paths, audit, promoted=True),
                 encoding="utf-8",
             )
             run("gh", "pr", "edit", str(pr_number), "--repo", repository, "--body-file", str(body), cwd=checkout)
@@ -615,16 +657,8 @@ def main() -> None:
                     push_new_branch(branch, checkout)
                     phase = "prepare-pr"
                     body = Path(tmp) / "body.md"
-                    findings = json.dumps(audit, ensure_ascii=False, indent=2) if audit else reason
                     body.write_text(
-                        _truncate_pr_body(
-                            f"`{item_id}` 上游快照：`{result['ref']}` → `{result['head']}`\n\n"
-                            + ("自动来源、许可与结构化元数据核验通过；审核身份和记录明确标为机器。已运行目录与本条目元数据校验。\n"
-                               if audit else "自动核验未通过，保留旧审核回执与草稿，不能据此发布新版。\n")
-                            + "不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并。非结构化依赖和行为变化仍需结合 PR 差异复核。\n\n"
-                            + "Automated source/license/metadata verification, not a security certification or runtime acceptance. No auto-merge.\n\n"
-                            + ("```json\n" + str(findings) + "\n```\n" if audit else str(findings) + "\n")
-                        ),
+                        _format_pr_body(item_id, result["ref"], result["head"], paths, audit, str(reason or "")),
                         encoding="utf-8",
                     )
                     command = ["gh", "pr", "create", "--repo", repository, "--base", "main", "--head", branch,
