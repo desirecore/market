@@ -62,6 +62,17 @@ If confidential identity or data reaches the public repository:
    removal process instead of claiming that a force-push removed them.
 5. Re-run all publication checks before reopening or merging work.
 
+## Pull Request format
+
+Every PR (manual, agent-authored, or automated) should use the five sections defined
+in `.github/pull_request_template.md`:
+
+1. `## 改了什么 / What Changed` — concise summary of intent and modified files.
+2. `## 修改前 / Before` — prior behavior, wording, pin, or issue being fixed.
+3. `## 修改后 / After` — new behavior, wording, pin, or outcome.
+4. `## 影响了什么 / Impact` — affected scope and explicit unchanged boundaries.
+5. `## 怎么验证 / Verification` — commands/checks actually run and any unexecuted boundaries.
+
 ## Instruction synchronization
 
 `AGENTS.md` and `CLAUDE.md` are equivalent repository policy entrypoints. Any
