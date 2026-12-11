@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-19T04:02:34Z",
+      "value": "2026-12-11T03:00:20Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-19",
+      "value": "2026-12-11",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-19T04:02:34Z",
+      "value": "2026-12-11T03:00:20Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/KKKKhazix/khazix-skills.git",
-      "ref": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb"
+      "ref": "d7d6b2b20e6372e9be012d57897b7113d49b4f96"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
-      "reviewedAt": "2026-11-19",
+      "reviewedRef": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
+      "reviewedAt": "2026-12-11",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -96,8 +96,33 @@
     "kind": "skill",
     "collection": {
       "role": "parent",
-      "childCount": 6,
+      "childCount": 7,
       "children": [
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "agent-cast",
+            "parentId": "khazix-skills"
+          },
+          "path": "agent-cast",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "agent-cast",
+                "summary": "Invoke other locally installed AI coding assistants (Claude, Codex, Gemini, or ACP tools) on demand for planning, review, delegation, and multi-model collaboration."
+              },
+              "zh-CN": {
+                "name": "agent-cast",
+                "summary": "按需编排本机已安装的其他 AI 编程助手（Claude、Codex、Gemini 或 ACP 工具）进行出方案、评审、派活与多模型协作。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
         {
           "identity": {
             "kind": "skill",
