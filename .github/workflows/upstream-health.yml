@@ -10,6 +10,35 @@ on:
   schedule:
     - cron: "20 1 * * *" # Daily 01:20 UTC
   workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max new Ready PRs per run (0 = unlimited)"
+        required: false
+        default: "0"
+        type: string
+      draft_limit:
+        description: "Max new blocked Draft PRs per run (0 = unlimited)"
+        required: false
+        default: "10"
+        type: string
+      only_ready:
+        description: "Only open verified Ready PRs (skip new blocked Draft PRs)"
+        required: false
+        default: false
+        type: boolean
+      skill_ids:
+        description: "Optional comma-separated skill IDs to process (empty = all)"
+        required: false
+        default: ""
+        type: string
+      order:
+        description: "Candidate processing order"
+        required: false
+        default: "oldest-updated"
+        type: choice
+        options:
+          - oldest-updated
+          - alphabetical
 
 permissions:
   contents: write
@@ -24,7 +53,7 @@ jobs:
   check:
     if: github.repository == 'desirecore/market'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +88,11 @@ jobs:
           GH_TOKEN: ${{ secrets.MARKET_MAINTAINER_TOKEN || github.token }}
           MAINTAINER_TOKEN_AVAILABLE: ${{ secrets.MARKET_MAINTAINER_TOKEN != '' }}
           MARKET_MAINTAINER_LOGIN: mashagua
+          PROPOSE_LIMIT: ${{ inputs.limit || '0' }}
+          PROPOSE_DRAFT_LIMIT: ${{ inputs.draft_limit || '10' }}
+          PROPOSE_ONLY_READY: ${{ inputs.only_ready || 'false' }}
+          PROPOSE_SKILL_IDS: ${{ inputs.skill_ids || '' }}
+          PROPOSE_ORDER: ${{ inputs.order || 'oldest-updated' }}
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: credential.helper
           GIT_CONFIG_VALUE_0: '!gh auth git-credential'
@@ -69,12 +103,19 @@ jobs:
           else
             echo 'Maintainer authentication not configured: audit-only, no bot-authored PR fallback.' >> "$GITHUB_STEP_SUMMARY"
           fi
-          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" --limit 5 --coverage-file coverage.json; then
-            uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" --limit 5 --report-file tracked-results.json
+          common_args=(--limit "${PROPOSE_LIMIT:-0}" --draft-limit "${PROPOSE_DRAFT_LIMIT:-10}" --order "${PROPOSE_ORDER:-oldest-updated}")
+          if [ "${PROPOSE_ONLY_READY:-false}" = true ]; then
+            common_args+=(--only-ready)
+          fi
+          if [ -n "${PROPOSE_SKILL_IDS:-}" ]; then
+            common_args+=(--ids "${PROPOSE_SKILL_IDS}")
+          fi
+          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" "${common_args[@]}" --coverage-file coverage.json; then
+            uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" "${common_args[@]}" --report-file tracked-results.json
           else
             proposal_status=$?
             # Continue to collect tracked evidence, but never publish after an unresolved failure.
-            uv run --quiet scripts/catalog/publish_tracked_updates.py --limit 5 --report-file tracked-results.json || true
+            uv run --quiet scripts/catalog/publish_tracked_updates.py "${common_args[@]}" --report-file tracked-results.json || true
             exit "$proposal_status"
           fi
       - name: 展示所有技能的覆盖与阻碍

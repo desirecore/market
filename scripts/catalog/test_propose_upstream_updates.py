@@ -369,6 +369,90 @@ class CandidateTests(unittest.TestCase):
             self.assertIn(('closed', '396'), events)
             self.assertIn(('created', False), events)
 
+    def test_oldest_updated_order_prevents_alphabetical_starvation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for item_id, ts in (('alpha', '2026-12-10T00:00:00Z'), ('zeta', '2026-11-01T00:00:00Z'), ('mid', '2026-11-15T00:00:00Z')):
+                folder = root / 'skills' / item_id
+                folder.mkdir(parents=True)
+                meta = json.loads(json.dumps(self.sidecar))
+                meta['timestamps'] = {'catalogUpdatedAt': {'state': 'known', 'value': ts, 'precision': 'second'}}
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(meta))
+            raw = [{'id': 'alpha'}, {'id': 'mid'}, {'id': 'zeta'}]
+            ordered = proposer.order_results(raw, root, 'oldest-updated')
+            self.assertEqual([r['id'] for r in ordered], ['zeta', 'mid', 'alpha'])
+            alpha_order = proposer.order_results(raw, root, 'alphabetical')
+            self.assertEqual([r['id'] for r in alpha_order], ['alpha', 'mid', 'zeta'])
+
+    def test_unlimited_ready_and_separate_draft_limit_and_filters(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            ids = ('alpha-blocked', 'beta-blocked', 'gamma-ready', 'delta-ready')
+            raw_results = []
+            for item_id in ids:
+                folder = root / 'skills' / item_id
+                folder.mkdir(parents=True)
+                entry = json.loads(json.dumps(self.entry))
+                entry['id'] = item_id
+                sidecar = json.loads(json.dumps(self.sidecar))
+                sidecar['timestamps'] = {'catalogUpdatedAt': {'state': 'known', 'value': '2026-11-01T00:00:00Z', 'precision': 'second'}}
+                (folder / 'entry.json').write_text(json.dumps(entry))
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+                raw_results.append({**self.result, 'id': item_id})
+            results_file = root / 'results.json'
+            results_file.write_text(json.dumps(raw_results))
+
+            created = []
+
+            def fake_prepare(entry, sidecar, result, candidate_view=None):
+                item_id = result['id']
+                updated, meta = candidate(entry, sidecar, result)
+                if item_id.endswith('-ready'):
+                    meta['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+                    return (updated, meta), {'reviewer': 'automated:test'}, ''
+                return (updated, meta), None, 'blocked-for-test'
+
+            def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return '[]'
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root / 'skills', Path(args[4]) / 'skills')
+                    return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    head = args[args.index('--head') + 1]
+                    created.append((head, '--draft' in args))
+                    return ''
+                return ''
+
+            # 1) --limit 0 --draft-limit 1: both ready PRs created, drafts capped at 1 (never crowding out ready)
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'prepare_proposal', side_effect=fake_prepare), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_file), '--publish', '--limit', '0', '--draft-limit', '1',
+                                    '--order', 'alphabetical', '--coverage-file', str(root / 'cov1.json')]):
+                proposer.main()
+            ready_created = [h for h, is_draft in created if not is_draft]
+            draft_created = [h for h, is_draft in created if is_draft]
+            self.assertEqual(len(ready_created), 2)
+            self.assertEqual(len(draft_created), 1)
+
+            # 2) --only-ready + --ids filter: skips drafts and unselected skills
+            created.clear()
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'prepare_proposal', side_effect=fake_prepare), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_file), '--publish', '--limit', '0', '--only-ready',
+                                    '--ids', 'alpha-blocked,gamma-ready', '--coverage-file', str(root / 'cov2.json')]):
+                proposer.main()
+            self.assertEqual(created, [(f'updates/gamma-ready-{self.new[:12]}', False)])
+            cov2 = {r['id']: r for r in json.loads((root / 'cov2.json').read_text())}
+            self.assertEqual(cov2['alpha-blocked']['status'], 'manual-review-required')
+            self.assertEqual(cov2['delta-ready']['status'], 'not-checked')
+
 
 class UpstreamPublishWorkflowTests(unittest.TestCase):
     def test_tracked_evidence_is_audit_only_after_failed_proposal(self):
