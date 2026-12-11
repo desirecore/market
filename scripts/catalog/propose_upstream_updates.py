@@ -350,37 +350,100 @@ def rotate_stale_automated_draft_pr(repository: str, item_id: str, pr: dict, new
     return True, f"已关闭过期自动草稿 #{pr_number}，改为提交新快照 PR"
 
 
+def _parse_id_filter(raw: str | None) -> set[str] | None:
+    if not raw or not raw.strip():
+        return None
+    ids: set[str] = set()
+    for token in raw.split(","):
+        item = token.strip()
+        if not item:
+            continue
+        if not SLUG.fullmatch(item):
+            raise ValueError(f"无效的技能 ID：{item}")
+        ids.add(item)
+    return ids or None
+
+
+def _catalog_updated_sort_key(root: Path, item_id: str) -> tuple[str, str]:
+    metadata_path = root / "skills" / item_id / "catalog-metadata.v1.json"
+    timestamp = ""
+    if metadata_path.is_file():
+        try:
+            data = json.loads(metadata_path.read_text())
+            timestamps = data.get("timestamps") or {}
+            for field in ("catalogUpdatedAt", "reviewedAt"):
+                entry = timestamps.get(field)
+                if isinstance(entry, dict) and isinstance(entry.get("value"), str) and entry["value"]:
+                    timestamp = entry["value"]
+                    break
+        except (OSError, ValueError):
+            pass
+    return (timestamp, item_id)
+
+
+def order_results(results: list[dict], root: Path, order: str) -> list[dict]:
+    if order == "alphabetical":
+        return list(results)
+    return sorted(results, key=lambda r: _catalog_updated_sort_key(root, str(r.get("id", ""))))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--publish", action="store_true", help="显式创建 PR；默认只做来源核验并输出结果")
-    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--limit", type=int, default=0, help="本轮最多新开正式 PR 数；0 表示不限")
+    parser.add_argument("--draft-limit", type=int, default=-1, help="本轮最多新开草稿 PR 数；0 表示不限，-1 表示与 --limit 一致")
+    parser.add_argument("--only-ready", action="store_true", help="仅发布静态核验通过的正式 PR，不新开阻断草稿 PR")
+    parser.add_argument("--ids", default="", help="可选：逗号分隔的技能 ID 筛选列表（留空表示全部）")
+    parser.add_argument("--order", choices=("oldest-updated", "alphabetical"), default="oldest-updated",
+                        help="候选排序策略：oldest-updated（默认，最久未更新优先）或 alphabetical")
     parser.add_argument("--coverage-file", type=Path, help="输出所有 Skill 的更新覆盖与阻碍")
     args = parser.parse_args()
     repository = os.environ.get("GITHUB_REPOSITORY", "desirecore/market")
     actor = os.environ.get("MARKET_MAINTAINER_LOGIN", "mashagua")
     if args.publish and (repository != "desirecore/market" or actor != "mashagua"):
         parser.error("发布仅限官方仓库，且必须有触发用户身份")
-    if args.limit < 1:
-        parser.error("limit 必须大于零")
+    if args.limit < 0:
+        parser.error("limit 不能为负数")
+    if args.draft_limit < -1:
+        parser.error("draft-limit 不能小于 -1")
+    try:
+        id_filter = _parse_id_filter(args.ids)
+    except ValueError as error:
+        parser.error(str(error))
     if args.publish:
         check_identity()
-    results = json.loads(args.results.read_text())
+    results = order_results(json.loads(args.results.read_text()), ROOT, args.order)
     rows = coverage(results, ROOT)
     by_id = {row["id"]: row for row in rows}
     publish_incomplete = False
+    ready_cap: int | None = None if args.limit == 0 else args.limit
+    separate_draft_quota = args.draft_limit >= 0
+    if args.only_ready:
+        draft_cap: int | None = 0
+    elif args.draft_limit == 0:
+        draft_cap = None
+    elif args.draft_limit > 0:
+        draft_cap = args.draft_limit
+    else:
+        draft_cap = ready_cap
     try:
         open_heads = set()
         open_prs = []
         if args.publish:
             open_prs = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "open", "--limit", "1000", "--json", "number,headRefOid,isDraft,headRefName"))
             open_heads = {pr['headRefName'] for pr in open_prs}
-        count = 0
+        ready_count = 0
+        draft_count = 0
         existing_rechecks = 0
-        recheck_budget = max(args.limit * 4, 25)
+        recheck_budget: int | None = None if ready_cap is None else max(ready_cap * 4, 25)
         for result in results:
             item_id = result.get("id", "")
             if result.get("kind") != "skill" or not SLUG.fullmatch(item_id):
+                continue
+            if id_filter is not None and item_id not in id_filter:
+                if item_id in by_id and by_id[item_id]["status"] == "queued":
+                    by_id[item_id].update(status="not-checked", reason="未在本次 --ids 筛选范围内 / Excluded by --ids filter")
                 continue
             folder = ROOT / "skills" / item_id
             entry_path, metadata_path = folder / "entry.json", folder / "catalog-metadata.v1.json"
@@ -407,7 +470,7 @@ def main() -> None:
             branch = f"updates/{item_id}-{result['head'][:12]}"
             # 保留审核者已编辑的候选；已关闭候选也不在下一轮重新创建。
             if any(head.startswith(f"updates/{item_id}-") for head in open_heads):
-                if existing_rechecks < recheck_budget:
+                if recheck_budget is None or existing_rechecks < recheck_budget:
                     existing_rechecks += 1
                     pr = next(pr for pr in open_prs if pr['headRefName'].startswith(f"updates/{item_id}-"))
                     view_error = None
@@ -458,9 +521,33 @@ def main() -> None:
             if existing:
                 by_id[item_id].update(status="already-proposed", reason="同一快照已有 PR 记录，不重复提交")
                 continue
-            if count >= args.limit:
+            if not separate_draft_quota and ready_cap is not None and (ready_count + draft_count) >= ready_cap:
                 continue
-            count += 1
+            ready_full = ready_cap is not None and ready_count >= ready_cap
+            draft_full = draft_cap is not None and draft_count >= draft_cap
+            if ready_full and draft_full:
+                continue
+            proposed, audit, reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
+            if proposed is None:
+                by_id[item_id].update(status="manual-review-required", reason=reason)
+                continue
+            by_id[item_id].update(status="audit-passed" if audit else "manual-review-required", reason=reason or "来源、许可与结构化元数据核验通过；不代表运行或安全认证", oldRef=result["ref"], newRef=result["head"], findings=getattr(reason, "findings", []))
+            print(f"{item_id}: {by_id[item_id]['status']}: {by_id[item_id]['reason']}")
+            if audit:
+                if ready_full:
+                    continue
+                if not args.publish:
+                    ready_count += 1
+                    continue
+            else:
+                if args.only_ready:
+                    by_id[item_id]["reason"] = f"{by_id[item_id]['reason']}（已按 --only-ready 跳过创建草稿 PR / skipped draft PR creation）"
+                    continue
+                if draft_full:
+                    continue
+                if not args.publish:
+                    draft_count += 1
+                    continue
             if args.publish:
                 try:
                     remote_head = remote_branch_tip(branch, ROOT)
@@ -479,14 +566,6 @@ def main() -> None:
                     )
                     publish_incomplete = True
                     continue
-            proposed, audit, reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
-            if proposed is None:
-                by_id[item_id].update(status="manual-review-required", reason=reason)
-                continue
-            by_id[item_id].update(status="audit-passed" if audit else "manual-review-required", reason=reason or "来源、许可与结构化元数据核验通过；不代表运行或安全认证", oldRef=result["ref"], newRef=result["head"], findings=getattr(reason, "findings", []))
-            print(f"{item_id}: {by_id[item_id]['status']}: {by_id[item_id]['reason']}")
-            if not args.publish:
-                continue
             with tempfile.TemporaryDirectory(prefix="market-update-") as tmp:
                 checkout = Path(tmp) / "checkout"
                 run("git", "worktree", "add", "--detach", str(checkout), "HEAD")
@@ -527,6 +606,8 @@ def main() -> None:
                         if (checkout / audit_path).is_file():
                             paths.append(audit_path)
 
+                    if not audit and (args.only_ready or (draft_cap is not None and draft_count >= draft_cap)):
+                        continue
                     run("git", "add", "--", *paths, cwd=checkout)
                     run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                         "commit", "-m", f"chore(market): 提议更新 {item_id} 上游快照", cwd=checkout)
@@ -552,6 +633,10 @@ def main() -> None:
                         command.append("--draft")
                     phase = "create-pr"
                     run(*command, cwd=checkout)
+                    if audit:
+                        ready_count += 1
+                    else:
+                        draft_count += 1
 
                 except subprocess.CalledProcessError:
                     by_id[item_id].update(

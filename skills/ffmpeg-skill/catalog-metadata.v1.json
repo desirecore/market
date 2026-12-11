@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-07T03:13:07Z",
+      "value": "2026-12-11T01:32:58Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-07",
+      "value": "2026-12-11",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-07T03:13:07Z",
+      "value": "2026-12-11T01:32:58Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/kajisho5/ffmpeg-skill.git",
-      "ref": "f282621d55f25e8ded02afb369e7b996918b6854"
+      "ref": "b94e605d6ed5deb0d89113c92dad1248013f6793"
     }
   },
   "governance": {
@@ -73,8 +73,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "f282621d55f25e8ded02afb369e7b996918b6854",
-      "reviewedAt": "2026-12-07",
+      "reviewedRef": "b94e605d6ed5deb0d89113c92dad1248013f6793",
+      "reviewedAt": "2026-12-11",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
