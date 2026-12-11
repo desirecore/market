@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-26T07:24:26Z",
+  "reviewedAt": "2026-12-10T14:40:17Z",
   "source": {
     "url": "https://github.com/pbakaus/impeccable.git",
-    "previousRef": "b49177d32788f2dc585c42831d845dacf1ebed2c",
-    "ref": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+    "previousRef": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+    "ref": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
     "paths": [
       "plugin/skills/impeccable"
     ]
@@ -22,18 +22,19 @@
     "NOTICE.md": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115"
   },
   "observedVersions": {
-    "plugin/skills/impeccable": "4.11.1"
+    "plugin/skills/impeccable": "4.13.1"
   },
-  "contentManifestSha256": "15b81e5b0040b5efd1cfd983a3bb1659ba2a5739d5c6bcea47f4d1f6261e8b7a",
+  "contentManifestSha256": "1422f2267ee301640c0aa2a31aaca6854f9d48bb82781953ec5c53b87323855d",
   "fileCount": 66,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
-    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。"
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-11-26",
+    "reviewedAt": "2026-12-10",
     "excludePaths": [],
     "budgetExemptPaths": [
       "plugin/skills/impeccable/scripts/data/font-index.json"
