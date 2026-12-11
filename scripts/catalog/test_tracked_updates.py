@@ -446,3 +446,75 @@ def test_audit_only_publisher_is_bounded_and_never_writes(tmp_path):
     rows = json.loads(report.read_text())
     assert [(row['id'], row['status']) for row in rows] == [
         ('first', 'audit-passed'), ('second', 'audit-passed'), ('third', 'not-checked')]
+
+
+@pytest.mark.parametrize(('cli_flags', 'expected_drafts'), [
+    (['--only-ready'], 0),
+    (['--draft-limit', '1'], 1),
+    (['--draft-limit', '0'], 2),
+])
+def test_tracked_late_validation_failure_respects_draft_policy(tmp_path, cli_flags, expected_drafts):
+    ids = ('first', 'second')
+    cfg = {'tracking': {item: {'adapter': 'local-git', 'ref': 'a' * 40} for item in ids}}
+    for item in ids:
+        folder = tmp_path / 'skills' / item
+        folder.mkdir(parents=True)
+        (folder / 'catalog-metadata.v1.json').write_text('{}')
+    report = tmp_path / 'tracked-results.json'
+    staged = []
+    pushed = []
+    opened = []
+    removed = []
+    candidate = []
+
+    def fake_run(cmd, **kwargs):
+        if cmd[:3] == ['git', 'worktree', 'add']:
+            checkout = Path(cmd[4])
+            checkout.mkdir()
+            (checkout / 'existing.json').write_bytes(b'old admission')
+        elif cmd[:2] == ['uv', 'run']:
+            checkout = kwargs['cwd']
+            assert (checkout / 'existing.json').read_bytes() == b'failed candidate'
+            assert (checkout / 'new-receipt.json').read_bytes() == b'failed receipt'
+            candidate.append(checkout)
+            return subprocess.CompletedProcess(cmd, 1, b'[ERROR] mock catalog failure', b'')
+        elif cmd[:2] == ['git', 'add']:
+            assert len(cmd[3:]) == 1 and cmd[3].startswith('docs/update-reviews/')
+            staged.append(json.loads((kwargs['cwd'] / cmd[3]).read_bytes()))
+        elif cmd[:2] == ['git', 'push']:
+            pushed.append(cmd)
+        elif cmd[:3] == ['git', 'worktree', 'remove']:
+            checkout = Path(cmd[4])
+            assert (checkout / 'existing.json').read_bytes() == b'old admission'
+            assert not (checkout / 'new-receipt.json').exists()
+            removed.append(checkout)
+        else:
+            assert cmd[0] == 'git' and 'commit' in cmd
+        return subprocess.CompletedProcess(cmd, 0, b'', b'')
+
+    def fake_gh(*args):
+        if args[:2] == ('pr', 'list'):
+            return '[]'
+        assert args[:2] == ('pr', 'create') and '--draft' in args
+        opened.append(args)
+        return 'https://example.test/pull/1'
+
+    with patch.object(publisher, 'ROOT', tmp_path), \
+         patch.object(publisher, 'load_config', return_value=cfg), \
+         patch.object(publisher, 'discover_target', return_value={'ref': 'b' * 40}), \
+         patch.object(publisher, 'plan', return_value=(
+             {'existing.json': b'failed candidate', 'new-receipt.json': b'failed receipt'},
+             {'source': {'ref': 'b' * 40}},
+         )), \
+         patch.object(publisher, 'check_identity'), \
+         patch.object(publisher, 'gh', side_effect=fake_gh), \
+         patch.object(publisher.subprocess, 'run', side_effect=fake_run), \
+         patch('sys.argv', ['publisher', '--publish', *cli_flags, '--report-file', str(report)]):
+        publisher.main()
+
+    assert len(candidate) == len(removed) == 2
+    assert len(staged) == len(pushed) == len(opened) == expected_drafts
+    assert all(row['status'] == 'blocked' for row in staged)
+    rows = json.loads(report.read_text())
+    assert [row['status'] for row in rows] == ['manual-review-required'] * 2
+    assert all('mock catalog failure' in row['reason'] for row in rows)

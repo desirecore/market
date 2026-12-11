@@ -17,9 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class Publication(str):
-    def __new__(cls, url, reason=None):
+    def __new__(cls, url, reason=None, *, created=True):
         obj = super().__new__(cls, url)
         obj.blocked_reason = reason
+        obj.created = created
         return obj
 
 
@@ -46,7 +47,7 @@ def validator_diagnostic(output: bytes) -> str:
     return detail + suffix
 
 
-def publish(root, item_id, target, changes, reason=None):
+def publish(root, item_id, target, changes, reason=None, *, allow_draft):
     branch = f'tracked-updates/{item_id}-{digest(encoded(target))[:12]}'
     open_heads = json.loads(gh('pr', 'list', '--repo', 'desirecore/market', '--state', 'open', '--limit', '1000', '--json', 'headRefName'))
     if any(p['headRefName'].startswith(f'tracked-updates/{item_id}-') for p in open_heads):
@@ -80,6 +81,8 @@ def publish(root, item_id, target, changes, reason=None):
                             else:
                                 p.write_bytes(baseline)
                         reason = '目录/本地化失败，保留旧准入；失败后其余校验未完成。 / Repository/i18n validation failed; old admission retained and later validators did not complete. Command: ' + ' '.join(cmd) + '\n' + validator_diagnostic(result.stdout + b'\n' + result.stderr)
+                        if not allow_draft:
+                            return Publication('draft-suppressed', reason, created=False)
                         path = f'docs/update-reviews/{item_id}.json'
                         changes = {path: encoded({'schemaVersion':1,'status':'blocked','id':item_id,'candidate':target,'reason':reason})}
                         p = checkout / path
@@ -213,10 +216,10 @@ def main():
                     continue
                 if args.publish:
                     publication_attempted=True
-                    publication=publish(ROOT,item_id,target,changes)
+                    publication=publish(ROOT,item_id,target,changes,allow_draft=not draft_full)
                     if getattr(publication,'blocked_reason',None):
                         row.update(status='manual-review-required',reason=publication.blocked_reason)
-                        if publication not in ('already-open', 'already-proposed'):
+                        if publication.created:
                             draft_count+=1
                     elif publication not in ('already-open', 'already-proposed'):
                         ready_count+=1
@@ -232,7 +235,7 @@ def main():
                         continue
                     path=f'docs/update-reviews/{item_id}.json'
                     changes={path:encoded({'schemaVersion':1,'status':'blocked','id':item_id,'candidate':target,'reason':reason})}
-                    publication=publish(ROOT,item_id,target,changes,reason)
+                    publication=publish(ROOT,item_id,target,changes,reason,allow_draft=True)
                     if publication not in ('already-open', 'already-proposed'):
                         draft_count+=1
                     print(publication)
