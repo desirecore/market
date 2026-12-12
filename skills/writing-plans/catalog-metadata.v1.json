@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-05T08:00:00Z",
+      "value": "2026-12-12T14:49:43Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-05",
+      "value": "2026-12-12",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-09-25T18:06:27Z",
+      "value": "2026-12-12T14:49:43Z",
       "precision": "second"
     }
   },
@@ -53,7 +53,7 @@
       "kind": "git",
       "url": "https://github.com/obra/superpowers.git",
       "path": "skills/writing-plans",
-      "ref": "8ca22dba9a94f28898bbce59f2537ff4d87c747d"
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
     }
   },
   "governance": {
@@ -72,9 +72,9 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
-      "reviewedAt": "2026-10-05",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reviewedAt": "2026-12-12",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
