@@ -1,6 +1,7 @@
 ---
 license: "Anthropic Source Available License"
 name: pptx
+runtime_profiles: [office-common]
 description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
 version: 1.0.13
 type: procedural

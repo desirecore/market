@@ -1,6 +1,7 @@
 ---
 license: "Anthropic Source Available License"
 name: docx
+runtime_profiles: [office-common]
 description: >-
   Use this skill whenever the user wants to create, read, edit, or manipulate
   Word documents (.docx files). Triggers include: any mention of "Word doc",
