@@ -773,3 +773,92 @@ def test_declared_root_notice_outside_selected_path_still_blocks(case):
     case.write('skills/sample/scripts/tool.py','new')
     row=next(r for r in findings(case) if r['gate']=='installed-notice-delivery')
     assert row['state']=='blocked'
+
+
+def test_historical_description_and_locales_review_does_not_block_clean_next_update(case):
+    new1, _, review = _description_locale_case(case, _updated_short_descs())
+    prev = case.old
+    case.old = new1
+    case.entry['source']['ref'] = new1
+    case.metadata['provenance']['content']['ref'] = new1
+    case.metadata['governance']['compliance']['reviewedRef'] = new1
+    case.write('skills/sample/scripts/tool.py', 'clean body update')
+    new2 = case.commit()
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': new1, 'head': new2}, review)
+    assert not any(r['state'] in ('blocked', 'manual_review') for r in rows)
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': new1, 'head': new2},
+                                    '2026-12-12T00:00:00Z', special_review=review)
+    assert receipt['source']['previousRef'] == new1 and receipt['source']['ref'] == new2
+    assert review['acceptedDescriptionAndLocales']['fromRef'] == prev
+    assert not any('上游简介如有变化' in line for line in receipt['limitations'])
+
+
+def test_historical_description_and_locales_review_still_blocks_new_description_change(case):
+    new1, _, review = _description_locale_case(case, _updated_short_descs())
+    case.old = new1
+    case.entry['source']['ref'] = new1
+    case.metadata['provenance']['content']['ref'] = new1
+    case.metadata['governance']['compliance']['reviewedRef'] = new1
+    case.write('skills/sample/SKILL.md', '---\nname: sample\ndescription: Another new description in next hop.\n---\n')
+    new2 = case.commit()
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': new1, 'head': new2}, review)
+    assert any(r['gate'] == 'description-and-locales' and r['state'] == 'manual_review' for r in rows)
+    with pytest.raises(AuditBlocked):
+        audit_snapshots(case.repo, case.entry, case.metadata, {'ref': new1, 'head': new2},
+                        '2026-12-12T00:00:00Z', special_review=review)
+
+
+def test_historical_behavioral_security_review_does_not_block_clean_next_update(case):
+    prev = case.old
+    case.write('skills/sample/scripts/auth.py', 'def check(): return True\n')
+    mid = case.commit()
+    case.old = mid
+    case.entry['source']['ref'] = mid
+    case.metadata['provenance']['content']['ref'] = mid
+    case.metadata['governance']['compliance']['reviewedRef'] = mid
+    case.write('skills/sample/scripts/tool.py', 'clean body update\n')
+    new = case.commit()
+    review = {
+        'schemaVersion': 1,
+        'reviewedBy': 'fixture-reviewer',
+        'reviewedAt': '2026-12-10',
+        'notes': 'Prior hop behavioral review bound to prev -> mid.',
+        'acceptedBehavioralSecurityReview': {
+            'fromRef': prev,
+            'toRef': mid,
+            'reviewDoc': 'docs/reviews/sample-mid.md',
+            'reviewedPaths': ['skills/sample/scripts/auth.py'],
+        },
+    }
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': mid, 'head': new}, review)
+    assert not any(r['state'] in ('blocked', 'manual_review') for r in rows)
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': mid, 'head': new},
+                                    '2026-12-12T00:00:00Z', special_review=review)
+    assert receipt['source']['ref'] == new
+    # If the new hop DOES touch a sensitive path, historical review must NOT satisfy it.
+    case.write('skills/sample/scripts/auth.py', 'def check(): return False\n')
+    new_sensitive = case.commit()
+    rows_sensitive = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': mid, 'head': new_sensitive}, review)
+    assert any(r['gate'] == 'authorization-config-network-review' and r['state'] == 'manual_review' for r in rows_sensitive)
+
+
+def test_standalone_single_license_v10_0_220_carry_forward_passes(case):
+    import hashlib
+    (case.repo / 'skills/sample/LICENSE').unlink()
+    baseline(case)
+    license_sha = hashlib.sha256((case.repo / 'LICENSE').read_bytes()).hexdigest()
+    case.write('skills/sample/scripts/tool.py', 'new')
+    new = case.commit()
+    review = _client_attach_review(case, case.old, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices'].update(
+        clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+        clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990',
+        clientReleaseTag='v10.0.220',
+        allowCarryForwardWhenUnchanged=True,
+    )
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new}, review)
+    assert not any(r['state'] in ('blocked', 'manual_review') for r in rows)
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new},
+                                    '2026-12-12T00:00:00Z', special_review=review)
+    assert receipt['source']['ref'] == new
+    assert receipt['licenseEvidenceSha256']['LICENSE'] == license_sha
