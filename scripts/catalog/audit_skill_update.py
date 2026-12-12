@@ -292,7 +292,7 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
                        else CLIENT_STANDALONE_NOTICE_IMPLEMENTATIONS)
     expected_tree = implementations.get(client_commit)
     dual_notice = None if is_collection else CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(client_commit)
-    if dual_notice and (carry_forward or source_ref != new or client_release_tag != dual_notice[1]):
+    if dual_notice and client_release_tag != dual_notice[1]:
         raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
     if expected_tree is None:
         raise AuditBlocked('客户端附加通知专项复核的客户端提交不在已核验实现清单中（安装类型不匹配或提交未核验）')
@@ -326,6 +326,7 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
         raise AuditBlocked('客户端附加通知专项复核缺少子项安装回读')
     required = {safe_path(scope) for scope in install_scopes}
     seen: set[str] = set()
+    has_extra_notice = False
     for item in scopes:
         if not isinstance(item, dict):
             raise AuditBlocked('客户端附加通知专项复核子项回读无效')
@@ -356,8 +357,12 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
             names.add(name)
             if source_name == notice_path and digest == notice_sha:
                 delivered = True
+            elif source_name != notice_path:
+                has_extra_notice = True
         if not delivered:
             raise AuditBlocked('客户端附加通知专项复核未证明该子项安装副本携带完整根通知')
+    if dual_notice and has_extra_notice and (carry_forward or source_ref != new):
+        raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
     if seen != required:
         raise AuditBlocked('客户端附加通知专项复核与安装范围不一致或缺少子项安装回读')
     if carry_forward:
@@ -461,6 +466,14 @@ def accept_exact_pin_license_exception(review: dict, repo: Path, old: str, new: 
     return True
 
 
+def _is_historical_completed_review(from_ref, to_ref, old: str) -> bool:
+    """True when an exact-pin review record belongs to the completed prior hop (`prev -> old`)."""
+    return (
+        isinstance(from_ref, str) and bool(re.fullmatch(r'[0-9a-f]{40}', from_ref))
+        and isinstance(to_ref, str) and to_ref == old and from_ref != old
+    )
+
+
 def accept_behavioral_security_review(review: dict, old: str, new: str) -> bool:
     """Validate an exact-pin read-only behavioral security review record."""
     accepted = review.get('acceptedBehavioralSecurityReview')
@@ -472,6 +485,8 @@ def accept_behavioral_security_review(review: dict, old: str, new: str) -> bool:
                for key in ('reviewedBy', 'reviewedAt', 'notes')):
         raise AuditBlocked('安全与行为专项复核必须包含审核人、日期和理由')
     from_ref, to_ref = accepted.get('fromRef'), accepted.get('toRef')
+    if _is_historical_completed_review(from_ref, to_ref, old):
+        return False
     if from_ref != old or to_ref != new:
         raise AuditBlocked('安全与行为专项复核未绑定当前旧/新快照，不可跨版本继承')
     review_doc = accepted.get('reviewDoc')
@@ -592,6 +607,8 @@ def accept_description_and_locales(review: dict, entry: dict, sidecar: dict, rep
         raise AuditBlocked('简介与双语专项复核未绑定完整旧 pin')
     if not isinstance(to_ref, str) or not re.fullmatch(r'[0-9a-f]{40}', to_ref):
         raise AuditBlocked('简介与双语专项复核未绑定完整新 pin')
+    if _is_historical_completed_review(from_ref, to_ref, old):
+        return set()
     if from_ref != old or to_ref != new:
         raise AuditBlocked('简介与双语专项复核未绑定当前固定快照')
     required = description_changed_locale_scopes(repo, entry, old, new, install_scopes)
@@ -1027,7 +1044,9 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             report['limitations'].append('根 licenses/ 等许可目录内的第三方许可文本如有变化，已按专项复核记录中的目录清单哈希核对，不代表与旧快照逐文件相同；不接受根 LICENSE/NOTICE/COPYING 文件被删除或改成非普通文件。')
         if review.get('acceptedClientAttachedNotices'):
             report['limitations'].append('所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。')
-        if review.get('acceptedDescriptionAndLocales'):
+        desc_review = review.get('acceptedDescriptionAndLocales')
+        if desc_review and not (isinstance(desc_review, dict) and _is_historical_completed_review(
+                desc_review.get('fromRef'), desc_review.get('toRef'), old)):
             report['limitations'].append('上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。')
         if exclude_paths:
             report['limitations'].append('excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。')

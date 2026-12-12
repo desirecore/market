@@ -198,6 +198,8 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     dual_notice_release = (CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(accepted.get('clientCommit'))
                            if attached_scopes else None)
     dual_notice_floor = (dual_notice_release is not None and accepted.get('clientReleaseTag') == dual_notice_release[1]
+                         and not accepted.get('allowCarryForwardWhenUnchanged')
+                         and accepted.get('sourceRef') == new
                          and floor == dual_notice_release[1].removeprefix('v')
                          and floor == (metadata.get('compatibility') or {}).get('requiredClientVersion'))
     def install_readback(scope):
