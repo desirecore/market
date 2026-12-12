@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-12",
+  "notes": "Verified DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5) standalone Git-subdirectory install readback of skills/writing-plans at 522986dabe61efd8bee711a6ffe30df679cf6195. Installed LICENSE (1070 bytes) and skills.lock attachedNotices match root MIT LICENSE SHA-256 a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400. Single root MIT LICENSE with no root NOTICE; allowCarryForwardWhenUnchanged applies only while root LICENSE is byte-identical and no colliding top-level notice file appears. See docs/reviews/superpowers-522986dabe61.md. Not a security certification.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-12T14:49:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+    "scopes": [
+      {
+        "path": "skills/writing-plans",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+          }
+        ]
+      }
+    ]
+  }
+}
