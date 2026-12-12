@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-10T01:34:22Z",
+      "value": "2026-12-12T01:32:40Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-10",
+      "value": "2026-12-12",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-10T01:34:22Z",
+      "value": "2026-12-12T01:32:40Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/mattpocock/skills.git",
-      "ref": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd"
+      "ref": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
     }
   },
   "governance": {
@@ -70,8 +70,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "reviewedAt": "2026-12-10",
+      "reviewedRef": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "reviewedAt": "2026-12-12",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
