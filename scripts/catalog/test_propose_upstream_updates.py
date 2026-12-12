@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
+import yaml
 import propose_upstream_updates as proposer
 from propose_upstream_updates import candidate
 
@@ -55,18 +56,36 @@ class CandidateTests(unittest.TestCase):
         self.assertIsNone(candidate(self.entry, self.sidecar, self.result))
 
 
-    def exercise_publish(self, audited=True, validation_failure=False, publish_failure=False, existing_open=False, old_receipt=False):
+    def exercise_publish(self, audited=True, validation_failure=False, publish_failure=False, existing_open=False, old_receipt=False, push_failure=False, orphan=False, unknown_ref=False, next_item=False):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); folder = root / 'skills/sample'; folder.mkdir(parents=True)
             (folder/'entry.json').write_text(json.dumps(self.entry))
             (folder/'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
             if old_receipt:
                 (folder/'upstream-audit.v1.json').write_text(json.dumps({'source':{'ref':self.old},'genuineOldReceipt':True}))
-            results = root/'results.json'; results.write_text(json.dumps([self.result]))
+            items = [self.result]
+            if next_item:
+                second = root / 'skills/second'
+                shutil.copytree(folder, second)
+                (second/'entry.json').write_text(json.dumps({**self.entry, 'id':'second'}))
+                items.append({**self.result, 'id':'second'})
+            results = root/'results.json'; results.write_text(json.dumps(items))
             updated, metadata = candidate(self.entry, self.sidecar, self.result)
             metadata['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
-            seen = {}
+            seen = {'pushed': [], 'created': []}
             def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    ref = args[-1]
+                    if ref.startswith('refs/heads/updates/sample-'):
+                        if unknown_ref:
+                            raise subprocess.CalledProcessError(128, args, stderr='raw network error')
+                        if orphan:
+                            return f"{self.old}\t{ref}"
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:2] == ('git', 'push'):
+                    seen['pushed'].append(args[-1])
+                    if push_failure and 'updates/sample-' in args[-1]:
+                        raise subprocess.CalledProcessError(1, args, stderr='raw transport error')
                 if args[:3] == ('gh', 'pr', 'list'):
                     return json.dumps([{'headRefName':'updates/sample-existing'}]) if existing_open and args[-1].endswith('headRefName') else '[]'
                 if args[:3] == ('git', 'worktree', 'add'):
@@ -74,8 +93,10 @@ class CandidateTests(unittest.TestCase):
                 if args[0] == 'uv' and validation_failure:
                     raise subprocess.CalledProcessError(1, args, output='catalog failure')
                 if args[:3] == ('gh', 'pr', 'create'):
-                    if publish_failure:
+                    head = args[args.index('--head') + 1]
+                    if publish_failure and head.startswith('updates/sample-'):
                         raise subprocess.CalledProcessError(1, args, stderr='API unavailable')
+                    seen['created'].append(head)
                     seen['draft'] = '--draft' in args
                     seen['metadata'] = json.loads((cwd/'skills/sample/catalog-metadata.v1.json').read_text())
                     seen['blocked'] = [json.loads(p.read_text()) for p in (cwd/'docs/update-reviews').glob('*.json')]
@@ -87,8 +108,9 @@ class CandidateTests(unittest.TestCase):
                               side_effect=None if audited else proposer.AuditBlocked('license changed')), \
                  patch.dict(os.environ, {'GITHUB_REPOSITORY':'desirecore/market', 'GITHUB_ACTOR':'example-user'}), \
                  patch('sys.argv', ['propose', str(results), '--publish', '--coverage-file', str(root/'coverage.json')]):
-                if publish_failure:
-                    with self.assertRaises(subprocess.CalledProcessError): proposer.main()
+                if publish_failure or push_failure or orphan or unknown_ref:
+                    with self.assertRaises(SystemExit) as exit: proposer.main()
+                    self.assertEqual(exit.exception.code, 1)
                 else:
                     proposer.main()
             identity_check.assert_called_once_with()
@@ -140,6 +162,53 @@ class CandidateTests(unittest.TestCase):
     def test_publish_failure_still_writes_truthful_coverage(self):
         result = self.exercise_publish(publish_failure=True)
         self.assertEqual(result['coverage'][0]['status'], 'publish-failed')
+
+    def test_push_failure_preserves_failure_but_continues_to_next_item(self):
+        result = self.exercise_publish(push_failure=True, next_item=True)
+        self.assertEqual(result['created'], [f'updates/second-{self.new[:12]}'])
+        by_id = {r['id']: r for r in result['coverage']}
+        self.assertEqual(by_id['sample']['status'], 'publish-failed')
+        self.assertIn(' at push', by_id['sample']['reason'])
+        self.assertNotIn('raw transport error', by_id['sample']['reason'])
+        self.assertEqual(by_id['second']['status'], 'audit-passed')
+
+    def test_pr_create_failure_then_stranded_ref_is_never_overwritten(self):
+        first = self.exercise_publish(publish_failure=True)
+        self.assertEqual(first['created'], [])
+        self.assertEqual(len(first['pushed']), 1)
+        self.assertIn(' at create-pr', first['coverage'][0]['reason'])
+        next_run = self.exercise_publish(orphan=True)
+        self.assertEqual(next_run['pushed'], [])
+        self.assertEqual(next_run['created'], [])
+        self.assertIn(self.old, next_run['coverage'][0]['reason'])
+
+    def test_remote_lookup_failure_is_not_absence(self):
+        result = self.exercise_publish(unknown_ref=True)
+        self.assertEqual(result['pushed'], [])
+        self.assertEqual(result['created'], [])
+        self.assertIn('Remote ref lookup failed', result['coverage'][0]['reason'])
+        self.assertNotIn('raw network error', result['coverage'][0]['reason'])
+
+    def test_create_only_push_never_fast_forwards_an_existing_remote_branch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            repo, remote = root/'repo', root/'remote'
+            subprocess.run(['git', 'init', '-q', str(repo)], check=True)
+            subprocess.run(['git', 'init', '-q', '--bare', str(remote)], check=True)
+            proposer.run('git', 'remote', 'add', 'origin', str(remote), cwd=repo)
+            branch = 'updates/sample-' + self.new[:12]
+            def commit():
+                proposer.run('git', '-c', 'user.name=fixture', '-c', 'user.email=fixture@example.com',
+                             'commit', '-q', '--allow-empty', '-m', 'fixture', cwd=repo)
+            commit()
+            self.assertIsNone(proposer.remote_branch_tip(branch, repo))
+            proposer.push_new_branch(branch, repo)
+            first = proposer.remote_branch_tip(branch, repo)
+            self.assertEqual(first, proposer.run('git', 'rev-parse', 'HEAD', cwd=repo))
+            commit()
+            with self.assertRaises(subprocess.CalledProcessError):
+                proposer.push_new_branch(branch, repo)
+            self.assertEqual(first, proposer.remote_branch_tip(branch, repo))
 
     def test_failed_identity_prevents_any_publish_side_effect(self):
         with patch.object(proposer, 'check_identity', side_effect=proposer.AuditBlocked('not designated maintainer')), \
@@ -249,6 +318,25 @@ class CandidateTests(unittest.TestCase):
         self.assertLess(len(truncated), 65536)
         self.assertIn("audit-results", truncated)
 
+    def test_standard_five_section_pr_body_for_ready_and_draft(self):
+        required_sections = (
+            "## 改了什么 / What Changed",
+            "## 修改前 / Before",
+            "## 修改后 / After",
+            "## 影响了什么 / Impact",
+            "## 怎么验证 / Verification",
+        )
+        ready_body = proposer._format_pr_body(
+            "sample", self.old, self.new, ["skills/sample/entry.json"], {"reviewer": "automated:test"}
+        )
+        draft_body = proposer._format_pr_body(
+            "sample", self.old, self.new, ["skills/sample/entry.json"], None, "blocked-reason"
+        )
+        for heading in required_sections:
+            self.assertIn(heading, ready_body)
+            self.assertIn(heading, draft_body)
+        self.assertIn("blocked-reason", draft_body)
+
     def test_non_installable_listing_only_entry_skips_draft_pr_creation(self):
         self.sidecar["governance"]["availability"] = "listing-only"
         result = self.exercise_publish(audited=False)
@@ -268,6 +356,8 @@ class CandidateTests(unittest.TestCase):
             events = []
 
             def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
                 if args[:3] == ('gh', 'pr', 'list'):
                     if '--head' in args:
                         return '[]'
@@ -297,6 +387,115 @@ class CandidateTests(unittest.TestCase):
                 proposer.main()
             self.assertIn(('closed', '396'), events)
             self.assertIn(('created', False), events)
+
+    def test_oldest_updated_order_prevents_alphabetical_starvation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for item_id, ts in (('alpha', '2026-12-10T00:00:00Z'), ('zeta', '2026-11-01T00:00:00Z'), ('mid', '2026-11-15T00:00:00Z')):
+                folder = root / 'skills' / item_id
+                folder.mkdir(parents=True)
+                meta = json.loads(json.dumps(self.sidecar))
+                meta['timestamps'] = {'catalogUpdatedAt': {'state': 'known', 'value': ts, 'precision': 'second'}}
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(meta))
+            raw = [{'id': 'alpha'}, {'id': 'mid'}, {'id': 'zeta'}]
+            ordered = proposer.order_results(raw, root, 'oldest-updated')
+            self.assertEqual([r['id'] for r in ordered], ['zeta', 'mid', 'alpha'])
+            alpha_order = proposer.order_results(raw, root, 'alphabetical')
+            self.assertEqual([r['id'] for r in alpha_order], ['alpha', 'mid', 'zeta'])
+
+    def test_unlimited_ready_and_separate_draft_limit_and_filters(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            ids = ('alpha-blocked', 'beta-blocked', 'gamma-ready', 'delta-ready')
+            raw_results = []
+            for item_id in ids:
+                folder = root / 'skills' / item_id
+                folder.mkdir(parents=True)
+                entry = json.loads(json.dumps(self.entry))
+                entry['id'] = item_id
+                sidecar = json.loads(json.dumps(self.sidecar))
+                sidecar['timestamps'] = {'catalogUpdatedAt': {'state': 'known', 'value': '2026-11-01T00:00:00Z', 'precision': 'second'}}
+                (folder / 'entry.json').write_text(json.dumps(entry))
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+                raw_results.append({**self.result, 'id': item_id})
+            results_file = root / 'results.json'
+            results_file.write_text(json.dumps(raw_results))
+
+            created = []
+
+            def fake_prepare(entry, sidecar, result, candidate_view=None):
+                item_id = result['id']
+                updated, meta = candidate(entry, sidecar, result)
+                if item_id.endswith('-ready'):
+                    meta['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+                    return (updated, meta), {'reviewer': 'automated:test'}, ''
+                return (updated, meta), None, 'blocked-for-test'
+
+            def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return '[]'
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root / 'skills', Path(args[4]) / 'skills')
+                    return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    head = args[args.index('--head') + 1]
+                    created.append((head, '--draft' in args))
+                    return ''
+                return ''
+
+            # 1) --limit 0 --draft-limit 1: both ready PRs created, drafts capped at 1 (never crowding out ready)
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'prepare_proposal', side_effect=fake_prepare), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_file), '--publish', '--limit', '0', '--draft-limit', '1',
+                                    '--order', 'alphabetical', '--coverage-file', str(root / 'cov1.json')]):
+                proposer.main()
+            ready_created = [h for h, is_draft in created if not is_draft]
+            draft_created = [h for h, is_draft in created if is_draft]
+            self.assertEqual(len(ready_created), 2)
+            self.assertEqual(len(draft_created), 1)
+
+            # 2) --only-ready + --ids filter: skips drafts and unselected skills
+            created.clear()
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'prepare_proposal', side_effect=fake_prepare), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_file), '--publish', '--limit', '0', '--only-ready',
+                                    '--ids', 'alpha-blocked,gamma-ready', '--coverage-file', str(root / 'cov2.json')]):
+                proposer.main()
+            self.assertEqual(created, [(f'updates/gamma-ready-{self.new[:12]}', False)])
+            cov2 = {r['id']: r for r in json.loads((root / 'cov2.json').read_text())}
+            self.assertEqual(cov2['alpha-blocked']['status'], 'manual-review-required')
+            self.assertEqual(cov2['delta-ready']['status'], 'not-checked')
+
+
+class UpstreamPublishWorkflowTests(unittest.TestCase):
+    def test_tracked_evidence_is_audit_only_after_failed_proposal(self):
+        workflow = Path(proposer.ROOT) / '.github/workflows/upstream-health.yml'
+        steps = yaml.safe_load(workflow.read_text())['jobs']['check']['steps']
+        script = next(step['run'] for step in steps if step.get('id') == 'propose')
+        stub = """uv() {
+          printf '%s\n' "$*" >> calls
+          case "$*" in
+            *propose_upstream_updates.py*) return "$PROPOSAL_EXIT" ;;
+            *publish_tracked_updates.py*) return "$TRACKED_EXIT" ;;
+          esac
+        }
+        """
+        for propose, tracked, expected, publish in [(0, 0, 0, True), (7, 0, 7, False), (7, 8, 7, False), (0, 8, 8, True)]:
+            with self.subTest(propose=propose, tracked=tracked), tempfile.TemporaryDirectory() as temp:
+                env = {**os.environ, 'MAINTAINER_TOKEN_AVAILABLE': 'true',
+                       'PROPOSAL_EXIT': str(propose), 'TRACKED_EXIT': str(tracked)}
+                result = subprocess.run(['bash', '-ec', stub + '\n' + script], cwd=temp, env=env)
+                self.assertEqual(result.returncode, expected)
+                ordinary, followup = (Path(temp) / 'calls').read_text().splitlines()
+                self.assertIn('--publish', ordinary)
+                self.assertEqual('--publish' in followup, publish)
+                self.assertIn('--report-file tracked-results.json', followup)
 
 
 if __name__ == "__main__":

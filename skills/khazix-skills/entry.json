@@ -32,9 +32,21 @@
     "kind": "git",
     "repoUrl": "https://github.com/KKKKhazix/khazix-skills.git",
     "repoBranch": "main",
-    "ref": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb"
+    "ref": "d7d6b2b20e6372e9be012d57897b7113d49b4f96"
   },
   "children": [
+    {
+      "id": "agent-cast",
+      "path": "agent-cast",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "调用本机安装的 AI 编程助手出方案、评审与派活。审改动时可能自动附带未提交的改动和部分未跟踪文件；所选服务可能在远程处理这些内容。"
+        },
+        "en-US": {
+          "shortDesc": "Plans, reviews, and delegates through locally installed AI coding assistants. Review can automatically include uncommitted changes and some untracked files; the selected provider may process them remotely."
+        }
+      }
+    },
     {
       "id": "aihot",
       "path": "aihot",

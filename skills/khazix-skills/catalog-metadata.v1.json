@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-19T04:02:34Z",
+      "value": "2026-12-11T03:00:20Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-19",
+      "value": "2026-12-11",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-19T04:02:34Z",
+      "value": "2026-12-11T03:00:20Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/KKKKhazix/khazix-skills.git",
-      "ref": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb"
+      "ref": "d7d6b2b20e6372e9be012d57897b7113d49b4f96"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
-      "reviewedAt": "2026-11-19",
+      "reviewedRef": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
+      "reviewedAt": "2026-12-11",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -96,8 +96,33 @@
     "kind": "skill",
     "collection": {
       "role": "parent",
-      "childCount": 6,
+      "childCount": 7,
       "children": [
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "agent-cast",
+            "parentId": "khazix-skills"
+          },
+          "path": "agent-cast",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "agent-cast",
+                "summary": "Plans, reviews, and delegates through locally installed AI coding assistants. Review can automatically include uncommitted changes and some untracked files; the selected provider may process them remotely."
+              },
+              "zh-CN": {
+                "name": "agent-cast",
+                "summary": "调用本机安装的 AI 编程助手出方案、评审与派活。审改动时可能自动附带未提交的改动和部分未跟踪文件；所选服务可能在远程处理这些内容。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
         {
           "identity": {
             "kind": "skill",

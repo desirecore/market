@@ -1,4 +1,14 @@
 {
+  "agent-cast": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "调用本机安装的 AI 编程助手出方案、评审与派活。审改动时可能自动附带未提交的改动和部分未跟踪文件；所选服务可能在远程处理这些内容。"
+      },
+      "en-US": {
+        "shortDesc": "Plans, reviews, and delegates through locally installed AI coding assistants. Review can automatically include uncommitted changes and some untracked files; the selected provider may process them remotely."
+      }
+    }
+  },
   "leader": {
     "i18n": {
       "zh-CN": {

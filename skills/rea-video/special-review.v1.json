@@ -1,12 +1,39 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "DesireCore",
-  "reviewedAt": "2026-11-24",
-  "notes": "Read-only review of the Rea-Video install subtree and its external CLI prerequisites against the previous pin. In the root CLI manifest videomd moves from >=1.1 to >=1.2. Stable skill frontmatter adds English usage guidance. The capsule-cinema reference now describes prepare, dry-run, approved paid generation, and assembly with a separate Python 3.12 runtime. The default planning model is MiniMax H3 when there is no requested or preferred model. The separate CLI includes a report-first package path rewrite with an explicit apply flag. Apache-2.0 LICENSE and NOTICE were checked by the catalog auditor. No upstream program was run.",
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-10",
+  "notes": "Exact-pin read-only review of rea-video fc69e194bdb4 -> a83b78691d72. Root Apache-2.0 LICENSE, root NOTICE, and pyproject.toml are byte-identical to the previous pin. Install subtree skills/rea-video contains only Markdown prompts/references (code-render.md replacing hyperframes.md, explicit sponsor disclosure in doubao.md and remake-tools.md, updated VLM transparency rules in SKILL.md and review.md); stable frontmatter is unchanged. Install-copy readback at 2026-12-10T14:15:36Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE attached on skills/rea-video in skills.lock and on disk with matching SHA-256 and no name collision. Requires client 10.0.220 and compliance.noticePath NOTICE. Does not carry forward to later pins. No upstream code was executed. See docs/reviews/rea-video-a83b78691d72.md.",
   "acceptedDependencyIdentities": {
     "pyproject.toml": "f5e77dcda12c54ba4a1af8d6018df585ccb1cf1a"
   },
   "acceptedFrontmatterSha256": {
     "skills/rea-video": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-10T14:15:36Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "2beb280b855389587b12dfda5f61a7baf09d1c4a20aac833b1c96f9569c5e458",
+    "scopes": [
+      {
+        "path": "skills/rea-video",
+        "contentDigest": "6f0a5aad2a9757934592b80626b915f4129c81421de76d31a99aea996310138f",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "2beb280b855389587b12dfda5f61a7baf09d1c4a20aac833b1c96f9569c5e458"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "abffceeef67cb20d0fd6cf997eec7c7ac4b2de19f389a08b67a1f75bc7dd025b"
+          }
+        ]
+      }
+    ]
   }
 }

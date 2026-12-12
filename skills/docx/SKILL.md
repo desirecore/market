@@ -15,7 +15,7 @@ description: >-
   PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document
   generation. Use when 用户提到 Word文档、docx、创建文档、编辑文档、报告、
   备忘录、公文、合同、信函模板。
-version: 1.0.4
+version: 1.0.5
 type: procedural
 risk_level: low
 status: enabled
@@ -27,7 +27,7 @@ tags:
   - office
 metadata:
   author: anthropic
-  updated_at: '2026-10-14'
+  updated_at: '2026-12-09'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -38,17 +38,17 @@ metadata:
       name: Word 文档处理
       short_desc: 创建、编辑和处理 Word 文档（.docx）
       description: >-
-        Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of "Word doc", "word document", ".docx", or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a "report", "memo", "letter", "template", or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation. Use when 用户提到 Word文档、docx、创建文档、编辑文档、报告、 备忘录、公文、合同、信函模板。
+        创建、读取、编辑 Word 文档（.docx）：目录、页码、图片、查找替换、修订与批注。用户要以 Word 交付报告、备忘录、公文、合同或信函时使用；PDF 和电子表格不用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:ceb03c49d0215800
+      source_hash: sha256:eb0a9d767a79ac17
       translated_by: human
     en-US:
       name: Word Document Processing
       short_desc: Create, edit, and process Word documents (.docx)
       description: >-
-        Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of "Word doc", "word document", ".docx", or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a "report", "memo", "letter", "template", or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation. Use when the user mentions Word documents, docx, creating documents, editing documents, reports, memos, official documents, contracts, or letter templates.
+        Create, read, and edit Word documents (.docx): tables of contents, page numbers, images, find-and-replace, tracked changes, and comments. Use when the user wants a report, memo, letter, or contract as a Word file; not for PDFs or spreadsheets.
       body: ./SKILL.md
-      source_hash: sha256:ceb03c49d0215800
+      source_hash: sha256:eb0a9d767a79ac17
       translated_by: human
 market:
   icon: >-

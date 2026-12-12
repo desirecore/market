@@ -22,10 +22,20 @@
   "patent-disclosure": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, do lightweight novelty checks and drafting, and plan a protective 1+N portfolio."
+        "shortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, and perform lightweight novelty checks and drafting."
       },
       "zh-CN": {
-        "shortDesc": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。"
+        "shortDesc": "中国专利交底书：挖掘发明、实用新型与外观设计专利点，完成轻量查新与交底成文（1+N 保护型布局已独立拆至 patent-layout）。"
+      }
+    }
+  },
+  "patent-distill": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Patent distillation: merges several disclosures, filings or published full texts into one writing-style profile, and per case extracts claim-selection reasoning from the disclosure-versus-claims comparison into a strategy note and playbook.yaml. Learns style and how protection points are cut, never copies sample facts, and does not download full texts; place files in the workspace first. Not user-invocable; called by the collection's root router or drafting flow."
+      },
+      "zh-CN": {
+        "shortDesc": "专利蒸馏：把多份交底书、申请文件或公开全文合并成一份文风档案，并按案件从交底与权利要求的对照中提炼权要选择思路，生成各案的策略观察与 playbook.yaml。只学写法与保护点切分，不抄样本事实，不代为下载全文；需先把文件放到工作区。不可直接点选，由合集根路由或写作流程调用。"
       }
     }
   },
@@ -46,6 +56,16 @@
       },
       "zh-CN": {
         "shortDesc": "给交底用的政策简报：对照国知局近期口径，说明对交底写法/本稿的影响，并提示申请书式。技能进化仅为旁路，默认只改交底包，须另点名才改文件。"
+      }
+    }
+  },
+  "patent-layout": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Protective 1+N patent layout: decompose core technology, map design-around routes, build a tech-effect matrix, emit a single-file HTML plan, and dispatch filing briefs after confirmation. Must be invoked by name."
+      },
+      "zh-CN": {
+        "shortDesc": "保护型 1+N 专利布局：分解 → 突围 → 功效矩阵 → 立项，出单文件 HTML 布局页，确认后为每件出分件简报并派工交底包。须显式触发。"
       }
     }
   },
@@ -86,16 +106,6 @@
       },
       "zh-CN": {
         "shortDesc": "专利著录检索：中国专利公布公告（发明人、申请人、分类号、名称、摘要；也可从单图或权利要求生成名称/摘要关键字后查询）；用户点名海外时，用 Google Patents 检索美欧日韩等海外专利。"
-      }
-    }
-  },
-  "patent-distill": {
-    "i18n": {
-      "en-US": {
-        "shortDesc": "Patent distillation: merges several disclosures, filings or published full texts into one writing-style profile, and per case extracts claim-selection reasoning from the disclosure-versus-claims comparison into a strategy note and playbook.yaml. Learns style and how protection points are cut, never copies sample facts, and does not download full texts; place files in the workspace first. Not user-invocable; called by the collection's root router or drafting flow."
-      },
-      "zh-CN": {
-        "shortDesc": "专利蒸馏：把多份交底书、申请文件或公开全文合并成一份文风档案，并按案件从交底与权利要求的对照中提炼权要选择思路，生成各案的策略观察与 playbook.yaml。只学写法与保护点切分，不抄样本事实，不代为下载全文；需先把文件放到工作区。不可直接点选，由合集根路由或写作流程调用。"
       }
     }
   }

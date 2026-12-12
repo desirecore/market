@@ -245,7 +245,7 @@ uv run scripts/catalog/check_upstream_health.py
 
 集合检查需要 Git 和网络。可变来源集合会被报告并跳过，因为无法保证生成清单可复现。省略 `--check` 会进入写入模式；提交前应同时检查重新生成的子技能和对应 sidecar 事实。
 
-上游健康检查只读，不改写条目；出现 `gone`、`bad-branch`、`bad-ref` 或 `bad-path` 时以非零状态退出。`unreachable` 表示网络错误，不等于确认失效。[上游健康工作流](.github/workflows/upstream-health.yml)每周运行一次，并维护唯一一个 `upstream-health` Issue；对托管在 GitHub 的上游，Issue 中的 `outdated` 行会链接到 `<ref>...<head>` 对比页面。修复条目和更新 `source.ref` 仍需通过经过评审的 PR。
+上游健康检查只读，不改写条目；出现 `gone`、`bad-branch`、`bad-ref` 或 `bad-path` 时以非零状态退出。`unreachable` 表示网络错误，不等于确认失效。[上游健康工作流](.github/workflows/upstream-health.yml)计划每天北京时间 09:20（UTC 01:20）触发，也可手动运行。实际启动时间见 [Actions 运行记录](https://github.com/desirecore/market/actions/workflows/upstream-health.yml)。工作流维护唯一一个 `upstream-health` Issue；时间和链接对应当前展示的报告，检查结果不变时可能不会刷新。对托管在 GitHub 的上游，Issue 中的 `outdated` 行会链接到 `<ref>...<head>` 对比页面。修复条目和更新 `source.ref` 仍需通过经过评审的 PR。
 
 路径检查以实际安装的快照为准。只有分支头删除路径、固定版本仍可用时，报告 `upstream-path-change`。`outdated` 表示安装内容不同，不表示一定发布了新版本；文件树完全相同的提交不会触发更新提醒。比较范围与安装时复制的内容一致：单技能子目录指针比较 `source.path`，集合比较已声明的子技能路径，两者都包含仓库根的 `LICENSE*`、`NOTICE*` 和 `COPYING*` 文件。因此，无关的资讯数据、网站、CLI 源码、测试或 changeset 更新不会反复要求改动固定提交；未声明的上游技能仍单独报告为 `new-skill`。位于仓库根目录的单技能、智能体和团队比较整个快照。`--summary-file <路径>` 将工作流使用的 `broken`、`actionable` 和 `unknown` 判定以及 `held` 发现数量写入 JSON。未固定版本仍属于待处理事项；网络状态未知时保留跟踪 Issue。
 

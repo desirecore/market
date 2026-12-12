@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-10T07:18:58Z",
+  "source": {
+    "url": "https://github.com/AgriciDaniel/claude-blog.git",
+    "previousRef": "354442348815a7f0327077ad89af2c43cf4b4ab4",
+    "ref": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+    "paths": [
+      "skills/blog-chart"
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "1ed335ede0a9219040a4c72bfe8d9a8fe4d7315b0e99b9e23ce240d267ce82a9",
+    "NOTICE": "18d9dd8799d951a5e797db486fa5db0b78b0599616728bc39f9629a307d8f999"
+  },
+  "observedVersions": {},
+  "contentManifestSha256": "9f01f22dceaae253c11bec7cbce932a0d889e596bec0aa6b9c1a9a4bb8bfdd40",
+  "fileCount": 6,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "根许可证/Notice 或合集成员如有变化，已按专项复核记录中的接受哈希或路径集合核对，不代表与旧快照逐字节或成员集合相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-10",
+    "excludePaths": [],
+    "budgetExemptPaths": []
+  }
+}

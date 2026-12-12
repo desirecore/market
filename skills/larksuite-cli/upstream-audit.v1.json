@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-06T08:42:27Z",
+  "reviewedAt": "2026-12-11T01:33:26Z",
   "source": {
     "url": "https://github.com/larksuite/cli.git",
-    "previousRef": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
-    "ref": "71f8b946f483575999994023b31453eddf8110e8",
+    "previousRef": "0a061e4c811dbb208b2aa0f8dba826fef1a05d6b",
+    "ref": "8c3fe096675f7acf8faa8638be10e6527e9ab2e8",
     "paths": [
       "skills/lark-approval",
       "skills/lark-apps",
@@ -70,8 +70,8 @@
     "skills/lark-workflow-meeting-summary": "1.0.0",
     "skills/lark-workflow-standup-report": "1.0.0"
   },
-  "contentManifestSha256": "7cc2e786be5f5274b59e25579a14f5a28368587c9caa909429bf4b7ead4d5255",
-  "fileCount": 531,
+  "contentManifestSha256": "211306b543e9fc4008acdcfac5c328b886a0473efe9d084ce28f7377fc5c21f2",
+  "fileCount": 530,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",

@@ -676,3 +676,100 @@ def test_standalone_readback_cannot_claim_root_notice_delivery(case):
     rows=inspect_snapshots(case.repo,case.entry,case.metadata,{'ref':case.old,'head':new},review)
     row=next(r for r in rows if r['gate']=='installed-notice-delivery')
     assert row['state']=='blocked'
+
+
+@pytest.mark.parametrize('variant', [
+    'exact', 'old-client', 'wrong-client-tree', 'wrong-release', 'carry-forward',
+    'missing-notice', 'wrong-notice-hash', 'wrong-license-hash', 'wrong-pin',
+    'wrong-scope', 'wrong-name', 'undeclared', 'different-declaration',
+    'missing-floor', 'old-floor', 'unverified-floor', 'mismatched-floor', 'prerelease-floor',
+])
+def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
+    import hashlib
+
+    (case.repo/'skills/sample/LICENSE').unlink()
+    case.write('NOTICE', 'Project NOTICE')
+    case.write('NOTICE.other', 'Other root notice')
+    if variant != 'different-declaration':
+        (case.repo/'NOTICE.other').unlink()
+    if variant != 'undeclared':
+        case.metadata['governance']['compliance']['noticePath'] = (
+            'NOTICE.other' if variant == 'different-declaration' else 'NOTICE'
+        )
+    if variant != 'missing-floor':
+        case.entry['requiredClientVersion'] = {
+            'old-floor': '10.0.219', 'unverified-floor': '10.0.221', 'prerelease-floor': '10.0.220-rc.1',
+        }.get(variant, '10.0.220')
+        case.metadata.setdefault('compatibility', {})['requiredClientVersion'] = (
+            '10.0.219' if variant == 'mismatched-floor' else case.entry['requiredClientVersion']
+        )
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py', 'new')
+    result = {'ref': case.old, 'head': case.commit()}
+    license_sha = hashlib.sha256((case.repo/'LICENSE').read_bytes()).hexdigest()
+    notice_sha = hashlib.sha256((case.repo/'NOTICE').read_bytes()).hexdigest()
+    review = _client_attach_review(case, result['head'], ['skills/sample'], license_sha)
+    review.update(reviewedBy='fixture-reviewer', notes='Synthetic installed notice fixture; not release evidence.')
+    proof = review['acceptedClientAttachedNotices']
+    if variant != 'old-client':
+        proof.update(
+            clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+            clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990',
+            clientReleaseTag='v10.0.220',
+        )
+    attached = proof['scopes'][0]['attached']
+    if variant != 'missing-notice':
+        attached.append({
+            'name': 'NOTICE' if variant != 'wrong-name' else 'NOTICE.extra',
+            'sourceName': 'NOTICE',
+            'sha256': notice_sha if variant != 'wrong-notice-hash' else 'a'*64,
+        })
+    if variant == 'wrong-license-hash':
+        attached[0]['sha256'] = 'a'*64
+    if variant == 'wrong-release':
+        proof['clientReleaseTag'] = 'v10.0.219'
+    if variant == 'wrong-client-tree':
+        proof['clientTree'] = 'a'*40
+    if variant == 'wrong-scope':
+        proof['scopes'][0]['path'] = 'skills/other'
+    if variant == 'wrong-pin':
+        proof['sourceRef'] = case.old
+    if variant == 'carry-forward':
+        proof.update(sourceRef=case.old, allowCarryForwardWhenUnchanged=True)
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, result, review)
+    separate_notice = next(row for row in rows if row['gate'] == 'installed-notice-delivery'
+                           and row['evidence']['requiredNoticePath'] ==
+                           case.metadata['governance']['compliance'].get('noticePath', 'NOTICE'))
+    if variant == 'exact':
+        assert separate_notice['state'] == 'info'
+        assert separate_notice['evidence']['requiredNoticeSha256'] == notice_sha
+        assert any(r['gate'] == 'installed-project-notice' and r['state'] == 'info' for r in rows)
+        _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, result,
+                                        '2026-12-09T00:00:00Z', special_review=review)
+        assert receipt['source']['ref'] == result['head']
+        assert receipt['licenseEvidenceSha256']['LICENSE'] == license_sha
+        assert receipt['licenseEvidenceSha256']['NOTICE'] == notice_sha
+    else:
+        assert separate_notice['state'] == ('manual_review' if variant == 'undeclared' else 'blocked')
+        with pytest.raises(AuditBlocked):
+            audit_snapshots(case.repo, case.entry, case.metadata, result,
+                            '2026-12-09T00:00:00Z', special_review=review)
+
+
+def test_declared_notice_inside_whole_tree_install_is_delivered(case):
+    case.entry['source'].pop('path')
+    case.metadata['provenance']['content'].pop('path', None)
+    case.write('UPSTREAM.md','Upstream provenance and attribution\n')
+    case.metadata['governance']['compliance']['noticePath']='UPSTREAM.md'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    assert not any(r['gate']=='installed-notice-delivery' for r in findings(case))
+
+
+def test_declared_root_notice_outside_selected_path_still_blocks(case):
+    case.write('UPSTREAM.md','Upstream provenance and attribution\n')
+    case.metadata['governance']['compliance']['noticePath']='UPSTREAM.md'
+    baseline(case)
+    case.write('skills/sample/scripts/tool.py','new')
+    row=next(r for r in findings(case) if r['gate']=='installed-notice-delivery')
+    assert row['state']=='blocked'

@@ -122,6 +122,28 @@ def run(*args: str, cwd: Path = ROOT) -> str:
 
 
 
+def remote_branch_tip(branch: str, cwd: Path) -> str | None:
+    """Return an exact remote tip; only ls-remote's no-match status means absent."""
+    ref = f"refs/heads/{branch}"
+    try:
+        raw = run("git", "ls-remote", "--exit-code", "--refs", "origin", ref, cwd=cwd)
+    except subprocess.CalledProcessError as error:
+        if error.returncode == 2:
+            return None
+        raise
+    head, sep, reported_ref = raw.partition("\t")
+    if not sep or reported_ref != ref or not SHA.fullmatch(head):
+        raise ValueError("unexpected exact remote ref response")
+    return head
+
+
+def push_new_branch(branch: str, cwd: Path) -> None:
+    # An empty expected value means the ref must not exist. This guards the
+    # lookup/push race even if an existing branch could be fast-forwarded.
+    ref = f"refs/heads/{branch}"
+    run("git", "push", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}", cwd=cwd)
+
+
 def read_existing_candidate(repository, item_id, pr):
     """Static data only. Never check out, import or execute the candidate."""
     head = pr.get('headRefOid', '')
@@ -161,6 +183,54 @@ def write_coverage(rows, destination):
 
 
 MAX_PR_BODY_CHARS = 60000
+
+
+def _format_pr_body(
+    item_id: str,
+    old_ref: str,
+    new_ref: str,
+    paths: list[str],
+    audit: dict | None,
+    reason: str = "",
+    *,
+    promoted: bool = False,
+) -> str:
+    file_list = "、".join(f"`{p}`" for p in paths)
+    if audit:
+        summary = (
+            f"将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`（已有草稿 PR 按最新 `main` 规则重审通过并转为 Ready）。"
+            if promoted else
+            f"将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`。"
+        )
+        after_line = f"- 上游 pin：`{new_ref}`（自动来源、许可与结构化元数据核验通过，已生成机器审计回执 `upstream-audit.v1.json`）。"
+        impact_line = (
+            f"- **影响范围**：`skills/{item_id}` 目录元数据与固定上游快照（涉及文件：{file_list}）。\n"
+            "- **未改变项 / 边界**：不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并；非结构化依赖和行为变化仍需结合 PR 差异复核。"
+        )
+        verify_block = (
+            "- 自动静态核验：通过（`automated:source-license-metadata-v1`）。\n"
+            "- 仓库校验：`validate_catalog_metadata.py --require-complete`、`validate-i18n.py`、`translate.py --check`（及合集校验，如适用）通过。\n"
+            "- 未执行项：未运行上游代码或客户端实装（Automated source/license/metadata verification, not a security certification or runtime acceptance. No auto-merge.）。\n\n"
+            "```json\n" + json.dumps(audit, ensure_ascii=False, indent=2) + "\n```\n"
+        )
+    else:
+        summary = f"提议将 `{item_id}` 上游快照从 `{old_ref}` 更新至 `{new_ref}`（自动核验未通过，保持草稿）。"
+        after_line = f"- 候选 pin：`{new_ref}`（自动核验阻断，保留旧审核回执与草稿，不能据此发布新版）。"
+        impact_line = (
+            f"- **影响范围**：仅草稿候选（涉及文件：{file_list}），未更新审核通过回执。\n"
+            "- **未改变项 / 边界**：保留原可信 `main` 审核回执，不执行上游代码，不自动合并。"
+        )
+        verify_block = (
+            "- 自动静态核验：未通过（Automated source/license/metadata verification blocked; kept as draft. No auto-merge.）。\n\n"
+            + str(reason) + "\n"
+        )
+    return _truncate_pr_body(
+        f"## 改了什么 / What Changed\n{summary}\n\n"
+        f"## 修改前 / Before\n- 上游 pin：`{old_ref}`\n\n"
+        f"## 修改后 / After\n{after_line}\n\n"
+        f"## 影响了什么 / Impact\n{impact_line}\n\n"
+        f"## 怎么验证 / Verification\n{verify_block}"
+    )
 
 
 def _truncate_pr_body(text: str, limit: int = MAX_PR_BODY_CHARS) -> str:
@@ -282,13 +352,7 @@ def promote_verified_draft_pr(
 
             body = Path(tmp) / "body.md"
             body.write_text(
-                _truncate_pr_body(
-                    f"`{item_id}` 上游快照：`{result['ref']}` → `{result['head']}`\n\n"
-                    "已有草稿 PR 已按最新 `main` 策略与专项复核记录重审通过，已同步 `main` 并转为 Ready；审核身份和记录明确标为机器。已运行目录与本条目元数据校验。\n"
-                    "不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并。非结构化依赖和行为变化仍需结合 PR 差异复核。\n\n"
-                    "Automated source/license/metadata re-verification passed under latest main; synced with main and promoted from draft. Not a security certification or runtime acceptance. No auto-merge.\n\n"
-                    + "```json\n" + json.dumps(audit, ensure_ascii=False, indent=2) + "\n```\n"
-                ),
+                _format_pr_body(item_id, result["ref"], result["head"], paths, audit, promoted=True),
                 encoding="utf-8",
             )
             run("gh", "pr", "edit", str(pr_number), "--repo", repository, "--body-file", str(body), cwd=checkout)
@@ -328,36 +392,100 @@ def rotate_stale_automated_draft_pr(repository: str, item_id: str, pr: dict, new
     return True, f"已关闭过期自动草稿 #{pr_number}，改为提交新快照 PR"
 
 
+def _parse_id_filter(raw: str | None) -> set[str] | None:
+    if not raw or not raw.strip():
+        return None
+    ids: set[str] = set()
+    for token in raw.split(","):
+        item = token.strip()
+        if not item:
+            continue
+        if not SLUG.fullmatch(item):
+            raise ValueError(f"无效的技能 ID：{item}")
+        ids.add(item)
+    return ids or None
+
+
+def _catalog_updated_sort_key(root: Path, item_id: str) -> tuple[str, str]:
+    metadata_path = root / "skills" / item_id / "catalog-metadata.v1.json"
+    timestamp = ""
+    if metadata_path.is_file():
+        try:
+            data = json.loads(metadata_path.read_text())
+            timestamps = data.get("timestamps") or {}
+            for field in ("catalogUpdatedAt", "reviewedAt"):
+                entry = timestamps.get(field)
+                if isinstance(entry, dict) and isinstance(entry.get("value"), str) and entry["value"]:
+                    timestamp = entry["value"]
+                    break
+        except (OSError, ValueError):
+            pass
+    return (timestamp, item_id)
+
+
+def order_results(results: list[dict], root: Path, order: str) -> list[dict]:
+    if order == "alphabetical":
+        return list(results)
+    return sorted(results, key=lambda r: _catalog_updated_sort_key(root, str(r.get("id", ""))))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--publish", action="store_true", help="显式创建 PR；默认只做来源核验并输出结果")
-    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--limit", type=int, default=0, help="本轮最多新开正式 PR 数；0 表示不限")
+    parser.add_argument("--draft-limit", type=int, default=-1, help="本轮最多新开草稿 PR 数；0 表示不限，-1 表示与 --limit 一致")
+    parser.add_argument("--only-ready", action="store_true", help="仅发布静态核验通过的正式 PR，不新开阻断草稿 PR")
+    parser.add_argument("--ids", default="", help="可选：逗号分隔的技能 ID 筛选列表（留空表示全部）")
+    parser.add_argument("--order", choices=("oldest-updated", "alphabetical"), default="oldest-updated",
+                        help="候选排序策略：oldest-updated（默认，最久未更新优先）或 alphabetical")
     parser.add_argument("--coverage-file", type=Path, help="输出所有 Skill 的更新覆盖与阻碍")
     args = parser.parse_args()
     repository = os.environ.get("GITHUB_REPOSITORY", "desirecore/market")
     actor = os.environ.get("MARKET_MAINTAINER_LOGIN", "mashagua")
     if args.publish and (repository != "desirecore/market" or actor != "mashagua"):
         parser.error("发布仅限官方仓库，且必须有触发用户身份")
-    if args.limit < 1:
-        parser.error("limit 必须大于零")
+    if args.limit < 0:
+        parser.error("limit 不能为负数")
+    if args.draft_limit < -1:
+        parser.error("draft-limit 不能小于 -1")
+    try:
+        id_filter = _parse_id_filter(args.ids)
+    except ValueError as error:
+        parser.error(str(error))
     if args.publish:
         check_identity()
-    results = json.loads(args.results.read_text())
+    results = order_results(json.loads(args.results.read_text()), ROOT, args.order)
     rows = coverage(results, ROOT)
     by_id = {row["id"]: row for row in rows}
+    publish_incomplete = False
+    ready_cap: int | None = None if args.limit == 0 else args.limit
+    separate_draft_quota = args.draft_limit >= 0
+    if args.only_ready:
+        draft_cap: int | None = 0
+    elif args.draft_limit == 0:
+        draft_cap = None
+    elif args.draft_limit > 0:
+        draft_cap = args.draft_limit
+    else:
+        draft_cap = ready_cap
     try:
         open_heads = set()
         open_prs = []
         if args.publish:
             open_prs = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "open", "--limit", "1000", "--json", "number,headRefOid,isDraft,headRefName"))
             open_heads = {pr['headRefName'] for pr in open_prs}
-        count = 0
+        ready_count = 0
+        draft_count = 0
         existing_rechecks = 0
-        recheck_budget = max(args.limit * 4, 25)
+        recheck_budget: int | None = None if ready_cap is None else max(ready_cap * 4, 25)
         for result in results:
             item_id = result.get("id", "")
             if result.get("kind") != "skill" or not SLUG.fullmatch(item_id):
+                continue
+            if id_filter is not None and item_id not in id_filter:
+                if item_id in by_id and by_id[item_id]["status"] == "queued":
+                    by_id[item_id].update(status="not-checked", reason="未在本次 --ids 筛选范围内 / Excluded by --ids filter")
                 continue
             folder = ROOT / "skills" / item_id
             entry_path, metadata_path = folder / "entry.json", folder / "catalog-metadata.v1.json"
@@ -384,7 +512,7 @@ def main() -> None:
             branch = f"updates/{item_id}-{result['head'][:12]}"
             # 保留审核者已编辑的候选；已关闭候选也不在下一轮重新创建。
             if any(head.startswith(f"updates/{item_id}-") for head in open_heads):
-                if existing_rechecks < recheck_budget:
+                if recheck_budget is None or existing_rechecks < recheck_budget:
                     existing_rechecks += 1
                     pr = next(pr for pr in open_prs if pr['headRefName'].startswith(f"updates/{item_id}-"))
                     view_error = None
@@ -435,20 +563,55 @@ def main() -> None:
             if existing:
                 by_id[item_id].update(status="already-proposed", reason="同一快照已有 PR 记录，不重复提交")
                 continue
-            if count >= args.limit:
+            if not separate_draft_quota and ready_cap is not None and (ready_count + draft_count) >= ready_cap:
                 continue
-            count += 1
+            ready_full = ready_cap is not None and ready_count >= ready_cap
+            draft_full = draft_cap is not None and draft_count >= draft_cap
+            if ready_full and draft_full:
+                continue
             proposed, audit, reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
             if proposed is None:
                 by_id[item_id].update(status="manual-review-required", reason=reason)
                 continue
             by_id[item_id].update(status="audit-passed" if audit else "manual-review-required", reason=reason or "来源、许可与结构化元数据核验通过；不代表运行或安全认证", oldRef=result["ref"], newRef=result["head"], findings=getattr(reason, "findings", []))
             print(f"{item_id}: {by_id[item_id]['status']}: {by_id[item_id]['reason']}")
-            if not args.publish:
-                continue
+            if audit:
+                if ready_full:
+                    continue
+                if not args.publish:
+                    ready_count += 1
+                    continue
+            else:
+                if args.only_ready:
+                    by_id[item_id]["reason"] = f"{by_id[item_id]['reason']}（已按 --only-ready 跳过创建草稿 PR / skipped draft PR creation）"
+                    continue
+                if draft_full:
+                    continue
+                if not args.publish:
+                    draft_count += 1
+                    continue
+            if args.publish:
+                try:
+                    remote_head = remote_branch_tip(branch, ROOT)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason="远端分支状态未知，未写入 / Remote ref lookup failed; no write attempted",
+                    )
+                    publish_incomplete = True
+                    continue
+                if remote_head is not None:
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason=f"既有分支 {branch} @ {remote_head} 无匹配 PR；保留现状待核对 / "
+                               f"Existing branch {branch} @ {remote_head} has no matching PR; preserved for reconciliation",
+                    )
+                    publish_incomplete = True
+                    continue
             with tempfile.TemporaryDirectory(prefix="market-update-") as tmp:
                 checkout = Path(tmp) / "checkout"
                 run("git", "worktree", "add", "--detach", str(checkout), "HEAD")
+                phase = "local-prepare"
                 try:
                     run("git", "switch", "-c", branch, cwd=checkout)
                     for path, data in zip((entry_path, metadata_path), proposed):
@@ -485,36 +648,44 @@ def main() -> None:
                         if (checkout / audit_path).is_file():
                             paths.append(audit_path)
 
+                    if not audit and (args.only_ready or (draft_cap is not None and draft_count >= draft_cap)):
+                        continue
                     run("git", "add", "--", *paths, cwd=checkout)
                     run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                         "commit", "-m", f"chore(market): 提议更新 {item_id} 上游快照", cwd=checkout)
-                    run("git", "push", "origin", f"HEAD:refs/heads/{branch}", cwd=checkout)
+                    phase = "push"
+                    push_new_branch(branch, checkout)
+                    phase = "prepare-pr"
                     body = Path(tmp) / "body.md"
-                    findings = json.dumps(audit, ensure_ascii=False, indent=2) if audit else reason
                     body.write_text(
-                        _truncate_pr_body(
-                            f"`{item_id}` 上游快照：`{result['ref']}` → `{result['head']}`\n\n"
-                            + ("自动来源、许可与结构化元数据核验通过；审核身份和记录明确标为机器。已运行目录与本条目元数据校验。\n"
-                               if audit else "自动核验未通过，保留旧审核回执与草稿，不能据此发布新版。\n")
-                            + "不执行上游代码，不代表软件安全认证或真实运行验收，不自动合并。非结构化依赖和行为变化仍需结合 PR 差异复核。\n\n"
-                            + "Automated source/license/metadata verification, not a security certification or runtime acceptance. No auto-merge.\n\n"
-                            + ("```json\n" + str(findings) + "\n```\n" if audit else str(findings) + "\n")
-                        ),
+                        _format_pr_body(item_id, result["ref"], result["head"], paths, audit, str(reason or "")),
                         encoding="utf-8",
                     )
                     command = ["gh", "pr", "create", "--repo", repository, "--base", "main", "--head", branch,
                                "--title", f"chore(market): 更新 {item_id} 上游快照", "--body-file", str(body)]
                     if not audit:
                         command.append("--draft")
+                    phase = "create-pr"
                     run(*command, cwd=checkout)
+                    if audit:
+                        ready_count += 1
+                    else:
+                        draft_count += 1
 
                 except subprocess.CalledProcessError:
-                    by_id[item_id].update(status="publish-failed", reason="本地校验、提交、推送或 PR API 失败；未宣称已发布")
-                    raise
+                    by_id[item_id].update(
+                        status="publish-failed",
+                        reason=f"发布阶段 {phase} 失败，未确认 PR / Publication failed at {phase}; PR not confirmed",
+                    )
+                    if phase not in ("push", "create-pr"):
+                        raise
+                    publish_incomplete = True
                 finally:
                     run("git", "worktree", "remove", "--force", str(checkout))
     finally:
         write_coverage(rows, args.coverage_file)
+    if publish_incomplete:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

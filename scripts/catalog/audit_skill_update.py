@@ -209,7 +209,15 @@ CLIENT_COLLECTION_NOTICE_IMPLEMENTATIONS = {
 # desirecore/desirecore#6429 (squashed into dev): the standalone Git-subdirectory
 # path copies the exact catalog-evidenced notice and records it in the lock.
 # This is source-implementation provenance, not a released-package or install receipt.
+# v10.0.220 tagged source includes #7602's separate catalog-declared
+# root NOTICE attachment alongside the primary LICENSE. This proves the
+# implementation, not delivery; the diagnostic still requires exact readback.
+CLIENT_STANDALONE_DUAL_NOTICE_RELEASES = {
+    '109679f985346a1b01837a48cb3ee930a76c9d71': ('f23ce58f991b00e9c294f733642640fdc8b5d990', 'v10.0.220'),
+}
+
 CLIENT_STANDALONE_NOTICE_IMPLEMENTATIONS = {
+    **{commit: tree for commit, (tree, _) in CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.items()},
     '85fba4abf4c60c5704557b2c76568a3da3323967': '4e38063a01a6d8b9e7b7fc549bbc2716b7d45a81',
 }
 
@@ -283,6 +291,9 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     implementations = (CLIENT_COLLECTION_NOTICE_IMPLEMENTATIONS if is_collection
                        else CLIENT_STANDALONE_NOTICE_IMPLEMENTATIONS)
     expected_tree = implementations.get(client_commit)
+    dual_notice = None if is_collection else CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(client_commit)
+    if dual_notice and (carry_forward or source_ref != new or client_release_tag != dual_notice[1]):
+        raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
     if expected_tree is None:
         raise AuditBlocked('客户端附加通知专项复核的客户端提交不在已核验实现清单中（安装类型不匹配或提交未核验）')
     if not is_collection:
@@ -547,7 +558,11 @@ def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: st
     changed: dict[str, tuple[dict, dict]] = {}
     for scope in install_scopes:
         marker = f'{scope}/SKILL.md' if scope else 'SKILL.md'
-        before = GENERATOR.skill_frontmatter(repo, marker, old)
+        try:
+            before = GENERATOR.skill_frontmatter(repo, marker, old)
+        except RuntimeError:
+            # Newly added collection member did not exist at old pin; handled by collection-members / frontmatter review.
+            continue
         after = GENERATOR.skill_frontmatter(repo, marker, new)
         if not isinstance(before, dict) or not isinstance(after, dict):
             continue
@@ -883,8 +898,14 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         accepted = review.get('acceptedDependencyIdentities') or {}
         if not isinstance(accepted, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in accepted.items()):
             raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
-        if set(old_dependencies) - set(new_dependencies):
-            raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+        removed_deps = set(old_dependencies) - set(new_dependencies)
+        if removed_deps:
+            accepted_removed = review.get('acceptedRemovedDependencyPaths')
+            if (not isinstance(accepted_removed, list)
+                    or any(not isinstance(p, str) or not p for p in accepted_removed)
+                    or len(accepted_removed) != len(set(accepted_removed))
+                    or set(accepted_removed) != removed_deps):
+                raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
         expected = {
             path: dependency_acceptance_key(value)
             for path, value in new_dependencies.items()

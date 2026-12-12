@@ -31,21 +31,21 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-19",
-      "precision": "day"
+      "value": "2026-12-10T07:18:58Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-19",
+      "value": "2026-12-10",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-19",
-      "precision": "day"
+      "value": "2026-12-10T07:18:58Z",
+      "precision": "second"
     }
   },
   "provenance": {
@@ -53,7 +53,7 @@
       "kind": "git",
       "url": "https://github.com/AgriciDaniel/claude-blog.git",
       "path": "skills/blog-chart",
-      "ref": "354442348815a7f0327077ad89af2c43cf4b4ab4"
+      "ref": "cb1e6b6006a902424e72820e25b5a5b37ab25825"
     }
   },
   "governance": {
@@ -72,16 +72,18 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "354442348815a7f0327077ad89af2c43cf4b4ab4",
-      "reviewedAt": "2026-10-19",
-      "reviewedBy": "Market upstream maintenance",
-      "upstreamEndorsed": false
+      "reviewedRef": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "reviewedAt": "2026-12-10",
+      "reviewedBy": "automated:source-license-metadata-v1",
+      "upstreamEndorsed": false,
+      "noticePath": "NOTICE"
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill"

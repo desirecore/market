@@ -9,6 +9,8 @@ from pathlib import Path
 from unittest.mock import patch
 import pytest
 import tracked_updates as t
+import publish_tracked_updates as publisher
+from publish_tracked_updates import validator_diagnostic, MAX_VALIDATOR_DIAGNOSTIC
 import merge_verified_updates as m
 from audit_skill_update import git
 from automated_review import validate_record
@@ -189,9 +191,16 @@ def test_server_must_enforce_up_to_date_exact_base():
     assert not m.strict_updates_required([rule])
 
 
-def local_fixture(tmp_path):
+def local_fixture(tmp_path, version=None):
     source=tmp_path/'source';source.mkdir();git(source,'init','--quiet')
-    for p,b in payload().items():
+    files=payload()
+    if version is not None:
+        files['SKILL.md'] = files['SKILL.md'].replace(
+            b'description: Sample fixture\n',
+            f'description: Sample fixture\nversion: "{version}"\n'.encode(),
+        )
+
+    for p,b in files.items():
         f=source/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
     def commit():
         git(source,'add','--all')
@@ -201,7 +210,7 @@ def local_fixture(tmp_path):
     old=commit()
     root=tmp_path/'market';folder=root/'skills'/'sample';folder.mkdir(parents=True)
     mapping={}
-    for p,b in payload().items():
+    for p,b in files.items():
         f=folder/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
         mapping[p]={'upstream':p,'upstreamSha256':t.digest(b),'installedSha256':t.digest(b),'installedMode':'100644'}
     meta=metadata(old,'git');meta['provenance']['content']['url']='https://github.com/example/project.git'
@@ -225,6 +234,60 @@ def test_local_upstream_change_preserves_unmodified_market_wrapper(tmp_path):
     assert wrapper.read_text()=='market-only wrapper'
     assert next_track['ref']==head and updated['governance']['compliance']['reviewedRef']==head
     assert not report['identicalInstalledPayload']
+
+
+
+def test_local_data_only_update_preserves_unchanged_literal_calver(tmp_path):
+    source,root,track,meta,commit,fetch_local=local_fixture(tmp_path, '2026.12.01')
+    meta['release'] = {'state':'known','version':'2026.12.01','versionScheme':'calver'}
+    published = {'state':'known','value':'2026-12-01','precision':'day'}
+    meta['timestamps'] = {'releasePublishedAt': published}
+    (source/'data').mkdir()
+    (source/'data/ignored.json').write_text('{}')
+    head=commit()
+    with patch.object(t,'git',side_effect=fetch_local):
+        changes,updated,report,_=t.local_plan(root,'sample',track,meta,{'ref':head})
+    assert changes == {}
+    assert updated['release'] == meta['release']
+    assert updated['timestamps']['releasePublishedAt'] == published
+    assert report['observedVersions'][''] == '2026.12.1'
+    assert report['identicalInstalledPayload']
+    assert validate_record(updated, report) == []
+
+
+def test_local_actual_version_change_is_not_masked_as_unchanged(tmp_path):
+    source,root,track,meta,commit,fetch_local=local_fixture(tmp_path, '2026.12.01')
+    meta['release'] = {'state':'known','version':'2026.12.01','versionScheme':'calver'}
+    skill = source/'SKILL.md'
+    skill.write_bytes(skill.read_bytes().replace(b'2026.12.01', b'2026.12.02'))
+    head=commit()
+    with patch.object(t,'git',side_effect=fetch_local):
+        changes,updated,report,_=t.local_plan(root,'sample',track,meta,{'ref':head})
+    assert b'2026.12.02' in changes['skills/sample/SKILL.md']
+    assert updated['release'] != meta['release']
+    assert report['observedVersions'][''] == '2026.12.2'
+    assert not report['identicalInstalledPayload']
+
+
+def test_validator_diagnostic_keeps_errors_before_long_warning_tail():
+    output = ('[ERROR] release.version mismatch\n[ERROR] release.versionScheme mismatch\n'
+              + '[WARN ] unrelated warning\n' * 1200 + '\n2 error(s), 1200 warning(s).\n')
+    result = validator_diagnostic(output.encode())
+    assert '[ERROR] release.version mismatch' in result
+    assert '[ERROR] release.versionScheme mismatch' in result
+    assert '2 error(s), 1200 warning(s).' in result
+    assert '[WARN ]' not in result
+
+
+def test_validator_diagnostic_is_bounded_with_and_without_structured_errors():
+    structured = '[ERROR] ' + '核' * 5000 + '\n[ERROR] ' + '验' * 6000 + '\n2 error(s), 1 warning(s).'
+    result = validator_diagnostic(structured.encode())
+    assert len(result) <= MAX_VALIDATOR_DIAGNOSTIC
+    assert '[additional validator error text omitted]' in result
+    assert result.endswith('2 error(s), 1 warning(s).')
+    other = 'x' * 10000 + '\nTraceback fallback'
+    assert validator_diagnostic(other.encode()).endswith('Traceback fallback')
+    assert len(validator_diagnostic(other.encode())) <= MAX_VALIDATOR_DIAGNOSTIC
 
 
 def test_local_patch_conflict_blocks_without_overwrite(tmp_path):
@@ -359,3 +422,99 @@ def test_absent_inapplicable_language_jobs_do_not_block_but_present_failures_do(
     assert not m.checks_pass(baseline + [{**check('CodeQL'), 'conclusion':'failure'}], [], mandatory)
     assert not m.checks_pass(baseline + [{**check('Analyze (python)'), 'conclusion':'failure'}], [], mandatory)
     assert not m.checks_pass(baseline + [{**check('CodeQL'), 'status':'in_progress'}], [], mandatory)
+
+
+def test_audit_only_publisher_is_bounded_and_never_writes(tmp_path):
+    ids = ('first', 'second', 'third')
+    cfg = {'tracking': {item: {'adapter': 'local-git', 'ref': 'a' * 40} for item in ids}}
+    for item in ids:
+        folder = tmp_path / 'skills' / item
+        folder.mkdir(parents=True)
+        (folder / 'catalog-metadata.v1.json').write_text('{}')
+    report = tmp_path / 'tracked-results.json'
+    with patch.object(publisher, 'ROOT', tmp_path), \
+         patch.object(publisher, 'load_config', return_value=cfg), \
+         patch.object(publisher, 'discover_target', return_value={'ref': 'b' * 40}) as discover, \
+         patch.object(publisher, 'plan', return_value=({}, {'source': {'ref': 'b' * 40}})) as plan, \
+         patch.object(publisher, 'publish') as publish, \
+         patch.object(publisher, 'check_identity') as identity, \
+         patch('sys.argv', ['publisher', '--limit', '2', '--report-file', str(report)]):
+        publisher.main()
+    publish.assert_not_called()
+    identity.assert_not_called()
+    assert discover.call_count == plan.call_count == 2
+    rows = json.loads(report.read_text())
+    assert [(row['id'], row['status']) for row in rows] == [
+        ('first', 'audit-passed'), ('second', 'audit-passed'), ('third', 'not-checked')]
+
+
+@pytest.mark.parametrize(('cli_flags', 'expected_drafts'), [
+    (['--only-ready'], 0),
+    (['--draft-limit', '1'], 1),
+    (['--draft-limit', '0'], 2),
+])
+def test_tracked_late_validation_failure_respects_draft_policy(tmp_path, cli_flags, expected_drafts):
+    ids = ('first', 'second')
+    cfg = {'tracking': {item: {'adapter': 'local-git', 'ref': 'a' * 40} for item in ids}}
+    for item in ids:
+        folder = tmp_path / 'skills' / item
+        folder.mkdir(parents=True)
+        (folder / 'catalog-metadata.v1.json').write_text('{}')
+    report = tmp_path / 'tracked-results.json'
+    staged = []
+    pushed = []
+    opened = []
+    removed = []
+    candidate = []
+
+    def fake_run(cmd, **kwargs):
+        if cmd[:3] == ['git', 'worktree', 'add']:
+            checkout = Path(cmd[4])
+            checkout.mkdir()
+            (checkout / 'existing.json').write_bytes(b'old admission')
+        elif cmd[:2] == ['uv', 'run']:
+            checkout = kwargs['cwd']
+            assert (checkout / 'existing.json').read_bytes() == b'failed candidate'
+            assert (checkout / 'new-receipt.json').read_bytes() == b'failed receipt'
+            candidate.append(checkout)
+            return subprocess.CompletedProcess(cmd, 1, b'[ERROR] mock catalog failure', b'')
+        elif cmd[:2] == ['git', 'add']:
+            assert len(cmd[3:]) == 1 and cmd[3].startswith('docs/update-reviews/')
+            staged.append(json.loads((kwargs['cwd'] / cmd[3]).read_bytes()))
+        elif cmd[:2] == ['git', 'push']:
+            pushed.append(cmd)
+        elif cmd[:3] == ['git', 'worktree', 'remove']:
+            checkout = Path(cmd[4])
+            assert (checkout / 'existing.json').read_bytes() == b'old admission'
+            assert not (checkout / 'new-receipt.json').exists()
+            removed.append(checkout)
+        else:
+            assert cmd[0] == 'git' and 'commit' in cmd
+        return subprocess.CompletedProcess(cmd, 0, b'', b'')
+
+    def fake_gh(*args):
+        if args[:2] == ('pr', 'list'):
+            return '[]'
+        assert args[:2] == ('pr', 'create') and '--draft' in args
+        opened.append(args)
+        return 'https://example.test/pull/1'
+
+    with patch.object(publisher, 'ROOT', tmp_path), \
+         patch.object(publisher, 'load_config', return_value=cfg), \
+         patch.object(publisher, 'discover_target', return_value={'ref': 'b' * 40}), \
+         patch.object(publisher, 'plan', return_value=(
+             {'existing.json': b'failed candidate', 'new-receipt.json': b'failed receipt'},
+             {'source': {'ref': 'b' * 40}},
+         )), \
+         patch.object(publisher, 'check_identity'), \
+         patch.object(publisher, 'gh', side_effect=fake_gh), \
+         patch.object(publisher.subprocess, 'run', side_effect=fake_run), \
+         patch('sys.argv', ['publisher', '--publish', *cli_flags, '--report-file', str(report)]):
+        publisher.main()
+
+    assert len(candidate) == len(removed) == 2
+    assert len(staged) == len(pushed) == len(opened) == expected_drafts
+    assert all(row['status'] == 'blocked' for row in staged)
+    rows = json.loads(report.read_text())
+    assert [row['status'] for row in rows] == ['manual-review-required'] * 2
+    assert all('mock catalog failure' in row['reason'] for row in rows)

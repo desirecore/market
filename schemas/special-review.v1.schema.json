@@ -37,6 +37,12 @@
       "description": "Map of repo-root LICENSE/NOTICE/COPYING path to SHA-256 of the *new* snapshot file bytes. When root evidence changes, this map must exactly equal the added or changed paths; deletions of LICENSE/NOTICE/COPYING are never accepted.",
       "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
     },
+    "acceptedRemovedDependencyPaths": {
+      "type": "array",
+      "description": "Exact set of repo-relative dependency manifest paths removed between the old and new snapshots (e.g., when test fixtures move out of install scope).",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
     "acceptedCollectionPaths": {
       "type": "array",
       "description": "Exact set of new collection membership install paths when discovered children differ from the old entry. Must equal the discovered path set. Newly added members also require acceptedFrontmatterSha256 for that path.",
