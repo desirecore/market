@@ -1,10 +1,10 @@
 ---
 name: workforce-optimization
 description: >-
-  排班、工时上限、人员配置的第一轮澄清（含“只澄清、暂不求解”）也先用 Skill 工具加载本技能，再用 DecisionWorkspace 补问和真人确认卡；普通 AskUserQuestion 不能代替业务事实闭环。Load this Skill for the first clarification of staffing, shifts, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included. MindOpt 软件、许可证、部署及相关费用需使用方另行取得或承担。
+  排班、排产、车间作业（job shop）、工时上限、人员配置的第一轮澄清（含“只澄清、暂不求解”）也先用 Skill 工具加载本技能，再用 DecisionWorkspace 补问和真人确认卡；普通 AskUserQuestion 不能代替业务事实闭环。Load this Skill for the first clarification of staffing, shifts, production or job shop scheduling, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included. MindOpt 软件、许可证、部署及相关费用需使用方另行取得或承担。
 compatibility: >-
   Requirement clarification works without a connected solver. Actual MindOpt solving requires separately installed or deployed MindOpt, a valid license under its official terms, and configured solver.mindopt connections; commercial licenses and operating costs are separate when applicable. 需求澄清不要求先连接求解器；实际 MindOpt 求解仍需外部安装部署、有效许可证及 solver.mindopt 连接，适用的商业许可和运行费用另行承担。
-version: 2.9.3
+version: 2.9.4
 type: procedural
 risk_level: medium
 status: enabled
@@ -17,17 +17,17 @@ tags:
 provides:
   tools:
     - DecisionWorkspace
-    - TeamArtifact
-    - OptimizationPredict
     - OptimizationCompile
     - OptimizationSolve
-    - MindOptSolve
     - OptimizationValidate
+    - TeamArtifact
+    - OptimizationPredict
+    - MindOptSolve
     - OptimizationEngineCatalog
     - OptimizationEvidenceLedger
 metadata:
   author: workforce-optimization-team
-  updated_at: '2026-12-09'
+  updated_at: '2026-12-13'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -38,19 +38,19 @@ metadata:
       name: 人效与资源优化
       short_desc: 用决策工作区共管人效建模、受保护求解与独立验收；MindOpt 需外部授权部署
       description: >-
-        用户提出排班、工时上限、人员配置、服务覆盖、资源分配、绩效目标、任务调度或 LP/MILP，即使“只澄清、暂不求解”，也先用 Skill 工具加载本技能。影响模型的事实使用 DecisionWorkspace 补问及真人确认卡，不能用普通 AskUserQuestion 代替。澄清无需连接求解器；实际 MindOpt 求解需使用方另行取得适用许可证、部署并配置连接，软件、许可证、算力托管及费用均不包含在技能中。
+        排班、排产、车间作业（job shop）、工时上限、人员配置、服务覆盖、资源分配、绩效目标、任务调度或 LP/MILP，只澄清、暂不求解也先用 Skill 加载本技能。影响模型的事实用 DecisionWorkspace 补问和真人确认卡，不用 AskUserQuestion。澄清无需连接求解器；实际 MindOpt 求解需使用方另行取得适用许可证、部署并配置连接，软件、许可证、算力托管及费用均不包含在技能中。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:ad6ca5e743a1a909
+      source_hash: sha256:408c461359941964
       translated_by: ai:codex
     en-US:
       name: Workforce and Resource Optimization
       short_desc: Co-manage workforce models, guarded solving, and independent validation; MindOpt is externally licensed
       description: >-
-        Load this Skill for the first clarification of staffing, shifts, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included.
+        Load this Skill for the first clarification of staffing, shifts, production or job shop scheduling, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included.
       body: ./SKILL.md
-      source_hash: sha256:ad6ca5e743a1a909
+      source_hash: sha256:408c461359941964
       translated_by: ai:codex
-      translated_at: 2026-12-09
+      translated_at: 2026-12-13
 market:
   icon: >-
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="bwo-a" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#34C759"/><stop offset="1" stop-color="#007AFF"/></linearGradient></defs><path d="M5 17.5V11m7 6.5V6m7 11.5V9" stroke="url(#bwo-a)" stroke-width="2" stroke-linecap="round"/><path d="M3.5 20.5h17" stroke="#34C759" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="8" r="2" fill="#34C759"/><circle cx="12" cy="3.5" r="2" fill="#007AFF"/><circle cx="19" cy="6.5" r="2" fill="#AF52DE"/></svg>
