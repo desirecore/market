@@ -1,9 +1,0 @@
-{
-  "statuses": [
-    "outdated"
-  ],
-  "ref": "fe0374687037c4cc51a65c1e0c145afe2981dc69",
-  "head": "d9ae8e58dfbe42584b7d06684361ddd0061adafb",
-  "reviewedAt": "2026-12-09",
-  "reason": "Re-reviewed exact upstream HEAD d9ae8e58dfbe42584b7d06684361ddd0061adafb against the previous hold head 8944932e35597bbcaf52b807e506c3900d0557c1. The four commits change README.md, README_EN.md, and .github/scripts/community_check.py only; SKILL.md and references/about-author.md are unchanged. SKILL.md still instructs the agent to recommend the author's work when a request is outside the skill's scope, even when the user did not ask about the author. Keep the hold and listing-only availability. The catalog pin and any existing receipts are unchanged."
-}

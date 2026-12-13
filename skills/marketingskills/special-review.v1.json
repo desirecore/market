@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-13",
+  "notes": "Promoted marketingskills (50 collection children) from listing-only to installable at reviewed pin dda3841f0b294e01e93b1541486beefbfab0915e. Official DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5) collection install readback across all 50 children verified on-disk LICENSE (1069 bytes) and skills.lock attachedNotices match root MIT LICENSE SHA-256 b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591. Upstream Verified Partner commercial mentions are explicitly disclosed in bilingual summaries without modifying upstream files. See docs/reviews/batch1-listing-only-installable-2026-12-13.md. Not a security certification.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "dda3841f0b294e01e93b1541486beefbfab0915e",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-13T04:42:55Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+    "scopes": [
+      {
+        "path": "skills/ab-testing",
+        "contentDigest": "ff2c349537bc0568a24fedd2c759e858cf9dce3753c7c5abf51c75e5219575ca",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/ad-creative",
+        "contentDigest": "f6b56055b1571c53f3910a5a5259bca35ab994ddd38aec9156b82e405d46a6b9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/ads",
+        "contentDigest": "5978e0f8fd378a41720f5506babd74e993c088902cacc19089c31a3380932f8b",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/ai-seo",
+        "contentDigest": "c1965b4cda6e3dcc1d7e8a4dcdd34a15ceadddff173eff1ac09252fe26f5ede0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/analytics",
+        "contentDigest": "aaf070dbfede7c71eabe5406c820e69770d6fa8ee70ed83aaa1fede8bd1151e6",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/aso",
+        "contentDigest": "3c62ac54917c9e5399b022b26c81ce7e835e5a69f3a90521a93e1e0d370599d2",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/attribution",
+        "contentDigest": "3d4a86b2d71e4bd68f9f1b25d37ad10cbdee489bad4f5a31f627998f94ed2d11",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/churn-prevention",
+        "contentDigest": "d09e4e3cbaec48a9fe358491ae5e72c42a72de9413e0ea6f32bb6bb6abe5281d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/co-marketing",
+        "contentDigest": "0622956b91fa4cc83cce51aacde661184e53f470de48f97ff87940dc0019007b",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/cold-email",
+        "contentDigest": "fb397150d85381e357e7154af9b0a516de575c30a00a3661d07bba8c2260fcf0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/community-marketing",
+        "contentDigest": "e4c411fda8b15161627c58393987d36596d866e32be4ad1333824a021019c63c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/competitor-profiling",
+        "contentDigest": "076e6c72a91b9480e42b5a84dfc4b13fa51fd9db4ce4883f7ef959a720727a88",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/competitors",
+        "contentDigest": "d5c574f3de56829f37a8ba161821bd65c44d405f87cb3f0b96ef8271b877b631",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/content-strategy",
+        "contentDigest": "ae88e3127bd631abdf1ca34bb49fb9178df91d84d816931d9d1208902c8e5d5e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/copy-editing",
+        "contentDigest": "20962fc70bf6296c8a073975f95ad8be7369815c5e7813dd51d602212c4618c9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/copywriting",
+        "contentDigest": "d358862f3e5a98375529bf9b9854250370966c1e3467e7e9735f13d178b47009",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/cro",
+        "contentDigest": "4b3105d877ef2c99495f14444e098385e61db5a79b1a278211b84f70541f1a36",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/customer-research",
+        "contentDigest": "1400268b2325f93875e13149fc730c7a2e6e78517740b51201527811b2b9461b",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/directory-submissions",
+        "contentDigest": "09e1d9ef333d8320a5c3c9e9f01e8991dd01a9ee6e2b6e77ce2d025bf126e423",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/emails",
+        "contentDigest": "4e0fa95ca71ae9238c3638aee565e0f406d49d1599a40391bbc5a85f26213c7d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/events",
+        "contentDigest": "4311eead5a68660642181f743867c57fa5091264cd2c8968e0b9d17423d4a70c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/free-tools",
+        "contentDigest": "63d097cc0e44f4d9adb643cc3ddbc9f5cdfb8f3c5435fb8947d892e3e3663ed9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/image",
+        "contentDigest": "c5ead43480a136416b20dd83bde5afb2c5c9af77403755c15a246c05a488ce38",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/influencer-marketing",
+        "contentDigest": "9d83b482b822aa55cfb1221b22c66c45d5be66bf3a1c502030f04fd51e131b18",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/launch",
+        "contentDigest": "2f66c28de8f19f71bba34c3ceba1ffe9efc8415167c7f5b5e62040c619ba5d79",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/lead-magnets",
+        "contentDigest": "941e2f12b80e35bda4a071b0e492e8448de2c3cadef1908d5a49533f780c75f3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/marketing-council",
+        "contentDigest": "ef10adbfc4cb8b2f1e91e73731f99e4fca5f5acfe763f5f049ae08bb0f922fd7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/marketing-ideas",
+        "contentDigest": "67db16073a54a2c38c46992662cb3991b4f11ccd6c8b64abe311e86590efc264",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/marketing-loops",
+        "contentDigest": "d01eda86aab2dfbfd835a796b157e3dca2a4e350a4acccc98ac972971474ee09",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/marketing-plan",
+        "contentDigest": "92bf6c3f134c7485e522c69c663c7f16618bfe47c8fb2cf4e732c8f5cbf672b9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/marketing-psychology",
+        "contentDigest": "8f4e784a7ac58d783aeccdd10b2dfd52580d39aa426424000cc0d779964caaa1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/offers",
+        "contentDigest": "cfea387991e1402c657fe15cf52923f7b5e14a345324156a7b42f7e5aaccf585",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/onboarding",
+        "contentDigest": "c9a5924409ea2b4bfa0e8630c743295ed4921441db7db4a6d76d9506af0460ad",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/paywalls",
+        "contentDigest": "472cc48aa15b97c11b578b5929930e2e326619f2ce085205248c58332d05e2d0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/popups",
+        "contentDigest": "4f066e61505c5afd495bec453a26b2e4274d3116b02d065fa0a9668c2436f2f3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/pricing",
+        "contentDigest": "129db2a507add5c731d7673356e6ccfe5e9eb253202c95bd50ca9f43baee9ea0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/product-marketing",
+        "contentDigest": "a5012eccf188375907a167ec297a8ceaf0a7881b27872608f5e87b27d80a9fcb",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/programmatic-seo",
+        "contentDigest": "1f8f657ce986be8c85aa60d75ecdcc80b524765c0441bd18100e046a5d2422bf",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/prospecting",
+        "contentDigest": "122dd86a5637728f36e10cd88d286c51861d6cefd752ed4bed36e560b72e1355",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/public-relations",
+        "contentDigest": "2b157040d00f39b928b8b5928d01901cc8c987f252cec19bfdc9de949033bf38",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/referrals",
+        "contentDigest": "ce67e8d94fea350215aba0c78b8f8e3c306d52552c4aeccda869e76994b3bc2d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/revops",
+        "contentDigest": "66ec8d9f987260db429401c345625b3be5fa296f0e8e216e07c59ee26c7c8e47",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/sales-enablement",
+        "contentDigest": "61c1f59a636325a83013c76e5038da6af7624d2f70db15ae0f2cd8706f98c7ca",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/schema",
+        "contentDigest": "2bc472a3eda57257032ab9bc359a6a5cce949bc78e23743a3a113cda3e997576",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/seo-audit",
+        "contentDigest": "59620cc2c82d29c81448f217d0d0e5cc1277a459d27ef0788b8fe9a779eceafc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/signup",
+        "contentDigest": "b53b582924838efaaa11155962c24f9f0c464013dfe73efd5a1db22cd2c21603",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/site-architecture",
+        "contentDigest": "9447f613ac324b09a824d0ad07cc6bbf58d2033512c36f06a038281c0775c840",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/sms",
+        "contentDigest": "834c3db05a65e31ba58f100da3dab99a661ca98406546b38da92427d8fd1bc8e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/social",
+        "contentDigest": "8b512b2d5390c388f28c4dd7d32eeb00c0f0f20b73266d3c1cac6a1bbd8671e8",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      },
+      {
+        "path": "skills/video",
+        "contentDigest": "235ad53d1e31d38d2f52f177e0ae21c4a85def8864fa6581457bae742b97c2ca",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+          }
+        ]
+      }
+    ]
+  }
+}

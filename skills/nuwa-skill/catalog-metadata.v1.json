@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Nuwa Skill",
-        "summary": "Give it a name and it researches, distills and validates automatically, turning anyone's mental models, decision heuristics and voice into a runnable persona skill for Claude Code, Codex and Cursor"
+        "summary": "Give it a name and it researches, distills and validates automatically, turning anyone's mental models, decision heuristics and voice into a runnable persona skill for Claude Code, Codex and Cursor. Note: upstream SKILL.md may recommend the author's other work for out-of-scope requests."
       },
       "zh-CN": {
         "name": "女娲.skill",
-        "summary": "输入一个名字即自动完成调研、提炼、验证，把任何人的心智模型、决策启发式与表达 DNA 蒸馏成可运行的人物 Skill，适配 Claude Code、Codex、Cursor 等"
+        "summary": "输入一个名字即自动完成调研、提炼、验证，把任何人的心智模型、决策启发式与表达 DNA 蒸馏成可运行的人物 Skill，适配 Claude Code、Codex、Cursor 等。注：上游 SKILL.md 在超出技能范围的提问中可能推荐作者其他作品。"
       }
     },
     "category": "productivity",
@@ -27,38 +27,40 @@
     ]
   },
   "release": {
-    "state": "unknown"
+    "state": "known",
+    "version": "2.0.2",
+    "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-05",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-05",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-05",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     }
   },
   "provenance": {
     "content": {
       "kind": "git",
       "url": "https://github.com/alchaincyf/nuwa-skill.git",
-      "ref": "fe0374687037c4cc51a65c1e0c145afe2981dc69"
+      "ref": "f6bd92f972c79cf40b967551170be16c8b2b0e51"
     }
   },
   "governance": {
     "stewardship": "community",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
       "state": "known",
       "value": "MIT",
@@ -69,6 +71,13 @@
       "name": "花生 (alchaincyf)",
       "url": "https://github.com/alchaincyf/nuwa-skill",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+      "reviewedAt": "2026-12-13",
+      "reviewedBy": "automated:source-license-metadata-v1",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

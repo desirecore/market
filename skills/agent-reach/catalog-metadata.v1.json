@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Agent Reach",
-        "summary": "Web research and social search across Xiaohongshu, X/Twitter, Bilibili, Reddit, YouTube and more. Install Agent Reach and required third-party CLIs separately, and authorize the relevant platform accounts.",
-        "description": "Correction to #350: retain the original pinned Git source and known MIT license; pause Market installation at listing-only. The agent_reach/skill path has 9 files and no root LICENSE. Staging does not attach root notices to selected directories. The earlier review confirmed root evidence but did not establish delivery in the installed copy. This does not mean upstream is unusable or cannot be referenced. No upstream edit or repackaging; the client must preserve notices correctly."
+        "summary": "Web research and social search across Xiaohongshu, X/Twitter, Bilibili, Reddit, YouTube and more. Requires separately installed Agent Reach, platform CLIs and account authorization; browser channels default to CloakBrowser and may copy Chrome session cookies via extension on first use—authorize only if acceptable.",
+        "description": "Pinned at reviewed commit 94f06c1969df (MIT license). Official DesireCore v10.0.220 install readback verifies the client attaches the root MIT LICENSE to the installed directory. Upstream files are unmodified; browser channels default to CloakBrowser and may copy Chrome cookies via extension on first use, requiring explicit operator authorization."
       },
       "zh-CN": {
         "name": "Agent Reach",
-        "summary": "全网调研与社媒搜索：覆盖小红书、X/Twitter、B 站、Reddit、YouTube 等平台的内容检索与信息聚合。需自行安装 Agent Reach 及所需第三方 CLI，并授权对应平台账号。",
-        "description": "复审纠正 #350：保留原固定 Git 来源和已知 MIT；当前市场安装暂缓为仅收录。实际路径 agent_reach/skill 含 9 文件，根 LICENSE 不在路径内。当前 staging 不把根通知附到所选目录；先前审核确认根许可存在，但未证明它进入安装副本。此问题不等于上游不可用或无权引用。未改上游、未重打包；需要客户端正确保留通知。"
+        "summary": "全网调研与社媒搜索：覆盖小红书、X/Twitter、B 站、Reddit、YouTube 等平台的内容检索与信息聚合。需自行安装 Agent Reach 及所需第三方 CLI 并授权平台账号；浏览器渠道默认使用反检测浏览器 CloakBrowser，首次使用可能经扩展复制 Chrome 登录态，请确认风险后再授权。",
+        "description": "固定在已审核快照 94f06c1969df（MIT 许可），已通过 DesireCore v10.0.220 实装回读证明客户端自动将根 MIT LICENSE 附带到安装目录。未修改上游源码；浏览器渠道默认使用 CloakBrowser 并可能在首次使用时经扩展复制 Chrome Cookie，需操作者明确授权。"
       }
     },
     "category": "research",
@@ -37,21 +37,21 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-19",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     }
   },
   "provenance": {
@@ -64,7 +64,7 @@
   },
   "governance": {
     "stewardship": "community",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
       "state": "known",
       "value": "MIT",
@@ -79,8 +79,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "reviewedRef": "94f06c1969dfc1834001269d79d3ad0972d9dee6",
-      "reviewedAt": "2026-11-24",
-      "reviewedBy": "mashagua",
+      "reviewedAt": "2026-12-13",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },

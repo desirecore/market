@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Marketing Skills",
-        "summary": "Marketing skills for technical marketers and founders — CRO, copywriting, SEO, analytics and growth engineering, for Claude Code and Cursor. Third-party marketing, advertising and analytics tools require separate accounts, authorization and billing.",
-        "description": "Correction to #350: retain the original pinned Git source and known MIT license; pause Market installation at listing-only. None of the 50 collection children carries the root MIT LICENSE; child selection is preserved. Staging does not attach root notices to selected directories. The earlier review confirmed root evidence but did not establish delivery in the installed copy. This does not mean upstream is unusable or cannot be referenced. No upstream edit or repackaging; the client must preserve notices correctly."
+        "summary": "Marketing skills for technical marketers and founders — CRO, copywriting, SEO, analytics and growth engineering, for Claude Code and Cursor. Third-party tools require separate accounts and billing; note: several upstream child skills contain Verified Partner commercial mentions distributed unmodified.",
+        "description": "Pinned at reviewed commit dda3841f0b29 (MIT license, 50 collection children). Official DesireCore v10.0.220 install readback verifies the client attaches the root MIT LICENSE to all 50 installed child directories. Several upstream child skills contain Verified Partner commercial mentions distributed unmodified."
       },
       "zh-CN": {
         "name": "Marketing Skills",
-        "summary": "面向技术型营销人与创始人的 AI Agent 技能集，涵盖转化率优化、文案、SEO、数据分析与增长工程，适配 Claude Code、Cursor 等。第三方营销、广告与分析工具需自行开通；账号、授权和费用另计。",
-        "description": "复审纠正 #350：保留原固定 Git 来源和已知 MIT；当前市场安装暂缓为仅收录。50 个合集子项都没有根 MIT LICENSE；继续保留合集点选。当前 staging 不把根通知附到所选目录；先前审核确认根许可存在，但未证明它进入安装副本。此问题不等于上游不可用或无权引用。未改上游、未重打包；需要客户端正确保留通知。"
+        "summary": "面向技术型营销人与创始人的 AI Agent 技能集，涵盖转化率优化、文案、SEO、数据分析与增长工程，适配 Claude Code、Cursor 等。第三方工具需自行开通；注：上游部分子技能原文含 Verified Partner 商业合作推荐，市场保持原样分发。",
+        "description": "固定在已审核快照 dda3841f0b29（MIT 许可，50 个合集子项），已通过 DesireCore v10.0.220 实装回读证明客户端自动将根 MIT LICENSE 附带到全部 50 个子项安装目录。上游部分子技能含 Verified Partner 商业合作推荐，市场不修改上游原文。"
       }
     },
     "category": "business",
@@ -34,21 +34,21 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-05",
-      "precision": "day"
+      "value": "2026-12-13T03:45:00Z",
+      "precision": "second"
     }
   },
   "provenance": {
@@ -60,7 +60,7 @@
   },
   "governance": {
     "stewardship": "community",
-    "availability": "listing-only",
+    "availability": "installable",
     "license": {
       "state": "known",
       "value": "MIT",
@@ -75,7 +75,7 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "reviewedRef": "dda3841f0b294e01e93b1541486beefbfab0915e",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-13",
       "reviewedBy": "mashagua",
       "upstreamEndorsed": false
     }

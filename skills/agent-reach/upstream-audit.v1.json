@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-13T03:45:00Z",
+  "source": {
+    "url": "https://github.com/Panniantong/agent-reach.git",
+    "previousRef": "a19a171fa980a0785849596492e0af4db800c82f",
+    "ref": "94f06c1969dfc1834001269d79d3ad0972d9dee6",
+    "paths": [
+      "agent_reach/skill"
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402"
+  },
+  "observedVersions": {},
+  "contentManifestSha256": "bf585ffcb7f3f303954b49915016935cf2a72d05002f5f56178a7709b47d7655",
+  "fileCount": 9,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "所选安装目录在源树中仍无完整通知；需配合 DesireCore v10.0.220 安装回读证明客户端附带根 MIT LICENSE。"
+  ]
+}
