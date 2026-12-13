@@ -27,13 +27,13 @@
   },
   "release": {
     "state": "known",
-    "version": "3.31.0",
+    "version": "3.32.1",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-12T01:32:11Z",
+      "value": "2026-12-13T01:32:58Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-12",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-12T01:32:11Z",
+      "value": "2026-12-13T01:32:58Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/OthmanAdi/planning-with-files.git",
       "path": "skills/planning-with-files",
-      "ref": "db30fd965914997d9db483afe5e8b938a5356ca6"
+      "ref": "0873f1d4c7d64894ecf8cccf1e62b37af69a689d"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "db30fd965914997d9db483afe5e8b938a5356ca6",
-      "reviewedAt": "2026-12-12",
+      "reviewedRef": "0873f1d4c7d64894ecf8cccf1e62b37af69a689d",
+      "reviewedAt": "2026-12-13",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
