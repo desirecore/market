@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "4.9.0",
+    "version": "4.10.0",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-10T07:18:07Z",
+      "value": "2026-12-13T12:53:23Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-10",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-10T07:18:07Z",
+      "value": "2026-12-13T12:53:23Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/mvanhorn/last30days-skill.git",
       "path": "skills/last30days",
-      "ref": "7b4eb89f74979945734c6c8601ef25f78e5ce476"
+      "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
-      "reviewedAt": "2026-12-10",
+      "reviewedRef": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+      "reviewedAt": "2026-12-13",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
