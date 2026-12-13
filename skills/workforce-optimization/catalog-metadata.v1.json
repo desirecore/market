@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "人效与资源优化",
         "summary": "用决策工作区共管人效建模、受保护求解与独立验收；MindOpt 需外部授权部署",
-        "description": "用户提出排班、工时上限、人员配置、服务覆盖、资源分配、绩效目标、任务调度或 LP/MILP，即使“只澄清、暂不求解”，也先用 Skill 工具加载本技能。影响模型的事实使用 DecisionWorkspace 补问及真人确认卡，不能用普通 AskUserQuestion 代替。澄清无需连接求解器；实际 MindOpt 求解需使用方另行取得适用许可证、部署并配置连接，软件、许可证、算力托管及费用均不包含在技能中。"
+        "description": "排班、排产、车间作业（job shop）、工时上限、人员配置、服务覆盖、资源分配、绩效目标、任务调度或 LP/MILP，只澄清、暂不求解也先用 Skill 加载本技能。影响模型的事实用 DecisionWorkspace 补问和真人确认卡，不用 AskUserQuestion。澄清无需连接求解器；实际 MindOpt 求解需使用方另行取得适用许可证、部署并配置连接，软件、许可证、算力托管及费用均不包含在技能中。"
       },
       "en-US": {
         "name": "Workforce and Resource Optimization",
         "summary": "Co-manage workforce models, guarded solving, and independent validation; MindOpt is externally licensed",
-        "description": "Load this Skill for the first clarification of staffing, shifts, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included."
+        "description": "Load this Skill for the first clarification of staffing, shifts, production or job shop scheduling, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included."
       }
     },
     "category": "business",
@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "2.9.3",
+    "version": "2.9.4",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-09",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "releasePublishedAt": {
