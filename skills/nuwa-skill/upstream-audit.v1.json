@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-13T03:45:00Z",
+  "source": {
+    "url": "https://github.com/alchaincyf/nuwa-skill.git",
+    "previousRef": "fe0374687037c4cc51a65c1e0c145afe2981dc69",
+    "ref": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+    "paths": [
+      ""
+    ]
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "d0952e801d7484cc5344f41cc0378567d20a3c996b784eb97460287adde9ab37"
+  },
+  "observedVersions": {
+    "": "2.0.2"
+  },
+  "contentManifestSha256": "f1cae5c08549598cb2134e5bf927c9c65ebbddc3bfc5bbf5d1e1e3bd3518d321",
+  "fileCount": 196,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-13",
+    "excludePaths": [],
+    "budgetExemptPaths": [
+      "6-agents-parallel.png",
+      "cover-distill-minds.png",
+      "advisory-board.png",
+      "assets/mcstomach-promo-202610.png",
+      "assets/hero.gif",
+      "promo/landing/女娲landing-编辑长文.pdf",
+      "promo/hero/nuwa-hero-alchemy.mp4",
+      "promo/hero/nuwa-hero-alchemy.gif",
+      "promo/deck/女娲deck-粗野编辑.pdf"
+    ]
+  }
+}

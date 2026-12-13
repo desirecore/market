@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-13",
+  "notes": "Promoted agent-reach from listing-only to installable at reviewed pin 94f06c1969dfc1834001269d79d3ad0972d9dee6. Official DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5) standalone Git-subdirectory install readback verified on-disk LICENSE (1067 bytes) and skills.lock attachedNotices match root MIT LICENSE SHA-256 e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402 (contentDigest 0942acc70742a282e0ae528ec1967994b7fa1499b441a832e6b3ef894a601b47). CloakBrowser default and Chrome extension cookie-copy behavior are explicitly disclosed in bilingual summaries and compatibility.requirements. Single root MIT LICENSE with no root NOTICE; allowCarryForwardWhenUnchanged applies only while root LICENSE is byte-identical and no colliding top-level notice appears. See docs/reviews/batch1-listing-only-installable-2026-12-13.md. Not a security certification.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "94f06c1969dfc1834001269d79d3ad0972d9dee6",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-13T04:42:50Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402",
+    "scopes": [
+      {
+        "path": "agent_reach/skill",
+        "contentDigest": "0942acc70742a282e0ae528ec1967994b7fa1499b441a832e6b3ef894a601b47",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "e94c131ac1c2f78cfd8f7e69da354c0ff58e4e54071697703d56856c036de402"
+          }
+        ]
+      }
+    ]
+  }
+}

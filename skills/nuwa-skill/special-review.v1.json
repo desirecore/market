@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-13",
+  "notes": "Promoted nuwa-skill from listing-only to installable at f6bd92f972c7 (v2.0.2). Whole-repo install carries root MIT LICENSE (SHA-256 d0952e801d7484cc5344f41cc0378567d20a3c996b784eb97460287adde9ab37). Nine non-code promotional/media assets exceeding 1 MiB are listed in budgetExemptPaths (total repo 43.0 MiB, within 50 MiB audit budget and 200 MiB client limit). Author self-recommendation note in SKILL.md is explicitly disclosed in bilingual summaries. Not a security certification.",
+  "budgetExemptPaths": [
+    "6-agents-parallel.png",
+    "cover-distill-minds.png",
+    "advisory-board.png",
+    "assets/mcstomach-promo-202610.png",
+    "assets/hero.gif",
+    "promo/landing/女娲landing-编辑长文.pdf",
+    "promo/hero/nuwa-hero-alchemy.mp4",
+    "promo/hero/nuwa-hero-alchemy.gif",
+    "promo/deck/女娲deck-粗野编辑.pdf"
+  ]
+}

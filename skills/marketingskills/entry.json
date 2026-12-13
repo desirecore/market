@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Marketing Skills",
-      "shortDesc": "面向技术型营销人与创始人的 AI Agent 技能集，涵盖转化率优化、文案、SEO、数据分析与增长工程，适配 Claude Code、Cursor 等。第三方营销、广告与分析工具需自行开通；账号、授权和费用另计。"
+      "shortDesc": "面向技术型营销人与创始人的 AI Agent 技能集，涵盖转化率优化、文案、SEO、数据分析与增长工程，适配 Claude Code、Cursor 等。第三方工具需自行开通；注：上游部分子技能原文含 Verified Partner 商业合作推荐，市场保持原样分发。"
     },
     "en-US": {
       "name": "Marketing Skills",
-      "shortDesc": "Marketing skills for technical marketers and founders — CRO, copywriting, SEO, analytics and growth engineering, for Claude Code and Cursor. Third-party marketing, advertising and analytics tools require separate accounts, authorization and billing."
+      "shortDesc": "Marketing skills for technical marketers and founders — CRO, copywriting, SEO, analytics and growth engineering, for Claude Code and Cursor. Third-party tools require separate accounts and billing; note: several upstream child skills contain Verified Partner commercial mentions distributed unmodified."
     }
   },
   "maintainer": {

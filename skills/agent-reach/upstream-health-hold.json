@@ -1,7 +1,9 @@
 {
-  "statuses": ["outdated"],
+  "statuses": [
+    "outdated"
+  ],
   "ref": "94f06c1969dfc1834001269d79d3ad0972d9dee6",
-  "head": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
-  "reviewedAt": "2026-11-29",
-  "reason": "Re-reviewed current upstream HEAD 8d9ecc1f5521fe7d223cde782aaa4005695e2671, including the 1.6.1 security-report work (#1024). The installed SKILL.md still contains unrendered {{VERSION}} and {{CHANNEL_TABLE}} placeholders. Browser channels still default to CloakBrowser, a stealth Chromium marketed to pass bot detection, falling back to local Chrome, and on first use still copy the site login from a connected Chrome via the OpenCLI extension. Those security commits did not remove the anti-detection default or the cookie copy. The reviewed pin therefore stays at 94f06c1969dfc1834001269d79d3ad0972d9dee6 until that default is removed or explicitly accepted. Availability remains listing-only because the root MIT LICENSE is outside agent_reach/skill."
+  "head": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+  "reviewedAt": "2026-12-13",
+  "reason": "Availability promoted to installable at reviewed pin 94f06c1969dfc1834001269d79d3ad0972d9dee6 after explicit CloakBrowser/cookie-copy disclosure and DesireCore v10.0.220 root MIT LICENSE attach readback. Pin remains held at 94f06c1969df because upstream HEAD 3bf3f00078d32d023b3ee150906e7cd006312e8a still ships unrendered {{VERSION}} in SKILL.md frontmatter metadata.version and {{CHANNEL_TABLE}} placeholders."
 }
