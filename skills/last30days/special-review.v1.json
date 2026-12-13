@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-10",
-  "notes": "Read-only review of last30days f9dadcaf1797 -> 7b4eb89f7497. Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) and keeps the verified DesireCore v10.0.214 standalone attach carry-forward. pyproject.toml and uv.lock blobs are unchanged. SKILL.md frontmatter, including the description, is unchanged, so the previous pin-bound description-and-locales record is not extended and is omitted. The only authorization-config-network filename change is skills/last30days/scripts/lib/env.py, which adds podcast/podcasts exclude-source aliases. docs/reviews/last30days-7b4eb89f7497.md also records the new podcasts.py YouTube search path (no new API key, --no-cookies-from-browser) and the isolated_youtube_block_scope helper. Not a security certification and not extended to a later pin.",
+  "reviewedAt": "2026-12-13",
+  "notes": "Read-only review of last30days 7b4eb89f7497 -> 2f6d2437a734 (v4.9.0 -> v4.10.0). Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) and keeps the verified DesireCore v10.0.214 standalone attach carry-forward. pyproject.toml and uv.lock bump only the project version 4.9.0 -> 4.10.0 with no new runtime dependencies. SKILL.md bumps version 4.9.0 -> 4.10.0 with unchanged description. All six authorization-config-network filename changes (auth_safety.py, env.py, http.py, permission_preflight.py, reddit_envelope.py, shortform_envelope.py) and related treg/proxy/session helpers were inspected read-only: x-treg-token is masked in logs and stripped on cross-origin redirects and proxied calls; optional TREG_API_KEY and LAST30DAYS_WEB_BACKEND require explicit operator configuration; opt-in LAST30DAYS_REDDIT_CURL_FALLBACK=1 passes headers via curl stdin (--disable --max-redirs 0) under existing consent, host, size and deadline guards; envelope readers add optional stdin stream parameter for tests while keeping regular-file and credential-dir guards. See docs/reviews/last30days-2f6d2437a734.md. Not a security certification and not extended to a later pin.",
   "acceptedDependencyIdentities": {
-    "pyproject.toml": "070d7d34a125507e2f2ce513e8c5ad896ecd405a",
-    "uv.lock": "2d30c92f2cf71127e6cc3c2afbce4c11008df6a9"
+    "pyproject.toml": "801c6071b71d6acbef6ae386774868323e673467",
+    "uv.lock": "da98fc5f501d8d84e2788aac0b49558aad58beb4"
   },
   "excludePaths": [
     "skills/last30days/assets"
@@ -32,17 +32,17 @@
       }
     ]
   },
-  "acceptedFrontmatterSha256": {
-    "skills/last30days": "f355b650deb9c518184a108653cd090a8e2d6575e71ff20b027f3f3646c825c5"
-  },
   "acceptedBehavioralSecurityReview": {
-    "fromRef": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
-    "toRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
-    "reviewDoc": "docs/reviews/last30days-7b4eb89f7497.md",
+    "fromRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+    "toRef": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+    "reviewDoc": "docs/reviews/last30days-2f6d2437a734.md",
     "reviewedPaths": [
+      "skills/last30days/scripts/lib/auth_safety.py",
       "skills/last30days/scripts/lib/env.py",
-      "skills/last30days/scripts/lib/podcasts.py",
-      "skills/last30days/scripts/lib/youtube_yt.py"
+      "skills/last30days/scripts/lib/http.py",
+      "skills/last30days/scripts/lib/permission_preflight.py",
+      "skills/last30days/scripts/lib/reddit_envelope.py",
+      "skills/last30days/scripts/lib/shortform_envelope.py"
     ]
   }
 }

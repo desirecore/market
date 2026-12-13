@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-10T07:18:07Z",
+  "reviewedAt": "2026-12-13T12:53:23Z",
   "source": {
     "url": "https://github.com/mvanhorn/last30days-skill.git",
-    "previousRef": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
-    "ref": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+    "previousRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+    "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
     "paths": [
       "skills/last30days"
     ]
@@ -22,10 +22,10 @@
     "skills/last30days/scripts/lib/vendor/bird-search/LICENSE": "62316704df7426e5a79d2827ff8aca36e9abb3a73b8e68557030749ebefec667"
   },
   "observedVersions": {
-    "skills/last30days": "4.9.0"
+    "skills/last30days": "4.10.0"
   },
-  "contentManifestSha256": "2f45769386bcaaa760848130086cb0dc3fbb99218c2f6b926510dcbfd681337a",
-  "fileCount": 206,
+  "contentManifestSha256": "12745dcc26cccc5aa37da9e3eb3561b947748ae3e1498e8e0a655518ec041289",
+  "fileCount": 208,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -35,7 +35,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-13",
     "excludePaths": [
       "skills/last30days/assets"
     ],
