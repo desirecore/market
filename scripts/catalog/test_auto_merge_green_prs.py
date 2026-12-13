@@ -219,3 +219,65 @@ def test_process_queue_dry_run_never_mutates():
     results = am.process_queue(client, do_merge=False, sleep_fn=lambda _: None)
     assert len(results) == 1 and results[0].outcome == 'dry-run'
     assert client.merge_calls == [] and client.update_branch_calls == []
+
+
+def test_evaluate_checks_treats_transient_codeql_neutral_as_pending():
+    runs = _green_checks(include_pending_copilot=True)
+    runs[2] = _check('CodeQL', status='completed', conclusion='neutral', app='github-advanced-security', cid=3)
+    runs[3] = _check('Analyze (python)', status='in_progress', conclusion=None, cid=4)
+    state, reason = am.evaluate_checks(runs, [])
+    assert state == 'pending' and 'CodeQL' in reason and 'neutral' in reason
+
+
+def test_evaluate_checks_blocks_spoofed_neutral_codeql_and_non_codeql_neutral():
+    spoofed = _green_checks(include_pending_copilot=False)
+    spoofed[2] = _check('CodeQL', status='completed', conclusion='neutral', app='evil-app', cid=3)
+    state, reason = am.evaluate_checks(spoofed, [])
+    assert state == 'failed' and 'CodeQL' in reason
+
+    neutral_validate = _green_checks(include_pending_copilot=False)
+    neutral_validate[0] = _check('validate', status='completed', conclusion='neutral', cid=1)
+    state, reason = am.evaluate_checks(neutral_validate, [])
+    assert state == 'failed' and 'validate' in reason
+
+    action_req = _green_checks(include_pending_copilot=False)
+    action_req[2] = _check('CodeQL', status='completed', conclusion='action_required', app='github-advanced-security', cid=3)
+    state, reason = am.evaluate_checks(action_req, [])
+    assert state == 'failed' and 'CodeQL' in reason
+
+
+def test_process_queue_waits_through_transient_codeql_neutral_after_update_branch():
+    class FlappingCodeQLClient(FakeGitHubClient):
+        def __init__(self):
+            super().__init__()
+            self.rebased_polls = 0
+
+        def pages(self, path: str, field: str | None = None) -> list[dict[str, Any]]:
+            if '/commits/sha40-rebased/check-runs' in path:
+                self.rebased_polls += 1
+                if self.rebased_polls == 1:
+                    runs = _green_checks(include_pending_copilot=True)
+                    runs[2] = _check('CodeQL', status='completed', conclusion='neutral', app='github-advanced-security', cid=3)
+                    runs[3] = _check('Analyze (python)', status='in_progress', conclusion=None, cid=4)
+                    return runs
+                return _green_checks(include_pending_copilot=True)
+            return super().pages(path, field)
+
+    client = FlappingCodeQLClient()
+    client.prs[40] = _pr(40, 'sha40', mergeable_state='behind')
+    client.behind_map[('m0', 'sha40')] = 1
+    client.checks['sha40'] = _green_checks()
+    client.on_update_branch[40] = ('sha40-rebased', _green_checks())
+
+    results = am.process_queue(
+        client,
+        do_merge=True,
+        wait_seconds=30,
+        poll_interval=1,
+        update_grace_seconds=0,
+        sleep_fn=lambda _: None,
+    )
+    assert len(results) == 1
+    assert results[0].outcome == 'merged'
+    assert client.rebased_polls == 2
+    assert client.merge_calls == [(40, 'sha40-rebased')]
