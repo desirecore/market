@@ -36,6 +36,11 @@ REQUIRED_CHECKS: dict[str, str] = {
     'CodeQL': 'github-advanced-security',
 }
 OPTIONAL_PENDING_CHECKS = frozenset({'wait-for-copilot-review'})
+# GitHub Advanced Security emits a transient completed/neutral CodeQL check-run
+# while Analyze (*) jobs are still running or uploading SARIF, then updates it to
+# success/failure once analysis finishes. Treat it as pending so polling waits
+# instead of aborting early, while still refusing to merge until CodeQL is success.
+TRANSIENT_NEUTRAL_REQUIRED_CHECKS = frozenset({'CodeQL'})
 HOLD_LABELS = frozenset({'do-not-merge', 'hold', 'wip'})
 GOOD_NON_REQUIRED_CONCLUSIONS = frozenset({'success', 'skipped', 'neutral'})
 
@@ -163,7 +168,10 @@ def evaluate_checks(
     for name, run in sorted(latest_runs.items()):
         if run.get('status') == 'completed':
             conclusion = run.get('conclusion')
-            allowed = {'success'} if name in required_checks else GOOD_NON_REQUIRED_CONCLUSIONS
+            if name in required_checks:
+                allowed = {'success'} | ({'neutral'} if name in TRANSIENT_NEUTRAL_REQUIRED_CHECKS else set())
+            else:
+                allowed = GOOD_NON_REQUIRED_CONCLUSIONS
             if conclusion not in allowed:
                 return 'failed', f'check "{name}" concluded {conclusion!r}'
 
@@ -183,8 +191,11 @@ def evaluate_checks(
             return 'failed', f'required check "{name}" app {actual_app!r} != {expected_app!r}'
         if run.get('status') != 'completed':
             return 'pending', f'required check "{name}" is {run.get("status")!r}'
-        if run.get('conclusion') != 'success':
-            return 'failed', f'required check "{name}" concluded {run.get("conclusion")!r}'
+        conclusion = run.get('conclusion')
+        if conclusion == 'neutral' and name in TRANSIENT_NEUTRAL_REQUIRED_CHECKS:
+            return 'pending', f'waiting for required check "{name}" (currently neutral)'
+        if conclusion != 'success':
+            return 'failed', f'required check "{name}" concluded {conclusion!r}'
 
     # 3. Any other non-optional check-run or commit status must also finish cleanly.
     pending_other = [
