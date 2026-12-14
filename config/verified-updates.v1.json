@@ -16,7 +16,7 @@
       "adapter": "local-git",
       "repoUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
       "branch": "master",
-      "ref": "30932f2e472171a5b3ddd00a53b044616f951398",
+      "ref": "4f6bfd8ba4a1875581ce861bc1fae5f9d5316324",
       "files": {
         "LICENSE": {
           "upstream": "LICENSE",
@@ -182,8 +182,8 @@
         },
         "docs/SOURCE_COVERAGE.md": {
           "upstream": "docs/SOURCE_COVERAGE.md",
-          "upstreamSha256": "a2da2c18b9df1500f9baa29901e1135794f6906e368c856f7304a8db3462bb99",
-          "installedSha256": "c3a3f1871c0e18a18142b2fe7951ad0b4582ef5be3c8f851eefbfce071a26b9e",
+          "upstreamSha256": "f3db03d4726a67c095b9bf0d511109607f6662cbc372a1e701180872d7926741",
+          "installedSha256": "63201c8866420583178509244c5adb7b72427346f036512f0bd0a82a9d0ebcab",
           "installedMode": "100644"
         },
         "docs/V2_PRODUCT_BRIEF.md": {
@@ -294,8 +294,8 @@
         },
         "scripts/update_news.py": {
           "upstream": "scripts/update_news.py",
-          "upstreamSha256": "f9a38c075e7fd3e9b1ff3ccc7b510fb672bf4184d8b067681923518508a0fec6",
-          "installedSha256": "f9a38c075e7fd3e9b1ff3ccc7b510fb672bf4184d8b067681923518508a0fec6",
+          "upstreamSha256": "029ab0543f8b6342b2fa13218a75ac795fcd87a1478f9a3371cd122519e33817",
+          "installedSha256": "029ab0543f8b6342b2fa13218a75ac795fcd87a1478f9a3371cd122519e33817",
           "installedMode": "100644"
         },
         "site.webmanifest": {
