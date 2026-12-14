@@ -72,10 +72,10 @@
   "dingtalk-event": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
+        "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
       },
       "en-US": {
-        "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, plus AI Table and document change events. Command prefix: dws event."
+        "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
       }
     }
   },
@@ -92,10 +92,10 @@
   "dingtalk-minutes": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉 AI 听记：查询或修改摘要、逐字稿、关键词、行动项与录音，上传音频、生成思维导图、查看发言人洞察与分享权限。命令前缀 dws minutes。"
+        "shortDesc": "钉钉 AI 听记：查询或修改摘要、逐字稿、关键词、行动项与录音，读取语音备忘、AI 通话、AI 对话和对讲记录，上传音频、生成思维导图、查看发言人洞察、ASR 热词配置与分享权限。命令前缀 dws minutes。"
       },
       "en-US": {
-        "shortDesc": "DingTalk AI Minutes: read or edit summaries, transcripts, keywords, action items and recordings; upload audio, build mind maps, and review speaker insights and sharing permissions. Command prefix: dws minutes."
+        "shortDesc": "DingTalk AI Minutes: read or edit summaries, transcripts, keywords, action items and recordings; read voice memos, AI calls, AI conversations and intercom records; upload audio, build mind maps, configure ASR hotwords, and review speaker insights and sharing permissions. Command prefix: dws minutes."
       }
     }
   },
