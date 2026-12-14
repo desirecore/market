@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-09",
-  "notes": "Upstream update review of patent-disclosure-skill 37c865f7 -> f5ed3c20 (replacing draft #492). The collection gains skills/patent-layout (10 -> 11 members; extracted from patent-disclosure 1+N layout), narrows patent-disclosure description accordingly (bilingual overrides updated in collection-child-overrides.json), carries identical optional crawl requirements (skills/patent-layout/tools/crawl/requirements-cnipa.txt), and adds read-only CNIPA public column fetcher skills/patent-exam-policy/tools/cnipa_http.py + offline test test_cnipa_http.py (reviewed in docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md). Root MIT LICENSE (SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798) is byte-identical across both pins with zero colliding top-level notice files across all 11 child scopes. budgetExemptPaths keeps skills/patent-disclosure/tools/vendor/mermaid.min.js unchanged.",
+  "reviewedAt": "2026-12-14",
+  "notes": "Upstream update review of patent-disclosure-skill 37c865f7 -> f5ed3c20 (replacing draft #492). The collection gains skills/patent-layout (10 -> 11 members; extracted from patent-disclosure 1+N layout), narrows patent-disclosure description accordingly (bilingual overrides updated in collection-child-overrides.json), carries identical optional crawl requirements (skills/patent-layout/tools/crawl/requirements-cnipa.txt), and adds read-only CNIPA public column fetcher skills/patent-exam-policy/tools/cnipa_http.py + offline test test_cnipa_http.py (reviewed in docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md). Root MIT LICENSE (SHA-256 d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798) is byte-identical across both pins with zero colliding top-level notice files across all 11 child scopes. budgetExemptPaths keeps skills/patent-disclosure/tools/vendor/mermaid.min.js unchanged. Retired completed historical hop 37c865f7 -> f5ed3c20 exact-pin blocks (acceptedDescriptionAndLocales, acceptedBehavioralSecurityReview; archived in docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md) when advancing 35af18de -> ee5e778c (PR #569), where all 11 child SKILL.md frontmatters, root MIT LICENSE, collection inventory, dependencies, and network/credential files are unchanged.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
@@ -147,38 +147,5 @@
   "acceptedFrontmatterSha256": {
     "skills/patent-disclosure": "1fd9527c462260c71a97b40c00dc4a9fc0ec6eb8eab0c2f4f9a7a9f6704ecc84",
     "skills/patent-layout": "49325613538e9d3419ad66576b56d5ebd3387572b01dc3bc400755c1f697dff9"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
-    "toRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
-    "files": [
-      {
-        "path": "skills/patent-disclosure",
-        "oldDescription": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。",
-        "newDescription": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文。",
-        "newFrontmatterSha256": "1fd9527c462260c71a97b40c00dc4a9fc0ec6eb8eab0c2f4f9a7a9f6704ecc84",
-        "locales": {
-          "en-US": {
-            "shortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, and perform lightweight novelty checks and drafting.",
-            "sha256": "811a9df39c311fef9d8aab8b0980c210d96de7a8110107829577a1d331c79671",
-            "previousShortDesc": "Chinese patent disclosure: mine patent points for inventions, utility models and designs, do lightweight novelty checks and drafting, and plan a protective 1+N portfolio."
-          },
-          "zh-CN": {
-            "shortDesc": "中国专利交底书：挖掘发明、实用新型与外观设计专利点，完成轻量查新与交底成文（1+N 保护型布局已独立拆至 patent-layout）。",
-            "sha256": "00a516b06eb8fb4a3a35d2f650ccc2d0f85d303d0669f69cc86b779a223b61e0",
-            "previousShortDesc": "中国专利交底书：发明/实用新型/外观设计的专利点挖掘、轻量查新与成文、保护型1+N专利布局。"
-          }
-        }
-      }
-    ]
-  },
-  "acceptedBehavioralSecurityReview": {
-    "fromRef": "37c865f769f05c2bddfc8080679d54a9adbbe068",
-    "toRef": "f5ed3c200cb042d49962ca6da23abd3e1e41b73f",
-    "reviewDoc": "docs/reviews/patent-disclosure-skill-pr492-f5ed3c200cb0.md",
-    "reviewedPaths": [
-      "skills/patent-exam-policy/tests/test_cnipa_http.py",
-      "skills/patent-exam-policy/tools/cnipa_http.py"
-    ]
   }
 }
