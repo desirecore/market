@@ -33,8 +33,9 @@
     "kind": "git",
     "repoUrl": "https://github.com/morluto/rea.git",
     "repoBranch": "main",
-    "ref": "57f4e3c4bd7577336f344f5ec5b14a5ea0c9ce6b",
+    "ref": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
     "path": ".agents/skills/reverse-engineer-anything"
   },
-  "latestVersion": "63.0.0"
+  "latestVersion": "63.0.0",
+  "requiredClientVersion": "10.0.220"
 }
