@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "status": "blocked",
-  "id": "ai-news-radar",
-  "candidate": {
-    "ref": "5008859c45db18920ca88afe1d1506cf139be81e"
-  },
-  "reason": "upstream changed a locally patched file: docs/SOURCE_COVERAGE.md; manual three-way reconciliation required"
-}
