@@ -1,0 +1,38 @@
+{
+  "id": "akii-llms-txt",
+  "name": "Akii llms.txt",
+  "category": "development",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>",
+  "tags": [
+    "seo",
+    "llms-txt",
+    "documentation"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "Akii llms.txt",
+      "shortDesc": "根据网站结构及页面内容编写 llms.txt 和 llms-full.txt。需单独使用 Claude Code，其条款及费用另计。"
+    },
+    "en-US": {
+      "name": "Akii llms.txt",
+      "shortDesc": "Draft llms.txt and llms-full.txt from website structure and content. Requires Claude Code separately, under its own terms and pricing."
+    }
+  },
+  "maintainer": {
+    "name": "Akii Technologies",
+    "verified": false,
+    "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+    "account": "akii-technologies-ltd"
+  },
+  "stewardship": "pointer",
+  "license": "MIT",
+  "redistribution": "source-pointer-only",
+  "latestVersion": "3.0.4",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer.git",
+    "repoBranch": "main",
+    "ref": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8",
+    "path": "skills/llms-txt"
+  }
+}
