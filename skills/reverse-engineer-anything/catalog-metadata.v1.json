@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-24T01:39:27Z",
+      "value": "2026-12-13T14:40:22Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-13",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-24T01:39:27Z",
+      "value": "2026-12-13T14:40:22Z",
       "precision": "second"
     }
   },
@@ -56,7 +56,7 @@
       "kind": "git",
       "url": "https://github.com/morluto/rea.git",
       "path": ".agents/skills/reverse-engineer-anything",
-      "ref": "57f4e3c4bd7577336f344f5ec5b14a5ea0c9ce6b"
+      "ref": "22f3292724fdc3f0011ceadfdda230f961cbdb59"
     }
   },
   "governance": {
@@ -75,8 +75,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "57f4e3c4bd7577336f344f5ec5b14a5ea0c9ce6b",
-      "reviewedAt": "2026-11-24",
+      "reviewedRef": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
+      "reviewedAt": "2026-12-13",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -88,7 +88,7 @@
     "requirements": [
       {
         "kind": "runtime",
-        "value": "rea-agents 6.10.1 需 Node.js ^22.23.4 || ^24.22.1 || >=26.12.1（含安全修复的版本）及 npm；SQLite 快照检查另需 Node.js 24.15+ 或 26+。Requires the supported Node.js range (patched security releases, per rea-agents 6.10.1) and npm; SQLite snapshot inspection needs Node.js 24.15+ or 26+."
+        "value": "rea-agents 7.0.0 需 Node.js ^22.23.4 || ^24.22.1 || >=26.12.1（含安全修复的版本）及 npm；SQLite 快照检查另需 Node.js 24.15+ 或 26+。Requires the supported Node.js range (patched security releases, per rea-agents 7.0.0) and npm; SQLite snapshot inspection needs Node.js 24.15+ or 26+."
       },
       {
         "kind": "connection",
@@ -122,7 +122,8 @@
         "kind": "runtime",
         "value": "SKILL description now also covers Linux desktop AgentEnv recording from a task/request, still requiring separately installed AgentEnv and Docker, which this skill does not provide. / 技能简介现亦涵盖按请求任务录制 Linux 桌面应用的 AgentEnv 包，仍需另备 AgentEnv 与 Docker，本技能不提供。"
       }
-    ]
+    ],
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill"
