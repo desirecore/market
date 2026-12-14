@@ -1,6 +1,6 @@
 {
   "name": "DesireCore Official Market",
-  "version": "1.5.33",
+  "version": "1.5.34",
   "schemaVersion": "1.1.0",
   "supportedLocales": [
     "zh-CN",
@@ -32,7 +32,7 @@
     "totalAgents": 12,
     "totalTeams": 3,
     "totalSkills": 166,
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-14"
   },
   "features": [
     "curated-index",

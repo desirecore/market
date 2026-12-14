@@ -1,31 +1,34 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-10",
-  "notes": "Exact-pin read-only review of impeccable 2fc5e1459efb -> 2c8eadfe116f. Root Apache-2.0 LICENSE and NOTICE.md are byte-identical to the previous pin. Root dependency changes are workspace-only version bumps from 0.1.31 to 0.1.35: package.json optionalDependencies @impeccable/cli-* 0.1.31 -> 0.1.35, Cargo.toml workspace version 0.1.31 -> 0.1.35 plus internal crates impeccable-shot and impeccable-distill, and Cargo.lock matching those internal crates with no third-party dependency graph change. In plugin/skills/impeccable, SKILL.md bumps version 4.11.1 -> 4.13.1, scripts/VERSION and scripts/engine-checksums.txt move in lockstep to 0.1.35, launchers enforce version checks on ~/.impeccable/bin/impeccable and harden Windows CWD lookup via NoDefaultCurrentDirectoryInExePath (#1735), and live-browser.js adds a 5-line toast for manual_edit_apply_unavailable. font-index.json stays budget-exempt. Install-copy readback at 2026-12-10T14:15:56Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE.md attached on plugin/skills/impeccable in skills.lock and on disk with matching SHA-256 and no name collision. Requires client 10.0.220 and compliance.noticePath NOTICE.md. Does not carry forward to later pins. No upstream code was executed. See docs/reviews/impeccable-2c8eadfe116f.md.",
+  "reviewedAt": "2026-12-13",
+  "notes": "Exact-pin read-only review and official DesireCore v10.0.220 dual-notice install-copy readback of impeccable 2c8eadfe116f -> 6a5c946804d4 (v4.13.1 -> v4.13.8, engine 0.1.35 -> 0.1.42). Root Apache-2.0 LICENSE is byte-identical (SHA-256 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812, 10766 bytes). Root NOTICE.md (SHA-256 8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308, 1966 bytes) adds JetBrains Mono (SIL OFL 1.1) under extension/fonts/ while retaining ehmo platform-design-skills (MIT), Albert/Alumni Sans (OFL 1.1) and DuckDuckGo autoconsent (MPL-2.0, confined to extension/walks/consent-rules.js outside plugin/skills/impeccable; the rest of the repository remains Apache-2.0). Root dependency manifests bump workspace and @impeccable/cli-* optionalDependencies from 0.1.35 to 0.1.42. In plugin/skills/impeccable, SKILL.md bumps version 4.13.1 -> 4.13.8 with unchanged description, scripts/VERSION and scripts/engine-checksums.txt move to 0.1.42, and launchers add graceful offline/sandbox context fallback without relaxing SHA-256 verification. Install-copy readback at 2026-12-13T13:38:23Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE.md attached on plugin/skills/impeccable on disk and in skills.lock (contentDigest c67cca916944e92cd76aef51a9efee04a1829408044a68d973e58be009ab67fc) with no name collision. Bound to exact pin; does not carry forward. No upstream code was executed. See docs/reviews/impeccable-6a5c946804d4.md.",
   "budgetExemptPaths": [
     "plugin/skills/impeccable/scripts/data/font-index.json"
   ],
+  "acceptedRootEvidenceSha256": {
+    "NOTICE.md": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308"
+  },
   "acceptedDependencyIdentities": {
-    "Cargo.lock": "fa7e07aebbe96ab2b604c49e37fe71e07b4fbb6e",
-    "Cargo.toml": "8e4e1834cf459b41c04b5bc7a63ca11e615d5231",
-    "package.json": "9300cfcb5290bdbeb9ddc99d78968d64ab41b5d3f6944e7728d97c281cdf8c5d"
+    "Cargo.lock": "dc445981240382618292b0026279f03f2aa858b2",
+    "Cargo.toml": "bafc20e1bbe3459ecaa561bd2ed2580f2b293b8f",
+    "package.json": "85572bd8ec96d3f08792bd98af16204425755837c7bd44d297f230daebfb3caf"
   },
   "acceptedFrontmatterSha256": {
     "plugin/skills/impeccable": "b1807ab57d0cfa49ed367575ca1425c1747c9d01edc48f3a10714cc3862eb209"
   },
   "acceptedClientAttachedNotices": {
-    "sourceRef": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+    "sourceRef": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
     "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
     "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
     "clientReleaseTag": "v10.0.220",
-    "observedAt": "2026-12-10T14:15:56Z",
+    "observedAt": "2026-12-13T13:38:23Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
     "scopes": [
       {
         "path": "plugin/skills/impeccable",
-        "contentDigest": "faf583fa5f55e107b59b79bef13147cb024d1d5866cd17b1f41460782bf3e6e3",
+        "contentDigest": "c67cca916944e92cd76aef51a9efee04a1829408044a68d973e58be009ab67fc",
         "attached": [
           {
             "name": "LICENSE",
@@ -35,7 +38,7 @@
           {
             "name": "NOTICE.md",
             "sourceName": "NOTICE.md",
-            "sha256": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115"
+            "sha256": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308"
           }
         ]
       }
