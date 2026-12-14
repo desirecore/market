@@ -1,13 +1,36 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "DesireCore",
-  "reviewedAt": "2026-11-24",
-  "notes": "Read-only review of the install subtree and root evidence. Root MIT LICENSE is unchanged. The two changed root licenses/ files refresh npm manifests and notices for @modelcontextprotocol/client, core and server 2.3.1 to 2.4.0. The new registry metadata matches the pinned package-lock integrity fields and Apache-2.0 notices for all three. Root THIRD_PARTY_NOTICES updates the separately supplied JADX MCP and mitmproxy versions. The four installed documentation files update local artifact selection and MCP recovery guidance. Root npm dependencies, tools, and notices outside the skill subtree are separately supplied. No external tool or npm lifecycle was run.",
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-13",
+  "notes": "Exact-pin read-only review and official DesireCore v10.0.220 install-copy readback of reverse-engineer-anything 57f4e3c4bd75 -> 22f3292724fd (rea-agents 7.0.0). Root MIT LICENSE is byte-identical (SHA-256 798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b, 1064 bytes). Root licenses/ changes add dotnet-wpf-MIT.txt and napi-rs-MIT.txt, rename protobuf-es-v2.17.0-LICENSE.txt, and refresh npm-dependencies.txt, npm-runtime-notices.txt and upstream-sources.json matching package-lock.json. Install-copy readback at 2026-12-13T13:38:01Z ran official DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5; commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified root MIT LICENSE attached on .agents/skills/reverse-engineer-anything on disk and in skills.lock (contentDigest f8b1e0c38019a489b8a04f51f07c685465e9e91f33ce6d8916a86e96224631f0). Single root MIT LICENSE with no root NOTICE; allowCarryForwardWhenUnchanged applies only while root LICENSE is byte-identical and no colliding top-level notice appears. No upstream code or npm lifecycle was executed. See docs/reviews/reverse-engineer-anything-22f3292724fd.md.",
   "acceptedDependencyIdentities": {
-    "package.json": "42f95eca8096e253649a2e09f5f47694ddeea4bf0bb433725924f1fdb70ed8c5",
-    "package-lock.json": "9b694207407f2447c479543b815f1b3d928fe418"
+    "package.json": "207be9c4f3f06dd0fd83a67c3a70514d71c738bf82f4be3278e7c0c040806ceb",
+    "package-lock.json": "943549f49285efd51e3d6283686a941a4a29e028"
   },
   "acceptedRootLicenseDirectoryManifestSha256": {
-    "licenses": "eebd7ddc69390eb97299603e9aa9a75e733c0799025b9b5974c638571631db05"
+    "licenses": "f88c0f6cf2498f2b380f6d7ce89d94afaf995e7ef4da83b3b02fadfd28c4bc26"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-13T13:38:01Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+    "scopes": [
+      {
+        "path": ".agents/skills/reverse-engineer-anything",
+        "contentDigest": "f8b1e0c38019a489b8a04f51f07c685465e9e91f33ce6d8916a86e96224631f0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b"
+          }
+        ]
+      }
+    ]
   }
 }
