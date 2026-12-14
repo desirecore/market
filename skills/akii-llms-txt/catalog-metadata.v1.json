@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "akii-llms-txt"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "en-US": {
+        "name": "Akii llms.txt",
+        "summary": "Draft llms.txt and llms-full.txt from website structure and content. Requires Claude Code separately, under its own terms and pricing."
+      },
+      "zh-CN": {
+        "name": "Akii llms.txt",
+        "summary": "根据网站结构及页面内容编写 llms.txt 和 llms-full.txt。需单独使用 Claude Code，其条款及费用另计。"
+      }
+    },
+    "category": "development",
+    "tags": [
+      "seo",
+      "llms-txt",
+      "documentation"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "3.0.4",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-14",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-12-02T06:20:48Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "unknown"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-14",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer.git",
+      "ref": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8",
+      "path": "skills/llms-txt"
+    }
+  },
+  "governance": {
+    "stewardship": "pointer",
+    "availability": "listing-only",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "upstreamMaintainer": {
+      "name": "Akii Technologies",
+      "verified": false,
+      "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer"
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "Use Claude Code separately, subject to its own terms and pricing, with webpage-fetch and local-file tools. If the required host, tools or permissions are unavailable, stop before fetching or writing. DesireCore runtime operation is unverified. / 需单独使用 Claude Code，其条款及费用另计，并具备网页读取和本地文件工具。缺少宿主、工具或权限时，不获取网页或写入文件。尚未验证在 DesireCore 中运行。"
+      },
+      {
+        "kind": "permission",
+        "value": "Use only websites and files the operator may access. Any site-root write requires operator approval. Optional analytics or data integrations use the operator’s separate permissions and plans. / 仅访问操作人员有权查看的网站和文件。写入网站根目录前须获批准。可选分析或数据接入需要操作人员自己的授权及套餐。"
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}
