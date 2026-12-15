@@ -9,21 +9,21 @@
     "controlled-outreach",
     "multi-agent-team"
   ],
-  "latestVersion": "0.1.3",
-  "shortDesc": "Twelve roles research prospects by keyword, draft content and document authorized outreach. Bring model services, accounts and data licenses. Separate costs apply. Drafts remain available when dependencies are missing.",
-  "fullDesc": "The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. Version 0.1.3 keeps private task IDs with the lead. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and two example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts.",
+  "latestVersion": "0.1.4",
+  "shortDesc": "Thirteen roles research prospects by keyword, draft content and document authorized outreach. Bring model services, accounts and data licenses. Separate costs apply. Drafts remain available when dependencies are missing.",
+  "fullDesc": "The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. Version 0.1.4 adds offline customs document review and handoff drafts. Explicitly authorized personal postal tax estimates do not establish enterprise filing capability. Users sign in themselves. No saving, filing or payment. The lead keeps private task IDs in the originating conversation. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts.",
   "privacy": "Business records, mail and research content may be sent to the user-configured model service and selected channels; offline processing or zero transmission is not claimed. Users supply authorized accounts, permissions and data licenses and bear model, platform, customs, ads and asset costs. Read only task-relevant data; keep credentials and customer records in private runtime storage and out of public Git. Only authored instructions, schemas and empty templates are bundled, with no personal test accounts, raw private messages or third-party noncommercial skill text, scripts or templates. Missing services stop affected calls and produce explicit gaps.",
   "i18n": {
     "zh-CN": {
       "name": "外贸营销与业务套件",
-      "shortDesc": "12个岗位可按关键词研究客户、起草英文内容、记录授权触达。需自备模型、账号和数据许可，费用另计。依赖缺失时可先交付草稿。",
-      "fullDesc": "负责人协调搜索与地图、社媒研究、社媒运营、邮件、海关和广告岗位，另有尽调、单证、寻源、产品图片和独立站支持。可请负责人研究指定市场的企业并列出来源，也可请邮件专员用已核实的信息写英文开发信。0.1.3 由负责人保管个人工单编号、交接研究摘要并回写核对结果。搜索与地图、社媒研究岗会核对外置浏览器工具参数，可并发读取互不依赖的公开页面。每个岗位附带介绍和两个使用示例。最低安装版本为 10.0.211。兼容旧版显示客户端默认问候；支持岗位开场白的客户端会在新会话读取包内文案，编辑功能取决于客户端。LinkedIn、Facebook 和系统邮件已有受控测试。真实广告投放、企业海关覆盖及商业效果仍需独立验证。业务网页使用本地外置浏览器，核对身份后复用登录，需要时提示手动登录或完成验证。邮件优先使用系统邮箱，也可指定可信连接。用户需配置模型、平台账号、相应权限和数据或素材许可，另行承担费用；依赖缺失时暂停相关外部动作、列明缺口并交付可用草稿。",
+      "shortDesc": "13个岗位可按关键词研究客户、起草英文内容、记录授权触达。需自备模型、账号和数据许可，费用另计。依赖缺失时可先交付草稿。",
+      "fullDesc": "负责人协调搜索与地图、社媒研究、社媒运营、邮件、海关和广告岗位，另有尽调、单证、寻源、产品图片和独立站支持。可请负责人研究指定市场的企业并列出来源，也可请邮件专员用已核实的信息写英文开发信。0.1.4 新增海关报关专员，提供离线核单与交接稿。自然人邮递物品试算须明确授权，不能替代企业申报。由本人登录，禁止保存、提交或支付。由负责人保管个人工单编号、交接研究摘要并回写核对结果。搜索与地图、社媒研究岗会核对外置浏览器工具参数，可并发读取互不依赖的公开页面。每个岗位附带介绍和使用示例。最低安装版本为 10.0.211。兼容旧版显示客户端默认问候；支持岗位开场白的客户端会在新会话读取包内文案，编辑功能取决于客户端。LinkedIn、Facebook 和系统邮件已有受控测试。真实广告投放、企业海关覆盖及商业效果仍需独立验证。业务网页使用本地外置浏览器，核对身份后复用登录，需要时提示手动登录或完成验证。邮件优先使用系统邮箱，也可指定可信连接。用户需配置模型、平台账号、相应权限和数据或素材许可，另行承担费用；依赖缺失时暂停相关外部动作、列明缺口并交付可用草稿。",
       "privacy": "业务资料、邮件和研究内容可能发送给用户配置的模型及所选渠道；不宣称离线或零外发。用户提供合法账号、权限和必要数据许可，模型/平台/海关/广告及素材费用另计。只读取任务必要范围，凭据与客户记录保留在私有运行时，不提交公共Git。包仅含独立编写规则、Schema及空模板，无本人测试账号、原始私信或上游非商业Skill正文/脚本/模板。模型或渠道不可用时停止相关调用并说明缺口。"
     },
     "en-US": {
       "name": "Foreign Trade Marketing and Operations Suite",
-      "shortDesc": "Twelve roles research prospects by keyword, draft content and document authorized outreach. Bring model services, accounts and data licenses. Separate costs apply. Drafts remain available when dependencies are missing.",
-      "fullDesc": "The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. Version 0.1.3 keeps private task IDs with the lead. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and two example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts.",
+      "shortDesc": "Thirteen roles research prospects by keyword, draft content and document authorized outreach. Bring model services, accounts and data licenses. Separate costs apply. Drafts remain available when dependencies are missing.",
+      "fullDesc": "The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. Version 0.1.4 adds offline customs document review and handoff drafts. Explicitly authorized personal postal tax estimates do not establish enterprise filing capability. Users sign in themselves. No saving, filing or payment. The lead keeps private task IDs in the originating conversation. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts.",
       "privacy": "Business records, mail and research content may be sent to the user-configured model service and selected channels; offline processing or zero transmission is not claimed. Users supply authorized accounts, permissions and data licenses and bear model, platform, customs, ads and asset costs. Read only task-relevant data; keep credentials and customer records in private runtime storage and out of public Git. Only authored instructions, schemas and empty templates are bundled, with no personal test accounts, raw private messages or third-party noncommercial skill text, scripts or templates. Missing services stop affected calls and produce explicit gaps."
     }
   },
@@ -40,20 +40,20 @@
     "kind": "git",
     "repoUrl": "https://github.com/desirecore-agent/foreign-trade-suite.git",
     "repoBranch": "main",
-    "ref": "e1fc0d34f0ac29793c4c44b4fb986596dd3170dd"
+    "ref": "7170710114f5c35450999fb16f7b9bbe0d253643"
   },
   "requiredClientVersion": "10.0.211",
   "avatar": {
     "t": "外贸",
     "bg": "linear-gradient(135deg, #2E6B50, #184D38)"
   },
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "members": [
     {
       "id": "ft-marketing-lead",
       "name": "外贸营销负责人",
       "role": "supervisor",
-      "version": "0.1.3"
+      "version": "0.1.4"
     },
     {
       "id": "ft-email-specialist",
@@ -65,13 +65,13 @@
       "id": "ft-search-specialist",
       "name": "搜索与地图获客专员",
       "role": "member",
-      "version": "0.1.3"
+      "version": "0.1.4"
     },
     {
       "id": "ft-social-researcher",
       "name": "社交媒体研究专员",
       "role": "member",
-      "version": "0.1.3"
+      "version": "0.1.4"
     },
     {
       "id": "ft-social-operator",
@@ -83,7 +83,7 @@
       "id": "ft-customs-specialist",
       "name": "海关数据营销专员",
       "role": "member",
-      "version": "0.1.1"
+      "version": "0.1.4"
     },
     {
       "id": "ft-ads-specialist",
@@ -101,7 +101,7 @@
       "id": "ft-document-specialist",
       "name": "外贸单证专员",
       "role": "member",
-      "version": "0.1.1"
+      "version": "0.1.4"
     },
     {
       "id": "ft-sourcing-specialist",
@@ -120,6 +120,12 @@
       "name": "独立站优化专员",
       "role": "member",
       "version": "0.1.1"
+    },
+    {
+      "id": "ft-customs-declaration",
+      "name": "海关报关专员",
+      "role": "member",
+      "version": "0.1.4"
     }
   ],
   "capabilities": [
