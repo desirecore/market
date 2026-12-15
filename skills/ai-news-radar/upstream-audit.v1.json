@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-14T14:21:30Z",
+  "reviewedAt": "2026-12-15T01:33:31Z",
   "source": {
     "kind": "git",
     "url": "https://github.com/LearnPrompt/ai-news-radar.git",
     "previousUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
-    "previousRef": "30932f2e472171a5b3ddd00a53b044616f951398",
-    "ref": "4f6bfd8ba4a1875581ce861bc1fae5f9d5316324",
+    "previousRef": "4f6bfd8ba4a1875581ce861bc1fae5f9d5316324",
+    "ref": "fbddf84c7585b90f042b8a6f4e6164ced14ccf52",
     "paths": [
       ""
     ]
@@ -33,6 +33,6 @@
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "Artifact/local bytes materialized solely for the existing delta audit; receipt pins refer to real upstream commits or SHA-256, not temporary Git commits. Upstream code was not executed."
   ],
-  "identicalInstalledPayload": false,
-  "versionOnlyInstalledPayload": false
+  "identicalInstalledPayload": true,
+  "versionOnlyInstalledPayload": true
 }
