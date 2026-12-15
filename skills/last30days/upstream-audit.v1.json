@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-13T12:53:23Z",
+  "reviewedAt": "2026-12-15T01:32:28Z",
   "source": {
     "url": "https://github.com/mvanhorn/last30days-skill.git",
-    "previousRef": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
-    "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+    "previousRef": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+    "ref": "930df75c30e135cb812d0284cbf1a33d536b7f07",
     "paths": [
       "skills/last30days"
     ]
@@ -24,7 +24,7 @@
   "observedVersions": {
     "skills/last30days": "4.10.0"
   },
-  "contentManifestSha256": "12745dcc26cccc5aa37da9e3eb3561b947748ae3e1498e8e0a655518ec041289",
+  "contentManifestSha256": "d9eca8a567e43d421105fb1bf82588bccf813777b08d8f4af44e11c059adbb8a",
   "fileCount": 208,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
