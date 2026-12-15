@@ -35,7 +35,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-13T12:53:23Z",
+      "value": "2026-12-15T01:32:28Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-13",
+      "value": "2026-12-15",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-13T12:53:23Z",
+      "value": "2026-12-15T01:32:28Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/mvanhorn/last30days-skill.git",
       "path": "skills/last30days",
-      "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7"
+      "ref": "930df75c30e135cb812d0284cbf1a33d536b7f07"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
-      "reviewedAt": "2026-12-13",
+      "reviewedRef": "930df75c30e135cb812d0284cbf1a33d536b7f07",
+      "reviewedAt": "2026-12-15",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
