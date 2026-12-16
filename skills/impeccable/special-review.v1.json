@@ -1,22 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-13",
-  "notes": "Exact-pin read-only review and official DesireCore v10.0.220 dual-notice install-copy readback of impeccable 2c8eadfe116f -> 6a5c946804d4 (v4.13.1 -> v4.13.8, engine 0.1.35 -> 0.1.42). Root Apache-2.0 LICENSE is byte-identical (SHA-256 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812, 10766 bytes). Root NOTICE.md (SHA-256 8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308, 1966 bytes) adds JetBrains Mono (SIL OFL 1.1) under extension/fonts/ while retaining ehmo platform-design-skills (MIT), Albert/Alumni Sans (OFL 1.1) and DuckDuckGo autoconsent (MPL-2.0, confined to extension/walks/consent-rules.js outside plugin/skills/impeccable; the rest of the repository remains Apache-2.0). Root dependency manifests bump workspace and @impeccable/cli-* optionalDependencies from 0.1.35 to 0.1.42. In plugin/skills/impeccable, SKILL.md bumps version 4.13.1 -> 4.13.8 with unchanged description, scripts/VERSION and scripts/engine-checksums.txt move to 0.1.42, and launchers add graceful offline/sandbox context fallback without relaxing SHA-256 verification. Install-copy readback at 2026-12-13T13:38:23Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE.md attached on plugin/skills/impeccable on disk and in skills.lock (contentDigest c67cca916944e92cd76aef51a9efee04a1829408044a68d973e58be009ab67fc) with no name collision. Bound to exact pin; does not carry forward. No upstream code was executed. See docs/reviews/impeccable-6a5c946804d4.md.",
+  "reviewedAt": "2026-12-16",
+  "notes": "Read-only review of impeccable 6a5c946804d4 -> 637e3adaa1ad (#592, v4.13.8 -> v4.13.16, engine 0.1.42 -> 0.1.51). Root Apache-2.0 LICENSE (SHA-256 02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812) and root NOTICE.md (SHA-256 8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308) are byte-identical with zero colliding notice files in plugin/skills/impeccable, carrying forward the verified DesireCore v10.0.220 dual-notice install-copy readback (allowCarryForwardWhenUnchanged: true). Enabled allowOutOfScopeRootDependencyCarryForward for host repo-root package.json/Cargo.* outside plugin/skills/impeccable. Launcher adds IMPECCABLE_BIN_LAUNCHER_GUARD recursion protection, engine-checksums.txt keeps SHA-256 verification for 0.1.51, SKILL.md adds single-quote shell argument guidance, and live-browser.js adds Vue preview support.",
   "budgetExemptPaths": [
     "plugin/skills/impeccable/scripts/data/font-index.json"
   ],
-  "acceptedRootEvidenceSha256": {
-    "NOTICE.md": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308"
-  },
-  "acceptedDependencyIdentities": {
-    "Cargo.lock": "dc445981240382618292b0026279f03f2aa858b2",
-    "Cargo.toml": "bafc20e1bbe3459ecaa561bd2ed2580f2b293b8f",
-    "package.json": "85572bd8ec96d3f08792bd98af16204425755837c7bd44d297f230daebfb3caf"
-  },
-  "acceptedFrontmatterSha256": {
-    "plugin/skills/impeccable": "b1807ab57d0cfa49ed367575ca1425c1747c9d01edc48f3a10714cc3862eb209"
-  },
   "acceptedClientAttachedNotices": {
     "sourceRef": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
     "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
@@ -42,6 +31,8 @@
           }
         ]
       }
-    ]
-  }
+    ],
+    "allowCarryForwardWhenUnchanged": true
+  },
+  "allowOutOfScopeRootDependencyCarryForward": true
 }
