@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Find Skills",
-        "summary": "Search the skills ecosystem for what you need and install it. Requires Node.js (npx) and access to skills.sh and GitHub."
+        "summary": "Discover and install agent skills when asked to find or install a skill or check whether one exists for a task, skipping ordinary how-to questions. Requires Node.js (npx) and access to skills.sh and GitHub."
       },
       "zh-CN": {
         "name": "发现并安装技能",
-        "summary": "按需求搜索 skills 生态并安装合适的技能。需 Node.js（npx）并能访问 skills.sh 与 GitHub。"
+        "summary": "在用户明确查找、安装 Agent 技能或询问某项任务是否有现成可安装技能时检索并安装技能（跳过无需新能力的普通用法问答）。需 Node.js（npx）并能访问 skills.sh 与 GitHub。"
       }
     },
     "category": "development",
@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-05T08:00:00Z",
+      "value": "2026-12-16T14:42:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-05",
+      "value": "2026-12-16",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-02T16:25:54Z",
+      "value": "2026-12-16T14:42:00Z",
       "precision": "second"
     }
   },
@@ -53,7 +53,7 @@
       "kind": "git",
       "url": "https://github.com/vercel-labs/skills.git",
       "path": "skills/find-skills",
-      "ref": "18f96ea131dab3b0fcc9b27cf7c6f6cbb6174680"
+      "ref": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4"
     }
   },
   "governance": {
@@ -72,16 +72,17 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "18f96ea131dab3b0fcc9b27cf7c6f6cbb6174680",
-      "reviewedAt": "2026-10-05",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
+      "reviewedAt": "2026-12-16",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill"
