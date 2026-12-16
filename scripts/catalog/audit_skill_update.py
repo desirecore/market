@@ -148,6 +148,32 @@ def dependency_file(path: str) -> bool:
     return name in DEPENDENCY_NAMES or (name.startswith('requirements') and name.endswith('.txt'))
 
 
+_NON_EXECUTABLE_DOC_SUFFIXES = ('.md', '.mdx', '.txt', '.png', '.jpg', '.jpeg', '.gif', '.webp')
+
+
+def is_strict_subdirectory_install(paths: list[str]) -> bool:
+    return bool(paths) and all(bool(safe_path(path)) for path in paths)
+
+
+def path_inside_install_scopes(path: str, paths: list[str]) -> bool:
+    norm = safe_path(path)
+    return any(not scope or norm == scope or norm.startswith(scope + '/') for scope in paths)
+
+
+def is_pure_doc_subdirectory_install(paths: list[str], old_scoped_files: dict, new_scoped_files: dict) -> bool:
+    if not is_strict_subdirectory_install(paths):
+        return False
+    for mapping in (old_scoped_files, new_scoped_files):
+        for rel_path, record in mapping.items():
+            mode = record[0]
+            if mode != '100644' or dependency_file(rel_path):
+                return False
+            p = PurePosixPath(rel_path)
+            if p.suffix.lower() not in _NON_EXECUTABLE_DOC_SUFFIXES and not is_root_notice_filename(p.name):
+                return False
+    return True
+
+
 
 
 def path_matches(name: str, patterns: list[str] | tuple[str, ...] | None) -> bool:
@@ -252,12 +278,14 @@ def root_regular_file_sha256(repo: Path, ref: str, path: str) -> str:
 
 
 def accept_client_attached_notices(review: dict, repo: Path, new: str, install_scopes: list[str],
-                                  grant: bytes, license_value: str | None, *, is_collection: bool) -> set[str]:
+                                  grant: bytes, license_value: str | None, *, is_collection: bool,
+                                  old: str | None = None) -> set[str]:
     """Return install scopes proven by bound client attach + install readback.
 
-    Absent field: empty set. Present but invalid: AuditBlocked. The acceptance is
-    bound to the exact new pin and a verified client commit; it does not extend
-    to a later pin and does not treat a future client change as delivery.
+    Absent field: empty set. Present but invalid: AuditBlocked. Carry-forward is
+    permitted only when allowCarryForwardWhenUnchanged is true with a verified
+    clientReleaseTag, every attached root notice remains byte-identical at new,
+    install scopes are unchanged, and no unverified colliding notice file exists.
     """
     accepted = review.get('acceptedClientAttachedNotices')
     if not accepted:
@@ -271,7 +299,10 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     client_commit = accepted.get('clientCommit')
     client_tree = accepted.get('clientTree')
     client_release_tag = accepted.get('clientReleaseTag')
-    carry_forward = bool(accepted.get('allowCarryForwardWhenUnchanged', False))
+    raw_carry = accepted.get('allowCarryForwardWhenUnchanged', False)
+    if not isinstance(raw_carry, bool):
+        raise AuditBlocked('allowCarryForwardWhenUnchanged 必须为布尔值')
+    carry_forward = raw_carry
     observed_at = accepted.get('observedAt')
     notice_path = accepted.get('noticeRootPath')
     notice_sha = accepted.get('noticeSha256')
@@ -293,7 +324,7 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
     expected_tree = implementations.get(client_commit)
     dual_notice = None if is_collection else CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(client_commit)
     if dual_notice and client_release_tag != dual_notice[1]:
-        raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
+        raise AuditBlocked('独立技能双通知回读必须绑定已核验的正式发行版标签 clientReleaseTag')
     if expected_tree is None:
         raise AuditBlocked('客户端附加通知专项复核的客户端提交不在已核验实现清单中（安装类型不匹配或提交未核验）')
     if not is_collection:
@@ -326,7 +357,7 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
         raise AuditBlocked('客户端附加通知专项复核缺少子项安装回读')
     required = {safe_path(scope) for scope in install_scopes}
     seen: set[str] = set()
-    has_extra_notice = False
+    scope_attached_map: dict[str, list[dict]] = {}
     for item in scopes:
         if not isinstance(item, dict):
             raise AuditBlocked('客户端附加通知专项复核子项回读无效')
@@ -355,26 +386,41 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
             if name in names:
                 raise AuditBlocked('客户端附加通知专项复核附带文件名重复')
             names.add(name)
-            if source_name == notice_path and digest == notice_sha:
-                delivered = True
-            elif source_name != notice_path:
-                has_extra_notice = True
+            if source_name == notice_path:
+                if digest == notice_sha:
+                    delivered = True
+            else:
+                actual_extra = root_regular_file_sha256(repo, new, source_name)
+                if actual_extra != digest:
+                    raise AuditBlocked('客户端附加通知专项复核的附带根通知哈希与当前快照不一致')
         if not delivered:
             raise AuditBlocked('客户端附加通知专项复核未证明该子项安装副本携带完整根通知')
-    if dual_notice and has_extra_notice and (carry_forward or source_ref != new):
-        raise AuditBlocked('独立技能双通知回读必须绑定精确上游 pin 和已核验的正式发行版，不得跨 pin 延续')
+        scope_attached_map[path] = attached
     if seen != required:
         raise AuditBlocked('客户端附加通知专项复核与安装范围不一致或缺少子项安装回读')
     if carry_forward:
-        # Audited carry-forward: ensure no scope introduced a colliding top-level notice file at new.
+        # Audited carry-forward: ensure no scope introduced an unverified colliding top-level notice file at new.
         for scope in sorted(required):
+            scope_records = scope_attached_map[scope]
+            preserved_collection_sources = {
+                rec['sourceName']
+                for rec in scope_records
+                if is_collection and rec.get('name') == f"{rec.get('sourceName')}.collection-root"
+            }
             spec = f'{new}:{scope}' if scope else new
             for record in git(repo, 'ls-tree', '-z', spec).split(b'\0'):
                 if not record:
                     continue
-                _, raw_name = record.split(b'\t', 1)
+                meta, raw_name = record.split(b'\t', 1)
                 entry_name = raw_name.decode()
                 if is_root_notice_filename(entry_name):
+                    if entry_name in preserved_collection_sources and old is not None:
+                        rel_entry = f'{scope}/{entry_name}' if scope else entry_name
+                        mode, kind, _ = meta.decode().split()[:3]
+                        old_bytes = blob(repo, old, rel_entry)
+                        new_bytes = blob(repo, new, rel_entry)
+                        if kind == 'blob' and mode in ('100644', '100755') and old_bytes and old_bytes == new_bytes:
+                            continue
                     raise AuditBlocked(f'安装范围 {scope or "."} 顶层出现同名许可/通知文件 {entry_name}，需重新人工复核')
     return seen
 
@@ -834,7 +880,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         accept_client_attached_notices(
             review, repo, new, paths, grant,
             (sidecar.get('governance', {}).get('license') or {}).get('value'),
-            is_collection=bool(entry.get('children')))
+            is_collection=bool(entry.get('children')), old=old)
     if review.get('acceptedDescriptionAndLocales'):
         accept_description_and_locales(review, entry, sidecar, repo, old, new, paths)
     if review.get('acceptedExactPinLicenseException'):
@@ -856,8 +902,39 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
                 or any(not isinstance(key, str) or not isinstance(value, str) for key, value in accepted_root.items())
                 or accepted_root != expected_root):
             raise AuditBlocked('根许可证或 Notice 有变化，需专项复核')
+    raw_root_dep_carry = review.get('allowOutOfScopeRootDependencyCarryForward', False)
+    if not isinstance(raw_root_dep_carry, bool):
+        raise AuditBlocked('allowOutOfScopeRootDependencyCarryForward 必须为布尔值')
+    allow_root_dep_carry = raw_root_dep_carry
+    if allow_root_dep_carry:
+        if not all(isinstance(review.get(key), str) and review[key].strip()
+                   for key in ('reviewedBy', 'reviewedAt', 'notes')):
+            raise AuditBlocked('安装范围外根依赖延续专项复核必须包含审核人、日期和理由')
+        if not is_strict_subdirectory_install(paths):
+            raise AuditBlocked('整仓安装条目不得启用安装范围外根依赖延续')
+
+    raw_root_lic_carry = review.get('allowOutOfScopeRootLicenseDirCarryForward', False)
+    if not isinstance(raw_root_lic_carry, bool):
+        raise AuditBlocked('allowOutOfScopeRootLicenseDirCarryForward 必须为布尔值')
+    allow_root_lic_carry = raw_root_lic_carry
+    if allow_root_lic_carry:
+        if not all(isinstance(review.get(key), str) and review[key].strip()
+                   for key in ('reviewedBy', 'reviewedAt', 'notes')):
+            raise AuditBlocked('根许可目录专项复核必须包含审核人、日期和理由')
+        if not is_strict_subdirectory_install(paths):
+            raise AuditBlocked('整仓安装条目不得启用安装范围外根许可目录延续')
+
+    pure_doc_subdir = is_pure_doc_subdirectory_install(paths, old_files, new_files)
+    carried_out_of_scope_root_license_dirs = False
+    carried_out_of_scope_root_deps = False
+
     old_license_dirs = root_license_directory_files(repo, old)
     new_license_dirs = root_license_directory_files(repo, new)
+    if allow_root_lic_carry and any(
+        path_inside_install_scopes(d, paths) or any(p == d or p.startswith(d + '/') for p in paths)
+        for d in set(old_license_dirs) | set(new_license_dirs)
+    ):
+        raise AuditBlocked('安装范围包含根许可目录时不得启用范围外延续')
     if set(old_license_dirs) - set(new_license_dirs):
         raise AuditBlocked('根许可目录被删除，需专项复核')
     expected_dir_manifests = {
@@ -866,14 +943,25 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         if old_license_dirs.get(directory) != files
     }
     if expected_dir_manifests:
-        accepted_dirs = review.get('acceptedRootLicenseDirectoryManifestSha256') or {}
-        if (not isinstance(accepted_dirs, dict)
-                or any(not isinstance(key, str) or not isinstance(value, str) for key, value in accepted_dirs.items())
-                or accepted_dirs != expected_dir_manifests):
-            raise AuditBlocked('根许可目录内的第三方许可文本有变化，需专项复核')
-        if not all(isinstance(review.get(key), str) and review[key].strip()
-                   for key in ('reviewedBy', 'reviewedAt', 'notes')):
-            raise AuditBlocked('根许可目录专项复核必须包含审核人、日期和理由')
+        out_of_scope_lic_dirs = (
+            is_strict_subdirectory_install(paths)
+            and not any(
+                path_inside_install_scopes(d, paths) or any(p == d or p.startswith(d + '/') for p in paths)
+                for d in expected_dir_manifests
+            )
+        )
+        raw_accepted_dirs = review.get('acceptedRootLicenseDirectoryManifestSha256')
+        if out_of_scope_lic_dirs and (allow_root_lic_carry or (pure_doc_subdir and raw_accepted_dirs is None)):
+            carried_out_of_scope_root_license_dirs = True
+        else:
+            accepted_dirs = raw_accepted_dirs or {}
+            if (not isinstance(accepted_dirs, dict)
+                    or any(not isinstance(key, str) or not isinstance(value, str) for key, value in accepted_dirs.items())
+                    or accepted_dirs != expected_dir_manifests):
+                raise AuditBlocked('根许可目录内的第三方许可文本有变化，需专项复核')
+            if not all(isinstance(review.get(key), str) and review[key].strip()
+                       for key in ('reviewedBy', 'reviewedAt', 'notes')):
+                raise AuditBlocked('根许可目录专项复核必须包含审核人、日期和理由')
     licenses = dict(new_root)
     for files in new_license_dirs.values():
         licenses.update(files)
@@ -912,24 +1000,42 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
     old_dependencies = {path: dependency_identity(repo, old, path, value) for path, value in old_files.items() if dependency_file(path)}
     new_dependencies = {path: dependency_identity(repo, new, path, value) for path, value in new_files.items() if dependency_file(path)}
     if old_dependencies != new_dependencies:
-        accepted = review.get('acceptedDependencyIdentities') or {}
+        raw_accepted = review.get('acceptedDependencyIdentities')
+        accepted = raw_accepted or {}
         if not isinstance(accepted, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in accepted.items()):
             raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
         removed_deps = set(old_dependencies) - set(new_dependencies)
-        if removed_deps:
-            accepted_removed = review.get('acceptedRemovedDependencyPaths')
-            if (not isinstance(accepted_removed, list)
-                    or any(not isinstance(p, str) or not p for p in accepted_removed)
-                    or len(accepted_removed) != len(set(accepted_removed))
-                    or set(accepted_removed) != removed_deps):
-                raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
         expected = {
             path: dependency_acceptance_key(value)
             for path, value in new_dependencies.items()
             if path not in old_dependencies or dependency_acceptance_key(old_dependencies[path]) != dependency_acceptance_key(value)
         }
-        if accepted != expected:
-            raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+        if allow_root_dep_carry or (pure_doc_subdir and raw_accepted is None and review.get('acceptedRemovedDependencyPaths') is None):
+            in_scope_removed = {p for p in removed_deps if path_inside_install_scopes(p, paths)}
+            out_scope_removed = removed_deps - in_scope_removed
+            if in_scope_removed:
+                accepted_removed = review.get('acceptedRemovedDependencyPaths')
+                if (not isinstance(accepted_removed, list)
+                        or any(not isinstance(p, str) or not p for p in accepted_removed)
+                        or len(accepted_removed) != len(set(accepted_removed))
+                        or {p for p in accepted_removed if path_inside_install_scopes(p, paths)} != in_scope_removed):
+                    raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+            in_scope_expected = {p: v for p, v in expected.items() if path_inside_install_scopes(p, paths)}
+            in_scope_accepted = {p: v for p, v in accepted.items() if path_inside_install_scopes(p, paths)}
+            if in_scope_accepted != in_scope_expected:
+                raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+            if out_scope_removed or (set(expected) - set(in_scope_expected)):
+                carried_out_of_scope_root_deps = True
+        else:
+            if removed_deps:
+                accepted_removed = review.get('acceptedRemovedDependencyPaths')
+                if (not isinstance(accepted_removed, list)
+                        or any(not isinstance(p, str) or not p for p in accepted_removed)
+                        or len(accepted_removed) != len(set(accepted_removed))
+                        or set(accepted_removed) != removed_deps):
+                    raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
+            if accepted != expected:
+                raise AuditBlocked('依赖清单有变化，无法自动确认新的前置条件')
     versions = {}
     accepted_fm = review.get('acceptedFrontmatterSha256') or {}
     for path in paths:
@@ -1050,6 +1156,10 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             report['limitations'].append('上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。')
         if exclude_paths:
             report['limitations'].append('excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。')
+    if carried_out_of_scope_root_deps:
+        report['limitations'].append('所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。')
+    if carried_out_of_scope_root_license_dirs:
+        report['limitations'].append('所选安装子目录外的根 licenses/ 等第三方许可目录如有变化，已更新文件摘要而不阻断；根 LICENSE/NOTICE/COPYING 文件及安装范围内的通知仍严格核对。')
     errors = validate_record(metadata, report)
     if errors:
         raise AuditBlocked('; '.join(errors))

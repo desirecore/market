@@ -1178,4 +1178,143 @@ class AuditTests(unittest.TestCase):
                 '2026-10-31T01:02:03Z')
 
 
+
+    def test_collection_root_dual_notice_carry_forward_with_preserved_child_notices(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        (self.repo / 'skills/another/LICENSE').unlink()
+        self.write('NOTICE', 'Collection root NOTICE text\n')
+        self.write('skills/sample/NOTICE', 'Child own NOTICE text\n')
+        self.write('skills/another/SKILL.md', '---\nname: another\ndescription: Another member\nversion: 1.0.0\n---\nBody\n')
+        self._rebind_old(self.commit())
+        self.entry['source'].pop('path', None)
+        self.metadata['provenance']['content'].pop('path', None)
+        self.metadata['governance']['compliance']['noticePath'] = 'NOTICE'
+        self.entry['children'] = [
+            {'id': 'sample', 'path': 'skills/sample', 'version': '1.0.0'},
+            {'id': 'another', 'path': 'skills/another', 'version': '1.0.0'},
+        ]
+        self.metadata['spec'] = {'collection': {'children': [
+            {'identity': {'id': 'sample'}, 'path': 'skills/sample'},
+            {'identity': {'id': 'another'}, 'path': 'skills/another'},
+        ]}}
+        license_sha = hashlib.sha256((self.repo / 'LICENSE').read_bytes()).hexdigest()
+        notice_sha = hashlib.sha256((self.repo / 'NOTICE').read_bytes()).hexdigest()
+
+        self.write('skills/another/SKILL.md', '---\nname: another\ndescription: Another member\nversion: 1.0.1\n---\nUpdated docs\n')
+        new_ok = self.commit()
+        review = {
+            'schemaVersion': 1,
+            'reviewedBy': 'mashagua',
+            'reviewedAt': '2026-12-13',
+            'notes': 'Collection dual-notice readback with preserved child notices.',
+            'acceptedClientAttachedNotices': {
+                'sourceRef': self.old,
+                'clientCommit': '28128a15b3abd76e1529b983ca8a921bdfe9ff30',
+                'clientTree': 'e8c1321e6a098eb905f4646b2027bc7b2259ca6b',
+                'clientReleaseTag': 'v10.0.220',
+                'allowCarryForwardWhenUnchanged': True,
+                'observedAt': '2026-12-13T13:39:04Z',
+                'noticeRootPath': 'LICENSE',
+                'noticeSha256': license_sha,
+                'scopes': [
+                    {
+                        'path': 'skills/sample',
+                        'attached': [
+                            {'name': 'LICENSE.collection-root', 'sourceName': 'LICENSE', 'sha256': license_sha},
+                            {'name': 'NOTICE.collection-root', 'sourceName': 'NOTICE', 'sha256': notice_sha},
+                        ],
+                    },
+                    {
+                        'path': 'skills/another',
+                        'attached': [
+                            {'name': 'LICENSE', 'sourceName': 'LICENSE', 'sha256': license_sha},
+                            {'name': 'NOTICE', 'sourceName': 'NOTICE', 'sha256': notice_sha},
+                        ],
+                    },
+                ],
+            },
+        }
+        Draft7Validator(schema).validate(review)
+        entry, metadata, _ = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_ok},
+            '2026-12-16T01:02:03Z', special_review=review)
+        self.assertEqual(entry['source']['ref'], new_ok)
+        self.assertEqual(metadata['governance']['compliance']['reviewedRef'], new_ok)
+
+        # If a non-colliding scope introduces a new LICENSE, carry-forward must still block.
+        self.write('skills/another/LICENSE', self.mit)
+        colliding_other = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '顶层出现同名许可/通知文件'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': colliding_other},
+                '2026-12-16T01:02:03Z', special_review=review)
+
+    def test_out_of_scope_root_dependency_and_license_dir_carry_forward(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        self.write('package.json', json.dumps({'name': 'host-monorepo', 'version': '1.0.0', 'dependencies': {'tar': '7.0.0'}}))
+        self.write('licenses/dep-v1-MIT.txt', 'MIT third-party text\n')
+        self._rebind_old(self.commit())
+
+        # 1. Script-bearing subdirectory skill still blocks by default without opt-in.
+        self.write('package.json', json.dumps({'name': 'host-monorepo', 'version': '1.1.0', 'dependencies': {'tar': '8.0.0'}}))
+        (self.repo / 'licenses/dep-v1-MIT.txt').unlink()
+        self.write('licenses/dep-v2-MIT.txt', 'MIT third-party text\n')
+        self.write('skills/sample/scripts/tool.py', 'print("updated script")\n')
+        new_script = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '根许可目录|依赖清单'):
+            audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_script}, '2026-12-16T01:02:03Z')
+
+        # 2. Explicit audited carry-forward passes out-of-scope root manifest & root licenses/ changes.
+        review = {
+            'schemaVersion': 1,
+            'reviewedBy': 'mashagua',
+            'reviewedAt': '2026-12-16',
+            'notes': 'Host monorepo root manifests and licenses/ are outside installed skills/sample scope.',
+            'allowOutOfScopeRootDependencyCarryForward': True,
+            'allowOutOfScopeRootLicenseDirCarryForward': True,
+        }
+        Draft7Validator(schema).validate(review)
+        entry, _, report = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_script},
+            '2026-12-16T01:02:03Z', special_review=review)
+        self.assertEqual(entry['source']['ref'], new_script)
+        self.assertIn('licenses/dep-v2-MIT.txt', report['licenseEvidenceSha256'])
+        self.assertTrue(any('安装子目录外的仓库根依赖清单' in item for item in report['limitations']))
+        self.assertTrue(any('安装子目录外的根 licenses/' in item for item in report['limitations']))
+
+        # 3. In-scope dependency changes inside skills/sample still block even with root carry-forward enabled.
+        self.write('skills/sample/requirements.txt', 'requests==2.32.0\n')
+        in_scope_dep = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '依赖清单'):
+            audit_snapshots(
+                self.repo, self.entry, self.metadata, {'ref': self.old, 'head': in_scope_dep},
+                '2026-12-16T01:02:03Z', special_review=review)
+
+        # 4. Whole-repo install cannot enable out-of-scope root carry-forward.
+        whole_entry = copy.deepcopy(self.entry)
+        whole_meta = copy.deepcopy(self.metadata)
+        whole_entry['source'].pop('path', None)
+        whole_meta['provenance']['content'].pop('path', None)
+        with self.assertRaisesRegex(AuditBlocked, '整仓安装条目不得启用'):
+            audit_snapshots(
+                self.repo, whole_entry, whole_meta, {'ref': self.old, 'head': new_script},
+                '2026-12-16T01:02:03Z', special_review=review)
+
+    def test_pure_doc_subdirectory_auto_exempts_out_of_scope_root_manifests(self):
+        (self.repo / 'skills/sample/scripts/tool.py').unlink()
+        self.write('skills/sample/reference.md', '# Guide\n')
+        self.write('package.json', json.dumps({'name': 'docs-host', 'dependencies': {'yaml': '2.8.0'}}))
+        self._rebind_old(self.commit())
+
+        self.write('package.json', json.dumps({'name': 'docs-host', 'dependencies': {'yaml': '2.9.1', 'tar': '8.1.5'}}))
+        self.write('skills/sample/reference.md', '# Updated Guide\n')
+        new_doc = self.commit()
+        entry, _, report = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_doc}, '2026-12-16T01:02:03Z')
+        self.assertEqual(entry['source']['ref'], new_doc)
+        self.assertTrue(any('安装子目录外的仓库根依赖清单' in item for item in report['limitations']))
+
+
 if __name__ == '__main__': unittest.main()
