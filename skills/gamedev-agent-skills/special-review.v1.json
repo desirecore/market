@@ -1,20 +1,763 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-05",
-  "notes": "Upstream update review of gamedev-agent-skills 523eb36d (from main pin c6ca6c41). Draft PR #446 stopped only at installed-notice-delivery for all 79 children: the declared root NOTICE (compliance.noticePath) is not inside each child directory. The existing collection-client readback already records NOTICE (SHA-256 2dcb65b1c5be...) attached to every scope, and the root NOTICE and LICENSE are byte-identical at both pins, so the audited carry-forward applies; diagnostics honor that readback for collection installs since market PR #459. Collection inventory is unchanged (79 members). Installed-scope script edits total 33 lines across 10 files (PEP 723 headers, check-rule fixes); no network, shell or credential use was introduced. Other changes are skill docs, scripts/site assets, tests and CI outside the installed scopes. Upstream programs were not executed; not a security certification or runtime acceptance. Previous review: Verified root notice attachment for gamedev-agent-skills pin c6ca6c41c839b68319ffc08430b99ab768debc32 (collection (79 selected child directories)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c), NOTICE (SHA-256 2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 79 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "reviewedAt": "2026-12-16",
+  "notes": "Read-only review and official DesireCore v10.0.220 82-child install-copy readback of gamedev-agent-skills 523eb36dee00 -> badbc5682364 (#579, Awesome GameDev 3.0). Root Apache-2.0 LICENSE (6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c) and root NOTICE (2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8) are byte-identical. Root README sponsor section is outside all skills/* install scopes (verified zero sponsor/ad content inside skills/*). Collection expands from 79 to 82 members (+game-visuals, +web-game-playtest, +game-loop) and refreshes 34 existing child descriptions (including Godot 4.7 -> Godot 4 and UE 5.8 -> Unreal Engine 5 generalizations); updated bilingual shortDesc/summary across collection-child-overrides.json, entry.json and catalog-metadata.v1.json. Inspected all 4 changed/added helper scripts inside skills/* (new_game.py, check_test_results.py, playtest.mjs, game_loop.py): local stdlib / local Playwright test helpers only, no credential harvesting or remote telemetry. Official DesireCore v10.0.220 (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) install-copy readback verified LICENSE and NOTICE attached across all 82 installed child directories with allowCarryForwardWhenUnchanged: true and allowOutOfScopeRootDependencyCarryForward: true.",
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "acceptedCollectionPaths": [
+    "skills/disciplines/ai-behavior-trees-utility-ai",
+    "skills/disciplines/audio-design",
+    "skills/disciplines/camera-systems",
+    "skills/disciplines/create-game-assets",
+    "skills/disciplines/dialogue-systems",
+    "skills/disciplines/game-ai",
+    "skills/disciplines/game-feel",
+    "skills/disciplines/game-ui-ux",
+    "skills/disciplines/game-visuals",
+    "skills/disciplines/input-systems",
+    "skills/disciplines/level-design",
+    "skills/disciplines/performance-optimization",
+    "skills/disciplines/physics-tuning",
+    "skills/disciplines/procedural-gen",
+    "skills/disciplines/save-systems",
+    "skills/disciplines/shader-programming",
+    "skills/ebitengine/ebitengine-game",
+    "skills/genres/card-game",
+    "skills/genres/fps-shooter",
+    "skills/genres/platformer",
+    "skills/genres/puzzle",
+    "skills/genres/roguelike",
+    "skills/genres/rpg",
+    "skills/genres/survival-crafting",
+    "skills/genres/tower-defense",
+    "skills/genres/visual-novel",
+    "skills/godot/godot-2d-movement",
+    "skills/godot/godot-3d-essentials",
+    "skills/godot/godot-animation",
+    "skills/godot/godot-audio",
+    "skills/godot/godot-csharp",
+    "skills/godot/godot-export",
+    "skills/godot/godot-gdscript",
+    "skills/godot/godot-gdscript-headless-testing",
+    "skills/godot/godot-multiplayer",
+    "skills/godot/godot-nodes-scenes",
+    "skills/godot/godot-physics",
+    "skills/godot/godot-resources",
+    "skills/godot/godot-shaders",
+    "skills/godot/godot-signals-groups",
+    "skills/godot/godot-tilemap",
+    "skills/godot/godot-ui-control",
+    "skills/other-engines/bevy-ecs",
+    "skills/other-engines/defold-core",
+    "skills/other-engines/love2d-core",
+    "skills/other-engines/pygame-core",
+    "skills/other-engines/roblox-characters",
+    "skills/other-engines/roblox-datastores",
+    "skills/other-engines/roblox-luau",
+    "skills/other-engines/roblox-networking",
+    "skills/other-engines/roblox-physics",
+    "skills/other-engines/roblox-simulator-economy",
+    "skills/other-engines/roblox-studio-workflow",
+    "skills/other-engines/roblox-ui",
+    "skills/unity/unity-animation",
+    "skills/unity/unity-build-pipeline",
+    "skills/unity/unity-build-size",
+    "skills/unity/unity-csharp-scripting",
+    "skills/unity/unity-input-system",
+    "skills/unity/unity-navmesh",
+    "skills/unity/unity-physics",
+    "skills/unity/unity-scriptableobjects",
+    "skills/unity/unity-tilemap-2d",
+    "skills/unreal/unreal-behavior-trees",
+    "skills/unreal/unreal-blueprints",
+    "skills/unreal/unreal-cpp-gameplay",
+    "skills/unreal/unreal-enhanced-input",
+    "skills/unreal/unreal-niagara",
+    "skills/unreal/unreal-packaging",
+    "skills/web-engines/phaser-arcade-physics",
+    "skills/web-engines/phaser-core",
+    "skills/web-engines/pixijs-rendering",
+    "skills/web-engines/threejs-gltf-loading",
+    "skills/web-engines/threejs-materials-lighting",
+    "skills/web-engines/threejs-scene-setup",
+    "skills/web-engines/web-game-playtest",
+    "skills/workflows/game-docs",
+    "skills/workflows/game-jam",
+    "skills/workflows/game-loop",
+    "skills/workflows/itch-publish",
+    "skills/workflows/prototype-fast",
+    "skills/workflows/steam-publish"
+  ],
+  "acceptedFrontmatterSha256": {
+    "skills/disciplines/camera-systems": "ae1e3978aff8f72ec2c9d7ffd945e744fd0a0a689556cfcf90af638fb89403b3",
+    "skills/disciplines/dialogue-systems": "4cb8da64822efb45deb241ca3d4c2174dafaa3a81bae83ba3e934ab6cba193f3",
+    "skills/disciplines/game-ui-ux": "adb9960186abbd2264f1f072349b810853d60e6df29f6a857ad7f63a98bd2d0d",
+    "skills/disciplines/game-visuals": "53f667f79d17c01f578ad705a7f0931aade8736105c36a72814a6626e925d1be",
+    "skills/genres/platformer": "d49052fa15f3bdf2adf746ac4c91360fc73612430a0a73cb3fe2eb923d8cd296",
+    "skills/godot/godot-2d-movement": "bf33add372b3a7a6fa6f0e47888269c4abb2f0dc0d9bd7eeecea1697f68972b3",
+    "skills/godot/godot-3d-essentials": "f0e43ca9af0ebef67c77ec80c9360b1808a87330e6984ac63d55f36fcd95ee6c",
+    "skills/godot/godot-animation": "5c02e855c0d588727fe823d17f7734b11cebe4a65f1dde30627edb09d28bc7a7",
+    "skills/godot/godot-audio": "8e1c93583b066339547f4566937676cb2f971b769a764a38d1c82a2c5b015474",
+    "skills/godot/godot-csharp": "6e8292651b32413c2a5690703381aea4feec848c7ef1afe55583a5a2874d552d",
+    "skills/godot/godot-export": "1a86284fa2aeda5ea0f29f28bec870d52056e99454101ddd3f27ffdcdf49ffa0",
+    "skills/godot/godot-gdscript": "cf9065777237af7c13b8027abe46d816ea7b53135ab2e190868752425b43f26e",
+    "skills/godot/godot-gdscript-headless-testing": "5b6da6eaeaeb0c53a00c971f98a128a8e6b04088b84e3ecabc8df974890463f5",
+    "skills/godot/godot-multiplayer": "48e843f3d533c2657410a62a76cb7f89e4956e93ab0caaee4ebcde0b0c3defab",
+    "skills/godot/godot-nodes-scenes": "fb894aa2fd095dfb9b2879b2b0056424c62288b51353fe82f8f672e30c59349a",
+    "skills/godot/godot-physics": "abc6f3edfbe6bf8cea4c920d163aba36f244f53860ffc01483a966f531b3ff86",
+    "skills/godot/godot-resources": "0e2c920c2df6bd3744bc62a7a66d1de163222c74a055442a3f8640a3defb308a",
+    "skills/godot/godot-shaders": "6a321e7b708f5a990d456d4fa11f7673159f210a18231d55ea8d08bba6798e6c",
+    "skills/godot/godot-signals-groups": "d4998a6edc8d285d04a6c8ac84f96d862ef1b940f77ad7ae1cb46c0e0ed0e163",
+    "skills/godot/godot-tilemap": "b5285797422d7ee983d178aefbc50ca4a7d006858397219d868607e21aaf5a67",
+    "skills/godot/godot-ui-control": "d39e1af1d5ab8f3d8028d8e509d72ae98d4dcbfe27182346f42f965d0cc4803f",
+    "skills/other-engines/roblox-luau": "a109e5d0eb74fe24ce16b8cf670401194568432d161984c07079e97bcbcf0f6c",
+    "skills/other-engines/roblox-physics": "30bc5d7a91a556453d546e4b7e9c6cf6a62ea942333333a9b2a06bf592d56935",
+    "skills/other-engines/roblox-studio-workflow": "f1e537c826f586b0b1ec72ecc153d8b8e00e5bdf015798c920913a431375b1ff",
+    "skills/other-engines/roblox-ui": "c4dc2bc1226baf14032e4d9f7868d0cc7370c4eef172c8a9e6055bd88c87ad65",
+    "skills/unity/unity-csharp-scripting": "f01657cf5d5a5467409aae73b39ac3a3211a0222e57d87e6b53a558790492d96",
+    "skills/unity/unity-physics": "ff4aaeedcfbf9a94c5f2528a0ceac8239f2cea2fb3e90b5778a8152a9cb2aaa2",
+    "skills/unity/unity-tilemap-2d": "c818f1dff4cea388c0da27e8874891be7cdb5e37813a12801818bfcb51a54f10",
+    "skills/unreal/unreal-behavior-trees": "6104037defcf0fe712037c16c43f63e9e64f4f9853bed298e9d36373d1dcad4d",
+    "skills/unreal/unreal-blueprints": "616e92c82de7d4755c7dc4253ae88f74265500ed57ca2dc8ae61c2c168442571",
+    "skills/unreal/unreal-cpp-gameplay": "76eac4413439c727ffd552bbc1c97ea958ffbd40da7f085de661e0e03b9bf3a8",
+    "skills/unreal/unreal-enhanced-input": "7ee77501162ef253b12596d607910e3a8f33b655b68b46c9bf6409d9d59b8587",
+    "skills/unreal/unreal-niagara": "96a25a53c12f78f40f4d3365e06d453856dc35ef17eb2e088fe3487b4b71effc",
+    "skills/unreal/unreal-packaging": "7ec0284c0fbc594a6971cd3e70ccb41bb4424b8e0ec6aa5cac194259a3798a55",
+    "skills/web-engines/web-game-playtest": "21d12715e388342414049e2b5becc9cba6468a573cc2159acefe6ea1e288459c",
+    "skills/workflows/game-loop": "f78a0c128c6e58ece7559998425f6beb63feccc53c3b0deb6af1e86ce268b9e0",
+    "skills/workflows/prototype-fast": "865e7f1e2ad1370b8c03a12b75d9dfcdfbe22e060345110e20fea58065e574be"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+    "toRef": "badbc5682364339aa7976984c8348c8a754c2671",
+    "files": [
+      {
+        "path": "skills/disciplines/camera-systems",
+        "oldDescription": "Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when the camera lags, jitters while following, shows past the level edge, clips through walls or changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+        "newDescription": "Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzones, look-ahead, orbit, first-person look, split-screen, jitter, bounds, clipping, or applying a shake offset on top of Camera2D follow. Not for shake timing, intensity and hit-stop (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+        "newFrontmatterSha256": "ae1e3978aff8f72ec2c9d7ffd945e744fd0a0a689556cfcf90af638fb89403b3",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzones, look-ahead, orbit, first-person look, split-screen, jitter, bounds, clipping, or applying a shake offset on top of Camera2D follow. Not for shake timing, intensity and hit-stop (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+            "previousShortDesc": "Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when the camera lags, jitters while following, shows past the level edge, clips through walls or changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+            "sha256": "a3f32ef2442363ea935209b082631711ea85c8bdc3ee81ff721a7829db927221"
+          },
+          "zh-CN": {
+            "shortDesc": "构建游戏摄像机机位与跟随系统，提供引擎中立数学模型及 Godot 与 Cinemachine 3 示例。用于 2D 跟随、死区、预瞄、第三人称环绕、第一人称视角、分屏、抖动、边界限制、穿墙，或在 Camera2D 跟随之上叠加震动偏移。不用于震动时序、强度与顿帧（`game-feel`）或物理时间步抖动（`physics-tuning`）。",
+            "previousShortDesc": "构建并调校游戏摄像机，引擎中立，并对照 Godot 与 Cinemachine 3：带死区和预瞄的 2D 跟随、第三人称环绕、第一人称视角与分屏。用于摄像机滞后、跟随抖动、露出关卡边缘、穿墙或随帧率变化。不用于震动（`game-feel`）或物理时间步抖动（`physics-tuning`）。",
+            "sha256": "ab5e0dbf94de3eb008dda1b08a2e66d13aa17783bbdc6de1d15fbb13d4d60248"
+          }
+        }
+      },
+      {
+        "path": "skills/disciplines/dialogue-systems",
+        "oldDescription": "Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runner: lines, choices, conditions, variables and localization IDs. Use for NPC conversations, dialogue trees, barks, .ink or .yarn files, or dialogue that dead-ends. Not for visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`godot-ui-control`, `game-ui-ux`).",
+        "newDescription": "Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, variables, localization IDs, bark triggers, .ink or .yarn files, or dead ends. Not for writing lines of dialogue alone, visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`game-ui-ux`).",
+        "newFrontmatterSha256": "4cb8da64822efb45deb241ca3d4c2174dafaa3a81bae83ba3e934ab6cba193f3",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, variables, localization IDs, bark triggers, .ink or .yarn files, or dead ends. Not for writing lines of dialogue alone, visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`game-ui-ux`).",
+            "previousShortDesc": "Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runner: lines, choices, conditions, variables and localization IDs. Use for NPC conversations, dialogue trees, barks, .ink or .yarn files, or dialogue that dead-ends. Not for visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`godot-ui-control`, `game-ui-ux`).",
+            "sha256": "d379e8f94562ff52236f2515e5be2c096df6a5918979d17a5fa69c2a3ec7cfd3"
+          },
+          "zh-CN": {
+            "shortDesc": "使用 Ink、Yarn Spinner 或 JSON 实现分支对话。用于对话树、选项、条件、变量、本地化 ID、短喊触发、.ink 或 .yarn 文件，或排查走进死胡同的对话。不用于单纯撰写台词文本、视觉小说回顾与跳过（`visual-novel`）、任务系统（`rpg`）或文本框控件（`game-ui-ux`）。",
+            "previousShortDesc": "用 Ink、Yarn Spinner 或小型 JSON 图运行器构建引擎中立的分支对话：台词、选项、条件、变量与本地化 ID。用于 NPC 对话、对话树、短喊、.ink 或 .yarn 文件，或走进死胡同的对话。不用于视觉小说回顾与跳过（`visual-novel`）、任务（`rpg`）或文本框控件（`godot-ui-control`、`game-ui-ux`）。",
+            "sha256": "acb2f1ab9a8a0ee27ef685ead2270a494a732b2336651014f984f19b89e77cda"
+          }
+        }
+      },
+      {
+        "path": "skills/disciplines/game-ui-ux",
+        "oldDescription": "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with `godot-ui-control` or `roblox-ui`. Not for button juice (`game-feel`) or rebinding (`input-systems`).",
+        "newDescription": "Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controller navigation through submenus, event-driven HUDs and safe areas across devices. For one engine's widgets, layout properties, styling or focus APIs start with `godot-ui-control` or `roblox-ui`. Not for rebinding (`input-systems`) or button feedback (`game-feel`).",
+        "newFrontmatterSha256": "adb9960186abbd2264f1f072349b810853d60e6df29f6a857ad7f63a98bd2d0d",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controller navigation through submenus, event-driven HUDs and safe areas across devices. For one engine's widgets, layout properties, styling or focus APIs start with `godot-ui-control` or `roblox-ui`. Not for rebinding (`input-systems`) or button feedback (`game-feel`).",
+            "previousShortDesc": "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with `godot-ui-control` or `roblox-ui`. Not for button juice (`game-feel`) or rebinding (`input-systems`).",
+            "sha256": "3905395f625f207c4bbab3f6b19793cfa7caef586bfd8c5688a0c38951f76171"
+          },
+          "zh-CN": {
+            "shortDesc": "设计游戏的 HUD 与菜单流转。用于多屏缩放、清晰易读的血条、子菜单手柄无障碍焦点导航、事件驱动 HUD 与跨设备安全区。涉及具体引擎的控件、布局属性、样式或焦点 API 请先看 `godot-ui-control` 或 `roblox-ui`。不用于按键重绑定（`input-systems`）或按钮反馈手感（`game-feel`）。",
+            "previousShortDesc": "游戏 HUD 与菜单的引擎中立设计规则：锚点与容器、缩放、安全区、手柄焦点、由事件而非轮询驱动的 HUD，以及无障碍下限。用于超宽屏或手机上会坏掉的菜单、血条或背包界面。可与 `godot-ui-control` 或 `roblox-ui` 搭配。不用于按钮手感（`game-feel`）或按键重绑定（`input-systems`）。",
+            "sha256": "903ae0a9626aec529c859c58f66ee52420942d073ad82952d0d3ff93fd4b7a7e"
+          }
+        }
+      },
+      {
+        "path": "skills/genres/platformer",
+        "oldDescription": "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the engine skill (`godot-2d-movement`, `phaser-arcade-physics`). Not for generic input buffering (`input-systems`) or juice (`game-feel`).",
+        "newDescription": "Designs 2D platformer movement and levels. Use for jump or dash tutorials, gap sizing, checkpoints, wall jumps, one-way platforms, floaty controls, coyote time, jump buffering and variable height. Pair with the project's movement skill. Not for generic input buffering (`input-systems`) or juice (`game-feel`).",
+        "newFrontmatterSha256": "d49052fa15f3bdf2adf746ac4c91360fc73612430a0a73cb3fe2eb923d8cd296",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Designs 2D platformer movement and levels. Use for jump or dash tutorials, gap sizing, checkpoints, wall jumps, one-way platforms, floaty controls, coyote time, jump buffering and variable height. Pair with the project's movement skill. Not for generic input buffering (`input-systems`) or juice (`game-feel`).",
+            "previousShortDesc": "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the engine skill (`godot-2d-movement`, `phaser-arcade-physics`). Not for generic input buffering (`input-systems`) or juice (`game-feel`).",
+            "sha256": "4be567de4c149adb84314fed8aeb3736834ade97e160e90253d02e62375488e1"
+          },
+          "zh-CN": {
+            "shortDesc": "设计 2D 平台跳跃移动与关卡。用于跳跃或冲刺教学引导、跨度尺寸设计、检查点、墙跳、单向平台、发飘手感调校、土狼时间、跳跃缓冲与可变跳跃高度。可搭配项目对应的移动技能使用。不用于通用输入缓冲（`input-systems`）或综合打击反馈（`game-feel`）。",
+            "previousShortDesc": "在任何引擎中设计 2D 平台跳跃：跳跃手感（土狼时间、跳跃缓冲、可变高度、下落重力、拐角修正）、墙跳、危险、检查点与单向平台。用于类马里奥或蔚蓝，或跳跃发飘、滞后。可搭配引擎技能（`godot-2d-movement`、`phaser-arcade-physics`）。不用于通用输入缓冲（`input-systems`）或手感汁液（`game-feel`）。",
+            "sha256": "af34d1d5c77712166ec6438fcebb1c454b200fbfaec51fdef1955c44e2752df9"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-2d-movement",
+        "oldDescription": "Godot 4.7 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`).",
+        "newDescription": "Godot 4 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`).",
+        "newFrontmatterSha256": "bf33add372b3a7a6fa6f0e47888269c4abb2f0dc0d9bd7eeecea1697f68972b3",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`).",
+            "previousShortDesc": "Godot 4.7 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`).",
+            "sha256": "804b247df6f6b1058cf01861c862a0bfd22f7ea453931c72589bb36a454c45e9"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 中用 GDScript 写 CharacterBody2D 移动：平台跑跳、顶视角八向运动、斜坡与单向平台，并带无头落地测试。用于 2D 控制器不动、掉穿地板，或 is_on_floor() 始终为假。不用于土狼时间与跳跃手感（`platformer`）、RigidBody2D、射线或 3D（`godot-physics`），也不用于图块关卡（`godot-tilemap`）。",
+            "previousShortDesc": "Godot 4.7 中用 GDScript 写 CharacterBody2D 移动：平台跑跳、顶视角八向运动、斜坡与单向平台，并带无头落地测试。用于 2D 控制器不动、掉穿地板，或 is_on_floor() 始终为假。不用于土狼时间与跳跃手感（`platformer`）、RigidBody2D、射线或 3D（`godot-physics`），也不用于图块关卡（`godot-tilemap`）。",
+            "sha256": "f3aae21f922d1ae7c08b8128cfe45afdabfa7823ecddea5c370f6e143c777686"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-3d-essentials",
+        "oldDescription": "Godot 4.7 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`).",
+        "newDescription": "Godot 4 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`).",
+        "newFrontmatterSha256": "f0e43ca9af0ebef67c77ec80c9360b1808a87330e6984ac63d55f36fcd95ee6c",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`).",
+            "previousShortDesc": "Godot 4.7 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`).",
+            "sha256": "987058fcc0eb74240c56ac8b0133290eb86018456668d88e128f87e0c5f1d311"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 的 3D 场景搭建：Camera3D、灯光、WorldEnvironment（天空、环境光、色调映射、雾）、StandardMaterial3D、GridMap 以及局部与全局变换，并带无头场景检查。用于 3D 场景全黑或过曝、网格不可见，或子节点绕错误轴旋转。不用于空间着色器（`godot-shaders`）、刚体与射线（`godot-physics`）或摄像机手感（`camera-systems`）。",
+            "previousShortDesc": "Godot 4.7 的 3D 场景搭建：Camera3D、灯光、WorldEnvironment（天空、环境光、色调映射、雾）、StandardMaterial3D、GridMap 以及局部与全局变换，并带无头场景检查。用于 3D 场景全黑或过曝、网格不可见，或子节点绕错误轴旋转。不用于空间着色器（`godot-shaders`）、刚体与射线（`godot-physics`）或摄像机手感（`camera-systems`）。",
+            "sha256": "0ad23ca27406b848284cfcf685f782c56eb3e2e47673f3d85f6adf5a4ac6f180"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-animation",
+        "oldDescription": "Godot 4.7 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`).",
+        "newDescription": "Godot 4 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`).",
+        "newFrontmatterSha256": "5c02e855c0d588727fe823d17f7734b11cebe4a65f1dde30627edb09d28bc7a7",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`).",
+            "previousShortDesc": "Godot 4.7 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`).",
+            "sha256": "95b8e75a6d605ce48f3ed752aa979e04a70be300b39345eacafe4ff83d297367"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 动画 API：AnimationPlayer、AnimationTree 状态机、AnimatedSprite2D 与 create_tween() Tweens，并带无头状态测试。用于 travel() 无效、动画不播放、补间弹回，或日志提示 “Animation not found”。不用于缓动选择（`game-feel`）、精灵美术（`create-game-assets`）或 Unity（`unity-animation`）。",
+            "previousShortDesc": "Godot 4.7 动画 API：AnimationPlayer、AnimationTree 状态机、AnimatedSprite2D 与 create_tween() Tweens，并带无头状态测试。用于 travel() 无效、动画不播放、补间弹回，或日志提示 “Animation not found”。不用于缓动选择（`game-feel`）、精灵美术（`create-game-assets`）或 Unity（`unity-animation`）。",
+            "sha256": "3bc78efef9b823e83cbd0127c4a3f242e7d9314134c992ab4050c8b0b57b5434"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-audio",
+        "oldDescription": "Godot 4.7 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`).",
+        "newDescription": "Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`).",
+        "newFrontmatterSha256": "8e1c93583b066339547f4566937676cb2f971b769a764a38d1c82a2c5b015474",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`).",
+            "previousShortDesc": "Godot 4.7 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`).",
+            "sha256": "076827b776dd0aff6359363fd626d675dc0c9e243648bd6648bfe7faff08865f"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 音频 API：2D/3D AudioStreamPlayer、总线布局、AudioServer 音量与静音、复音、循环导入，以及用于节拍同步的播放位置。用于在 Godot 中接线效、音乐或音量滑条，或声音静音、被切断、不循环、不遵循总线。不用于引擎中立的混音、闪避或自适应音乐（`audio-design`）。",
+            "previousShortDesc": "Godot 4.7 音频 API：2D/3D AudioStreamPlayer、总线布局、AudioServer 音量与静音、复音、循环导入，以及用于节拍同步的播放位置。用于在 Godot 中接线效、音乐或音量滑条，或声音静音、被切断、不循环、不遵循总线。不用于引擎中立的混音、闪避或自适应音乐（`audio-design`）。",
+            "sha256": "1ef01c65fdb83716c2da3a309ebef7f669a0dcbd22b3d0f4969138ecbcb1eabc"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-csharp",
+        "oldDescription": "C# and .NET in Godot 4.7: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`).",
+        "newDescription": "C# and .NET in Godot 4: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`).",
+        "newFrontmatterSha256": "6e8292651b32413c2a5690703381aea4feec848c7ef1afe55583a5a2874d552d",
+        "locales": {
+          "en-US": {
+            "shortDesc": "C# and .NET in Godot 4: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`).",
+            "previousShortDesc": "C# and .NET in Godot 4.7: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`).",
+            "sha256": "00f1bb6c9bdbe434facdb6ba074bfcea94da0c41cdd4d6c2f1a3e05c2d58f24b"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 中的 C# 与 .NET：partial 节点类、PascalCase 生命周期、[Export] 与 [Signal]、作为 C# 事件的信号、.csproj 以及调用 GDScript。用于 Godot 的 .cs 脚本、把 GDScript 迁到 C#、构建失败，或 Web/Android 导出失败。不用于 GDScript（`godot-gdscript`）、Unity C#（`unity-csharp-scripting`）或导出预设（`godot-export`）。",
+            "previousShortDesc": "Godot 4.7 中的 C# 与 .NET：partial 节点类、PascalCase 生命周期、[Export] 与 [Signal]、作为 C# 事件的信号、.csproj 以及调用 GDScript。用于 Godot 的 .cs 脚本、把 GDScript 迁到 C#、构建失败，或 Web/Android 导出失败。不用于 GDScript（`godot-gdscript`）、Unity C#（`unity-csharp-scripting`）或导出预设（`godot-export`）。",
+            "sha256": "446a68c0c16dc9675f9afc6df1cd8cabbcff810afb1aee114556172061575d6b"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-export",
+        "oldDescription": "Exports Godot 4.7 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+        "newDescription": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+        "newFrontmatterSha256": "1a86284fa2aeda5ea0f29f28bec870d52056e99454101ddd3f27ffdcdf49ffa0",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+            "previousShortDesc": "Exports Godot 4.7 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+            "sha256": "2726950529171778795ec5fcab42d117c9b2e042cf21acd998e964e04fd06acc"
+          },
+          "zh-CN": {
+            "shortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。",
+            "previousShortDesc": "导出 Godot 4.7 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。",
+            "sha256": "4f7af656efc22ab55d2a247462657338bb7934be3e4b82d637cb806329848ce7"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-gdscript",
+        "oldDescription": "GDScript 2.0 for Godot 4.7: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`).",
+        "newDescription": "GDScript 2.0 for Godot 4: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`).",
+        "newFrontmatterSha256": "cf9065777237af7c13b8027abe46d816ea7b53135ab2e190868752425b43f26e",
+        "locales": {
+          "en-US": {
+            "shortDesc": "GDScript 2.0 for Godot 4: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`).",
+            "previousShortDesc": "GDScript 2.0 for Godot 4.7: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`).",
+            "sha256": "b699fd67045f10ade02d7a3928fad1dacc129a161982e3ff54bc643a8c217b92"
+          },
+          "zh-CN": {
+            "shortDesc": "面向 Godot 4 的 GDScript 2.0：静态类型、@export 与 @onready、await 与协程，以及 3.x 代码迁移。用于 .gd 解析错误（“Cannot infer the type”）、协程永不恢复、@onready 为 null，或升级破坏。不用于信号（`godot-signals-groups`）、场景（`godot-nodes-scenes`）、C#（`godot-csharp`）或 CI 测试（`godot-gdscript-headless-testing`）。",
+            "previousShortDesc": "面向 Godot 4.7 的 GDScript 2.0：静态类型、@export 与 @onready、await 与协程，以及 3.x 代码迁移。用于 .gd 解析错误（“Cannot infer the type”）、协程永不恢复、@onready 为 null，或升级破坏。不用于信号（`godot-signals-groups`）、场景（`godot-nodes-scenes`）、C#（`godot-csharp`）或 CI 测试（`godot-gdscript-headless-testing`）。",
+            "sha256": "b64b70c49b89ef3b7b626c9bddeed01f737fb8bcd65aaf289e60dcc45f6b67dd"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-gdscript-headless-testing",
+        "oldDescription": "Runs Godot 4.7 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`).",
+        "newDescription": "Runs Godot 4 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`).",
+        "newFrontmatterSha256": "5b6da6eaeaeb0c53a00c971f98a128a8e6b04088b84e3ecabc8df974890463f5",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Runs Godot 4 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`).",
+            "previousShortDesc": "Runs Godot 4.7 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`).",
+            "sha256": "15138cfb179ab81ea144e940dd277f9c421a8541a0431004add2a39685c2db4f"
+          },
+          "zh-CN": {
+            "shortDesc": "用 godot --headless 与失败时非零退出的 SceneTree 运行器来跑 Godot 4 GDScript 测试，以便 CI 把关合并。负责 CI 中的 Godot 测试。用于 GitHub Actions 任务，或无头运行挂起、即使有 SCRIPT ERROR 仍以 0 退出。不用于 CI 导出（`godot-export`）、GDScript 语言本身（`godot-gdscript`）或 Unity 测试（`unity-csharp-scripting`）。",
+            "previousShortDesc": "用 godot --headless 与失败时非零退出的 SceneTree 运行器来跑 Godot 4.7 GDScript 测试，以便 CI 把关合并。负责 CI 中的 Godot 测试。用于 GitHub Actions 任务，或无头运行挂起、即使有 SCRIPT ERROR 仍以 0 退出。不用于 CI 导出（`godot-export`）、GDScript 语言本身（`godot-gdscript`）或 Unity 测试（`unity-csharp-scripting`）。",
+            "sha256": "ece04eec61c9716a4f716110234e2cd8f4068b1234c2ca15b8772261cd29aa93"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-multiplayer",
+        "oldDescription": "Godot 4.7 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`).",
+        "newDescription": "Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`).",
+        "newFrontmatterSha256": "48e843f3d533c2657410a62a76cb7f89e4956e93ab0caaee4ebcde0b0c3defab",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`).",
+            "previousShortDesc": "Godot 4.7 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`).",
+            "sha256": "6bc6728664d0fa60e69f61b0c4dbce8bbc37fdb1864766eb07e7962f0f4e4d9a"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 高层多人：ENet 主持与加入、带 rpc_id() 的 @rpc、MultiplayerSpawner 与 MultiplayerSynchronizer，并带双实例无头测试。用于 Godot 在线或局域网合作，或被拒绝的 RPC、客户端缺少生成节点、状态不同步。不用于 Roblox（`roblox-networking`）、服务器导出（`godot-export`）或本机分屏（`camera-systems`）。",
+            "previousShortDesc": "Godot 4.7 高层多人：ENet 主持与加入、带 rpc_id() 的 @rpc、MultiplayerSpawner 与 MultiplayerSynchronizer，并带双实例无头测试。用于 Godot 在线或局域网合作，或被拒绝的 RPC、客户端缺少生成节点、状态不同步。不用于 Roblox（`roblox-networking`）、服务器导出（`godot-export`）或本机分屏（`camera-systems`）。",
+            "sha256": "a007b43b3288ad5d59d33b23340b7b2d69cf45c380c5042973adf0c79d1a2c5f"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-nodes-scenes",
+        "oldDescription": "Godot 4.7 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`).",
+        "newDescription": "Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`).",
+        "newFrontmatterSha256": "fb894aa2fd095dfb9b2879b2b0056424c62288b51353fe82f8f672e30c59349a",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`).",
+            "previousShortDesc": "Godot 4.7 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`).",
+            "sha256": "80f39f8e5162c59eeedb477f7a0db761521dc726c401f2d2819af4611a7ccfc8"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 场景树结构：可复用的 .tscn 场景、instantiate()、自动加载，以及损坏的 res:// 路径与 uid 检查器。用于生成子弹或敌人，或出现 “Node not found”、“previously freed instance”，或文件移动后场景损坏，即使使用者只说项目坏了。不用于 GDScript 语法（`godot-gdscript`）或信号（`godot-signals-groups`）。",
+            "previousShortDesc": "Godot 4.7 场景树结构：可复用的 .tscn 场景、instantiate()、自动加载，以及损坏的 res:// 路径与 uid 检查器。用于生成子弹或敌人，或出现 “Node not found”、“previously freed instance”，或文件移动后场景损坏，即使使用者只说项目坏了。不用于 GDScript 语法（`godot-gdscript`）或信号（`godot-signals-groups`）。",
+            "sha256": "cac52512a16cda6986d856b3845873c2fbe808cc195c7d85e42d00b280a84877"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-physics",
+        "oldDescription": "Godot 4.7 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`).",
+        "newDescription": "Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`).",
+        "newFrontmatterSha256": "abc6f3edfbe6bf8cea4c920d163aba36f244f53860ffc01483a966f531b3ff86",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`).",
+            "previousShortDesc": "Godot 4.7 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`).",
+            "sha256": "de8cf3bcacf8bc69e5b50720dc49c889ada57ae7df6923e63ccac1de2a562034"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 的 2D/3D 物理 API：各种 body 与 Area 类型、collision_layer 与 mask 位、受伤盒的 Area 信号、RayCast 与空间查询，以及 Jolt（自 4.6 起为 3D 默认）。用于物体相互穿过、body_entered 从不触发，或射线打到自身。不用于引擎中立的抖动与穿透（`physics-tuning`）或 CharacterBody 移动（`godot-2d-movement`）。",
+            "previousShortDesc": "Godot 4.7 的 2D/3D 物理 API：各种 body 与 Area 类型、collision_layer 与 mask 位、受伤盒的 Area 信号、RayCast 与空间查询，以及 Jolt（自 4.6 起为 3D 默认）。用于物体相互穿过、body_entered 从不触发，或射线打到自身。不用于引擎中立的抖动与穿透（`physics-tuning`）或 CharacterBody 移动（`godot-2d-movement`）。",
+            "sha256": "e695085d7ae267a20402195ad6f7780e7378da7aeab07a124d8b06e167a3b3d4"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-resources",
+        "oldDescription": "Godot 4.7 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`).",
+        "newDescription": "Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`).",
+        "newFrontmatterSha256": "0e2c920c2df6bd3744bc62a7a66d1de163222c74a055442a3f8640a3defb308a",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`).",
+            "previousShortDesc": "Godot 4.7 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`).",
+            "sha256": "f904b81458ac456b54310ee1dbfb76df5eef4401f7bc83f21aacdbe812586245"
+          },
+          "zh-CN": {
+            "shortDesc": "用自定义 Resource 在 Godot 4 做数据驱动设计：class_name 与 @export 字段、.tres 文件、共享引用与 duplicate_deep()、uid 与线程加载。用于把物品、数值或敌人配置做成数据，或改一个敌人却改到所有敌人、.tres 无法加载。不用于存档槽（`save-systems`）或 C# 版本（`godot-csharp`）。",
+            "previousShortDesc": "用自定义 Resource 在 Godot 4.7 做数据驱动设计：class_name 与 @export 字段、.tres 文件、共享引用与 duplicate_deep()、uid 与线程加载。用于把物品、数值或敌人配置做成数据，或改一个敌人却改到所有敌人、.tres 无法加载。不用于存档槽（`save-systems`）或 C# 版本（`godot-csharp`）。",
+            "sha256": "0c5b93ff85b3dc7680e7cf58c22c68073f34b9b5966130a3e752aa8d6f86a757"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-shaders",
+        "oldDescription": "Godot 4.7 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`).",
+        "newDescription": "Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`).",
+        "newFrontmatterSha256": "6a321e7b708f5a990d456d4fa11f7673159f210a18231d55ea8d08bba6798e6c",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`).",
+            "previousShortDesc": "Godot 4.7 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`).",
+            "sha256": "a7edd70a00bc0efc2c7a9ddff3df4bd1650e1bcbc11972d85ff052ced5d717b8"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 着色语言语法与管线：canvas_item、spatial 与粒子着色器、内置变量、ShaderMaterial 接线、无头编译检查以及 3.x 移植。用于 .gdshader、SHADER ERROR、从 GDScript 设置着色器参数，或效果过曝、排序错误。不用于溶解或描边等效果数学（`shader-programming`）。",
+            "previousShortDesc": "Godot 4.7 着色语言语法与管线：canvas_item、spatial 与粒子着色器、内置变量、ShaderMaterial 接线、无头编译检查以及 3.x 移植。用于 .gdshader、SHADER ERROR、从 GDScript 设置着色器参数，或效果过曝、排序错误。不用于溶解或描边等效果数学（`shader-programming`）。",
+            "sha256": "e15f1d9171b804347fc12bc5d79a009469ce6633d0524be83d35d01dcd52054b"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-signals-groups",
+        "oldDescription": "Godot 4.7 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`).",
+        "newDescription": "Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`).",
+        "newFrontmatterSha256": "d4998a6edc8d285d04a6c8ac84f96d862ef1b940f77ad7ae1cb46c0e0ed0e163",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`).",
+            "previousShortDesc": "Godot 4.7 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`).",
+            "sha256": "8a00add303a1a7297a152dfeb2a1bc8c27fb7749ef55db352d88a97c8db9696c"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 信号与节点组：带类型的信号、用 Callable 的 connect()、一次性与延迟连接、事件总线自动加载与 call_group 广播。用于节点需通信但不要硬引用、处理函数触发两次或从不触发，或日志提示 “already connected”。不用于 GDScript 语法（`godot-gdscript`）或自动加载设置（`godot-nodes-scenes`）。",
+            "previousShortDesc": "Godot 4.7 信号与节点组：带类型的信号、用 Callable 的 connect()、一次性与延迟连接、事件总线自动加载与 call_group 广播。用于节点需通信但不要硬引用、处理函数触发两次或从不触发，或日志提示 “already connected”。不用于 GDScript 语法（`godot-gdscript`）或自动加载设置（`godot-nodes-scenes`）。",
+            "sha256": "33fa2b499dad14c6428b0e8e83498352798277213c939d64128c776d616e0250"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-tilemap",
+        "oldDescription": "Godot 4.7 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`).",
+        "newDescription": "Godot 4 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`).",
+        "newFrontmatterSha256": "b5285797422d7ee983d178aefbc50ca4a7d006858397219d868607e21aaf5a67",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`).",
+            "previousShortDesc": "Godot 4.7 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`).",
+            "sha256": "e14a3331557cc92fe2be8159bfd35dc0ea38b9a37d5a2d6ec19576ac83239840"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 中用 TileMapLayer 与 TileSet 做图块地图：图集源、数据层、地形自动拼接，以及运行时的 set_cell 或 local_to_map。用于 Godot 的 2D 图块关卡、没有碰撞的图块、点到错误格子，或迁移已弃用的 TileMap。不用于 Unity（`unity-tilemap-2d`）、图块美术（`create-game-assets`）或生成（`procedural-gen`）。",
+            "previousShortDesc": "Godot 4.7 中用 TileMapLayer 与 TileSet 做图块地图：图集源、数据层、地形自动拼接，以及运行时的 set_cell 或 local_to_map。用于 Godot 的 2D 图块关卡、没有碰撞的图块、点到错误格子，或迁移已弃用的 TileMap。不用于 Unity（`unity-tilemap-2d`）、图块美术（`create-game-assets`）或生成（`procedural-gen`）。",
+            "sha256": "0e4bd0cc42bca6b00d464159751acb883da4f967322498a0c7becf42242fdc5f"
+          }
+        }
+      },
+      {
+        "path": "skills/godot/godot-ui-control",
+        "oldDescription": "Godot 4.7 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for engine-neutral UI rules (`game-ui-ux`; load both) or rebinding (`input-systems`).",
+        "newDescription": "Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for screen flow between menus (`game-ui-ux`) or rebinding (`input-systems`).",
+        "newFrontmatterSha256": "d39e1af1d5ab8f3d8028d8e509d72ae98d4dcbfe27182346f42f965d0cc4803f",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for screen flow between menus (`game-ui-ux`) or rebinding (`input-systems`).",
+            "previousShortDesc": "Godot 4.7 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for engine-neutral UI rules (`game-ui-ux`; load both) or rebinding (`input-systems`).",
+            "sha256": "fc62cca7415f8a249fb3ed7679acce54f0c72a0ca71f57648398df9019abff6d"
+          },
+          "zh-CN": {
+            "shortDesc": "Godot 4 用于菜单与 HUD 的 Control 节点 API：锚点、Container、Theme 与 StyleBox、焦点邻接与拉伸设置，并带无头布局检查。用于 Godot UI 重叠、缩放后漂移、按钮忽略手柄，或不可见面板吞掉点击。不用于多界面之间的菜单流转（`game-ui-ux`）或按键重绑定（`input-systems`）。",
+            "previousShortDesc": "Godot 4.7 用于菜单与 HUD 的 Control 节点 API：锚点、Container、Theme 与 StyleBox、焦点邻接与拉伸设置，并带无头布局检查。用于 Godot UI 重叠、缩放后漂移、按钮忽略手柄，或不可见面板吞掉点击。不用于引擎中立的 UI 规则（`game-ui-ux`；两者应一起加载）或重绑定（`input-systems`）。",
+            "sha256": "6e51f3ca0d7eae0318951fac018e96846e7ff2dd7e853103d6d349df32244764"
+          }
+        }
+      },
+      {
+        "path": "skills/other-engines/roblox-luau",
+        "oldDescription": "Roblox Luau scripting and code structure: services, Instances, Script vs LocalScript vs ModuleScript, the task library and typed Luau, with selene and luau-lsp checks. Use when a LocalScript does not run, a client gets nil after joining or wait() needs replacing. Not for remotes (`roblox-networking`), saving (`roblox-datastores`) or live-place edits (`roblox-studio-workflow`).",
+        "newDescription": "Writes and debugs Roblox Luau scripts, services and modules. Use for LocalScript execution, task scheduling, nil after joining, typed Luau, selene or luau-lsp errors. Not for remotes (`roblox-networking`), saving (`roblox-datastores`), place structure, tags, attributes or choosing where to put instances (`roblox-studio-workflow`).",
+        "newFrontmatterSha256": "a109e5d0eb74fe24ce16b8cf670401194568432d161984c07079e97bcbcf0f6c",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Writes and debugs Roblox Luau scripts, services and modules. Use for LocalScript execution, task scheduling, nil after joining, typed Luau, selene or luau-lsp errors. Not for remotes (`roblox-networking`), saving (`roblox-datastores`), place structure, tags, attributes or choosing where to put instances (`roblox-studio-workflow`).",
+            "previousShortDesc": "Roblox Luau scripting and code structure: services, Instances, Script vs LocalScript vs ModuleScript, the task library and typed Luau, with selene and luau-lsp checks. Use when a LocalScript does not run, a client gets nil after joining or wait() needs replacing. Not for remotes (`roblox-networking`), saving (`roblox-datastores`) or live-place edits (`roblox-studio-workflow`).",
+            "sha256": "4336002087037a8a71997749a1b1dcd0300251cd6a027eaaf3058926e2967344"
+          },
+          "zh-CN": {
+            "shortDesc": "编写并调试 Roblox Luau 脚本、服务与模块。用于 LocalScript 执行、task 调度、客户端加入后为 nil、带类型 Luau，以及 selene 或 luau-lsp 报错。不用于远程通信（`roblox-networking`）、数据存档（`roblox-datastores`），或场景结构、标签、属性与实例层级安放位置（`roblox-studio-workflow`）。",
+            "previousShortDesc": "Roblox Luau 脚本与代码结构：服务、Instance、Script 与 LocalScript 与 ModuleScript、task 库与带类型的 Luau，并含 selene 与 luau-lsp 检查。用于 LocalScript 不运行、客户端加入后得到 nil，或需要替换 wait()。不用于远程（`roblox-networking`）、存档（`roblox-datastores`）或现场编辑（`roblox-studio-workflow`）。",
+            "sha256": "39a5e5f64feb50bb7e68e46263c6f59f019e1cba5c3510d9b3c7167437fa408a"
+          }
+        }
+      },
+      {
+        "path": "skills/other-engines/roblox-physics",
+        "oldDescription": "Roblox physics and spatial queries: assemblies, constraints, collision groups, Raycast and Shapecast, and network ownership. Use when parts fall through or jitter, Touched is unreliable, a ray hits the shooter, or BodyMovers need replacing. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`).",
+        "newDescription": "Handles Roblox physics, assemblies, constraints, collision groups, raycasts, shapecasts and network ownership. Use for jitter, tunnelling, unreliable Touched events, migrating BodyMovers or slowdowns with many moving parts. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`).",
+        "newFrontmatterSha256": "30bc5d7a91a556453d546e4b7e9c6cf6a62ea942333333a9b2a06bf592d56935",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Handles Roblox physics, assemblies, constraints, collision groups, raycasts, shapecasts and network ownership. Use for jitter, tunnelling, unreliable Touched events, migrating BodyMovers or slowdowns with many moving parts. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`).",
+            "previousShortDesc": "Roblox physics and spatial queries: assemblies, constraints, collision groups, Raycast and Shapecast, and network ownership. Use when parts fall through or jitter, Touched is unreliable, a ray hits the shooter, or BodyMovers need replacing. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`).",
+            "sha256": "88f70b8432fcc0c6ae1bc8b47d9e6c35df89564cde47b27f2434ebce6bb390b9"
+          },
+          "zh-CN": {
+            "shortDesc": "处理 Roblox 物理、装配体、约束、碰撞组、射线检测、形状投射与网络所有权。用于物理抖动、高速穿透、不可靠的 Touched 事件、迁移旧版 BodyMovers，或大量移动部件导致的性能下降。不用于命中合法性校验（`roblox-networking`）、Humanoid 角色移动（`roblox-characters`）或引擎中立物理调校（`physics-tuning`）。",
+            "previousShortDesc": "Roblox 物理与空间查询：装配体、约束、碰撞组、Raycast 与 Shapecast，以及网络所有权。用于零件掉落或抖动、Touched 不可靠、射线打到射击者，或需要替换 BodyMovers。不用于命中合法性（`roblox-networking`）、Humanoid 移动（`roblox-characters`）或引擎中立调校（`physics-tuning`）。",
+            "sha256": "e8cfe87599cb67b9579b7e87662fc198294b4727f09131b0803425b97fd2b8a9"
+          }
+        }
+      },
+      {
+        "path": "skills/other-engines/roblox-studio-workflow",
+        "oldDescription": "Safely edits an existing Roblox place or Rojo project: finds the source of truth and proves changes with the right test mode or Studio MCP (execute_luau). Use when an agent edits a .rbxl or Rojo project, works through Studio MCP tools, or must report what was tested. Not for installing Studio MCP (`roblox-get-started`) or the feature code (`roblox-luau`, `roblox-ui`).",
+        "newDescription": "Edits and tests a Roblox place or Rojo project. Use for where scripts and assets belong in Studio, CollectionService tags vs Attributes, source of truth, Studio MCP, execute_luau or selecting a playtest mode. Not for installing Studio MCP (`roblox-get-started`) or Luau syntax (`roblox-luau`).",
+        "newFrontmatterSha256": "f1e537c826f586b0b1ec72ecc153d8b8e00e5bdf015798c920913a431375b1ff",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Edits and tests a Roblox place or Rojo project. Use for where scripts and assets belong in Studio, CollectionService tags vs Attributes, source of truth, Studio MCP, execute_luau or selecting a playtest mode. Not for installing Studio MCP (`roblox-get-started`) or Luau syntax (`roblox-luau`).",
+            "previousShortDesc": "Safely edits an existing Roblox place or Rojo project: finds the source of truth and proves changes with the right test mode or Studio MCP (execute_luau). Use when an agent edits a .rbxl or Rojo project, works through Studio MCP tools, or must report what was tested. Not for installing Studio MCP (`roblox-get-started`) or the feature code (`roblox-luau`, `roblox-ui`).",
+            "sha256": "c43e6873919cdd91450fa6fc1411839db18e7cfb3b4cd2b67d3de0b16d2e9881"
+          },
+          "zh-CN": {
+            "shortDesc": "编辑并测试 Roblox 场景或 Rojo 项目。用于确定脚本与资产在 Studio 中的归属层级、CollectionService 标签与 Attributes 选型、确定事实来源、使用 Studio MCP 与 execute_luau，或选择试玩测试模式。不用于安装 Studio MCP（`roblox-get-started`）或 Luau 语法细节（`roblox-luau`）。",
+            "previousShortDesc": "安全编辑已有 Roblox 场景或 Rojo 项目：找到事实来源，并用正确的测试模式或 Studio MCP（execute_luau）证明改动。用于智能体编辑 .rbxl 或 Rojo 项目、通过 Studio MCP 工具工作，或必须报告测了什么。不用于安装 Studio MCP（`roblox-get-started`），也不用于功能代码本身（`roblox-luau`、`roblox-ui`）。",
+            "sha256": "e709f231148f797c1a5258de822addb89e4e265bb09d3be3391cf7fbaa5f9ceb"
+          }
+        }
+      },
+      {
+        "path": "skills/other-engines/roblox-ui",
+        "oldDescription": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Load `game-ui-ux` too. Not for input mapping (`input-systems`) or purchase checks (`roblox-networking`).",
+        "newDescription": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Not for menu flow across screens (`game-ui-ux`), input mapping (`input-systems`) or purchase checks (`roblox-networking`).",
+        "newFrontmatterSha256": "c4dc2bc1226baf14032e4d9f7868d0cc7370c4eef172c8a9e6055bd88c87ad65",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Not for menu flow across screens (`game-ui-ux`), input mapping (`input-systems`) or purchase checks (`roblox-networking`).",
+            "previousShortDesc": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Load `game-ui-ux` too. Not for input mapping (`input-systems`) or purchase checks (`roblox-networking`).",
+            "sha256": "00c826672699df5063bf0a06ad2a2a939c0cc17b71a6f01077f5e8af3998524e"
+          },
+          "zh-CN": {
+            "shortDesc": "使用 ScreenGui 与 PlayerGui 构建 Roblox UI：ResetOnSpawn、UDim2 缩放与偏移、UIListLayout 弹性布局、安全区、StyleSheet、手柄焦点选择与触控适配。用于 Roblox 的 HUD、商店或设置菜单，或修复手机裁切、重生重置、丢失手柄焦点。不用于跨界面菜单流转（`game-ui-ux`）、输入映射（`input-systems`）或购买校验（`roblox-networking`）。",
+            "previousShortDesc": "用 ScreenGui 与 PlayerGui 做 Roblox UI：ResetOnSpawn、UDim2 的缩放与偏移、UIListLayout 弹性、安全区、StyleSheet、手柄选择与触控。用于 Roblox 的 HUD、商店或设置菜单，或手机上裁切、重生重置、丢失手柄焦点。也应加载 `game-ui-ux`。不用于输入映射（`input-systems`）或购买校验（`roblox-networking`）。",
+            "sha256": "6d9ce6e064027b89750f151d43af94fa63b76c3d7345946bfb94e9409397fa6b"
+          }
+        }
+      },
+      {
+        "path": "skills/unity/unity-csharp-scripting",
+        "oldDescription": "Writes and fixes Unity 6.3 LTS C# gameplay scripts: MonoBehaviour lifecycle, serialization, .meta/GUID discipline and command-line tests. Use for new or renamed .cs files, \"Missing script\" or a field missing from the Inspector. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
+        "newDescription": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
+        "newFrontmatterSha256": "f01657cf5d5a5467409aae73b39ac3a3211a0222e57d87e6b53a558790492d96",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
+            "previousShortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts: MonoBehaviour lifecycle, serialization, .meta/GUID discipline and command-line tests. Use for new or renamed .cs files, \"Missing script\" or a field missing from the Inspector. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
+            "sha256": "f6af97bbf61228ce0e8e70f1906d01ac2e28cece9ca9f4cbb7385cc9a4059901"
+          },
+          "zh-CN": {
+            "shortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。",
+            "previousShortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本：MonoBehaviour 生命周期、序列化、.meta/GUID 纪律与命令行测试。用于新建或重命名 .cs 文件、“Missing script”，或 Inspector 中字段丢失。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建（`unity-build-pipeline`）。",
+            "sha256": "a93646b984da00df8e2ce91babe4c4188796d20cf321688c3810dde1555f5828"
+          }
+        }
+      },
+      {
+        "path": "skills/unity/unity-physics",
+        "oldDescription": "Unity 6.3 LTS physics in 3D and 2D: Rigidbody and Rigidbody2D, forces and linearVelocity, the layer collision matrix and raycasts. Use when an object falls through the floor, OnTriggerEnter never fires, or a ground ray hits the player. Not for engine-neutral tunnelling tuning (`physics-tuning`), tilemap colliders (`unity-tilemap-2d`) or NavMesh (`unity-navmesh`).",
+        "newDescription": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
+        "newFrontmatterSha256": "ff4aaeedcfbf9a94c5f2528a0ceac8239f2cea2fb3e90b5778a8152a9cb2aaa2",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
+            "previousShortDesc": "Unity 6.3 LTS physics in 3D and 2D: Rigidbody and Rigidbody2D, forces and linearVelocity, the layer collision matrix and raycasts. Use when an object falls through the floor, OnTriggerEnter never fires, or a ground ray hits the player. Not for engine-neutral tunnelling tuning (`physics-tuning`), tilemap colliders (`unity-tilemap-2d`) or NavMesh (`unity-navmesh`).",
+            "sha256": "d172ec0f079627be11bb328a2a93273f8167e754c648bd8ac52e93ed81c2aa16"
+          },
+          "zh-CN": {
+            "shortDesc": "Unity 6.3 LTS 的 3D 与 2D 动态刚体物理。用于 Rigidbody 与 Rigidbody2D 受力、linearVelocity、触发器、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。",
+            "previousShortDesc": "Unity 6.3 LTS 的 3D 与 2D 物理：Rigidbody 与 Rigidbody2D、力与 linearVelocity、层碰撞矩阵与射线。用于物体掉穿地板、OnTriggerEnter 从不触发，或地面射线打到玩家。不用于引擎中立的穿透调校（`physics-tuning`）、图块碰撞体（`unity-tilemap-2d`）或 NavMesh（`unity-navmesh`）。",
+            "sha256": "9235bb62d68e384ac58259cd95333caceafeb7199fc335803202644adb725622"
+          }
+        }
+      },
+      {
+        "path": "skills/unity/unity-tilemap-2d",
+        "oldDescription": "Unity 6.3 LTS 2D tilemaps: the Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule Tiles and runtime SetTile. Use for painting or generating a tile level, seams between tile colliders, RuleTile not found, or hex and isometric grids. Not for level design (`level-design`), generation (`procedural-gen`), movement (`unity-physics`) or Godot (`godot-tilemap`).",
+        "newDescription": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
+        "newFrontmatterSha256": "c818f1dff4cea388c0da27e8874891be7cdb5e37813a12801818bfcb51a54f10",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
+            "previousShortDesc": "Unity 6.3 LTS 2D tilemaps: the Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule Tiles and runtime SetTile. Use for painting or generating a tile level, seams between tile colliders, RuleTile not found, or hex and isometric grids. Not for level design (`level-design`), generation (`procedural-gen`), movement (`unity-physics`) or Godot (`godot-tilemap`).",
+            "sha256": "505fbbd5fbbb69f9ce9c1b6695cfd81515a34a9cf5ba67d402969334aef3a37b"
+          },
+          "zh-CN": {
+            "shortDesc": "Unity 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。",
+            "previousShortDesc": "Unity 6.3 LTS 的 2D 图块地图：Tile Palette、带 Composite Collider 的 Tilemap Collider 2D、Rule Tiles 与运行时 SetTile。用于绘制或生成图块关卡、图块碰撞体接缝、找不到 RuleTile，或六边形与等轴测网格。不用于关卡设计（`level-design`）、生成（`procedural-gen`）、移动（`unity-physics`）或 Godot（`godot-tilemap`）。",
+            "sha256": "f2bd355b31b1b26fadae815b653d2bab8bff60ff0669b276c7b8af29387a0f9d"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-behavior-trees",
+        "oldDescription": "Unreal Engine 5 (UE 5.8) NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`).",
+        "newDescription": "Unreal Engine 5 NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`).",
+        "newFrontmatterSha256": "6104037defcf0fe712037c16c43f63e9e64f4f9853bed298e9d36373d1dcad4d",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unreal Engine 5 NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`).",
+            "previousShortDesc": "Unreal Engine 5 (UE 5.8) NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`).",
+            "sha256": "bd479590066306ca2ceb39c367501e9748128654fea7875cd129a398528fbce3"
+          },
+          "zh-CN": {
+            "shortDesc": "用 Behavior Trees、Blackboards、EQS 与 StateTree 做 Unreal Engine 5的 NPC AI：带 Observer Aborts 的装饰器、C++ BTTask 节点，以及从 AIController 运行树。用于 UE 敌人 AI、BT_、BB_ 或 EQS_ 资产，“AI 只是站着”或 “MoveTo fails”。不用于引擎中立的行为树或效用代码（`ai-behavior-trees-utility-ai`），也不用于在 FSM 与 BT 之间选择（`game-ai`）。",
+            "previousShortDesc": "用 Behavior Trees、Blackboards、EQS 与 StateTree 做 Unreal Engine 5（UE 5.8）的 NPC AI：带 Observer Aborts 的装饰器、C++ BTTask 节点，以及从 AIController 运行树。用于 UE 敌人 AI、BT_、BB_ 或 EQS_ 资产，“AI 只是站着”或 “MoveTo fails”。不用于引擎中立的行为树或效用代码（`ai-behavior-trees-utility-ai`），也不用于在 FSM 与 BT 之间选择（`game-ai`）。",
+            "sha256": "ce1c052709b7c5c2a5ae303ccb34593f134c53ad44376c31d2d1fe71b7d87e70"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-blueprints",
+        "oldDescription": "Unreal Engine 5 (UE 5.8) Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`).",
+        "newDescription": "Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`).",
+        "newFrontmatterSha256": "616e92c82de7d4755c7dc4253ae88f74265500ed57ca2dc8ae61c2c168442571",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`).",
+            "previousShortDesc": "Unreal Engine 5 (UE 5.8) Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`).",
+            "sha256": "bff8d2e046c32c1ae828eb44bee6f7b488d65a7194bb7d079c89966a6645432d"
+          },
+          "zh-CN": {
+            "shortDesc": "Unreal Engine 5的蓝图可视化脚本：Blueprint Class 与关卡蓝图、Event Graph，以及 Cast、接口与 Event Dispatcher。用于蓝图图、一个蓝图如何调用另一个、“cast failed”、缓慢的 Event Tick 或蓝图编译错误。不用于 C++（`unreal-cpp-gameplay`）、输入资产（`unreal-enhanced-input`）或 AI 树（`unreal-behavior-trees`）。",
+            "previousShortDesc": "Unreal Engine 5（UE 5.8）的蓝图可视化脚本：Blueprint Class 与关卡蓝图、Event Graph，以及 Cast、接口与 Event Dispatcher。用于蓝图图、一个蓝图如何调用另一个、“cast failed”、缓慢的 Event Tick 或蓝图编译错误。不用于 C++（`unreal-cpp-gameplay`）、输入资产（`unreal-enhanced-input`）或 AI 树（`unreal-behavior-trees`）。",
+            "sha256": "a0ef245ef22766e31488f2ced2b765ef989506222c17ccdeecded21efe8fcb8e"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-cpp-gameplay",
+        "oldDescription": "Unreal Engine 5 (UE 5.8) C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope.",
+        "newDescription": "Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope.",
+        "newFrontmatterSha256": "76eac4413439c727ffd552bbc1c97ea958ffbd40da7f085de661e0e03b9bf3a8",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope.",
+            "previousShortDesc": "Unreal Engine 5 (UE 5.8) C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope.",
+            "sha256": "1cdb03b706d25d0817bc118f5cfed5403073d1958cb64b43ee2cc431821d8bc3"
+          },
+          "zh-CN": {
+            "shortDesc": "Unreal Engine 5的 C++ 玩法代码：UCLASS 与 UPROPERTY 反射、Gameplay Framework、GC 安全指针、Build.cs 与命令行构建。用于 GENERATED_BODY、Live Coding、“unresolved external symbol” 或 UHT 错误。不用于蓝图（`unreal-blueprints`）、Enhanced Input（`unreal-enhanced-input`）或打包（`unreal-packaging`）；引擎源码构建不在范围内。",
+            "previousShortDesc": "Unreal Engine 5（UE 5.8）的 C++ 玩法代码：UCLASS 与 UPROPERTY 反射、Gameplay Framework、GC 安全指针、Build.cs 与命令行构建。用于 GENERATED_BODY、Live Coding、“unresolved external symbol” 或 UHT 错误。不用于蓝图（`unreal-blueprints`）、Enhanced Input（`unreal-enhanced-input`）或打包（`unreal-packaging`）；引擎源码构建不在范围内。",
+            "sha256": "967e7de53320602d81ee7c409110266e82b4088814caa3a6fc7aa86201eea963"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-enhanced-input",
+        "oldDescription": "Unreal Engine 5 (UE 5.8) player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`).",
+        "newDescription": "Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`).",
+        "newFrontmatterSha256": "7ee77501162ef253b12596d607910e3a8f33b655b68b46c9bf6409d9d59b8587",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`).",
+            "previousShortDesc": "Unreal Engine 5 (UE 5.8) player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`).",
+            "sha256": "240c087b73d18d545d330b6843ea5fd514bd7ef49d24042362a54de4e39ede50"
+          },
+          "zh-CN": {
+            "shortDesc": "用 Enhanced Input 做 Unreal Engine 5的玩家输入：Input Action（IA_）、Mapping Context（IMC_）、ETriggerEvent 绑定与可重映射按键。用于接线移动、视角或开火、做重绑定菜单，或输入无反应、重生后失效、每帧触发。不用于引擎中立的输入设计（`input-systems`）或 Character 类（`unreal-cpp-gameplay`）。",
+            "previousShortDesc": "用 Enhanced Input 做 Unreal Engine 5（UE 5.8）的玩家输入：Input Action（IA_）、Mapping Context（IMC_）、ETriggerEvent 绑定与可重映射按键。用于接线移动、视角或开火、做重绑定菜单，或输入无反应、重生后失效、每帧触发。不用于引擎中立的输入设计（`input-systems`）或 Character 类（`unreal-cpp-gameplay`）。",
+            "sha256": "27a0f07155a144a14fda14c2cf0e4b9569593636eb311a135614291b4cefd914"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-niagara",
+        "oldDescription": "Unreal Engine 5 (UE 5.8) Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`).",
+        "newDescription": "Unreal Engine 5 Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`).",
+        "newFrontmatterSha256": "96a25a53c12f78f40f4d3365e06d453856dc35ef17eb2e088fe3487b4b71effc",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Unreal Engine 5 Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`).",
+            "previousShortDesc": "Unreal Engine 5 (UE 5.8) Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`).",
+            "sha256": "eeb2d08a04fecf8cc7c1a375817e1764821d3415f85ceacc56ffde423633bb90"
+          },
+          "zh-CN": {
+            "shortDesc": "Unreal Engine 5的 Niagara 视效：系统、发射器、User 参数、从 C++ 或蓝图生成、边界以及 GPU 与 CPU 模拟。用于任何 Unreal 粒子效果、NS_ 资产、枪口焰或命中，或效果不显示、在屏幕边缘消失、永不停止。不用于 Unity VFX Graph、着色器编写（`shader-programming`）或击停（`game-feel`）。",
+            "previousShortDesc": "Unreal Engine 5（UE 5.8）的 Niagara 视效：系统、发射器、User 参数、从 C++ 或蓝图生成、边界以及 GPU 与 CPU 模拟。用于任何 Unreal 粒子效果、NS_ 资产、枪口焰或命中，或效果不显示、在屏幕边缘消失、永不停止。不用于 Unity VFX Graph、着色器编写（`shader-programming`）或击停（`game-feel`）。",
+            "sha256": "3b82834c66908b41b3f721db19b0a71c7db4e17cb07b86362c8fd0f31b96eac1"
+          }
+        }
+      },
+      {
+        "path": "skills/unreal/unreal-packaging",
+        "oldDescription": "Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`).",
+        "newDescription": "Packages and ships Unreal Engine 5 projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`).",
+        "newFrontmatterSha256": "7ec0284c0fbc594a6971cd3e70ccb41bb4424b8e0ec6aa5cac194259a3798a55",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Packages and ships Unreal Engine 5 projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`).",
+            "previousShortDesc": "Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`).",
+            "sha256": "68b9ddda1c095072e815d9c831d3ed945571419b89c26f8159c0ed22fab74dc6"
+          },
+          "zh-CN": {
+            "shortDesc": "打包并交付 Unreal Engine 5项目：Shipping 构建、cooking、pak/IoStore，以及用 UAT 与 cook 日志阅读的 RunUAT BuildCookRun。用于打包后黑屏、构建中缺少地图、“BUILD FAILED” 或 AutomationTool 退出码。不用于商店上传（`steam-publish`、`itch-publish`）或玩法编译错误（`unreal-cpp-gameplay`）。",
+            "previousShortDesc": "打包并交付 Unreal Engine 5（UE 5.8）项目：Shipping 构建、cooking、pak/IoStore，以及用 UAT 与 cook 日志阅读的 RunUAT BuildCookRun。用于打包后黑屏、构建中缺少地图、“BUILD FAILED” 或 AutomationTool 退出码。不用于商店上传（`steam-publish`、`itch-publish`）或玩法编译错误（`unreal-cpp-gameplay`）。",
+            "sha256": "c98e928df34d7b49ecad06599772355aeee14a12ecdd58a5b2540de1b291dee9"
+          }
+        }
+      },
+      {
+        "path": "skills/workflows/prototype-fast",
+        "oldDescription": "Builds a throwaway playable prototype in about an hour to answer one question, usually \"is this mechanic fun?\": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or retune call. Use for \"prototype this\", \"just get something playable\" or whether to keep prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).",
+        "newDescription": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design).",
+        "newFrontmatterSha256": "865e7f1e2ad1370b8c03a12b75d9dfcdfbe22e060345110e20fea58065e574be",
+        "locales": {
+          "en-US": {
+            "shortDesc": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design).",
+            "previousShortDesc": "Builds a throwaway playable prototype in about an hour to answer one question, usually \"is this mechanic fun?\": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or retune call. Use for \"prototype this\", \"just get something playable\" or whether to keep prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`).",
+            "sha256": "cf42ad9a70548292abd90c6431887154a52f7139aecbc4319015bea71d6a8318"
+          },
+          "zh-CN": {
+            "shortDesc": "用可玩原型快速验证游戏核心机制，或为提案划定垂直切片范围。用于制作一次性灰盒原型、判断哪些部分需要真实实现，以及决定保留或舍弃原型。不用于交付完整成品游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。",
+            "previousShortDesc": "大约一小时内做出可扔掉的可玩原型，用来回答一个问题，通常是“这个机制好玩吗？”：一问简报、灰盒、调试 HUD、试玩，以及保留、放弃或重调的决定。用于“先做个原型”、“先弄出能玩的东西”，或是否保留原型代码。不用于限时 jam（`game-jam`）或关卡体块（`level-design`）。",
+            "sha256": "4f15ae73c8f5f53b4057538ca45f704cb50a4b842d127d360c4f4632b91b26e4"
+          }
+        }
+      }
+    ]
+  },
   "acceptedClientAttachedNotices": {
-    "sourceRef": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+    "sourceRef": "badbc5682364339aa7976984c8348c8a754c2671",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
-    "clientReleaseTag": "v10.0.214",
+    "clientReleaseTag": "v10.0.220",
     "allowCarryForwardWhenUnchanged": true,
-    "observedAt": "2026-12-04T06:00:00Z",
+    "observedAt": "2026-12-16T09:53:12Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c",
     "scopes": [
       {
         "path": "skills/disciplines/ai-behavior-trees-utility-ai",
+        "contentDigest": "7d5f3e23c03ad220e9b5f2598d84f1980213bb4893705ae6ddae5048fdb403eb",
         "attached": [
           {
             "name": "LICENSE",
@@ -30,6 +773,7 @@
       },
       {
         "path": "skills/disciplines/audio-design",
+        "contentDigest": "35fb73b4ba81af1df8c9137ea336e12358eb1370269b3320209486510ed2a7cd",
         "attached": [
           {
             "name": "LICENSE",
@@ -45,6 +789,7 @@
       },
       {
         "path": "skills/disciplines/camera-systems",
+        "contentDigest": "4941db6b2b69180a269fd3651bb367d80a6d962f391b8d190839f1d85337f3c7",
         "attached": [
           {
             "name": "LICENSE",
@@ -60,6 +805,7 @@
       },
       {
         "path": "skills/disciplines/create-game-assets",
+        "contentDigest": "771dc6bcaf3d110b718935064db0a186272b27ac63eefa255a8ddb2ecc3a4788",
         "attached": [
           {
             "name": "LICENSE",
@@ -75,6 +821,7 @@
       },
       {
         "path": "skills/disciplines/dialogue-systems",
+        "contentDigest": "2bcdc9d1714b6d81c230c82bb8fea3cfc8908f0b18e801e64ec32328f764057c",
         "attached": [
           {
             "name": "LICENSE",
@@ -90,6 +837,7 @@
       },
       {
         "path": "skills/disciplines/game-ai",
+        "contentDigest": "d6d259d90241530ff209ee706a20af6f14961245bcdcacf55b751d022481fb01",
         "attached": [
           {
             "name": "LICENSE",
@@ -105,6 +853,7 @@
       },
       {
         "path": "skills/disciplines/game-feel",
+        "contentDigest": "8a99aed45028d0ddfb6620617ad59301e2c2b9ae93055f9c7946bf8edabaf5e3",
         "attached": [
           {
             "name": "LICENSE",
@@ -120,6 +869,23 @@
       },
       {
         "path": "skills/disciplines/game-ui-ux",
+        "contentDigest": "e8692342fbd3d69a8b1b7ddef2e57b64a4356ae13c912e0836cceeaedd27ff94",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/disciplines/game-visuals",
+        "contentDigest": "37228087f10c517d0cae16bf7a7729a8e4ccc0f95f059e2ba08f26d976683413",
         "attached": [
           {
             "name": "LICENSE",
@@ -135,6 +901,7 @@
       },
       {
         "path": "skills/disciplines/input-systems",
+        "contentDigest": "f57b17541d3775056adf5d4374b8a36dfece73f5b8e5d626c9e8199b6c470e13",
         "attached": [
           {
             "name": "LICENSE",
@@ -150,6 +917,7 @@
       },
       {
         "path": "skills/disciplines/level-design",
+        "contentDigest": "5bcfdbb2774ea9b23c1c71121488ca42b5ce3b9a719dda75d5e151e7c36727dd",
         "attached": [
           {
             "name": "LICENSE",
@@ -165,6 +933,7 @@
       },
       {
         "path": "skills/disciplines/performance-optimization",
+        "contentDigest": "c2cb7de12405add8cb25a3bffafb03f60f51d553636d353715be29ab525455e7",
         "attached": [
           {
             "name": "LICENSE",
@@ -180,6 +949,7 @@
       },
       {
         "path": "skills/disciplines/physics-tuning",
+        "contentDigest": "aba5d21785802fcd2d8e10d1e26058bf200c44707318d287297d5b06fc5a9d26",
         "attached": [
           {
             "name": "LICENSE",
@@ -195,6 +965,7 @@
       },
       {
         "path": "skills/disciplines/procedural-gen",
+        "contentDigest": "402547c9dbd77f1b241fcb504f42cae7685d123810dcb131481dbcb8ef003e5d",
         "attached": [
           {
             "name": "LICENSE",
@@ -210,6 +981,7 @@
       },
       {
         "path": "skills/disciplines/save-systems",
+        "contentDigest": "52e821247d51c0e46b75b9564b93ddec128e89710d293c1b7714b943d3c459ee",
         "attached": [
           {
             "name": "LICENSE",
@@ -225,6 +997,7 @@
       },
       {
         "path": "skills/disciplines/shader-programming",
+        "contentDigest": "9bc13b422bccdb0aa0e8beef329197c4ad258e5c688a02e7f36e71ee02bc0bc5",
         "attached": [
           {
             "name": "LICENSE",
@@ -240,6 +1013,7 @@
       },
       {
         "path": "skills/ebitengine/ebitengine-game",
+        "contentDigest": "389b1164b907ed0781922dfac831ba4074b77211c05170d25040f933b62b666f",
         "attached": [
           {
             "name": "LICENSE",
@@ -255,6 +1029,7 @@
       },
       {
         "path": "skills/genres/card-game",
+        "contentDigest": "e3c4b90780fb194da3c7b318f2c6f0bfbefe84e7740af88857596498437a3ca2",
         "attached": [
           {
             "name": "LICENSE",
@@ -270,6 +1045,7 @@
       },
       {
         "path": "skills/genres/fps-shooter",
+        "contentDigest": "adbf3f30a166dc926da84ae5468b5813f0b8ea3ff7226a9536014b329440795c",
         "attached": [
           {
             "name": "LICENSE",
@@ -285,6 +1061,7 @@
       },
       {
         "path": "skills/genres/platformer",
+        "contentDigest": "3e950f99247266cb15d8c0cbb060ac40ae6ab4f3319c228af6823c30655d56be",
         "attached": [
           {
             "name": "LICENSE",
@@ -300,6 +1077,7 @@
       },
       {
         "path": "skills/genres/puzzle",
+        "contentDigest": "99e75c1b510dc4404094ddbe374e0c5dca2d487a5619307201d9cedf8d9e2e0d",
         "attached": [
           {
             "name": "LICENSE",
@@ -315,6 +1093,7 @@
       },
       {
         "path": "skills/genres/roguelike",
+        "contentDigest": "4f2182b7b7771160182405b5494b9a6b8340cf35ba0dd85cd7b76f2cc07c9e52",
         "attached": [
           {
             "name": "LICENSE",
@@ -330,6 +1109,7 @@
       },
       {
         "path": "skills/genres/rpg",
+        "contentDigest": "ea7a79fa222fa93fc327f3abcc3b1dc31670560fa14a7d707b29b607e285b4fe",
         "attached": [
           {
             "name": "LICENSE",
@@ -345,6 +1125,7 @@
       },
       {
         "path": "skills/genres/survival-crafting",
+        "contentDigest": "0757bdac574fefbed02c394e398006c1ae5054a235ed8120ddb36125ffb59f7b",
         "attached": [
           {
             "name": "LICENSE",
@@ -360,6 +1141,7 @@
       },
       {
         "path": "skills/genres/tower-defense",
+        "contentDigest": "3bcb0ff1d16947757e1320b0f8b1a53b133f582efee985972d8747cca0250587",
         "attached": [
           {
             "name": "LICENSE",
@@ -375,6 +1157,7 @@
       },
       {
         "path": "skills/genres/visual-novel",
+        "contentDigest": "e732556df43280a28f3886ac14e63b70ca245257a43f9d744d0a008f78af38b8",
         "attached": [
           {
             "name": "LICENSE",
@@ -390,6 +1173,7 @@
       },
       {
         "path": "skills/godot/godot-2d-movement",
+        "contentDigest": "8a31c55ed78b2516481b6c04bf14963ce2c6d2df7201e3ceaad6b387399dca5f",
         "attached": [
           {
             "name": "LICENSE",
@@ -405,6 +1189,7 @@
       },
       {
         "path": "skills/godot/godot-3d-essentials",
+        "contentDigest": "e30038b6634e6c1d9813e8e0e4107286cd9e6895fd509d07823a9301e91ff951",
         "attached": [
           {
             "name": "LICENSE",
@@ -420,6 +1205,7 @@
       },
       {
         "path": "skills/godot/godot-animation",
+        "contentDigest": "49d0febed314e4c330c85736491f61841af6f146c2fa1c7e6cb72b3cea33b136",
         "attached": [
           {
             "name": "LICENSE",
@@ -435,6 +1221,7 @@
       },
       {
         "path": "skills/godot/godot-audio",
+        "contentDigest": "bc27200781c667dc8ccada0d13e0569b5e51c259f5c282cb25a28595f00767b1",
         "attached": [
           {
             "name": "LICENSE",
@@ -450,6 +1237,7 @@
       },
       {
         "path": "skills/godot/godot-csharp",
+        "contentDigest": "a8f9101554bd40cca0948f6ab86bceabc8b90cc0e405c2eb4a373c57257c1d1e",
         "attached": [
           {
             "name": "LICENSE",
@@ -465,6 +1253,7 @@
       },
       {
         "path": "skills/godot/godot-export",
+        "contentDigest": "db09c15ed85e9b494900ace9606432386d22a57ccf3219097a0668cc70d1424c",
         "attached": [
           {
             "name": "LICENSE",
@@ -480,6 +1269,7 @@
       },
       {
         "path": "skills/godot/godot-gdscript",
+        "contentDigest": "22279738988e7527fa1204cbe83168fda62026da7584b2059223f1bed0f78ddd",
         "attached": [
           {
             "name": "LICENSE",
@@ -495,6 +1285,7 @@
       },
       {
         "path": "skills/godot/godot-gdscript-headless-testing",
+        "contentDigest": "bbaced38d5a504d253fa6f36fa1deb3128211eed863b7b3d6f68536058dec4db",
         "attached": [
           {
             "name": "LICENSE",
@@ -510,6 +1301,7 @@
       },
       {
         "path": "skills/godot/godot-multiplayer",
+        "contentDigest": "f890baf6744bf438b9a7c105718c15187fd93563d8cf56cad961c598208db13f",
         "attached": [
           {
             "name": "LICENSE",
@@ -525,6 +1317,7 @@
       },
       {
         "path": "skills/godot/godot-nodes-scenes",
+        "contentDigest": "eaaf95401ae1cfdccff9506937e74802787300f6a9a64976d96adf20b882e881",
         "attached": [
           {
             "name": "LICENSE",
@@ -540,6 +1333,7 @@
       },
       {
         "path": "skills/godot/godot-physics",
+        "contentDigest": "e0d50db194b4c7535795ca51832450647452f97c158d188d959eec4581d35d4a",
         "attached": [
           {
             "name": "LICENSE",
@@ -555,6 +1349,7 @@
       },
       {
         "path": "skills/godot/godot-resources",
+        "contentDigest": "eabf792290035111604f435123f722c966594f73d9a7b9ddc606be9dec96be80",
         "attached": [
           {
             "name": "LICENSE",
@@ -570,6 +1365,7 @@
       },
       {
         "path": "skills/godot/godot-shaders",
+        "contentDigest": "34aa57e152c5a73bf9994324c9ecf0b65b405d6eae5f264819494438fedfbfb2",
         "attached": [
           {
             "name": "LICENSE",
@@ -585,6 +1381,7 @@
       },
       {
         "path": "skills/godot/godot-signals-groups",
+        "contentDigest": "76bac1492f139e03e4e808e93f4f1f5d527b4ebab676d8107fed77c7c096c3a1",
         "attached": [
           {
             "name": "LICENSE",
@@ -600,6 +1397,7 @@
       },
       {
         "path": "skills/godot/godot-tilemap",
+        "contentDigest": "03750de75446e9ffce5688e99a9702d1d7bfb305c1eb51316a001e2ef327817e",
         "attached": [
           {
             "name": "LICENSE",
@@ -615,6 +1413,7 @@
       },
       {
         "path": "skills/godot/godot-ui-control",
+        "contentDigest": "4e1171e112ad74a303d63371c2e451abda771c81d0d431a46f49dff200865982",
         "attached": [
           {
             "name": "LICENSE",
@@ -630,6 +1429,7 @@
       },
       {
         "path": "skills/other-engines/bevy-ecs",
+        "contentDigest": "776180df90d785751b5002fa15c0a42ba46bd952993268e79d979823c5216394",
         "attached": [
           {
             "name": "LICENSE",
@@ -645,6 +1445,7 @@
       },
       {
         "path": "skills/other-engines/defold-core",
+        "contentDigest": "2f89557fcce11cce6f76d2705f2453b5457558e221a59f10da2f12a81fcf612d",
         "attached": [
           {
             "name": "LICENSE",
@@ -660,6 +1461,7 @@
       },
       {
         "path": "skills/other-engines/love2d-core",
+        "contentDigest": "5ced1f47db95643da9a400e0e4314e924d385dc7b997472b775f31dbc3a5758b",
         "attached": [
           {
             "name": "LICENSE",
@@ -675,6 +1477,7 @@
       },
       {
         "path": "skills/other-engines/pygame-core",
+        "contentDigest": "284c011b7e0b3247e8a9d9bcaba33131467a0fb6e03881b11c90afc2156a54ca",
         "attached": [
           {
             "name": "LICENSE",
@@ -690,6 +1493,7 @@
       },
       {
         "path": "skills/other-engines/roblox-characters",
+        "contentDigest": "7b73c71ec9c60c58c68dfe225c50b2cc1c506d9a12b6e7af0dca724b2467af9e",
         "attached": [
           {
             "name": "LICENSE",
@@ -705,6 +1509,7 @@
       },
       {
         "path": "skills/other-engines/roblox-datastores",
+        "contentDigest": "39c8573794517f982f4ff55bbde25c68a5e5e84296722e988b9859f4b6084590",
         "attached": [
           {
             "name": "LICENSE",
@@ -720,6 +1525,7 @@
       },
       {
         "path": "skills/other-engines/roblox-luau",
+        "contentDigest": "cf8df596809bee794d0a1ca0f15988af820f1ed24ade85e2712e11baf7faea0b",
         "attached": [
           {
             "name": "LICENSE",
@@ -735,6 +1541,7 @@
       },
       {
         "path": "skills/other-engines/roblox-networking",
+        "contentDigest": "90ac343c9c45751f8cdf12983cfb9bb5c98d2e06567f3b8d9be2eb0960b62802",
         "attached": [
           {
             "name": "LICENSE",
@@ -750,6 +1557,7 @@
       },
       {
         "path": "skills/other-engines/roblox-physics",
+        "contentDigest": "223b1aa25905cc959afa30c7b79a26940441c6fae6c52c2ab9ed34eaa56bf36e",
         "attached": [
           {
             "name": "LICENSE",
@@ -765,6 +1573,7 @@
       },
       {
         "path": "skills/other-engines/roblox-simulator-economy",
+        "contentDigest": "09f21a042ead0f97e45bc7d9a9d3c9b9e138283eb80ac821f2b19fb040670cea",
         "attached": [
           {
             "name": "LICENSE",
@@ -780,6 +1589,7 @@
       },
       {
         "path": "skills/other-engines/roblox-studio-workflow",
+        "contentDigest": "8a392607f4c446bb9f809fbe998013f9550b527b39e8af8dac3b87a72cccd8a7",
         "attached": [
           {
             "name": "LICENSE",
@@ -795,6 +1605,7 @@
       },
       {
         "path": "skills/other-engines/roblox-ui",
+        "contentDigest": "dcd6edd6c584bf62d7e8e5902b21a9409101665b48c424d10f80178ff5b30003",
         "attached": [
           {
             "name": "LICENSE",
@@ -810,6 +1621,7 @@
       },
       {
         "path": "skills/unity/unity-animation",
+        "contentDigest": "fc72f01b0a088312a12dffcb4994ac1cb5a8fc2645a0477d7ba927d180638712",
         "attached": [
           {
             "name": "LICENSE",
@@ -825,6 +1637,7 @@
       },
       {
         "path": "skills/unity/unity-build-pipeline",
+        "contentDigest": "2aca02f4dc2fe594c601304fcbeaff4f61abc9b424d679f8342f8a8ab480f909",
         "attached": [
           {
             "name": "LICENSE",
@@ -840,6 +1653,7 @@
       },
       {
         "path": "skills/unity/unity-build-size",
+        "contentDigest": "038f7a6c77ef15e18ae39c607fbf8c70dfcca2f18455d11a0689b44f6409b430",
         "attached": [
           {
             "name": "LICENSE",
@@ -855,6 +1669,7 @@
       },
       {
         "path": "skills/unity/unity-csharp-scripting",
+        "contentDigest": "8baba45647ed2c844f10d31db808c6dc843fc06fbcdb32e4f9fd2f174b132829",
         "attached": [
           {
             "name": "LICENSE",
@@ -870,6 +1685,7 @@
       },
       {
         "path": "skills/unity/unity-input-system",
+        "contentDigest": "4179aea976ad5de1fc1150de8dfe0ea7496c63caff45e64fe31b9e1cd8a2715e",
         "attached": [
           {
             "name": "LICENSE",
@@ -885,6 +1701,7 @@
       },
       {
         "path": "skills/unity/unity-navmesh",
+        "contentDigest": "772650dbda728e004d92c47535639baf314c08bdc9f52e8e00bdddd7c939e02e",
         "attached": [
           {
             "name": "LICENSE",
@@ -900,6 +1717,7 @@
       },
       {
         "path": "skills/unity/unity-physics",
+        "contentDigest": "5359f70fb99867339f0299bbf7d7d767aa47d042ff42128ce068956aa6881e91",
         "attached": [
           {
             "name": "LICENSE",
@@ -915,6 +1733,7 @@
       },
       {
         "path": "skills/unity/unity-scriptableobjects",
+        "contentDigest": "6f224c6c82888034fdce01aa3de8626fc766cb894e44781d6005700ea30ab6f8",
         "attached": [
           {
             "name": "LICENSE",
@@ -930,6 +1749,7 @@
       },
       {
         "path": "skills/unity/unity-tilemap-2d",
+        "contentDigest": "477537d6cecaca0caafd33d9f9c331e6e5d569c684290b1c67f8509961e5847d",
         "attached": [
           {
             "name": "LICENSE",
@@ -945,6 +1765,7 @@
       },
       {
         "path": "skills/unreal/unreal-behavior-trees",
+        "contentDigest": "5541cea22c9e217fe11034f4419c27b542b1a800a84f72d8fc37d8702ea0e798",
         "attached": [
           {
             "name": "LICENSE",
@@ -960,6 +1781,7 @@
       },
       {
         "path": "skills/unreal/unreal-blueprints",
+        "contentDigest": "9f61fdf35b67e117fe15d152d9f469b0da19b3a923d611bb063b2f39ae1140ec",
         "attached": [
           {
             "name": "LICENSE",
@@ -975,6 +1797,7 @@
       },
       {
         "path": "skills/unreal/unreal-cpp-gameplay",
+        "contentDigest": "9911618f1cd6ffd6b12198890c79feaee64dfe375903a7cc057aacb1db01ada3",
         "attached": [
           {
             "name": "LICENSE",
@@ -990,6 +1813,7 @@
       },
       {
         "path": "skills/unreal/unreal-enhanced-input",
+        "contentDigest": "d0cc8788d34db8159a2a09f6e919e9395a6af779dec025a961c9c4ac7c961248",
         "attached": [
           {
             "name": "LICENSE",
@@ -1005,6 +1829,7 @@
       },
       {
         "path": "skills/unreal/unreal-niagara",
+        "contentDigest": "8ceae8e02caa6796fe7f4336d70daff6f5a8d5c628d72851dfd9d2870bdfdd3c",
         "attached": [
           {
             "name": "LICENSE",
@@ -1020,6 +1845,7 @@
       },
       {
         "path": "skills/unreal/unreal-packaging",
+        "contentDigest": "4c5cf2e8318c444771d6c67c07c31414bb6003dc144282479bcd61e76a06242f",
         "attached": [
           {
             "name": "LICENSE",
@@ -1035,6 +1861,7 @@
       },
       {
         "path": "skills/web-engines/phaser-arcade-physics",
+        "contentDigest": "cbb5fdb8081dab00ca5639fcdb64093193bbb07fc172f882c805ccbfd4b65ff5",
         "attached": [
           {
             "name": "LICENSE",
@@ -1050,6 +1877,7 @@
       },
       {
         "path": "skills/web-engines/phaser-core",
+        "contentDigest": "be9e789fc7b2917957d8864396e937bc300c2c89572424bed206047a08f86db7",
         "attached": [
           {
             "name": "LICENSE",
@@ -1065,6 +1893,7 @@
       },
       {
         "path": "skills/web-engines/pixijs-rendering",
+        "contentDigest": "d7db27b8e46ac676c4bcb5acfd54793ee8a407143f76afb6cf346ed5ed3083de",
         "attached": [
           {
             "name": "LICENSE",
@@ -1080,6 +1909,7 @@
       },
       {
         "path": "skills/web-engines/threejs-gltf-loading",
+        "contentDigest": "3747eaa6c4d20c50697798c2af3544a57de079f87211b685cf69b7050bf73d6d",
         "attached": [
           {
             "name": "LICENSE",
@@ -1095,6 +1925,7 @@
       },
       {
         "path": "skills/web-engines/threejs-materials-lighting",
+        "contentDigest": "165552bef5ef960de4d2f8d2abf4874f56ac3025aca5af9017f8d46fc1dba8ab",
         "attached": [
           {
             "name": "LICENSE",
@@ -1110,6 +1941,23 @@
       },
       {
         "path": "skills/web-engines/threejs-scene-setup",
+        "contentDigest": "9aac36a7df7eda5a9711c36c0d026a351982cb08641afc9a36cd9eab2361931c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/web-engines/web-game-playtest",
+        "contentDigest": "5b41221ca78585c0cfcebcf6a0dd0832217f8ff7cbf3c45821f89346d39fa93b",
         "attached": [
           {
             "name": "LICENSE",
@@ -1125,6 +1973,7 @@
       },
       {
         "path": "skills/workflows/game-docs",
+        "contentDigest": "b3ba834283ba4fba4cc1013fae657475a905b67c6c6177f8d4504c301374f9a1",
         "attached": [
           {
             "name": "LICENSE",
@@ -1140,6 +1989,23 @@
       },
       {
         "path": "skills/workflows/game-jam",
+        "contentDigest": "604d9b62701320400902f1e9b72d0f5654d65175cd324f2891f5d602da8d9c96",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
+          }
+        ]
+      },
+      {
+        "path": "skills/workflows/game-loop",
+        "contentDigest": "18d6e1d2d8ccbe01429d098a601ad3a710502a83fa10dc72fa2daeb514f65a7f",
         "attached": [
           {
             "name": "LICENSE",
@@ -1155,6 +2021,7 @@
       },
       {
         "path": "skills/workflows/itch-publish",
+        "contentDigest": "2af53c9dfa81b84bd32b5c0ccc478c29d6d0369b9d327bb405d436cf7488b22c",
         "attached": [
           {
             "name": "LICENSE",
@@ -1170,6 +2037,7 @@
       },
       {
         "path": "skills/workflows/prototype-fast",
+        "contentDigest": "f62782a926f087f7def324606f29b3fd1de707257e7965c8532bd61bbf5e33c5",
         "attached": [
           {
             "name": "LICENSE",
@@ -1185,6 +2053,7 @@
       },
       {
         "path": "skills/workflows/steam-publish",
+        "contentDigest": "a4a10f25bc3ad5b9fa2fd51a48d7e7b522f32e825d7f15bcdd189d1bdde125d9",
         "attached": [
           {
             "name": "LICENSE",
