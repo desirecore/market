@@ -679,7 +679,8 @@ def test_standalone_readback_cannot_claim_root_notice_delivery(case):
 
 
 @pytest.mark.parametrize('variant', [
-    'exact', 'old-client', 'wrong-client-tree', 'wrong-release', 'carry-forward',
+    'exact', 'carry-forward', 'carry-forward-changed-notice', 'carry-forward-colliding-notice',
+    'carry-forward-missing-floor', 'old-client', 'wrong-client-tree', 'wrong-release',
     'missing-notice', 'wrong-notice-hash', 'wrong-license-hash', 'wrong-pin',
     'wrong-scope', 'wrong-name', 'undeclared', 'different-declaration',
     'missing-floor', 'old-floor', 'unverified-floor', 'mismatched-floor', 'prerelease-floor',
@@ -696,7 +697,7 @@ def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
         case.metadata['governance']['compliance']['noticePath'] = (
             'NOTICE.other' if variant == 'different-declaration' else 'NOTICE'
         )
-    if variant != 'missing-floor':
+    if variant not in ('missing-floor', 'carry-forward-missing-floor'):
         case.entry['requiredClientVersion'] = {
             'old-floor': '10.0.219', 'unverified-floor': '10.0.221', 'prerelease-floor': '10.0.220-rc.1',
         }.get(variant, '10.0.220')
@@ -704,7 +705,12 @@ def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
             '10.0.219' if variant == 'mismatched-floor' else case.entry['requiredClientVersion']
         )
     baseline(case)
+    old_notice_sha = hashlib.sha256((case.repo/'NOTICE').read_bytes()).hexdigest()
     case.write('skills/sample/scripts/tool.py', 'new')
+    if variant == 'carry-forward-changed-notice':
+        case.write('NOTICE', 'Updated root NOTICE text')
+    if variant == 'carry-forward-colliding-notice':
+        case.write('skills/sample/NOTICE', 'Colliding child NOTICE')
     result = {'ref': case.old, 'head': case.commit()}
     license_sha = hashlib.sha256((case.repo/'LICENSE').read_bytes()).hexdigest()
     notice_sha = hashlib.sha256((case.repo/'NOTICE').read_bytes()).hexdigest()
@@ -722,7 +728,10 @@ def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
         attached.append({
             'name': 'NOTICE' if variant != 'wrong-name' else 'NOTICE.extra',
             'sourceName': 'NOTICE',
-            'sha256': notice_sha if variant != 'wrong-notice-hash' else 'a'*64,
+            'sha256': (
+                old_notice_sha if variant == 'carry-forward-changed-notice'
+                else (notice_sha if variant != 'wrong-notice-hash' else 'a'*64)
+            ),
         })
     if variant == 'wrong-license-hash':
         attached[0]['sha256'] = 'a'*64
@@ -734,13 +743,19 @@ def test_standalone_dual_attached_notices_require_exact_readback(case, variant):
         proof['scopes'][0]['path'] = 'skills/other'
     if variant == 'wrong-pin':
         proof['sourceRef'] = case.old
-    if variant == 'carry-forward':
+    if variant.startswith('carry-forward'):
         proof.update(sourceRef=case.old, allowCarryForwardWhenUnchanged=True)
     rows = inspect_snapshots(case.repo, case.entry, case.metadata, result, review)
+    if variant == 'carry-forward-colliding-notice':
+        assert any(r['gate'] == 'client-attached-notice' and r['state'] == 'blocked' for r in rows)
+        with pytest.raises(AuditBlocked):
+            audit_snapshots(case.repo, case.entry, case.metadata, result,
+                            '2026-12-09T00:00:00Z', special_review=review)
+        return
     separate_notice = next(row for row in rows if row['gate'] == 'installed-notice-delivery'
                            and row['evidence']['requiredNoticePath'] ==
                            case.metadata['governance']['compliance'].get('noticePath', 'NOTICE'))
-    if variant == 'exact':
+    if variant in ('exact', 'carry-forward'):
         assert separate_notice['state'] == 'info'
         assert separate_notice['evidence']['requiredNoticeSha256'] == notice_sha
         assert any(r['gate'] == 'installed-project-notice' and r['state'] == 'info' for r in rows)

@@ -127,7 +127,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     if review.get('acceptedClientAttachedNotices'):
         try:
             attached_scopes = accept_client_attached_notices(
-                review, repo, new, scopes, grants[new], license_value, is_collection=bool(entry.get('children')))
+                review, repo, new, scopes, grants[new], license_value, is_collection=bool(entry.get('children')), old=old)
         except AuditBlocked as error:
             add('.', 'client-attached-notice', 'blocked', 'introduced',
                 '专项复核的客户端附加通知证据无效或未绑定当前 pin。 / Client-attached notice special review is invalid or not bound to this pin.',
@@ -198,8 +198,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     dual_notice_release = (CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(accepted.get('clientCommit'))
                            if attached_scopes else None)
     dual_notice_floor = (dual_notice_release is not None and accepted.get('clientReleaseTag') == dual_notice_release[1]
-                         and not accepted.get('allowCarryForwardWhenUnchanged')
-                         and accepted.get('sourceRef') == new
+                         and (accepted.get('sourceRef') == new or bool(accepted.get('allowCarryForwardWhenUnchanged')))
                          and floor == dual_notice_release[1].removeprefix('v')
                          and floor == (metadata.get('compatibility') or {}).get('requiredClientVersion'))
     def install_readback(scope):
