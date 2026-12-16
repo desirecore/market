@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-22T14:17:33Z",
+  "reviewedAt": "2026-12-16T14:42:00Z",
   "source": {
     "url": "https://github.com/affaan-m/ECC.git",
-    "previousRef": "ef648e01899ba3e8dc6371642deaaf64b4477775",
-    "ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "previousRef": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "ref": "bf100d562a6643406a67a0ec3c63a6b68058112f",
     "paths": [
       "skills/security-review"
     ]
@@ -21,16 +21,18 @@
     "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
   },
   "observedVersions": {},
-  "contentManifestSha256": "069d9ea167843aaca3e7133b7e71fcd35d4512bd0fe75e793b0cc6400b32507c",
+  "contentManifestSha256": "7a66c83c191ac9be2a7e07d747d128c9699208905581c59ec18c4e0066a97332",
   "fileCount": 6,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
-    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。"
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
+    "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-16",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
