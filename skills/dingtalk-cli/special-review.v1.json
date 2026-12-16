@@ -1,15 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-13",
-  "notes": "Upstream update review of dingtalk-cli d16ee1e45caf -> f3d1119d551c (replacing draft #524). Collection inventory is unchanged at 16 skills/multi/* members; root Apache-2.0 LICENSE (SHA-256 1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd) and root NOTICE (SHA-256 b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80), plus nested skills/multi/dingtalk-aicard LICENSE/NOTICE, are byte-identical. Install-copy readback bound to this exact pin (no carry-forward) ran official DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5; collection notice attachment implementation commit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, tree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) in a clean isolated DESIRECORE_HOME across all 16 children at 2026-12-13T13:39:04Z: 15 children received root LICENSE and NOTICE directly, and skills/multi/dingtalk-aicard preserved its own LICENSE/NOTICE while receiving LICENSE.collection-root and NOTICE.collection-root. Two child descriptions changed (dingtalk-event: Yida approval/form changes and meeting start/join/end/invitation events; dingtalk-minutes: voice memos, AI calls, AI conversations and intercom records) and are bound in acceptedFrontmatterSha256 and acceptedDescriptionAndLocales with updated zh-CN/en-US shortDesc across collection-child-overrides.json, entry.json and catalog-metadata.v1.json. No upstream code was executed; dws CLI and DingTalk OAuth remain operator prerequisites. See docs/reviews/dingtalk-cli-f3d1119d551c.md.",
-  "acceptedFrontmatterSha256": {
-    "skills/multi/dingtalk-aicard": "48fe8a3ec30baf4db260993d60576748d15521af1104ee49a888eb86c4345b43",
-    "skills/multi/dingtalk-misc": "e5697ebe90f0ca24a4e831ad571cbcbdbd0b3f2de0ed7a4b04e40d76608fd90a",
-    "skills/multi/dingtalk-aitable": "9b1aa88f3fdca6361cd7c951c10238fe9bbc0c12bd5228a6f1adf8c3670c6206",
-    "skills/multi/dingtalk-event": "c4ab154f222ff930672f6843eba6d2bdf92c437e57028602a93a5e929eb37f38",
-    "skills/multi/dingtalk-minutes": "c81bf38f72ed54f82576bb3ebfbfd620425694622ce3f35ffd8156e8d0889ffd"
-  },
+  "reviewedAt": "2026-12-16",
+  "notes": "Read-only review of dingtalk-cli f3d1119d551c -> 02d0a180652b (#583). Collection inventory remains 16 skills/multi/* members with unchanged SKILL.md frontmatter; only skills/multi/dingtalk-tag/SKILL.md and references/manage-and-connect.md add 3 documentation lines listing OpenCode v2 (opencode2) local agent support. Root Apache-2.0 LICENSE (1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd), root NOTICE (b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80), and skills/multi/dingtalk-aicard's preserved own LICENSE/NOTICE are byte-identical, carrying forward the verified DesireCore v10.0.220 16-child install-copy readback (allowCarryForwardWhenUnchanged: true) plus allowOutOfScopeRootDependencyCarryForward.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "f3d1119d551cc561875e8f449e5a2f4204d0a423",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
@@ -275,48 +268,8 @@
         ],
         "contentDigest": "8181e8cbba3ceea0d5c16df3f4fc75a1f6d612c69e27233eed2b63df706c9db9"
       }
-    ]
+    ],
+    "allowCarryForwardWhenUnchanged": true
   },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "d16ee1e45cafd9a3b60dea8d4b2fcac5e941ad7c",
-    "toRef": "f3d1119d551cc561875e8f449e5a2f4204d0a423",
-    "files": [
-      {
-        "path": "skills/multi/dingtalk-event",
-        "oldDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出，监听审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、收到的 VoIP 通话邀请、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/好友添加成功、员工职位/部门变更、听记创建/纪要生成，互动卡片回调、AI 表格记录/字段/视图/数据表/仪表盘创建修改删除、文档节点/评论/成员/共享范围事件，应用事件发现、Schema 查询与消费。前缀：dws event。",
-        "newDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出、审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/添加、员工职位/部门变更、听记创建/纪要生成、互动卡片回调、AI 表格对象、文档节点/评论/成员/共享范围、监听宜搭审批/普通表单变化、会议开始/入会/结束/邀请，或发现应用事件、查询 Schema、消费事件。前缀：dws event。",
-        "newFrontmatterSha256": "c4ab154f222ff930672f6843eba6d2bdf92c437e57028602a93a5e929eb37f38",
-        "locales": {
-          "en-US": {
-            "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event.",
-            "previousShortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, plus AI Table and document change events. Command prefix: dws event.",
-            "sha256": "d8105ad6866afd3b55d7d104263b7e8607862ba3f570ae1f1b703b1deab84a4a"
-          },
-          "zh-CN": {
-            "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。",
-            "previousShortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调，以及 AI 表格和文档的变更事件。命令前缀 dws event。",
-            "sha256": "bf3034bee1ae686f65b39ec55fda146414d66a8a5612b9cf7105537666af4c94"
-          }
-        }
-      },
-      {
-        "path": "skills/multi/dingtalk-minutes",
-        "oldDescription": "钉钉 AI 听记。Use when 查询或修改听记摘要、完整逐字稿、关键词、标签、纪要模板及默认模板、行动项、录音、上传、听记内置思维导图、发言人洞察、ASR 热词/识别词配置或分享权限。独立 .amind 脑图文件的创建和主题读写走 dingtalk-misc 的 mind reference；写文档走 dingtalk-doc；建待办走 dingtalk-todo；日程走 dingtalk-calendar。命令前缀：dws minutes。",
-        "newDescription": "钉钉 AI 听记。Use when 查询或修改听记摘要、完整逐字稿、关键词、标签、纪要模板及默认模板、行动项、录音、上传，或读取语音备忘、AI 通话、AI 对话和对讲记录，以及听记内置思维导图、发言人洞察、ASR 热词/识别词配置或分享权限。独立 .amind 脑图文件的创建和主题读写走 dingtalk-misc 的 mind reference；写文档走 dingtalk-doc；建待办走 dingtalk-todo；日程走 dingtalk-calendar。命令前缀：dws minutes。",
-        "newFrontmatterSha256": "c81bf38f72ed54f82576bb3ebfbfd620425694622ce3f35ffd8156e8d0889ffd",
-        "locales": {
-          "en-US": {
-            "shortDesc": "DingTalk AI Minutes: read or edit summaries, transcripts, keywords, action items and recordings; read voice memos, AI calls, AI conversations and intercom records; upload audio, build mind maps, configure ASR hotwords, and review speaker insights and sharing permissions. Command prefix: dws minutes.",
-            "previousShortDesc": "DingTalk AI Minutes: read or edit summaries, transcripts, keywords, action items and recordings; upload audio, build mind maps, and review speaker insights and sharing permissions. Command prefix: dws minutes.",
-            "sha256": "9c60c44016b630e8681310f7a3a5e1f4cdf79e10c933a0ec561747a0895b26ca"
-          },
-          "zh-CN": {
-            "shortDesc": "钉钉 AI 听记：查询或修改摘要、逐字稿、关键词、行动项与录音，读取语音备忘、AI 通话、AI 对话和对讲记录，上传音频、生成思维导图、查看发言人洞察、ASR 热词配置与分享权限。命令前缀 dws minutes。",
-            "previousShortDesc": "钉钉 AI 听记：查询或修改摘要、逐字稿、关键词、行动项与录音，上传音频、生成思维导图、查看发言人洞察与分享权限。命令前缀 dws minutes。",
-            "sha256": "9af09e14a0dfef8e57fce5732658aa15753b7fa1b781b4037e6bf0ac7af3afc2"
-          }
-        }
-      }
-    ]
-  }
+  "allowOutOfScopeRootDependencyCarryForward": true
 }

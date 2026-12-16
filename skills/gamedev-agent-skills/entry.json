@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
     "repoBranch": "main",
-    "ref": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10"
+    "ref": "badbc5682364339aa7976984c8348c8a754c2671"
   },
   "riskLevel": "high",
   "children": [
@@ -66,10 +66,10 @@
       "path": "skills/disciplines/camera-systems",
       "i18n": {
         "en-US": {
-          "shortDesc": "Builds and tunes game cameras, engine-neutral with Godot and Cinemachine 3 mappings: 2D follow with deadzone and look-ahead, third-person orbit, first-person look and split-screen. Use when the camera lags, jitters while following, shows past the level edge, clips through walls or changes with frame rate. Not for shake (`game-feel`) or physics timestep jitter (`physics-tuning`)."
+          "shortDesc": "Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzones, look-ahead, orbit, first-person look, split-screen, jitter, bounds, clipping, or applying a shake offset on top of Camera2D follow. Not for shake timing, intensity and hit-stop (`game-feel`) or physics timestep jitter (`physics-tuning`)."
         },
         "zh-CN": {
-          "shortDesc": "构建并调校游戏摄像机，引擎中立，并对照 Godot 与 Cinemachine 3：带死区和预瞄的 2D 跟随、第三人称环绕、第一人称视角与分屏。用于摄像机滞后、跟随抖动、露出关卡边缘、穿墙或随帧率变化。不用于震动（`game-feel`）或物理时间步抖动（`physics-tuning`）。"
+          "shortDesc": "构建游戏摄像机机位与跟随系统，提供引擎中立数学模型及 Godot 与 Cinemachine 3 示例。用于 2D 跟随、死区、预瞄、第三人称环绕、第一人称视角、分屏、抖动、边界限制、穿墙，或在 Camera2D 跟随之上叠加震动偏移。不用于震动时序、强度与顿帧（`game-feel`）或物理时间步抖动（`physics-tuning`）。"
         }
       }
     },
@@ -90,10 +90,10 @@
       "path": "skills/disciplines/dialogue-systems",
       "i18n": {
         "en-US": {
-          "shortDesc": "Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runner: lines, choices, conditions, variables and localization IDs. Use for NPC conversations, dialogue trees, barks, .ink or .yarn files, or dialogue that dead-ends. Not for visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`godot-ui-control`, `game-ui-ux`)."
+          "shortDesc": "Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, variables, localization IDs, bark triggers, .ink or .yarn files, or dead ends. Not for writing lines of dialogue alone, visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`game-ui-ux`)."
         },
         "zh-CN": {
-          "shortDesc": "用 Ink、Yarn Spinner 或小型 JSON 图运行器构建引擎中立的分支对话：台词、选项、条件、变量与本地化 ID。用于 NPC 对话、对话树、短喊、.ink 或 .yarn 文件，或走进死胡同的对话。不用于视觉小说回顾与跳过（`visual-novel`）、任务（`rpg`）或文本框控件（`godot-ui-control`、`game-ui-ux`）。"
+          "shortDesc": "使用 Ink、Yarn Spinner 或 JSON 实现分支对话。用于对话树、选项、条件、变量、本地化 ID、短喊触发、.ink 或 .yarn 文件，或排查走进死胡同的对话。不用于单纯撰写台词文本、视觉小说回顾与跳过（`visual-novel`）、任务系统（`rpg`）或文本框控件（`game-ui-ux`）。"
         }
       }
     },
@@ -126,10 +126,22 @@
       "path": "skills/disciplines/game-ui-ux",
       "i18n": {
         "en-US": {
-          "shortDesc": "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of polling, and accessibility minimums. Use for menus, health bars or inventory screens that break on ultrawide or phones. Pair with `godot-ui-control` or `roblox-ui`. Not for button juice (`game-feel`) or rebinding (`input-systems`)."
+          "shortDesc": "Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controller navigation through submenus, event-driven HUDs and safe areas across devices. For one engine's widgets, layout properties, styling or focus APIs start with `godot-ui-control` or `roblox-ui`. Not for rebinding (`input-systems`) or button feedback (`game-feel`)."
         },
         "zh-CN": {
-          "shortDesc": "游戏 HUD 与菜单的引擎中立设计规则：锚点与容器、缩放、安全区、手柄焦点、由事件而非轮询驱动的 HUD，以及无障碍下限。用于超宽屏或手机上会坏掉的菜单、血条或背包界面。可与 `godot-ui-control` 或 `roblox-ui` 搭配。不用于按钮手感（`game-feel`）或按键重绑定（`input-systems`）。"
+          "shortDesc": "设计游戏的 HUD 与菜单流转。用于多屏缩放、清晰易读的血条、子菜单手柄无障碍焦点导航、事件驱动 HUD 与跨设备安全区。涉及具体引擎的控件、布局属性、样式或焦点 API 请先看 `godot-ui-control` 或 `roblox-ui`。不用于按键重绑定（`input-systems`）或按钮反馈手感（`game-feel`）。"
+        }
+      }
+    },
+    {
+      "id": "game-visuals",
+      "path": "skills/disciplines/game-visuals",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Turns everyday requests for a game's look into lighting, materials, particles and rendering choices. Use for \"make it feel rainy\", \"sparkles in the air\", \"wet streets that reflect the signs\", light bouncing off walls, cinematic atmosphere, global illumination or ray-traced reflections on a target device. Not for drawing new assets (create-game-assets), shader math (shader-programming), or a known engine API fix such as a broken Niagara emitter (unreal-niagara)."
+        },
+        "zh-CN": {
+          "shortDesc": "将对游戏画面观感的日常描述转化为灯光、材质、粒子与渲染方案选择。用于“营造雨天氛围”、“空气中的微光粒子”、“映射招牌的湿滑街道”、墙面间接反光、电影感氛围、目标设备上的全局光照或光线追踪反射。不用于绘制新美术资产（`create-game-assets`）、着色器数学推导（`shader-programming`）或已知引擎 API 故障修复（如 `unreal-niagara`）。"
         }
       }
     },
@@ -258,10 +270,10 @@
       "path": "skills/genres/platformer",
       "i18n": {
         "en-US": {
-          "shortDesc": "Designs 2D platformers in any engine: jump feel (coyote time, jump buffering, variable height, fall gravity, corner correction), wall jumps, hazards, checkpoints and one-way platforms. Use for a Mario- or Celeste-like, or a jump that feels floaty or laggy. Pair with the engine skill (`godot-2d-movement`, `phaser-arcade-physics`). Not for generic input buffering (`input-systems`) or juice (`game-feel`)."
+          "shortDesc": "Designs 2D platformer movement and levels. Use for jump or dash tutorials, gap sizing, checkpoints, wall jumps, one-way platforms, floaty controls, coyote time, jump buffering and variable height. Pair with the project's movement skill. Not for generic input buffering (`input-systems`) or juice (`game-feel`)."
         },
         "zh-CN": {
-          "shortDesc": "在任何引擎中设计 2D 平台跳跃：跳跃手感（土狼时间、跳跃缓冲、可变高度、下落重力、拐角修正）、墙跳、危险、检查点与单向平台。用于类马里奥或蔚蓝，或跳跃发飘、滞后。可搭配引擎技能（`godot-2d-movement`、`phaser-arcade-physics`）。不用于通用输入缓冲（`input-systems`）或手感汁液（`game-feel`）。"
+          "shortDesc": "设计 2D 平台跳跃移动与关卡。用于跳跃或冲刺教学引导、跨度尺寸设计、检查点、墙跳、单向平台、发飘手感调校、土狼时间、跳跃缓冲与可变跳跃高度。可搭配项目对应的移动技能使用。不用于通用输入缓冲（`input-systems`）或综合打击反馈（`game-feel`）。"
         }
       }
     },
@@ -342,10 +354,10 @@
       "path": "skills/godot/godot-2d-movement",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`)."
+          "shortDesc": "Godot 4 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction motion, slopes and one-way platforms, with a headless landing test. Use when a 2D controller will not move, falls through the floor or is_on_floor() is always false. Not for coyote time and jump feel (`platformer`), RigidBody2D, raycasts or 3D (`godot-physics`) or tile levels (`godot-tilemap`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 中用 GDScript 写 CharacterBody2D 移动：平台跑跳、顶视角八向运动、斜坡与单向平台，并带无头落地测试。用于 2D 控制器不动、掉穿地板，或 is_on_floor() 始终为假。不用于土狼时间与跳跃手感（`platformer`）、RigidBody2D、射线或 3D（`godot-physics`），也不用于图块关卡（`godot-tilemap`）。"
+          "shortDesc": "Godot 4 中用 GDScript 写 CharacterBody2D 移动：平台跑跳、顶视角八向运动、斜坡与单向平台，并带无头落地测试。用于 2D 控制器不动、掉穿地板，或 is_on_floor() 始终为假。不用于土狼时间与跳跃手感（`platformer`）、RigidBody2D、射线或 3D（`godot-physics`），也不用于图块关卡（`godot-tilemap`）。"
         }
       }
     },
@@ -354,10 +366,10 @@
       "path": "skills/godot/godot-3d-essentials",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`)."
+          "shortDesc": "Godot 4 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 的 3D 场景搭建：Camera3D、灯光、WorldEnvironment（天空、环境光、色调映射、雾）、StandardMaterial3D、GridMap 以及局部与全局变换，并带无头场景检查。用于 3D 场景全黑或过曝、网格不可见，或子节点绕错误轴旋转。不用于空间着色器（`godot-shaders`）、刚体与射线（`godot-physics`）或摄像机手感（`camera-systems`）。"
+          "shortDesc": "Godot 4 的 3D 场景搭建：Camera3D、灯光、WorldEnvironment（天空、环境光、色调映射、雾）、StandardMaterial3D、GridMap 以及局部与全局变换，并带无头场景检查。用于 3D 场景全黑或过曝、网格不可见，或子节点绕错误轴旋转。不用于空间着色器（`godot-shaders`）、刚体与射线（`godot-physics`）或摄像机手感（`camera-systems`）。"
         }
       }
     },
@@ -366,10 +378,10 @@
       "path": "skills/godot/godot-animation",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`)."
+          "shortDesc": "Godot 4 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 动画 API：AnimationPlayer、AnimationTree 状态机、AnimatedSprite2D 与 create_tween() Tweens，并带无头状态测试。用于 travel() 无效、动画不播放、补间弹回，或日志提示 “Animation not found”。不用于缓动选择（`game-feel`）、精灵美术（`create-game-assets`）或 Unity（`unity-animation`）。"
+          "shortDesc": "Godot 4 动画 API：AnimationPlayer、AnimationTree 状态机、AnimatedSprite2D 与 create_tween() Tweens，并带无头状态测试。用于 travel() 无效、动画不播放、补间弹回，或日志提示 “Animation not found”。不用于缓动选择（`game-feel`）、精灵美术（`create-game-assets`）或 Unity（`unity-animation`）。"
         }
       }
     },
@@ -378,10 +390,10 @@
       "path": "skills/godot/godot-audio",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`)."
+          "shortDesc": "Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 音频 API：2D/3D AudioStreamPlayer、总线布局、AudioServer 音量与静音、复音、循环导入，以及用于节拍同步的播放位置。用于在 Godot 中接线效、音乐或音量滑条，或声音静音、被切断、不循环、不遵循总线。不用于引擎中立的混音、闪避或自适应音乐（`audio-design`）。"
+          "shortDesc": "Godot 4 音频 API：2D/3D AudioStreamPlayer、总线布局、AudioServer 音量与静音、复音、循环导入，以及用于节拍同步的播放位置。用于在 Godot 中接线效、音乐或音量滑条，或声音静音、被切断、不循环、不遵循总线。不用于引擎中立的混音、闪避或自适应音乐（`audio-design`）。"
         }
       }
     },
@@ -390,10 +402,10 @@
       "path": "skills/godot/godot-csharp",
       "i18n": {
         "en-US": {
-          "shortDesc": "C# and .NET in Godot 4.7: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`)."
+          "shortDesc": "C# and .NET in Godot 4: partial node classes, the PascalCase lifecycle, [Export] and [Signal], signals as C# events, the .csproj and calling GDScript. Use for .cs scripts in Godot, porting GDScript to C#, a failed build, or a failed web or Android export. Not for GDScript (`godot-gdscript`), Unity C# (`unity-csharp-scripting`) or export presets (`godot-export`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 中的 C# 与 .NET：partial 节点类、PascalCase 生命周期、[Export] 与 [Signal]、作为 C# 事件的信号、.csproj 以及调用 GDScript。用于 Godot 的 .cs 脚本、把 GDScript 迁到 C#、构建失败，或 Web/Android 导出失败。不用于 GDScript（`godot-gdscript`）、Unity C#（`unity-csharp-scripting`）或导出预设（`godot-export`）。"
+          "shortDesc": "Godot 4 中的 C# 与 .NET：partial 节点类、PascalCase 生命周期、[Export] 与 [Signal]、作为 C# 事件的信号、.csproj 以及调用 GDScript。用于 Godot 的 .cs 脚本、把 GDScript 迁到 C#、构建失败，或 Web/Android 导出失败。不用于 GDScript（`godot-gdscript`）、Unity C#（`unity-csharp-scripting`）或导出预设（`godot-export`）。"
         }
       }
     },
@@ -402,10 +414,10 @@
       "path": "skills/godot/godot-export",
       "i18n": {
         "en-US": {
-          "shortDesc": "Exports Godot 4.7 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`)."
+          "shortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`)."
         },
         "zh-CN": {
-          "shortDesc": "导出 Godot 4.7 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。"
+          "shortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。"
         }
       }
     },
@@ -414,10 +426,10 @@
       "path": "skills/godot/godot-gdscript",
       "i18n": {
         "en-US": {
-          "shortDesc": "GDScript 2.0 for Godot 4.7: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`)."
+          "shortDesc": "GDScript 2.0 for Godot 4: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`)."
         },
         "zh-CN": {
-          "shortDesc": "面向 Godot 4.7 的 GDScript 2.0：静态类型、@export 与 @onready、await 与协程，以及 3.x 代码迁移。用于 .gd 解析错误（“Cannot infer the type”）、协程永不恢复、@onready 为 null，或升级破坏。不用于信号（`godot-signals-groups`）、场景（`godot-nodes-scenes`）、C#（`godot-csharp`）或 CI 测试（`godot-gdscript-headless-testing`）。"
+          "shortDesc": "面向 Godot 4 的 GDScript 2.0：静态类型、@export 与 @onready、await 与协程，以及 3.x 代码迁移。用于 .gd 解析错误（“Cannot infer the type”）、协程永不恢复、@onready 为 null，或升级破坏。不用于信号（`godot-signals-groups`）、场景（`godot-nodes-scenes`）、C#（`godot-csharp`）或 CI 测试（`godot-gdscript-headless-testing`）。"
         }
       }
     },
@@ -426,10 +438,10 @@
       "path": "skills/godot/godot-gdscript-headless-testing",
       "i18n": {
         "en-US": {
-          "shortDesc": "Runs Godot 4.7 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`)."
+          "shortDesc": "Runs Godot 4 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`)."
         },
         "zh-CN": {
-          "shortDesc": "用 godot --headless 与失败时非零退出的 SceneTree 运行器来跑 Godot 4.7 GDScript 测试，以便 CI 把关合并。负责 CI 中的 Godot 测试。用于 GitHub Actions 任务，或无头运行挂起、即使有 SCRIPT ERROR 仍以 0 退出。不用于 CI 导出（`godot-export`）、GDScript 语言本身（`godot-gdscript`）或 Unity 测试（`unity-csharp-scripting`）。"
+          "shortDesc": "用 godot --headless 与失败时非零退出的 SceneTree 运行器来跑 Godot 4 GDScript 测试，以便 CI 把关合并。负责 CI 中的 Godot 测试。用于 GitHub Actions 任务，或无头运行挂起、即使有 SCRIPT ERROR 仍以 0 退出。不用于 CI 导出（`godot-export`）、GDScript 语言本身（`godot-gdscript`）或 Unity 测试（`unity-csharp-scripting`）。"
         }
       }
     },
@@ -438,10 +450,10 @@
       "path": "skills/godot/godot-multiplayer",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`)."
+          "shortDesc": "Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen (`camera-systems`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 高层多人：ENet 主持与加入、带 rpc_id() 的 @rpc、MultiplayerSpawner 与 MultiplayerSynchronizer，并带双实例无头测试。用于 Godot 在线或局域网合作，或被拒绝的 RPC、客户端缺少生成节点、状态不同步。不用于 Roblox（`roblox-networking`）、服务器导出（`godot-export`）或本机分屏（`camera-systems`）。"
+          "shortDesc": "Godot 4 高层多人：ENet 主持与加入、带 rpc_id() 的 @rpc、MultiplayerSpawner 与 MultiplayerSynchronizer，并带双实例无头测试。用于 Godot 在线或局域网合作，或被拒绝的 RPC、客户端缺少生成节点、状态不同步。不用于 Roblox（`roblox-networking`）、服务器导出（`godot-export`）或本机分屏（`camera-systems`）。"
         }
       }
     },
@@ -450,10 +462,10 @@
       "path": "skills/godot/godot-nodes-scenes",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`)."
+          "shortDesc": "Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 场景树结构：可复用的 .tscn 场景、instantiate()、自动加载，以及损坏的 res:// 路径与 uid 检查器。用于生成子弹或敌人，或出现 “Node not found”、“previously freed instance”，或文件移动后场景损坏，即使使用者只说项目坏了。不用于 GDScript 语法（`godot-gdscript`）或信号（`godot-signals-groups`）。"
+          "shortDesc": "Godot 4 场景树结构：可复用的 .tscn 场景、instantiate()、自动加载，以及损坏的 res:// 路径与 uid 检查器。用于生成子弹或敌人，或出现 “Node not found”、“previously freed instance”，或文件移动后场景损坏，即使使用者只说项目坏了。不用于 GDScript 语法（`godot-gdscript`）或信号（`godot-signals-groups`）。"
         }
       }
     },
@@ -462,10 +474,10 @@
       "path": "skills/godot/godot-physics",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`)."
+          "shortDesc": "Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 的 2D/3D 物理 API：各种 body 与 Area 类型、collision_layer 与 mask 位、受伤盒的 Area 信号、RayCast 与空间查询，以及 Jolt（自 4.6 起为 3D 默认）。用于物体相互穿过、body_entered 从不触发，或射线打到自身。不用于引擎中立的抖动与穿透（`physics-tuning`）或 CharacterBody 移动（`godot-2d-movement`）。"
+          "shortDesc": "Godot 4 的 2D/3D 物理 API：各种 body 与 Area 类型、collision_layer 与 mask 位、受伤盒的 Area 信号、RayCast 与空间查询，以及 Jolt（自 4.6 起为 3D 默认）。用于物体相互穿过、body_entered 从不触发，或射线打到自身。不用于引擎中立的抖动与穿透（`physics-tuning`）或 CharacterBody 移动（`godot-2d-movement`）。"
         }
       }
     },
@@ -474,10 +486,10 @@
       "path": "skills/godot/godot-resources",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`)."
+          "shortDesc": "Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`)."
         },
         "zh-CN": {
-          "shortDesc": "用自定义 Resource 在 Godot 4.7 做数据驱动设计：class_name 与 @export 字段、.tres 文件、共享引用与 duplicate_deep()、uid 与线程加载。用于把物品、数值或敌人配置做成数据，或改一个敌人却改到所有敌人、.tres 无法加载。不用于存档槽（`save-systems`）或 C# 版本（`godot-csharp`）。"
+          "shortDesc": "用自定义 Resource 在 Godot 4 做数据驱动设计：class_name 与 @export 字段、.tres 文件、共享引用与 duplicate_deep()、uid 与线程加载。用于把物品、数值或敌人配置做成数据，或改一个敌人却改到所有敌人、.tres 无法加载。不用于存档槽（`save-systems`）或 C# 版本（`godot-csharp`）。"
         }
       }
     },
@@ -486,10 +498,10 @@
       "path": "skills/godot/godot-shaders",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`)."
+          "shortDesc": "Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 着色语言语法与管线：canvas_item、spatial 与粒子着色器、内置变量、ShaderMaterial 接线、无头编译检查以及 3.x 移植。用于 .gdshader、SHADER ERROR、从 GDScript 设置着色器参数，或效果过曝、排序错误。不用于溶解或描边等效果数学（`shader-programming`）。"
+          "shortDesc": "Godot 4 着色语言语法与管线：canvas_item、spatial 与粒子着色器、内置变量、ShaderMaterial 接线、无头编译检查以及 3.x 移植。用于 .gdshader、SHADER ERROR、从 GDScript 设置着色器参数，或效果过曝、排序错误。不用于溶解或描边等效果数学（`shader-programming`）。"
         }
       }
     },
@@ -498,10 +510,10 @@
       "path": "skills/godot/godot-signals-groups",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`)."
+          "shortDesc": "Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 信号与节点组：带类型的信号、用 Callable 的 connect()、一次性与延迟连接、事件总线自动加载与 call_group 广播。用于节点需通信但不要硬引用、处理函数触发两次或从不触发，或日志提示 “already connected”。不用于 GDScript 语法（`godot-gdscript`）或自动加载设置（`godot-nodes-scenes`）。"
+          "shortDesc": "Godot 4 信号与节点组：带类型的信号、用 Callable 的 connect()、一次性与延迟连接、事件总线自动加载与 call_group 广播。用于节点需通信但不要硬引用、处理函数触发两次或从不触发，或日志提示 “already connected”。不用于 GDScript 语法（`godot-gdscript`）或自动加载设置（`godot-nodes-scenes`）。"
         }
       }
     },
@@ -510,10 +522,10 @@
       "path": "skills/godot/godot-tilemap",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`)."
+          "shortDesc": "Godot 4 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell or local_to_map at runtime. Use for 2D tile levels in Godot, tiles with no collision, a click on the wrong cell or porting a deprecated TileMap. Not for Unity (`unity-tilemap-2d`), tile art (`create-game-assets`) or generation (`procedural-gen`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 中用 TileMapLayer 与 TileSet 做图块地图：图集源、数据层、地形自动拼接，以及运行时的 set_cell 或 local_to_map。用于 Godot 的 2D 图块关卡、没有碰撞的图块、点到错误格子，或迁移已弃用的 TileMap。不用于 Unity（`unity-tilemap-2d`）、图块美术（`create-game-assets`）或生成（`procedural-gen`）。"
+          "shortDesc": "Godot 4 中用 TileMapLayer 与 TileSet 做图块地图：图集源、数据层、地形自动拼接，以及运行时的 set_cell 或 local_to_map。用于 Godot 的 2D 图块关卡、没有碰撞的图块、点到错误格子，或迁移已弃用的 TileMap。不用于 Unity（`unity-tilemap-2d`）、图块美术（`create-game-assets`）或生成（`procedural-gen`）。"
         }
       }
     },
@@ -522,10 +534,10 @@
       "path": "skills/godot/godot-ui-control",
       "i18n": {
         "en-US": {
-          "shortDesc": "Godot 4.7 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for engine-neutral UI rules (`game-ui-ux`; load both) or rebinding (`input-systems`)."
+          "shortDesc": "Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for screen flow between menus (`game-ui-ux`) or rebinding (`input-systems`)."
         },
         "zh-CN": {
-          "shortDesc": "Godot 4.7 用于菜单与 HUD 的 Control 节点 API：锚点、Container、Theme 与 StyleBox、焦点邻接与拉伸设置，并带无头布局检查。用于 Godot UI 重叠、缩放后漂移、按钮忽略手柄，或不可见面板吞掉点击。不用于引擎中立的 UI 规则（`game-ui-ux`；两者应一起加载）或重绑定（`input-systems`）。"
+          "shortDesc": "Godot 4 用于菜单与 HUD 的 Control 节点 API：锚点、Container、Theme 与 StyleBox、焦点邻接与拉伸设置，并带无头布局检查。用于 Godot UI 重叠、缩放后漂移、按钮忽略手柄，或不可见面板吞掉点击。不用于多界面之间的菜单流转（`game-ui-ux`）或按键重绑定（`input-systems`）。"
         }
       }
     },
@@ -606,10 +618,10 @@
       "path": "skills/other-engines/roblox-luau",
       "i18n": {
         "en-US": {
-          "shortDesc": "Roblox Luau scripting and code structure: services, Instances, Script vs LocalScript vs ModuleScript, the task library and typed Luau, with selene and luau-lsp checks. Use when a LocalScript does not run, a client gets nil after joining or wait() needs replacing. Not for remotes (`roblox-networking`), saving (`roblox-datastores`) or live-place edits (`roblox-studio-workflow`)."
+          "shortDesc": "Writes and debugs Roblox Luau scripts, services and modules. Use for LocalScript execution, task scheduling, nil after joining, typed Luau, selene or luau-lsp errors. Not for remotes (`roblox-networking`), saving (`roblox-datastores`), place structure, tags, attributes or choosing where to put instances (`roblox-studio-workflow`)."
         },
         "zh-CN": {
-          "shortDesc": "Roblox Luau 脚本与代码结构：服务、Instance、Script 与 LocalScript 与 ModuleScript、task 库与带类型的 Luau，并含 selene 与 luau-lsp 检查。用于 LocalScript 不运行、客户端加入后得到 nil，或需要替换 wait()。不用于远程（`roblox-networking`）、存档（`roblox-datastores`）或现场编辑（`roblox-studio-workflow`）。"
+          "shortDesc": "编写并调试 Roblox Luau 脚本、服务与模块。用于 LocalScript 执行、task 调度、客户端加入后为 nil、带类型 Luau，以及 selene 或 luau-lsp 报错。不用于远程通信（`roblox-networking`）、数据存档（`roblox-datastores`），或场景结构、标签、属性与实例层级安放位置（`roblox-studio-workflow`）。"
         }
       }
     },
@@ -630,10 +642,10 @@
       "path": "skills/other-engines/roblox-physics",
       "i18n": {
         "en-US": {
-          "shortDesc": "Roblox physics and spatial queries: assemblies, constraints, collision groups, Raycast and Shapecast, and network ownership. Use when parts fall through or jitter, Touched is unreliable, a ray hits the shooter, or BodyMovers need replacing. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`)."
+          "shortDesc": "Handles Roblox physics, assemblies, constraints, collision groups, raycasts, shapecasts and network ownership. Use for jitter, tunnelling, unreliable Touched events, migrating BodyMovers or slowdowns with many moving parts. Not for hit legitimacy (`roblox-networking`), Humanoid movement (`roblox-characters`) or engine-neutral tuning (`physics-tuning`)."
         },
         "zh-CN": {
-          "shortDesc": "Roblox 物理与空间查询：装配体、约束、碰撞组、Raycast 与 Shapecast，以及网络所有权。用于零件掉落或抖动、Touched 不可靠、射线打到射击者，或需要替换 BodyMovers。不用于命中合法性（`roblox-networking`）、Humanoid 移动（`roblox-characters`）或引擎中立调校（`physics-tuning`）。"
+          "shortDesc": "处理 Roblox 物理、装配体、约束、碰撞组、射线检测、形状投射与网络所有权。用于物理抖动、高速穿透、不可靠的 Touched 事件、迁移旧版 BodyMovers，或大量移动部件导致的性能下降。不用于命中合法性校验（`roblox-networking`）、Humanoid 角色移动（`roblox-characters`）或引擎中立物理调校（`physics-tuning`）。"
         }
       }
     },
@@ -654,10 +666,10 @@
       "path": "skills/other-engines/roblox-studio-workflow",
       "i18n": {
         "en-US": {
-          "shortDesc": "Safely edits an existing Roblox place or Rojo project: finds the source of truth and proves changes with the right test mode or Studio MCP (execute_luau). Use when an agent edits a .rbxl or Rojo project, works through Studio MCP tools, or must report what was tested. Not for installing Studio MCP (`roblox-get-started`) or the feature code (`roblox-luau`, `roblox-ui`)."
+          "shortDesc": "Edits and tests a Roblox place or Rojo project. Use for where scripts and assets belong in Studio, CollectionService tags vs Attributes, source of truth, Studio MCP, execute_luau or selecting a playtest mode. Not for installing Studio MCP (`roblox-get-started`) or Luau syntax (`roblox-luau`)."
         },
         "zh-CN": {
-          "shortDesc": "安全编辑已有 Roblox 场景或 Rojo 项目：找到事实来源，并用正确的测试模式或 Studio MCP（execute_luau）证明改动。用于智能体编辑 .rbxl 或 Rojo 项目、通过 Studio MCP 工具工作，或必须报告测了什么。不用于安装 Studio MCP（`roblox-get-started`），也不用于功能代码本身（`roblox-luau`、`roblox-ui`）。"
+          "shortDesc": "编辑并测试 Roblox 场景或 Rojo 项目。用于确定脚本与资产在 Studio 中的归属层级、CollectionService 标签与 Attributes 选型、确定事实来源、使用 Studio MCP 与 execute_luau，或选择试玩测试模式。不用于安装 Studio MCP（`roblox-get-started`）或 Luau 语法细节（`roblox-luau`）。"
         }
       }
     },
@@ -666,10 +678,10 @@
       "path": "skills/other-engines/roblox-ui",
       "i18n": {
         "en-US": {
-          "shortDesc": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Load `game-ui-ux` too. Not for input mapping (`input-systems`) or purchase checks (`roblox-networking`)."
+          "shortDesc": "Roblox UI with ScreenGui and PlayerGui: ResetOnSpawn, UDim2 scale and offset, UIListLayout flex, safe areas, StyleSheet, gamepad selection and touch controls. Use for Roblox HUDs, shops or settings menus, or UI that clips on phones, resets on respawn or loses controller focus. Not for menu flow across screens (`game-ui-ux`), input mapping (`input-systems`) or purchase checks (`roblox-networking`)."
         },
         "zh-CN": {
-          "shortDesc": "用 ScreenGui 与 PlayerGui 做 Roblox UI：ResetOnSpawn、UDim2 的缩放与偏移、UIListLayout 弹性、安全区、StyleSheet、手柄选择与触控。用于 Roblox 的 HUD、商店或设置菜单，或手机上裁切、重生重置、丢失手柄焦点。也应加载 `game-ui-ux`。不用于输入映射（`input-systems`）或购买校验（`roblox-networking`）。"
+          "shortDesc": "使用 ScreenGui 与 PlayerGui 构建 Roblox UI：ResetOnSpawn、UDim2 缩放与偏移、UIListLayout 弹性布局、安全区、StyleSheet、手柄焦点选择与触控适配。用于 Roblox 的 HUD、商店或设置菜单，或修复手机裁切、重生重置、丢失手柄焦点。不用于跨界面菜单流转（`game-ui-ux`）、输入映射（`input-systems`）或购买校验（`roblox-networking`）。"
         }
       }
     },
@@ -714,10 +726,10 @@
       "path": "skills/unity/unity-csharp-scripting",
       "i18n": {
         "en-US": {
-          "shortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts: MonoBehaviour lifecycle, serialization, .meta/GUID discipline and command-line tests. Use for new or renamed .cs files, \"Missing script\" or a field missing from the Inspector. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`)."
+          "shortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`)."
         },
         "zh-CN": {
-          "shortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本：MonoBehaviour 生命周期、序列化、.meta/GUID 纪律与命令行测试。用于新建或重命名 .cs 文件、“Missing script”，或 Inspector 中字段丢失。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建（`unity-build-pipeline`）。"
+          "shortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。"
         }
       }
     },
@@ -750,10 +762,10 @@
       "path": "skills/unity/unity-physics",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS physics in 3D and 2D: Rigidbody and Rigidbody2D, forces and linearVelocity, the layer collision matrix and raycasts. Use when an object falls through the floor, OnTriggerEnter never fires, or a ground ray hits the player. Not for engine-neutral tunnelling tuning (`physics-tuning`), tilemap colliders (`unity-tilemap-2d`) or NavMesh (`unity-navmesh`)."
+          "shortDesc": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`)."
         },
         "zh-CN": {
-          "shortDesc": "Unity 6.3 LTS 的 3D 与 2D 物理：Rigidbody 与 Rigidbody2D、力与 linearVelocity、层碰撞矩阵与射线。用于物体掉穿地板、OnTriggerEnter 从不触发，或地面射线打到玩家。不用于引擎中立的穿透调校（`physics-tuning`）、图块碰撞体（`unity-tilemap-2d`）或 NavMesh（`unity-navmesh`）。"
+          "shortDesc": "Unity 6.3 LTS 的 3D 与 2D 动态刚体物理。用于 Rigidbody 与 Rigidbody2D 受力、linearVelocity、触发器、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。"
         }
       }
     },
@@ -774,10 +786,10 @@
       "path": "skills/unity/unity-tilemap-2d",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS 2D tilemaps: the Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule Tiles and runtime SetTile. Use for painting or generating a tile level, seams between tile colliders, RuleTile not found, or hex and isometric grids. Not for level design (`level-design`), generation (`procedural-gen`), movement (`unity-physics`) or Godot (`godot-tilemap`)."
+          "shortDesc": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`)."
         },
         "zh-CN": {
-          "shortDesc": "Unity 6.3 LTS 的 2D 图块地图：Tile Palette、带 Composite Collider 的 Tilemap Collider 2D、Rule Tiles 与运行时 SetTile。用于绘制或生成图块关卡、图块碰撞体接缝、找不到 RuleTile，或六边形与等轴测网格。不用于关卡设计（`level-design`）、生成（`procedural-gen`）、移动（`unity-physics`）或 Godot（`godot-tilemap`）。"
+          "shortDesc": "Unity 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。"
         }
       }
     },
@@ -786,10 +798,10 @@
       "path": "skills/unreal/unreal-behavior-trees",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unreal Engine 5 (UE 5.8) NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`)."
+          "shortDesc": "Unreal Engine 5 NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`)."
         },
         "zh-CN": {
-          "shortDesc": "用 Behavior Trees、Blackboards、EQS 与 StateTree 做 Unreal Engine 5（UE 5.8）的 NPC AI：带 Observer Aborts 的装饰器、C++ BTTask 节点，以及从 AIController 运行树。用于 UE 敌人 AI、BT_、BB_ 或 EQS_ 资产，“AI 只是站着”或 “MoveTo fails”。不用于引擎中立的行为树或效用代码（`ai-behavior-trees-utility-ai`），也不用于在 FSM 与 BT 之间选择（`game-ai`）。"
+          "shortDesc": "用 Behavior Trees、Blackboards、EQS 与 StateTree 做 Unreal Engine 5的 NPC AI：带 Observer Aborts 的装饰器、C++ BTTask 节点，以及从 AIController 运行树。用于 UE 敌人 AI、BT_、BB_ 或 EQS_ 资产，“AI 只是站着”或 “MoveTo fails”。不用于引擎中立的行为树或效用代码（`ai-behavior-trees-utility-ai`），也不用于在 FSM 与 BT 之间选择（`game-ai`）。"
         }
       }
     },
@@ -798,10 +810,10 @@
       "path": "skills/unreal/unreal-blueprints",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unreal Engine 5 (UE 5.8) Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`)."
+          "shortDesc": "Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`)."
         },
         "zh-CN": {
-          "shortDesc": "Unreal Engine 5（UE 5.8）的蓝图可视化脚本：Blueprint Class 与关卡蓝图、Event Graph，以及 Cast、接口与 Event Dispatcher。用于蓝图图、一个蓝图如何调用另一个、“cast failed”、缓慢的 Event Tick 或蓝图编译错误。不用于 C++（`unreal-cpp-gameplay`）、输入资产（`unreal-enhanced-input`）或 AI 树（`unreal-behavior-trees`）。"
+          "shortDesc": "Unreal Engine 5的蓝图可视化脚本：Blueprint Class 与关卡蓝图、Event Graph，以及 Cast、接口与 Event Dispatcher。用于蓝图图、一个蓝图如何调用另一个、“cast failed”、缓慢的 Event Tick 或蓝图编译错误。不用于 C++（`unreal-cpp-gameplay`）、输入资产（`unreal-enhanced-input`）或 AI 树（`unreal-behavior-trees`）。"
         }
       }
     },
@@ -810,10 +822,10 @@
       "path": "skills/unreal/unreal-cpp-gameplay",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unreal Engine 5 (UE 5.8) C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope."
+          "shortDesc": "Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope."
         },
         "zh-CN": {
-          "shortDesc": "Unreal Engine 5（UE 5.8）的 C++ 玩法代码：UCLASS 与 UPROPERTY 反射、Gameplay Framework、GC 安全指针、Build.cs 与命令行构建。用于 GENERATED_BODY、Live Coding、“unresolved external symbol” 或 UHT 错误。不用于蓝图（`unreal-blueprints`）、Enhanced Input（`unreal-enhanced-input`）或打包（`unreal-packaging`）；引擎源码构建不在范围内。"
+          "shortDesc": "Unreal Engine 5的 C++ 玩法代码：UCLASS 与 UPROPERTY 反射、Gameplay Framework、GC 安全指针、Build.cs 与命令行构建。用于 GENERATED_BODY、Live Coding、“unresolved external symbol” 或 UHT 错误。不用于蓝图（`unreal-blueprints`）、Enhanced Input（`unreal-enhanced-input`）或打包（`unreal-packaging`）；引擎源码构建不在范围内。"
         }
       }
     },
@@ -822,10 +834,10 @@
       "path": "skills/unreal/unreal-enhanced-input",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unreal Engine 5 (UE 5.8) player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`)."
+          "shortDesc": "Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`)."
         },
         "zh-CN": {
-          "shortDesc": "用 Enhanced Input 做 Unreal Engine 5（UE 5.8）的玩家输入：Input Action（IA_）、Mapping Context（IMC_）、ETriggerEvent 绑定与可重映射按键。用于接线移动、视角或开火、做重绑定菜单，或输入无反应、重生后失效、每帧触发。不用于引擎中立的输入设计（`input-systems`）或 Character 类（`unreal-cpp-gameplay`）。"
+          "shortDesc": "用 Enhanced Input 做 Unreal Engine 5的玩家输入：Input Action（IA_）、Mapping Context（IMC_）、ETriggerEvent 绑定与可重映射按键。用于接线移动、视角或开火、做重绑定菜单，或输入无反应、重生后失效、每帧触发。不用于引擎中立的输入设计（`input-systems`）或 Character 类（`unreal-cpp-gameplay`）。"
         }
       }
     },
@@ -834,10 +846,10 @@
       "path": "skills/unreal/unreal-niagara",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unreal Engine 5 (UE 5.8) Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`)."
+          "shortDesc": "Unreal Engine 5 Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`)."
         },
         "zh-CN": {
-          "shortDesc": "Unreal Engine 5（UE 5.8）的 Niagara 视效：系统、发射器、User 参数、从 C++ 或蓝图生成、边界以及 GPU 与 CPU 模拟。用于任何 Unreal 粒子效果、NS_ 资产、枪口焰或命中，或效果不显示、在屏幕边缘消失、永不停止。不用于 Unity VFX Graph、着色器编写（`shader-programming`）或击停（`game-feel`）。"
+          "shortDesc": "Unreal Engine 5的 Niagara 视效：系统、发射器、User 参数、从 C++ 或蓝图生成、边界以及 GPU 与 CPU 模拟。用于任何 Unreal 粒子效果、NS_ 资产、枪口焰或命中，或效果不显示、在屏幕边缘消失、永不停止。不用于 Unity VFX Graph、着色器编写（`shader-programming`）或击停（`game-feel`）。"
         }
       }
     },
@@ -846,10 +858,10 @@
       "path": "skills/unreal/unreal-packaging",
       "i18n": {
         "en-US": {
-          "shortDesc": "Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`)."
+          "shortDesc": "Packages and ships Unreal Engine 5 projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`)."
         },
         "zh-CN": {
-          "shortDesc": "打包并交付 Unreal Engine 5（UE 5.8）项目：Shipping 构建、cooking、pak/IoStore，以及用 UAT 与 cook 日志阅读的 RunUAT BuildCookRun。用于打包后黑屏、构建中缺少地图、“BUILD FAILED” 或 AutomationTool 退出码。不用于商店上传（`steam-publish`、`itch-publish`）或玩法编译错误（`unreal-cpp-gameplay`）。"
+          "shortDesc": "打包并交付 Unreal Engine 5项目：Shipping 构建、cooking、pak/IoStore，以及用 UAT 与 cook 日志阅读的 RunUAT BuildCookRun。用于打包后黑屏、构建中缺少地图、“BUILD FAILED” 或 AutomationTool 退出码。不用于商店上传（`steam-publish`、`itch-publish`）或玩法编译错误（`unreal-cpp-gameplay`）。"
         }
       }
     },
@@ -926,6 +938,18 @@
       }
     },
     {
+      "id": "web-game-playtest",
+      "path": "skills/web-engines/web-game-playtest",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Playtests a browser game through real inputs and verifies the result with screenshots, game state and browser errors. Use for a playable web build, a canvas smoke test, an automated game replay or checking a mobile tap, score or restart in Playwright. Not for building a whole game (game-loop), ordinary website QA or fixing Phaser physics (phaser-arcade-physics)."
+        },
+        "zh-CN": {
+          "shortDesc": "通过真实输入自动化试玩网页游戏，并结合截图、游戏状态与浏览器报错核验结果。用于可玩 Web 构建测试、Canvas 冒烟测试、自动化游戏回放，或在 Playwright 中校验移动端点击、计分与重开流程。不用于从零构建整款游戏（`game-loop`）、普通网站 QA 或修复 Phaser 物理（`phaser-arcade-physics`）。"
+        }
+      }
+    },
+    {
       "id": "game-docs",
       "path": "skills/workflows/game-docs",
       "i18n": {
@@ -950,6 +974,18 @@
       }
     },
     {
+      "id": "game-loop",
+      "path": "skills/workflows/game-loop",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast) or browser QA alone (web-game-playtest)."
+        },
+        "zh-CN": {
+          "shortDesc": "从简短创意出发构建完整可玩游戏，或持续自主试玩并迭代打磨既有游戏。用于“帮我做款游戏”、“给我做个惊喜小游戏”、Game Loop 自主循环，或在任意引擎中反复执行构建、试玩与打磨。不用于编写底层帧更新/渲染循环代码、单点小修、一次性验证原型（`prototype-fast`）或单独的浏览器自动化测试（`web-game-playtest`）。"
+        }
+      }
+    },
+    {
       "id": "itch-publish",
       "path": "skills/workflows/itch-publish",
       "i18n": {
@@ -966,10 +1002,10 @@
       "path": "skills/workflows/prototype-fast",
       "i18n": {
         "en-US": {
-          "shortDesc": "Builds a throwaway playable prototype in about an hour to answer one question, usually \"is this mechanic fun?\": a one-question brief, a greybox, a debug HUD, a playtest and a keep, kill or retune call. Use for \"prototype this\", \"just get something playable\" or whether to keep prototype code. Not for a timed jam (`game-jam`) or level blockouts (`level-design`)."
+          "shortDesc": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design)."
         },
         "zh-CN": {
-          "shortDesc": "大约一小时内做出可扔掉的可玩原型，用来回答一个问题，通常是“这个机制好玩吗？”：一问简报、灰盒、调试 HUD、试玩，以及保留、放弃或重调的决定。用于“先做个原型”、“先弄出能玩的东西”，或是否保留原型代码。不用于限时 jam（`game-jam`）或关卡体块（`level-design`）。"
+          "shortDesc": "用可玩原型快速验证游戏核心机制，或为提案划定垂直切片范围。用于制作一次性灰盒原型、判断哪些部分需要真实实现，以及决定保留或舍弃原型。不用于交付完整成品游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。"
         }
       }
     },
@@ -985,5 +1021,6 @@
         }
       }
     }
-  ]
+  ],
+  "requiredClientVersion": "10.0.220"
 }

@@ -1,15 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-13",
-  "notes": "Exact-pin read-only review and official DesireCore v10.0.220 install-copy readback of reverse-engineer-anything 57f4e3c4bd75 -> 22f3292724fd (rea-agents 7.0.0). Root MIT LICENSE is byte-identical (SHA-256 798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b, 1064 bytes). Root licenses/ changes add dotnet-wpf-MIT.txt and napi-rs-MIT.txt, rename protobuf-es-v2.17.0-LICENSE.txt, and refresh npm-dependencies.txt, npm-runtime-notices.txt and upstream-sources.json matching package-lock.json. Install-copy readback at 2026-12-13T13:38:01Z ran official DesireCore v10.0.220 (DesireCore_arm64_10.0.220.zip SHA-256 503847696dac2e9a01b0c327f1e3b61438b5ec0744886c88321ad24e49ba40b5; commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified root MIT LICENSE attached on .agents/skills/reverse-engineer-anything on disk and in skills.lock (contentDigest f8b1e0c38019a489b8a04f51f07c685465e9e91f33ce6d8916a86e96224631f0). Single root MIT LICENSE with no root NOTICE; allowCarryForwardWhenUnchanged applies only while root LICENSE is byte-identical and no colliding top-level notice appears. No upstream code or npm lifecycle was executed. See docs/reviews/reverse-engineer-anything-22f3292724fd.md.",
-  "acceptedDependencyIdentities": {
-    "package.json": "207be9c4f3f06dd0fd83a67c3a70514d71c738bf82f4be3278e7c0c040806ceb",
-    "package-lock.json": "943549f49285efd51e3d6283686a941a4a29e028"
-  },
-  "acceptedRootLicenseDirectoryManifestSha256": {
-    "licenses": "f88c0f6cf2498f2b380f6d7ce89d94afaf995e7ef4da83b3b02fadfd28c4bc26"
-  },
+  "reviewedAt": "2026-12-16",
+  "notes": "Read-only review of reverse-engineer-anything 22f3292724fd -> c40ebb5785fe (#582, skill version 63 -> 64). Root MIT LICENSE (798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b) is byte-identical under DesireCore v10.0.220 carry-forward. Installed subtree .agents/skills/reverse-engineer-anything contains only Markdown documentation (5 files updated: SKILL.md bumps version 63 -> 64; environments.md defaults header_values to false and advises disposable test accounts; javascript-applications.md, native-and-artifacts.md, runtime-observation.md add host/kernel-module/throttling notes). Enabled allowOutOfScopeRootDependencyCarryForward and allowOutOfScopeRootLicenseDirCarryForward for host repo-root package.json/package-lock.json and licenses/ third-party dependency notice refreshes outside the installed documentation subtree.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
     "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
@@ -32,5 +25,7 @@
         ]
       }
     ]
-  }
+  },
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "allowOutOfScopeRootLicenseDirCarryForward": true
 }
