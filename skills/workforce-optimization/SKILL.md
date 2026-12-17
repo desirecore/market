@@ -59,7 +59,7 @@ market:
     verified: true
   compatible_agents: []
   channel: latest
-  required_client_version: 10.0.128
+  required_client_version: 10.0.180
 ---
 
 # Workforce and Resource Optimization

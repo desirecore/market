@@ -69,7 +69,7 @@
     "platforms": {
       "state": "unknown"
     },
-    "requiredClientVersion": "10.0.128"
+    "requiredClientVersion": "10.0.180"
   },
   "spec": {
     "kind": "skill",
