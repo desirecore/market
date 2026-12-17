@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "外贸营销与业务套件",
         "summary": "13个岗位可按关键词研究客户、起草英文内容、记录授权触达。需自备模型、账号和数据许可，费用另计。依赖缺失时可先交付草稿。",
-        "description": "负责人协调搜索与地图、社媒研究、社媒运营、邮件、海关和广告岗位，另有尽调、单证、寻源、产品图片和独立站支持。可请负责人研究指定市场的企业并列出来源，也可请邮件专员用已核实的信息写英文开发信。0.1.4 新增海关报关专员，提供离线核单与交接稿。自然人邮递物品试算须明确授权，不能替代企业申报。由本人登录，禁止保存、提交或支付。由负责人保管个人工单编号、交接研究摘要并回写核对结果。搜索与地图、社媒研究岗会核对外置浏览器工具参数，可并发读取互不依赖的公开页面。每个岗位附带介绍和使用示例。最低安装版本为 10.0.211。兼容旧版显示客户端默认问候；支持岗位开场白的客户端会在新会话读取包内文案，编辑功能取决于客户端。LinkedIn、Facebook 和系统邮件已有受控测试。真实广告投放、企业海关覆盖及商业效果仍需独立验证。业务网页使用本地外置浏览器，核对身份后复用登录，需要时提示手动登录或完成验证。邮件优先使用系统邮箱，也可指定可信连接。用户需配置模型、平台账号、相应权限和数据或素材许可，另行承担费用；依赖缺失时暂停相关外部动作、列明缺口并交付可用草稿。"
+        "description": "0.1.5 更新全员开场白与任务示例，附团队及逐岗使用手册和设计说明。负责人可协调外置浏览器取证，邮件岗按指定线程正文核对停联范围。负责人协调搜索与地图、社媒研究、社媒运营、邮件、海关和广告岗位，另有尽调、单证、寻源、产品图片和独立站支持。可请负责人研究指定市场的企业并列出来源，也可请邮件专员用已核实的信息写英文开发信。海关报关专员提供离线核单与交接稿。自然人邮递物品试算须明确授权，不能替代企业申报。由本人登录，禁止保存、提交或支付。由负责人保管个人工单编号、交接研究摘要并回写核对结果。搜索与地图、社媒研究岗会核对外置浏览器工具参数，可并发读取互不依赖的公开页面。每个岗位附带介绍和使用示例。最低安装版本为 10.0.211。兼容旧版显示客户端默认问候；支持岗位开场白的客户端会在新会话读取包内文案，编辑功能取决于客户端。LinkedIn、Facebook 和系统邮件已有受控测试。真实广告投放、企业海关覆盖及商业效果仍需独立验证。业务网页使用本地外置浏览器，核对身份后复用登录，需要时提示手动登录或完成验证。邮件优先使用系统邮箱，也可指定可信连接。用户需配置模型、平台账号、相应权限和数据或素材许可，另行承担费用；依赖缺失时暂停相关外部动作、列明缺口并交付可用草稿。"
       },
       "en-US": {
         "name": "Foreign Trade Marketing and Operations Suite",
         "summary": "Thirteen roles research prospects by keyword, draft content and document authorized outreach. Bring model services, accounts and data licenses. Separate costs apply. Drafts remain available when dependencies are missing.",
-        "description": "The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. Version 0.1.4 adds offline customs document review and handoff drafts. Explicitly authorized personal postal tax estimates do not establish enterprise filing capability. Users sign in themselves. No saving, filing or payment. The lead keeps private task IDs in the originating conversation. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts."
+        "description": "Version 0.1.5 refreshes all greetings and includes a Chinese guide for the team and each role. The lead coordinates external browser research. Email follow-up checks use the designated reply and its scope. The lead coordinates search and maps, social research, social operations, email, customs and ads. Five specialists support due diligence, trade documents, sourcing, product images and website review. Ask the lead for companies in a target market with sources, or ask the email specialist for an English introduction based on verified facts. The declaration specialist provides offline customs document review and handoff drafts. Explicitly authorized personal postal tax estimates do not establish enterprise filing capability. Users sign in themselves. No saving, filing or payment. The lead keeps private task IDs in the originating conversation. Researchers receive a brief, check the external browser tools and can read independent public pages in parallel. The lead records and verifies the results in the original task. Each role includes an introduction and example requests. Installation requires DesireCore 10.0.211 or later. Older compatible clients show the standard client greeting. Clients supporting role greetings load the packaged text for new conversations. Editing availability depends on the client. Controlled tests covered LinkedIn, Facebook and system email. Live ad delivery, enterprise customs coverage and commercial outcomes require separate verification. Business websites use a local external browser. Verify account identity before reusing a session and prompt for manual login or challenges as needed. Prefer system email or another trusted connection selected by the user. Operators supply model services, accounts, permissions and data or asset licenses at their own cost. Missing dependencies pause affected external actions and leave documented gaps and drafts."
       }
     },
     "icon": {
@@ -34,28 +34,28 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-17",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-17",
       "precision": "day"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-17",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-17",
       "precision": "day"
     }
   },
@@ -63,7 +63,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/desirecore-agent/foreign-trade-suite.git",
-      "ref": "7170710114f5c35450999fb16f7b9bbe0d253643"
+      "ref": "223896fbcc7406bd41e10ac8c58622fa5b3a39ca"
     }
   },
   "governance": {
@@ -83,8 +83,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE.md",
-      "reviewedRef": "7170710114f5c35450999fb16f7b9bbe0d253643",
-      "reviewedAt": "2026-12-16",
+      "reviewedRef": "223896fbcc7406bd41e10ac8c58622fa5b3a39ca",
+      "reviewedAt": "2026-12-17",
       "reviewedBy": "Codex source, packaging and privacy review; not channel certification",
       "upstreamEndorsed": false
     }
