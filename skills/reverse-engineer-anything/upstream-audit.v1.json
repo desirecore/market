@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-16T09:05:00Z",
+  "reviewedAt": "2026-12-17T01:26:07Z",
   "source": {
     "url": "https://github.com/morluto/rea.git",
-    "previousRef": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
-    "ref": "c40ebb5785fe28941905ac9d14d6b84482a15c78",
+    "previousRef": "c40ebb5785fe28941905ac9d14d6b84482a15c78",
+    "ref": "c9dbba823b0857a7ff552e847f5d44724cfb16d8",
     "paths": [
       ".agents/skills/reverse-engineer-anything"
     ]
@@ -37,8 +37,8 @@
     "licenses/microsoft-uf2-MIT.txt": "c581accf1e5449482b70ac5fcdfb171599317ccff559cf0794d771671486f800",
     "licenses/napi-rs-MIT.txt": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
     "licenses/nativeaot-parser-MIT.txt": "7f6ad98b7d1d65a39daf369ab2bda361b617f9bb01cc3706a5217d7578ed6b05",
-    "licenses/npm-dependencies.txt": "bf0baa7903ea4a86f9a3d88e423b0b4bca8ce4bb216b602e1e209d2eb4acae1f",
-    "licenses/npm-runtime-notices.txt": "b612cdc97e81870cbe5e0c205448ab09882057d180d17b2c9e12e0041f18e7cf",
+    "licenses/npm-dependencies.txt": "b14173bd1db9abefb9956e25a593e0bbe77f98d4142054834629ddb717c89613",
+    "licenses/npm-runtime-notices.txt": "ca1d076851b2e06e285ba039ea80f7044a0338420882908fa96deee2e801f14f",
     "licenses/pefile-2024.8.26-LICENSE.txt": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
     "licenses/protobuf-es-v2.17.0-LICENSE.txt": "c04b4216f1cd4c5a4f7fb2f2a1b0ae70d847e9e0cac7c9dee9bf8cc03177c449",
     "licenses/upstream-sources.json": "9e0131b01e12af24445e8a2fc83d0678679b63c85065ea60eb58077aac4ff667",
@@ -47,8 +47,8 @@
   "observedVersions": {
     ".agents/skills/reverse-engineer-anything": "64.0.0"
   },
-  "contentManifestSha256": "0522ec7f6ef02ca4b0a3c0dc4e112be81859d5b44b5f9107a77c0bfa54d92fc6",
-  "fileCount": 11,
+  "contentManifestSha256": "b3080a0ce70dd184172cfc0814ec4dde93f7bd5e963bd83f8e6d588b95f33278",
+  "fileCount": 12,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
