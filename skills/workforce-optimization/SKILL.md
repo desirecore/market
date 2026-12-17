@@ -4,7 +4,7 @@ description: >-
   排班、排产、车间作业（job shop）、工时上限、人员配置的第一轮澄清（含“只澄清、暂不求解”）也先用 Skill 工具加载本技能，再用 DecisionWorkspace 补问和真人确认卡；普通 AskUserQuestion 不能代替业务事实闭环。Load this Skill for the first clarification of staffing, shifts, production or job shop scheduling, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included. MindOpt 软件、许可证、部署及相关费用需使用方另行取得或承担。
 compatibility: >-
   Requirement clarification works without a connected solver. Actual MindOpt solving requires separately installed or deployed MindOpt, a valid license under its official terms, and configured solver.mindopt connections; commercial licenses and operating costs are separate when applicable. 需求澄清不要求先连接求解器；实际 MindOpt 求解仍需外部安装部署、有效许可证及 solver.mindopt 连接，适用的商业许可和运行费用另行承担。
-version: 2.9.4
+version: 2.9.5
 type: procedural
 risk_level: medium
 status: enabled
@@ -22,12 +22,11 @@ provides:
     - OptimizationValidate
     - TeamArtifact
     - OptimizationPredict
-    - MindOptSolve
     - OptimizationEngineCatalog
     - OptimizationEvidenceLedger
 metadata:
   author: workforce-optimization-team
-  updated_at: '2026-12-13'
+  updated_at: '2026-12-17'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -40,7 +39,7 @@ metadata:
       description: >-
         排班、排产、车间作业（job shop）、工时上限、人员配置、服务覆盖、资源分配、绩效目标、任务调度或 LP/MILP，只澄清、暂不求解也先用 Skill 加载本技能。影响模型的事实用 DecisionWorkspace 补问和真人确认卡，不用 AskUserQuestion。澄清无需连接求解器；实际 MindOpt 求解需使用方另行取得适用许可证、部署并配置连接，软件、许可证、算力托管及费用均不包含在技能中。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:408c461359941964
+      source_hash: sha256:2b7d436dd6d92ab4
       translated_by: ai:codex
     en-US:
       name: Workforce and Resource Optimization
@@ -48,9 +47,9 @@ metadata:
       description: >-
         Load this Skill for the first clarification of staffing, shifts, production or job shop scheduling, work-hour limits, service coverage, resource allocation, targets, task scheduling or LP/MILP, including clarify only / do not solve yet requests. Use DecisionWorkspace question and human-confirmation cards for model-changing facts; generic AskUserQuestion is not a substitute. Clarification needs no connected solver. Actual MindOpt solving requires a separately licensed/deployed solver and configured connector; software, licenses, hosting and fees are not included.
       body: ./SKILL.md
-      source_hash: sha256:408c461359941964
+      source_hash: sha256:2b7d436dd6d92ab4
       translated_by: ai:codex
-      translated_at: 2026-12-13
+      translated_at: 2026-12-17
 market:
   icon: >-
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="bwo-a" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#34C759"/><stop offset="1" stop-color="#007AFF"/></linearGradient></defs><path d="M5 17.5V11m7 6.5V6m7 11.5V9" stroke="url(#bwo-a)" stroke-width="2" stroke-linecap="round"/><path d="M3.5 20.5h17" stroke="#34C759" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="8" r="2" fill="#34C759"/><circle cx="12" cy="3.5" r="2" fill="#007AFF"/><circle cx="19" cy="6.5" r="2" fill="#AF52DE"/></svg>
@@ -60,7 +59,7 @@ market:
     verified: true
   compatible_agents: []
   channel: latest
-  required_client_version: 10.0.127
+  required_client_version: 10.0.180
 ---
 
 # Workforce and Resource Optimization
@@ -73,7 +72,7 @@ Turn natural-language workforce-efficiency requests into reviewable and recovera
 
 ## L1
 
-- Use the compiled workflow below for new personal solves. Existing personal integrations can keep their approved `MindOptSolve` calls during the client transition if the client still provides the tool. Keep existing compile-option overrides subject to their usual approval and execution rules. Keep historical calls and receipts under their original tool names and hashes. Describe unbound personal execution using its observed tool call and receipt. Claims about review, human confirmation, recovery guarantees, or decision-grade status require the corresponding governed records. Team runs must use guarded `OptimizationSolve` and the solver limits in the committed specification.
+- Use the compiled workflow below for personal solves. `MindOptSolve` is retired; do not use it for new solves. Clients that have removed it return only a migration note for a call under that name and do not run it. Keep existing compile-option overrides subject to their usual approval and execution rules. Keep historical calls and receipts under their original tool names and hashes. Describe unbound personal execution using its observed tool call and receipt. Claims about review, human confirmation, recovery guarantees, or decision-grade status require the corresponding governed records. Team runs must use guarded `OptimizationSolve` and the solver limits in the committed specification.
 - Before promising or requesting an actual solve, verify that the external connector is configured and ready, required capabilities are available, and the deployment has a valid applicable license. A registered Tool name alone is not evidence that the solver is installed, licensed, reachable, or paid for.
 - If the external dependency is unavailable, state which prerequisite is missing and stop before the solver call. You may still finish requirement clarification and produce reviewable `SceneSpec`, `DataContract`, and `OptimizationSpec` artifacts for later execution, but must not fabricate a `SolveResult`, feasibility, optimality, or benefit claim.
 - Before routing or modeling, read the framework matching the user's current conversation language in full: for Chinese use [中文澄清框架](references/requirement-clarification-framework.zh-CN.md), and for English use the [English framework](references/requirement-clarification-framework.md). Follow its real-decision, mandatory-question and conditional-question branches. The Skill's default metadata locale does not override the user's language; use that framework's matching-language fixed footer.
@@ -111,7 +110,7 @@ Turn natural-language workforce-efficiency requests into reviewable and recovera
   6. The entry Agent calls `DecisionWorkspace(action="link_artifact")` with the exact artifact ID, exact revision, and semantic bindings; never resolve governed evidence through `latest`.
   7. Submit the linked revision for peer review. An independent reviewer checks business-to-model coverage, units, variable families, feasibility logic, provenance, gaps, and stale/rejected exclusions before execution.
      After the user confirms the exact source/rules/examples, call DecisionWorkspace(action="check_semantics") for the current revision/hash and inspect its complete bounded report. Missing data, unsupported evaluators, budget limits or unconfirmed examples are blocked, not passes. Do not rebind the workspace merely because an audit-only revision changed; retain the model-input snapshot until business semantics change.
-  8. Invoke `OptimizationCompile` and then `OptimizationSolve`. Both must pass the platform's DecisionWorkspace execution guard before side effects. Do not call the personal `MindOptSolve` entry to bypass this guard.
+  8. Invoke `OptimizationCompile` and then `OptimizationSolve`. Both must pass the platform's DecisionWorkspace execution guard before side effects.
   9. A validation owner independent from the solver owner calls `OptimizationValidate` and recomputes domains, hard constraints, objective, baseline delta, and IIS traceability from raw values.
      Only then publish and link the real SolveResult and ValidationReport. Never prepublish guessed results. DeliveryBundle must preserve the exact evidence chain and its human approval status.
   10. The user approves only through the platform's dedicated human approval control after the exact linked chain passes review and independent validation. No Agent or specialist may create that approval.
@@ -128,7 +127,7 @@ For a confirmed personal LP/MILP solve, load this Skill and use `ToolCatalog` to
 2. `OptimizationCompile(spec=<original OptimizationSpec>, envelope=true)` emits the common compiled envelope for a v1 spec.
 3. When the client accepts `compiled_request_ref` and compilation returned a same-Run reference in its last output block, call `OptimizationSolve(compiled_request_ref=<compile result_ref>, engine_id=<catalog engine_id>)`. If either condition is missing and the client accepts inline input, use `OptimizationSolve(compiled_request=<complete compile envelope>, engine_id=<catalog engine_id>)`. Supply one input form and preserve the envelope exactly.
 
-If optimization is disabled, report that state and wait for the user to enable it. A client missing the tools or signatures above requires an upgrade for new or migrated personal solves. During the transition, an existing personal integration may still use `MindOptSolve` on an older client that exposes it, with the original connector and the client's existing approval policy for each submission. Preserve each `OptimizationSolve` result's request ID, job ID, and engine identity. Read historical `MindOptSolve` receipts with their original fields.
+If optimization is disabled, report that state and wait for the user to enable it. A client missing the tools or signatures above requires an upgrade for new or migrated personal solves. Preserve each `OptimizationSolve` result's request ID, job ID, and engine identity. Read historical `MindOptSolve` receipts with their original fields.
 
 ## L2
 

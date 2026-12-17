@@ -10,7 +10,7 @@
 
 ## L1
 
-- 新的个人求解走下文编译流程。过渡期内，只要客户端仍提供 `MindOptSolve`，已有个人集成可以继续按原有审批规则调用。编译临时覆盖参数继续遵循原有审批和执行规则。历史调用和回执保留原工具名及哈希。未绑定的个人执行按实际调用和回执说明。审阅、真人确认、恢复保证或决策级状态须有相应的受治理记录。团队运行必须使用受保护的 `OptimizationSolve`，并把求解限制写入已提交的规格。
+- 个人求解走下文编译流程。`MindOptSolve` 已退役，不要再用它发起求解；已移除它的客户端对旧名调用只返回迁移说明，不会执行。编译临时覆盖参数继续遵循原有审批和执行规则。历史调用和回执保留原工具名及哈希。未绑定的个人执行按实际调用和回执说明。审阅、真人确认、恢复保证或决策级状态须有相应的受治理记录。团队运行必须使用受保护的 `OptimizationSolve`，并把求解限制写入已提交的规格。
 - 在承诺或发起真实求解前，必须验证外部 Connector 已配置且 ready、所需 capabilities 可用，并确认该部署具备当前用途所需的有效许可证。工具注册只表明调用入口存在。
 - 外部依赖不可用时，必须说明具体缺少的前置条件并在调用求解器前停止。仍可完成需求澄清，并交付供后续执行的 `SceneSpec`、`DataContract` 和 `OptimizationSpec`，但不得伪造 `SolveResult`，也不得宣称可行、最优或收益。
 - 自然语言入口在路由或建模前必须按用户当前对话语言完整读取框架：中文使用 `references/requirement-clarification-framework.zh-CN.md`，英文使用 `references/requirement-clarification-framework.md`，据此识别真实决策、必问项和条件触发项。技能 metadata 默认语言不覆盖用户语言；固定事实门尾注也使用相应语言版本。
@@ -48,7 +48,7 @@
   6. 入口 Agent 使用精确 artifact ID、精确 revision 和语义绑定调用 `DecisionWorkspace(action="link_artifact")`；受治理证据禁止解析到可变 `latest`。
   7. 将已链接 revision 提交同伴审阅；独立 reviewer 在执行前检查业务到模型覆盖、单位、变量族、可行性逻辑、来源证据、缺口以及 stale/rejected 排除。
      用户确认精确来源/规则/用例后，对当前 revision/hash 调用 DecisionWorkspace(action="check_semantics")，检查完整有界报告。缺数据、未知 evaluator、超预算或未确认用例均是阻断，不是通过。审计-only revision 变化不机械重绑；业务语义不变时保持原 model-input snapshot。
-  8. 依次调用 `OptimizationCompile` 和 `OptimizationSolve`。两者产生副作用前都必须通过平台 DecisionWorkspace execution guard。不得用个人 `MindOptSolve` 入口绕过此保护。
+  8. 依次调用 `OptimizationCompile` 和 `OptimizationSolve`。两者产生副作用前都必须通过平台 DecisionWorkspace execution guard。
   9. 与求解 Owner 不同的验证 Owner 调用 `OptimizationValidate`，基于原始变量独立重算变量域、硬约束、目标值、基线差和 IIS 可追溯性。
      此后才发布并关联真实 SolveResult 和 ValidationReport，不得提前发布猜测结果。DeliveryBundle 必须保留精确证据链及其真人批准状态。
   10. 精确链接链通过审阅和独立验收后，用户只能通过平台专用真人批准控件批准；任何 Agent 或 Specialist 都不得生成该批准。
@@ -65,7 +65,7 @@
 2. 用 `OptimizationCompile(spec=<original OptimizationSpec>, envelope=true)` 将 v1 规格编译为通用信封。
 3. 客户端支持 `compiled_request_ref`，且同一个 Run 的编译输出最后一块带 `result_ref` 时，调用 `OptimizationSolve(compiled_request_ref=<compile result_ref>, engine_id=<catalog engine_id>)`。任一条件不满足且客户端支持内联入参时，调用 `OptimizationSolve(compiled_request=<complete compile envelope>, engine_id=<catalog engine_id>)`。二选一，完整信封原样传入。
 
-数学优化已停用时，如实说明并等待用户开启。客户端缺少以上工具或签名时，新建或迁移个人求解须先升级。过渡期内，已建立的个人集成可在仍提供 `MindOptSolve` 的旧客户端继续使用原连接器，每次新提交都遵循客户端现有审批策略。保留 `OptimizationSolve` 回执中的请求 ID、作业 ID 和引擎身份。已有的 `MindOptSolve` 回执按原字段作为历史证据读取。
+数学优化已停用时，如实说明并等待用户开启。客户端缺少以上工具或签名时，新建或迁移个人求解须先升级。保留 `OptimizationSolve` 回执中的请求 ID、作业 ID 和引擎身份。已有的 `MindOptSolve` 回执按原字段作为历史证据读取。
 
 ## L2
 
