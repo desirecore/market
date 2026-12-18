@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-16T09:05:00Z",
+  "reviewedAt": "2026-12-18T01:27:13Z",
   "source": {
     "url": "https://github.com/mvanhorn/last30days-skill.git",
-    "previousRef": "930df75c30e135cb812d0284cbf1a33d536b7f07",
-    "ref": "736e2ea715d52645f14542f448980166d49d5a05",
+    "previousRef": "736e2ea715d52645f14542f448980166d49d5a05",
+    "ref": "f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf",
     "paths": [
       "skills/last30days"
     ]
@@ -24,8 +24,8 @@
   "observedVersions": {
     "skills/last30days": "4.10.0"
   },
-  "contentManifestSha256": "7ed7d4ad18f8a44a4cd1e29d244755ec242d745c902183d9dbd7d143d3f73e9c",
-  "fileCount": 208,
+  "contentManifestSha256": "19a06296ee7f781cf82af668dc047147b29d7bfa9122ee39b298651dfade948c",
+  "fileCount": 209,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
