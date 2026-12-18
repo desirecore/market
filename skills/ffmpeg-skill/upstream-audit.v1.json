@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-13T01:32:49Z",
+  "reviewedAt": "2026-12-18T01:26:55Z",
   "source": {
     "url": "https://github.com/kajisho5/ffmpeg-skill.git",
-    "previousRef": "b94e605d6ed5deb0d89113c92dad1248013f6793",
-    "ref": "041d3f3a8ef97c76a248ea68db72eff2271f3cf9",
+    "previousRef": "041d3f3a8ef97c76a248ea68db72eff2271f3cf9",
+    "ref": "738ed63beeaa54e8769c7e771afd0d796ee2ab27",
     "paths": [
       ""
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "7522b29e4d6e90f2a8fab15f07d224b1064c70692a872be9996ac1a88cf474e9"
   },
   "observedVersions": {},
-  "contentManifestSha256": "ac647abfd5ab06fffb0e1a92c70efc4cb79393812d0940c7e49bf6b1cc316ea4",
-  "fileCount": 612,
+  "contentManifestSha256": "998eee435c514f5909828ae326dc0bf8addf00f9710ed6f98211e421d0b6e17b",
+  "fileCount": 618,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
