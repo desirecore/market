@@ -3,7 +3,7 @@ license: "MIT"
 name: create-agent
 description: >-
   通过多轮对话收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
-version: 2.8.0
+version: 2.9.0
 compatibility: "DesireCore ManageAgent; optional avatar generation requires a configured image provider under its own terms and quota, with separate charges; unavailable generation retains the existing avatar."
 type: meta
 risk_level: low
@@ -15,7 +15,7 @@ tags:
   - meta
 metadata:
   author: desirecore
-  updated_at: '2026-10-08'
+  updated_at: '2026-12-18'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -28,7 +28,7 @@ metadata:
       description: >-
         通过多轮对话收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:3c0613f2d9e9479a
+      source_hash: sha256:76d4e805cca04c38
       translated_by: human
     en-US:
       name: Create Agent
@@ -36,7 +36,7 @@ metadata:
       description: >-
         Collect requirements through multi-turn conversation and call the ManageAgent builtin tool to create a new AgentFS v2 Agent, with customizable persona, principles and optional standing instructions. Use when the user asks to create a new Agent, raise a domain assistant, or quickly produce a governable Agent from a template. Optional avatar generation requires a configured image service under provider terms/quota and separate charges.
       body: ./SKILL.md
-      source_hash: sha256:3c0613f2d9e9479a
+      source_hash: sha256:76d4e805cca04c38
       translated_by: human
 market:
   icon: >-
@@ -81,9 +81,11 @@ Trigger (any): user explicitly says "create an Agent / make me an assistant"; de
 
 ### Stage 2: Requirement Gathering
 
-- Required (parenthesized = example prompt question): `name` ("what to name it?"), `role` ("what does it mainly do?"), `target_users` ("who will use it?"), `domain` ("what expertise does it need?").
+- Preserve the user's chosen `name` or nickname exactly, even if it sounds like a job title. Otherwise choose a natural personal name in the conversation language without asking for one. Keep role descriptions out of generated names.
+- Set `jobTitle` separately even when the user provides a name. Use their requested title or infer a short one from the responsibilities. When only a name is given, use the local equivalent of “General assistant”.
+- Infer the work, audience and domain from the conversation. When the user leaves the choice to you, choose a suitable role and personal name.
 - Optional: `style` (communication tone), `boundaries` (red lines), `language` (default Chinese) — defaults derived from the domain template.
-- Strategy: prefer inferring from the user's natural description; only ask for missing required fields; you decide how many to ask and the pacing.
+- Clarify only details that materially affect creation. Choose a fresh name for the request instead of reusing the examples.
 
 ### Stage 3: Content Generation
 
@@ -104,9 +106,9 @@ Organize persona, principles and optional standing instructions as structured fi
 
 ### Stage 4: User Confirmation
 
-Present the preview in natural language / tables (name, description, persona, principles, and optional standing instructions; **no raw markdown source**), e.g.:
+Preview the name, job title, description, persona, principles and optional standing instructions in plain language or a table. For example,
 
-> About to create "Legal Advisor Assistant" — focused on contract review and legal risk assessment.
+> Maya Chen will be your legal advisor for contract review and legal risk assessment.
 > **Persona**: digital legal advisor; professional, rigorous, prudent; uses legal terms accurately with plain-language explanations.
 > **Principles**: user interest first, not a substitute for formal legal advice; must — cite statutes / mark uncertainty / recommend consulting a lawyer; must not — litigation representation / leaking consultations; priority: user safety > accuracy > efficiency.
 > Confirm creation? (Confirm / Modify / Cancel)
@@ -120,7 +122,8 @@ Structured call (persona/principles also accept markdown strings; unprovided fie
 ```
 ManageAgent({
   "action": "create",
-  "name": "Legal Advisor Assistant",
+  "name": "Maya Chen",
+  "jobTitle": "Legal advisor",
   "description": "A digital Agent focused on contract review and legal risk assessment",
   "persona": { "L0": "…", "L1": { "role": "…", "personality": ["professional","rigorous","prudent"], "communication_style": "…" } },
   "principles": { "L0": "…", "L1": { "must_do": ["…"], "must_not": ["…"], "priority": "user safety > accuracy > efficiency" } },
@@ -128,8 +131,9 @@ ManageAgent({
 })
 ```
 
-- Minimal create needs only `{ "action": "create", "name": "My Assistant" }` (everything else auto-generated).
-- Basic create `{ "action": "create", "name": "Legal Advisor", "description": "contract review" }` — with just name + description, the description auto-fills persona's L0.
+- “Create a copywriter” could produce `{ "action": "create", "name": "Sam Rivera", "jobTitle": "Copywriter" }`.
+- “Create a copywriter called Ink” should produce `{ "action": "create", "name": "Ink", "jobTitle": "Copywriter" }`.
+- Pass the name and title as separate top-level fields. If an older client lacks `jobTitle`, omit that field and keep the name unchanged. A description still fills persona L0 when no persona is supplied.
 - Optional `id` (kebab-case slug; `core` / `desirecore` are reserved core identifiers and cannot be used, including when the slug auto-generated from `name` collides), `config`, `smartRouting`, and `avatarImage`. See the contracts below. Sensitive fields such as `mcp_servers` and `tool_permissions` are rejected and must be adjusted through the UI after creation.
 - The Agent is registered and usable immediately; the returned ID works directly with ManageTeam / Delegate. If the tool errors (already exists / reserved identifier / non-whitelisted config field, etc.), explain the reason and retry after adjusting per the hint.
 
@@ -185,7 +189,7 @@ Read the actual `ManageAgent` schema. On clients exposing `avatarGeneration`, cr
 
 ### Stage 6: Receipt
 
-Present in a user-friendly way (no internal paths / technical details): confirm success and suggest next steps — start chatting, add skills, adjust persona or rules.
+Confirm success with the saved name and job title. Keep internal paths and technical details private. You can suggest starting a chat, adding skills or adjusting the persona or rules.
 
 ### Background and Constraints
 
