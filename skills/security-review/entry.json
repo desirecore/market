@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/affaan-m/ECC.git",
     "repoBranch": "main",
-    "ref": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+    "ref": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
     "path": "skills/security-review"
   },
   "requiredClientVersion": "10.0.220"
