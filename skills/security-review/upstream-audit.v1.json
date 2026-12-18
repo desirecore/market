@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-16T14:42:00Z",
+  "reviewedAt": "2026-12-18T01:27:33Z",
   "source": {
     "url": "https://github.com/affaan-m/ECC.git",
-    "previousRef": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-    "ref": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+    "previousRef": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+    "ref": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
     "paths": [
       "skills/security-review"
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
   },
   "observedVersions": {},
-  "contentManifestSha256": "7a66c83c191ac9be2a7e07d747d128c9699208905581c59ec18c4e0066a97332",
+  "contentManifestSha256": "767ad058fd393b9300e13c8746e9c1f6cc4e86690ba6ef24d9ee1743b06725c4",
   "fileCount": 6,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
