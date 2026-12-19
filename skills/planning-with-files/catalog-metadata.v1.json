@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Planning with Files",
-        "summary": "Use three Markdown files as the agent's on-disk working memory; once invoked, lifecycle hooks inject plan context automatically. Needs an agent that supports skill hooks (run through sh) and Python 3 for plan injection and session-catchup.py."
+        "summary": "Use three Markdown files as the agent's on-disk working memory with lifecycle hooks that inject plan context, explicit local session history modes, and authorized verify-plan.py checks (never runs commands declared in Markdown; no network upload path). Needs an agent supporting sh skill hooks and Python 3."
       },
       "zh-CN": {
         "name": "文件化任务规划",
-        "summary": "用三份 Markdown 文件充当 Agent 的磁盘记忆，调用后由生命周期钩子自动注入计划上下文。需支持技能钩子（sh 脚本）的 Agent 环境；计划注入与 session-catchup.py 需 Python 3。"
+        "summary": "用三份 Markdown 文件充当 Agent 的磁盘记忆，由生命周期钩子自动注入计划上下文，支持显式同项目会话历史回溯与 verify-plan.py 显式命令核验（不执行 Markdown 内命令，无网络上传）。需支持 sh 技能钩子的 Agent 环境与 Python 3。"
       }
     },
     "category": "productivity",
@@ -27,13 +27,13 @@
   },
   "release": {
     "state": "known",
-    "version": "3.33.0",
+    "version": "3.34.1",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-16T01:26:01Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-19",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-16T01:26:01Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/OthmanAdi/planning-with-files.git",
       "path": "skills/planning-with-files",
-      "ref": "15109ceb006076635ef57e136848e822b07661b7"
+      "ref": "2451f63cd12150f87838bb92737eb2fd327c892a"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "15109ceb006076635ef57e136848e822b07661b7",
-      "reviewedAt": "2026-12-16",
+      "reviewedRef": "2451f63cd12150f87838bb92737eb2fd327c892a",
+      "reviewedAt": "2026-12-19",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
