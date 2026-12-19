@@ -1,4 +1,14 @@
 {
+  "dingtalk-aicard": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过 DWS 创建、编辑和校验钉钉 AI 卡片 JSON，支持图表、组件与函数查询；仅在用户请求预览时发送卡片。"
+      },
+      "en-US": {
+        "shortDesc": "Create, edit and validate DingTalk AI Card JSON through DWS, including charts and component/function lookup; send cards only when a preview is requested."
+      }
+    }
+  },
   "dingtalk-aisearch": {
     "i18n": {
       "zh-CN": {
@@ -72,10 +82,10 @@
   "dingtalk-event": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
+        "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
       },
       "en-US": {
-        "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
+        "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
       }
     }
   },
@@ -146,16 +156,6 @@
       },
       "en-US": {
         "shortDesc": "DingTalk Wiki and space management: create and find knowledge bases, manage space members, and create, list, search, copy, move, delete and track nodes. Command prefix: dws wiki."
-      }
-    }
-  },
-  "dingtalk-aicard": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "通过 DWS 创建、编辑和校验钉钉 AI 卡片 JSON，支持图表、组件与函数查询；仅在用户请求预览时发送卡片。"
-      },
-      "en-US": {
-        "shortDesc": "Create, edit and validate DingTalk AI Card JSON through DWS, including charts and component/function lookup; send cards only when a preview is requested."
       }
     }
   }
