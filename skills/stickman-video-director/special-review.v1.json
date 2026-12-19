@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-19",
+  "notes": "Deferred static-media audit of stickman-video-director 10287822ba47579321068da1b93801face9160dd -> ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a (availability=listing-only, on-demand download without static cache prefetch). Root MIT LICENSE is unchanged; all 2,576 scoped files are 100644 regular blobs (~10.71 MiB non-media code/docs/JSON). Reviewed Pillow/numpy/scipy requirements.txt files and environment.json (static version metadata with network_or_generation_calls=false). Updated bilingual summaries for 20 styles including VideoScribe whiteboard and FFmpeg pure-code styles. See docs/reviews/stickman-video-director-ce5dc9791ab2.md.",
+  "allowDeferredStaticMediaAudit": true,
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "budgetExemptPaths": [
+    "skills/directing-stickman-videos/assets/b-audio-library/catalog.json"
+  ],
+  "acceptedDependencyIdentities": {
+    "skills/directing-stickman-videos/assets/b10/dark-v18/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/dark-v19/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/dark-v20/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-dark-v1/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-dark-v2/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-dark-v3/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-dark-v4/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-dark-v5/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/landscape-warm-v1/source/requirements.txt": "c48ba2faf7e96e7fce014fd1983f03ef10228bd7",
+    "skills/directing-stickman-videos/assets/b10/performance-seed-v3/source/requirements.txt": "63f6337ff6193cf6e28891e12011c707a36fd372",
+    "skills/directing-stickman-videos/assets/b10/warm-v7/source/requirements.txt": "fb75db837eb9129b8d6a980fdb8f4571983b40ab"
+  },
+  "acceptedFrontmatterSha256": {
+    "skills/directing-stickman-videos": "600d087f212de612ffcb464abee2ce13b72aa63028e9a5eccf493bcfe6e5c2ae"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "10287822ba47579321068da1b93801face9160dd",
+    "toRef": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
+    "files": [
+      {
+        "path": "skills/directing-stickman-videos",
+        "oldDescription": "Turn topics, requirements, articles or scripts into stickman (stick figure) animated videos: explainers, short stories and faceless YouTube, Shorts or TikTok content, in styles from minimal line art and retro TV to pixel art, rubber hose and meme animation. Model Engine (A) delivers storyboards and standalone prompts, or uses available authorized tools to generate and finish videos; Code Engine (B, formerly Autopilot) produces narrated, captioned illustration-and-micro-animation videos through configured generation tools and a local renderer. Also use for 火柴人视频 requests, and to guide installation handoff, first use and setup of this specific Skill.",
+        "newDescription": "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Use for 火柴人视频, 白板动画, installation & setup.",
+        "newFrontmatterSha256": "600d087f212de612ffcb464abee2ce13b72aa63028e9a5eccf493bcfe6e5c2ae",
+        "locales": {
+          "zh-CN": {
+            "shortDesc": "支持 20 种风格（含火柴人、VideoScribe 白板动画及 FFmpeg 零 API 纯代码风格）的视频生成技能，保留完整参考音视频素材。维持仅收录（不预拉取大体积静态素材缓存，用户使用时按需从固定上游快照获取）。",
+            "sha256": "de97affe4daf0d5ac2756a4106a85a9cc596d344fbc0cd3eccffdf3cf14a6800",
+            "previousShortDesc": "保持原路径与完整资源的火柴人视频技能。仅收录受市场审核/默认客户端预算及根 MIT 通知未随路径安装约束，不代表上游不可用。"
+          },
+          "en-US": {
+            "shortDesc": "2D stickman and whiteboard video skill across 20 styles (including VideoScribe whiteboard and zero-API FFmpeg pure-code styles), retaining complete reference assets. Kept listing-only so static media caches are not prefetched and are downloaded on demand when used.",
+            "sha256": "b1d47c641be16fccad0c135510a11ae9312f07901b7bb94ad1bada08c3641c88",
+            "previousShortDesc": "Stickman video skill retaining its original path and complete resources. Listing-only reflects Market/default-client budgets and the root MIT notice not reaching path-scoped installs, not upstream unusability."
+          }
+        }
+      }
+    ]
+  },
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "10287822ba47579321068da1b93801face9160dd",
+    "toRef": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
+    "reviewDoc": "docs/reviews/stickman-video-director-ce5dc9791ab2.md",
+    "reviewedPaths": [
+      "skills/directing-stickman-videos/assets/b10/performance-seed-v3/source/environment.json"
+    ]
+  }
+}

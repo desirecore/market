@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-19",
+  "notes": "Enabled allowDeferredStaticMediaAudit for gif-factory (e89003a4a6ca4fd0e9e39c8859851b58c82bc368, availability=listing-only). Non-media code, prompts, and MIT LICENSE total ~2.01 MiB (all 100644); static PNG/GIF/MP4/WAV/TTF assets and the 5 non-executable 100644 sample export bundles under examples/ are verified via immutable Git tree entries without prefetching static media caches into the client.",
+  "allowDeferredStaticMediaAudit": true,
+  "deferredStaticAssetPaths": [
+    "examples"
+  ]
+}
