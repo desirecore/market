@@ -419,9 +419,51 @@
     "allowOutOfScopeRootLicenseDirCarryForward": {
       "type": "boolean",
       "description": "Audited opt-in for strict subdirectory installs whose repo-root third-party notice directories (for example licenses/) track host-repository tooling outside the selected install scope(s). When true, regular-file updates inside existing repo-root license directories outside the install scope(s) record updated file digests without blocking; root LICENSE/NOTICE/COPYING file changes, directory deletions, non-regular files, and any scoped notices inside install paths still block."
+    },
+    "allowDeferredStaticMediaAudit": {
+      "type": "boolean",
+      "description": "Audited opt-in for media-heavy listing-only Git entries whose static media/font assets are fetched on demand by the user rather than cached by default. Enables blob-filtered Git tree verification for regular 100644 static media/font assets (and optional deferredStaticAssetPaths) while keeping all code, prompts, licenses, and dependency manifests strictly bounded by 1 MiB/file, 50 MiB total, and 2000 files, and keeping governance.availability as listing-only."
+    },
+    "deferredStaticAssetPaths": {
+      "type": "array",
+      "description": "Optional repo-relative paths or globs of audited regular non-executable (100644) static sample/resource bundles verified via Git tree OIDs without blob download when allowDeferredStaticMediaAudit is true. Must never match LICENSE/NOTICE/COPYING or dependency manifests.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
     }
   },
   "allOf": [
+    {
+      "if": {
+        "required": [
+          "allowDeferredStaticMediaAudit"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewedBy",
+          "reviewedAt",
+          "notes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "deferredStaticAssetPaths"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewedBy",
+          "reviewedAt",
+          "notes",
+          "allowDeferredStaticMediaAudit"
+        ]
+      }
+    },
     {
       "if": {
         "required": [

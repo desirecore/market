@@ -183,6 +183,16 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                  'requiredNoticeSha256': hashlib.sha256(grants[new]).hexdigest(),
                  'requiredNoticeInsideScope': True,
                  'proof': 'audited data-only allowlist + unchanged license evidence inside install scope'})
+        elif (not new_ok and gov.get('availability') == 'listing-only'
+              and review.get('allowDeferredStaticMediaAudit') is True
+              and grants[new] and (license_value != 'MIT' or mit_grant(grants[new]))):
+            add(scope, 'installed-project-notice', 'info', 'pre_existing' if not old_ok else 'changed',
+                '条目保持 listing-only（不预拉取静态素材缓存，用户按需从上游固定快照获取），主项目根许可通知已在固定快照核验完整。 / Entry remains listing-only (no static-asset cache prefetch; fetched on demand from the pinned upstream snapshot) and the root project notice is verified intact.',
+                '如转为 installable 走客户端内置子目录缓存安装，仍须补齐真实安装副本通知回读。 / Promoting to installable still requires verified client install-copy notice readback.',
+                {'declaredLicense': license_value, 'requiredNoticePath': evidence_path,
+                 'requiredNoticeSha256': hashlib.sha256(grants[new]).hexdigest(),
+                 'requiredNoticeInsideScope': not scope or evidence_path.startswith(scope + '/'),
+                 'proof': 'deferred static-media listing-only audit; root notice verified at pinned commit'})
         elif not new_ok:
             add(scope, 'installed-project-notice', 'blocked', 'pre_existing' if not old_ok else 'introduced',
                 '未证明所选安装目录携带主项目完整通知；仓库根证据或 vendor 许可不等于安装交付。 / Complete project notice delivery is unverified in the selected directory; root evidence or a vendor license is not installed delivery.',
@@ -253,6 +263,13 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                     {'requiredNoticePath': notice, 'requiredNoticeSha256': attached_notice,
                      'declaredByCompliance': notice == declared_notice,
                      'clientCommit': (review.get('acceptedClientAttachedNotices') or {}).get('clientCommit')})
+            elif (not notice_delivered(new) and gov.get('availability') == 'listing-only'
+                  and review.get('allowDeferredStaticMediaAudit') is True and read(new, notice)):
+                add(scope, 'installed-notice-delivery', 'info', 'pre_existing' if not notice_delivered(old) else 'changed',
+                    '条目保持 listing-only 按需获取模式，根 NOTICE 已在固定快照核验完整。 / Entry remains listing-only on-demand mode and the root NOTICE is verified intact at the pinned snapshot.',
+                    '如转为 installable 走客户端内置子目录缓存安装，仍须补齐真实安装副本通知回读。 / Promoting to installable still requires verified client install-copy notice readback.',
+                    {'requiredNoticePath': notice, 'requiredNoticeSha256': hashlib.sha256(read(new, notice)).hexdigest(),
+                     'declaredByCompliance': notice == declared_notice})
             elif not notice_delivered(new):
                 repair = ('确认适用范围并保留完整通知；不能以根文件存在替代真实安装副本携带。 / '
                           'Establish applicability and preserve complete notices; root-file existence is not installed delivery.')
