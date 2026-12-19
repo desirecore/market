@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-06T01:08:30Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-06",
+      "value": "2026-12-19",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-06T01:08:30Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/Zleap-AI/SAG-Wiki.git",
-      "ref": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
+      "ref": "17c576870ab8324c936d9e943b6e0565f18b9447",
       "path": "cli/skills/sag"
     }
   },
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
-      "reviewedAt": "2026-12-06",
+      "reviewedRef": "17c576870ab8324c936d9e943b6e0565f18b9447",
+      "reviewedAt": "2026-12-19",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
