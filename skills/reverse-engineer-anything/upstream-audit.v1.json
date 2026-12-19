@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-18T01:28:03Z",
+  "reviewedAt": "2026-12-19T01:27:48Z",
   "source": {
     "url": "https://github.com/morluto/rea.git",
-    "previousRef": "c9dbba823b0857a7ff552e847f5d44724cfb16d8",
-    "ref": "d92e7774d9a9b68ca707623ce62197ebf265fb1a",
+    "previousRef": "d92e7774d9a9b68ca707623ce62197ebf265fb1a",
+    "ref": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
     "paths": [
       ".agents/skills/reverse-engineer-anything"
     ]
@@ -47,7 +47,7 @@
   "observedVersions": {
     ".agents/skills/reverse-engineer-anything": "64.0.0"
   },
-  "contentManifestSha256": "11dd59c6c34e5dfcbff6837ac250e92f11ae386d470c839bf4fa0f673b281cdb",
+  "contentManifestSha256": "ebff3a66152c78a1ad37b44a4f13c8d5781b26334695a9c4ddc999bdc80110dd",
   "fileCount": 12,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
