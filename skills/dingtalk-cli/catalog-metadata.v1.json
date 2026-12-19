@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-16T09:05:00Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-19",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-16T09:05:00Z",
+      "value": "2026-12-19T02:35:00Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-      "ref": "02d0a180652bdff29bfc75bc93e839e7072b4c03"
+      "ref": "c4966965eb94d90eb1d9dbdaf485a4773960d8ab"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "02d0a180652bdff29bfc75bc93e839e7072b4c03",
-      "reviewedAt": "2026-12-16",
+      "reviewedRef": "c4966965eb94d90eb1d9dbdaf485a4773960d8ab",
+      "reviewedAt": "2026-12-19",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -333,11 +333,11 @@
             "i18n": {
               "en-US": {
                 "name": "dingtalk-event",
-                "summary": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
+                "summary": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
               },
               "zh-CN": {
                 "name": "dingtalk-event",
-                "summary": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
+                "summary": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
               }
             },
             "tags": []
