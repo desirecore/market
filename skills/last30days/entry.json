@@ -11,7 +11,7 @@
     "hacker-news",
     "web"
   ],
-  "latestVersion": "4.10.0",
+  "latestVersion": "5.0.1",
   "i18n": {
     "zh-CN": {
       "name": "近 30 天研究",
@@ -36,6 +36,6 @@
     "repoUrl": "https://github.com/mvanhorn/last30days-skill.git",
     "repoBranch": "main",
     "path": "skills/last30days",
-    "ref": "f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf"
+    "ref": "38a6cfb52081aa77c3bf9264cc254bc959d3903a"
   }
 }
