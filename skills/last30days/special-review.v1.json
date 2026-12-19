@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-16",
-  "notes": "Read-only review of last30days 930df75c30e1 -> 736e2ea715d5 (#593). Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) under DesireCore v10.0.214 carry-forward. Reviewed all 6 changed scripts in skills/last30days/scripts/lib/ (x_envelope.py, grok_x.py, reddit_arctic.py, tiktok.py, transcript_harvest.py, html_render.py): x_envelope.py only extends _STATUS_URL_RE for x.com/i/web/status/<id> URLs without altering credential/file guards or network destinations. Enabled allowOutOfScopeRootDependencyCarryForward for out-of-scope repo-root manifests. See docs/reviews/last30days-736e2ea715d5.md.",
+  "reviewedAt": "2026-12-19",
+  "notes": "Read-only review of last30days f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf -> 38a6cfb52081aa77c3bf9264cc254bc959d3903a (v4.10.0 -> v5.0.1, PR #619). Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) under DesireCore v10.0.214 carry-forward. Reviewed env.py (adds TREG_DISCLOSURE consent state preserving declined opt-in behavior), http.py (preserves response headers on HTTPError without changing credential/redirect guards), private_files.py, and person_privacy.py (PII/family/wealth redaction). See docs/reviews/last30days-38a6cfb52081.md.",
   "excludePaths": [
     "skills/last30days/assets"
   ],
@@ -29,11 +29,12 @@
     ]
   },
   "acceptedBehavioralSecurityReview": {
-    "fromRef": "930df75c30e135cb812d0284cbf1a33d536b7f07",
-    "toRef": "736e2ea715d52645f14542f448980166d49d5a05",
-    "reviewDoc": "docs/reviews/last30days-736e2ea715d5.md",
+    "fromRef": "f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf",
+    "toRef": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
+    "reviewDoc": "docs/reviews/last30days-38a6cfb52081.md",
     "reviewedPaths": [
-      "skills/last30days/scripts/lib/x_envelope.py"
+      "skills/last30days/scripts/lib/env.py",
+      "skills/last30days/scripts/lib/http.py"
     ]
   },
   "allowOutOfScopeRootDependencyCarryForward": true

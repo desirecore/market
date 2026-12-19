@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-06T01:08:30Z",
+  "reviewedAt": "2026-12-19T02:35:00Z",
   "source": {
     "url": "https://github.com/Zleap-AI/SAG-Wiki.git",
-    "previousRef": "b6940ac834b3b1ec651c0b49dc1b0c45d4d74c4a",
-    "ref": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
+    "previousRef": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
+    "ref": "17c576870ab8324c936d9e943b6e0565f18b9447",
     "paths": [
       "cli/skills/sag"
     ]
@@ -21,17 +21,18 @@
     "LICENSE": "735a34d013f65abea13a18ded72eda3362156cdab391fe3e48649730b3aafa2c"
   },
   "observedVersions": {},
-  "contentManifestSha256": "288c81501c4c9065803eec73747deea489fd22e4647d22c24cd1ec2435cb11da",
+  "contentManifestSha256": "e0e32e6f3e55603ee5c026d0772b8fb9bc54012b044d80765d25a8d0274f9383",
   "fileCount": 6,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
-    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
+    "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-05",
+    "reviewedAt": "2026-12-19",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
