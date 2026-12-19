@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
     "repoBranch": "main",
-    "ref": "badbc5682364339aa7976984c8348c8a754c2671"
+    "ref": "70affc740b0922045f13f673e582c9605b3e7069"
   },
   "riskLevel": "high",
   "children": [
@@ -690,10 +690,10 @@
       "path": "skills/unity/unity-animation",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`)."
+          "shortDesc": "Unity 6.7 and 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`)."
         },
         "zh-CN": {
-          "shortDesc": "用 Animator（Mecanim）做 Unity 6.3 LTS 角色动画：状态与过渡、混合树、Avatar Mask 层、根运动与人形 IK。用于接线 SetTrigger、过渡滞后或不触发、根运动滑动，或上半身层覆盖腿部。不用于 AI 状态机（`game-ai`）、手感（`game-feel`）或 Godot（`godot-animation`）。"
+          "shortDesc": "用 Animator（Mecanim）做 Unity 6.7 与 6.3 LTS 角色动画：状态与过渡、混合树、Avatar Mask 层、根运动与人形 IK。用于接线 SetTrigger、过渡滞后或不触发、根运动滑动，或上半身层覆盖腿部。不用于 AI 状态机（`game-ai`）、手感（`game-feel`）或 Godot（`godot-animation`）。"
         }
       }
     },
@@ -702,10 +702,10 @@
       "path": "skills/unity/unity-build-pipeline",
       "i18n": {
         "en-US": {
-          "shortDesc": "Builds and ships Unity 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`)."
+          "shortDesc": "Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`)."
         },
         "zh-CN": {
-          "shortDesc": "构建并交付 Unity 6.3 LTS 播放器：Build Profiles、IL2CPP 与 Mono、带 link.xml 的托管裁剪、脚本化 BuildPlayer、Addressables 以及 CI 或无头构建。用于自动化 Unity 构建，或仅在播放器中出现 MissingMethodException。不用于包体过大（`unity-build-size`）或商店上传（`steam-publish`、`itch-publish`）。"
+          "shortDesc": "构建并交付 Unity 6.7 与 6.3 LTS 播放器：Build Profiles、IL2CPP 与 Mono、带 link.xml 的托管裁剪、脚本化 BuildPlayer、Addressables 以及 CI 或无头构建。用于自动化 Unity 构建，或仅在播放器中出现 MissingMethodException。不用于包体过大（`unity-build-size`）或商店上传（`steam-publish`、`itch-publish`）。"
         }
       }
     },
@@ -714,10 +714,10 @@
       "path": "skills/unity/unity-build-size",
       "i18n": {
         "en-US": {
-          "shortDesc": "Finds and shrinks what makes a Unity 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`)."
+          "shortDesc": "Finds and shrinks what makes a Unity 6.7 or 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`)."
         },
         "zh-CN": {
-          "shortDesc": "找出并缩小使 Unity 6.3 LTS 构建过大的内容：阅读 Build Report、未压缩纹理、glTFast 模型、PCM 音频与各平台杠杆。用于 APK、AAB、WebGL 构建或 Steam depot 超出大小限制，或下载包过大。不用于帧率（`performance-optimization`）、构建脚本或裁剪（`unity-build-pipeline`）或商店上传（`steam-publish`）。"
+          "shortDesc": "找出并缩小使 Unity 6.7 或 6.3 LTS 构建过大的内容：阅读 Build Report、未压缩纹理、glTFast 模型、PCM 音频与各平台杠杆。用于 APK、AAB、WebGL 构建或 Steam depot 超出大小限制，或下载包过大。不用于帧率（`performance-optimization`）、构建脚本或裁剪（`unity-build-pipeline`）或商店上传（`steam-publish`）。"
         }
       }
     },
@@ -726,10 +726,10 @@
       "path": "skills/unity/unity-csharp-scripting",
       "i18n": {
         "en-US": {
-          "shortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`)."
+          "shortDesc": "Writes and fixes Unity 6.7 and 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`)."
         },
         "zh-CN": {
-          "shortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。"
+          "shortDesc": "编写并修复 Unity 6.7 与 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。"
         }
       }
     },
@@ -738,10 +738,10 @@
       "path": "skills/unity/unity-input-system",
       "i18n": {
         "en-US": {
-          "shortDesc": "Wires Unity 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`)."
+          "shortDesc": "Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`)."
         },
         "zh-CN": {
-          "shortDesc": "用 Input System 包为 Unity 6.3 LTS 接线玩家输入：.inputactions 资产、动作映射、PlayerInput 与控制方案。用于输入无反应或在菜单下触发、FindAction 返回 null、旧 Input 类抛错，或需要移植 Input.GetAxis 代码。不用于引擎中立的缓冲、重映射或死区（`input-systems`）或跳跃手感（`platformer`）。"
+          "shortDesc": "用 Input System 包为 Unity 6.7 与 6.3 LTS 接线玩家输入：.inputactions 资产、动作映射、PlayerInput 与控制方案。用于输入无反应或在菜单下触发、FindAction 返回 null、旧 Input 类抛错，或需要移植 Input.GetAxis 代码。不用于引擎中立的缓冲、重映射或死区（`input-systems`）或跳跃手感（`platformer`）。"
         }
       }
     },
@@ -750,10 +750,10 @@
       "path": "skills/unity/unity-navmesh",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`)."
+          "shortDesc": "Unity 6.7 and 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`)."
         },
         "zh-CN": {
-          "shortDesc": "用 AI Navigation 包做 Unity 6.3 LTS 寻路：烘焙 NavMeshSurface、NavMeshAgent、NavMeshLink 跳跃与运行时重烘焙。用于 Unity 敌人应追击或巡逻、智能体不动或瞬移、路径不完整，或缺少 Bake 选项卡。不用于决定 NPC 何时移动（`game-ai`、`ai-behavior-trees-utility-ai`）或受力运动（`unity-physics`）。"
+          "shortDesc": "用 AI Navigation 包做 Unity 6.7 与 6.3 LTS 寻路：烘焙 NavMeshSurface、NavMeshAgent、NavMeshLink 跳跃与运行时重烘焙。用于 Unity 敌人应追击或巡逻、智能体不动或瞬移、路径不完整，或缺少 Bake 选项卡。不用于决定 NPC 何时移动（`game-ai`、`ai-behavior-trees-utility-ai`）或受力运动（`unity-physics`）。"
         }
       }
     },
@@ -762,10 +762,10 @@
       "path": "skills/unity/unity-physics",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`)."
+          "shortDesc": "Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTriggerEnter never fires or a ground ray hits the player, and for Rigidbody and Rigidbody2D forces, linearVelocity, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`)."
         },
         "zh-CN": {
-          "shortDesc": "Unity 6.3 LTS 的 3D 与 2D 动态刚体物理。用于 Rigidbody 与 Rigidbody2D 受力、linearVelocity、触发器、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。"
+          "shortDesc": "Unity 6.7 与 6.3 LTS 的 3D 与 2D 动态刚体物理。用于敌人或物体掉穿地面、OnTriggerEnter 不触发或地面射线命中玩家自身，以及 Rigidbody 与 Rigidbody2D 受力、linearVelocity、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。"
         }
       }
     },
@@ -774,10 +774,10 @@
       "path": "skills/unity/unity-scriptableobjects",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`)."
+          "shortDesc": "Unity 6.7 and 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`)."
         },
         "zh-CN": {
-          "shortDesc": "用 ScriptableObject 做 Unity 6.3 LTS 的数据与解耦：CreateAssetMenu 配置资产、共享运行时变量、事件通道，以及用代码生成的 .asset 文件。用于替换单例、数据驱动的物品或卡牌，或离开 Play 模式后值仍残留。不用于保存进度（`save-systems`）或 Godot Resources（`godot-resources`）。"
+          "shortDesc": "用 ScriptableObject 做 Unity 6.7 与 6.3 LTS 的数据与解耦：CreateAssetMenu 配置资产、共享运行时变量、事件通道，以及用代码生成的 .asset 文件。用于替换单例、数据驱动的物品或卡牌，或离开 Play 模式后值仍残留。不用于保存进度（`save-systems`）或 Godot Resources（`godot-resources`）。"
         }
       }
     },
@@ -786,10 +786,10 @@
       "path": "skills/unity/unity-tilemap-2d",
       "i18n": {
         "en-US": {
-          "shortDesc": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`)."
+          "shortDesc": "Unity 6.7 and 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`)."
         },
         "zh-CN": {
-          "shortDesc": "Unity 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。"
+          "shortDesc": "Unity 6.7 与 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。"
         }
       }
     },
@@ -966,10 +966,10 @@
       "path": "skills/workflows/game-jam",
       "i18n": {
         "en-US": {
-          "shortDesc": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`) or upload commands (`itch-publish`)."
+          "shortDesc": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`), a whole game without a jam (`game-loop`) or upload commands (`itch-publish`)."
         },
         "zh-CN": {
-          "shortDesc": "在固定截止日期内规划并交付游戏 jam 作品：阅读 jam 规则、按时间收范围、维护砍功能清单，并在提交前检查构建。用于 Ludum Dare、GMTK、Global Game Jam 或任何 itch.io jam、48 小时游戏，或“我们落后了，该砍什么”。不用于不限时实验（`prototype-fast`）或上传命令（`itch-publish`）。"
+          "shortDesc": "在固定截止日期内规划并交付游戏 jam 作品：阅读 jam 规则、按时间收范围、维护砍功能清单，并在提交前检查构建。用于 Ludum Dare、GMTK、Global Game Jam 或任何 itch.io jam、48 小时游戏，或“我们落后了，该砍什么”。不用于不限时实验（`prototype-fast`）、非比赛的完整游戏开发（`game-loop`）或上传命令（`itch-publish`）。"
         }
       }
     },
@@ -978,10 +978,10 @@
       "path": "skills/workflows/game-loop",
       "i18n": {
         "en-US": {
-          "shortDesc": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast) or browser QA alone (web-game-playtest)."
+          "shortDesc": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest)."
         },
         "zh-CN": {
-          "shortDesc": "从简短创意出发构建完整可玩游戏，或持续自主试玩并迭代打磨既有游戏。用于“帮我做款游戏”、“给我做个惊喜小游戏”、Game Loop 自主循环，或在任意引擎中反复执行构建、试玩与打磨。不用于编写底层帧更新/渲染循环代码、单点小修、一次性验证原型（`prototype-fast`）或单独的浏览器自动化测试（`web-game-playtest`）。"
+          "shortDesc": "从简短创意出发构建完整可玩游戏，或持续自主试玩并迭代打磨既有游戏。用于“帮我做款游戏”、“给我做个惊喜小游戏”、Game Loop 自主循环，或在任意引擎中反复执行构建、试玩与打磨。不用于编写底层帧更新/渲染循环代码、单点小修、一次性验证原型（`prototype-fast`）、限时比赛冲刺（`game-jam`）或单独的浏览器自动化测试（`web-game-playtest`）。"
         }
       }
     },
@@ -1002,10 +1002,10 @@
       "path": "skills/workflows/prototype-fast",
       "i18n": {
         "en-US": {
-          "shortDesc": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design)."
+          "shortDesc": "Builds a quick throwaway prototype to answer one question, usually \"is this mechanic fun?\", or scopes a vertical slice for a pitch. Use for \"prototype this\", a quick playable test of one idea, a greybox or whether to keep prototype code. Not for \"make me a game\" or a whole game (game-loop), jam deadlines (game-jam) or level blockouts (level-design)."
         },
         "zh-CN": {
-          "shortDesc": "用可玩原型快速验证游戏核心机制，或为提案划定垂直切片范围。用于制作一次性灰盒原型、判断哪些部分需要真实实现，以及决定保留或舍弃原型。不用于交付完整成品游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。"
+          "shortDesc": "快速制作一次性原型来验证单个问题（如“这个机制好玩吗？”），或为提案划定垂直切片范围。用于“先做个原型试试”、单个创意的快速可玩验证、灰盒原型，或决定是否保留原型代码。不用于“帮我做款游戏”或交付完整游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。"
         }
       }
     },

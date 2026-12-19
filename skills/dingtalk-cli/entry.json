@@ -30,7 +30,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
     "repoBranch": "main",
-    "ref": "02d0a180652bdff29bfc75bc93e839e7072b4c03"
+    "ref": "c4966965eb94d90eb1d9dbdaf485a4773960d8ab"
   },
   "children": [
     {
@@ -134,10 +134,10 @@
       "path": "skills/multi/dingtalk-event",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
+          "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
         },
         "en-US": {
-          "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
+          "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
         }
       }
     },
