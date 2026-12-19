@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-16T14:42:00Z",
+  "reviewedAt": "2026-12-19T02:35:00Z",
   "source": {
     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
-    "previousRef": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
-    "ref": "badbc5682364339aa7976984c8348c8a754c2671",
+    "previousRef": "badbc5682364339aa7976984c8348c8a754c2671",
+    "ref": "70affc740b0922045f13f673e582c9605b3e7069",
     "paths": [
       "skills/disciplines/ai-behavior-trees-utility-ai",
       "skills/disciplines/audio-design",
@@ -103,7 +103,7 @@
     "NOTICE": "2dcb65b1c5be24e5ba11e937f3996100f4e980d8cf8ac5b30ba1d70dae6c40f8"
   },
   "observedVersions": {},
-  "contentManifestSha256": "ede944d5cefc6497abbcc586a00d961fbc496751d924bd41744396135004aaea",
+  "contentManifestSha256": "0aa5a30998b39efc483699f2bb592e85ac30ca9326d8663bd4cc51588bfa1c3e",
   "fileCount": 254,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
@@ -115,7 +115,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-19",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
