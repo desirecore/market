@@ -918,6 +918,14 @@ def validate_sidecar(
                 "installable-evidence",
                 "temporaryUnknownLicenseException is only valid when governance.availability is installable",
             )
+    if isinstance(governance, dict) and governance.get("availability") == "listing-only":
+        compliance = governance.get("compliance")
+        if isinstance(compliance, dict) and compliance.get("reviewedBy") == AUTOMATED_REVIEWER:
+            evidence_path = sidecar_path.with_name("upstream-audit.v1.json")
+            evidence = _read_json(evidence_path, report, root, "automated-review-evidence")
+            if evidence is not None:
+                for problem in validate_automated_review_record(sidecar, evidence):
+                    report.add(rel, "automated-review-evidence", problem)
     if isinstance(governance, dict) and governance.get("availability") == "installable":
         content = provenance.get("content") if isinstance(provenance, dict) else None
         license_fact = governance.get("license")
