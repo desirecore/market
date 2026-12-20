@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T01:27:25Z",
+  "reviewedAt": "2026-12-20T01:25:33Z",
   "source": {
     "url": "https://github.com/white0dew/XiaohongshuSkills.git",
-    "previousRef": "d7f79fa4e54678c3653911b5b1b75a733ba18baa",
-    "ref": "e3d5a350873742193867889d930739181beacec2",
+    "previousRef": "e3d5a350873742193867889d930739181beacec2",
+    "ref": "a595bef63b6af1e9d387b4a25e63d5b51e65555d",
     "paths": [
       ""
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "59fe3847a53ba1887150e7c6c9814aaa3c0c252ad61364a5a7841f05f5e81626"
   },
   "observedVersions": {},
-  "contentManifestSha256": "638d108f44c9eeedf86e28f3c356dd2cdfbcaa678225383579d530b6e27ecae3",
+  "contentManifestSha256": "36c233d6f4cf9f874d47ba42283e3149b8c4008c62dc2d13c1840c1f3080fc80",
   "fileCount": 22,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
