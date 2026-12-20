@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "value-proposition"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "产品价值主张",
+        "summary": "从目标用户、问题、原有做法、解决方案、使用效果和替代品六方面梳理产品价值。可选在线模板需联网。",
+        "description": "适合写产品定位和检验卖点。基于产品资料整理可验证的价值主张，标注未经证实的效果。可直接输出文本。上游链接的 Google 幻灯片模板需相应访问权限，安装不包含模板。 收录 Agentic Awesome Skills 中改编自 Pawel Huryn 的指引。仅安装该技能的 Markdown 和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Value Proposition",
+        "summary": "Explain product value through audience, problem, prior workflow, solution, outcome and alternatives. The optional online template requires internet access.",
+        "description": "Draft positioning from supplied evidence and flag unverified outcomes. Text output works independently. The linked Google Slides template is optional, requires access and is not bundled. Adapted from Pawel Huryn in Agentic Awesome Skills. Only the Markdown guide and its MIT license are installed. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "value-proposition",
+      "positioning",
+      "product-strategy"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/value-proposition"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/value-proposition/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/value-proposition/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要能读取 SKILL.md 的宿主，无独立 CLI 或 MCP 依赖。 / Requires an Agent Skills host. No separate CLI or MCP server required."
+      },
+      {
+        "kind": "permission",
+        "value": "仅读取获授权的资料。可选 Google 幻灯片模板需网络和访问权限，不可用时输出文本。 / Use authorized materials. The optional Google Slides template requires network and access permission. Use text if unavailable."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

@@ -17,6 +17,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+import discover_aas_skills as aas
 from coverage_step_summary import MAX_INLINE_BYTES, render
 
 
@@ -528,6 +529,60 @@ class UpstreamHealthTests(unittest.TestCase):
         text = CHECKER.render_markdown(results)
         self.assertEqual(text.count("/compare/"), 1)
         self.assertIn("更新前审核路径 / x \\| y |", text)
+
+
+class DiscoveryTests(unittest.TestCase):
+    @staticmethod
+    def files(name):
+        return [dict(path=f'{name}/{filename}', type='blob', mode='100644', size=100)
+                for filename in ('SKILL.md', 'LICENSE')]
+
+    def test_discovery_excludes_local_pointers_aliases_and_collection_children(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'skills'/'local').mkdir(parents=True)
+            folder = root/'skills'/'bundle'
+            folder.mkdir()
+            (folder/'entry.json').write_text(json.dumps({
+                'source': {'repoUrl': f'https://github.com/{aas.REPO}.git'},
+                'children': [{'id':'member', 'path':'skills/alias'}],
+            }))
+            nodes = [node for name in ('local','bundle','member','alias','new')
+                     for node in self.files(name)]
+            self.assertEqual(aas.shortlist(nodes, aas.registered(root)), ['new'])
+
+    def test_unsafe_incomplete_and_extended_directories_are_skipped(self):
+        for change in ({'mode':'120000'}, {'mode':'100755'}, {'size':0},
+                       {'size':1024*1024+1}, {'type':'commit'}):
+            files = self.files('one')
+            files[1].update(change)
+            self.assertFalse(aas.shortlist(files, set()))
+        self.assertFalse(aas.shortlist(self.files('one')[:1], set()))
+        self.assertFalse(aas.shortlist(self.files('one') + [{'path':'one/extra'}], set()))
+        self.assertFalse(aas.shortlist(self.files('../one'), set()))
+
+    def test_partial_trees_and_invalid_revisions_fail_closed(self):
+        with patch.object(aas, 'api', return_value={'truncated':True, 'tree':[]}) as request:
+            with self.assertRaises(ValueError):
+                aas.tree('main')
+            request.assert_not_called()
+            with self.assertRaises(ValueError):
+                aas.tree('b'*40)
+
+    def test_filter_stays_bound_to_commit_and_never_loads_upstream_files(self):
+        sha = 'a'*40
+        with tempfile.TemporaryDirectory() as tmp, patch.object(aas,'api') as request:
+            root = Path(tmp)
+            (root/'skills').mkdir()
+            request.side_effect = [
+                dict(truncated=False, tree=[dict(path='skills', type='tree', sha='b'*40)]),
+                dict(truncated=False, tree=self.files('sample') + self.files('other'))]
+            result = aas.discover(root, sha, 'SAM')
+            self.assertEqual([r['id'] for r in result['candidates']], ['sample'])
+            self.assertIn(sha, result['candidates'][0]['url'])
+            self.assertTrue(result['reviewRequired'])
+            self.assertEqual(request.call_count, 2)
+            self.assertFalse(list((root/'skills').iterdir()))
 
 
 if __name__ == "__main__":
