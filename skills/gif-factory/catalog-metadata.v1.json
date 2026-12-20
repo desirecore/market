@@ -70,6 +70,13 @@
       "name": "WoYun520",
       "url": "https://github.com/WoYun520/gif-factory",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "e89003a4a6ca4fd0e9e39c8859851b58c82bc368",
+      "reviewedAt": "2026-11-24",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
