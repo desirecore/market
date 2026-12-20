@@ -65,9 +65,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: aas-report/previous.json
-          key: aas-shortlist-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            aas-shortlist-v1-
+            aas-inventory-v2-
 
       - name: Discover unlisted skills
         id: discovery
@@ -93,7 +93,7 @@ jobs:
         if: github.event_name == 'schedule'
         with:
           path: aas-report/previous.json
-          key: aas-shortlist-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
   check:
     if: github.repository == 'desirecore/market'

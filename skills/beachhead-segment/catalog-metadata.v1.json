@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "beachhead-segment"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "首个目标市场选择",
+        "summary": "从已有客群中挑选最适合率先进入的市场，比较需求强度、付费意愿、可争取份额和转介绍潜力。",
+        "description": "根据候选客群和已有调研给出评分、排序与取舍理由，标出缺乏证据的假设。附带评分示例说明。 收录 Agentic Awesome Skills 中改编自 Pawel Huryn 的指引。安装内容为 Markdown 文档和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Beachhead Segment",
+        "summary": "Choose a first market by comparing pain, willingness to pay, attainable share and referral potential.",
+        "description": "Rank the supplied segments and explain trade-offs, rating scales and assumptions. Includes scoring notes. Adapted from Pawel Huryn in Agentic Awesome Skills. Includes Markdown documentation and the MIT license. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "market-selection",
+      "prioritization",
+      "product-strategy"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/beachhead-segment"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/beachhead-segment/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/beachhead-segment/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要支持读取 SKILL.md 的宿主。 / Requires an Agent Skills host."
+      },
+      {
+        "kind": "permission",
+        "value": "仅使用已获授权的调研与产品资料。 / Use authorized product and research data only."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

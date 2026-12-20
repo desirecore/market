@@ -1,11 +1,14 @@
-"""Find two-file AAS directories with a LICENSE file for manual review. Read-only."""
+"""Compare the full AAS inventory against Market for manual review. Read-only."""
 from __future__ import annotations
 
 import argparse
+import base64
+from collections import Counter, defaultdict
 import json
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 REPO = 'sickn33/agentic-awesome-skills'
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,63 +31,151 @@ def tree(ref: str, recursive: bool = False) -> list[dict]:
     return data['tree']
 
 
-def registered(root: Path) -> set[str]:
-    """Include local IDs, collection members and already listed AAS paths."""
-    known = set()
-    for folder in (root / 'skills').iterdir():
+def index_json(node: dict):
+    """Read only the two data files at the revision selected by the Git tree."""
+    if (node['type'] != 'blob' or node['mode'] != '100644' or not SHA.fullmatch(node['sha'])
+            or not 0 < node['size'] <= 16 * 1024 * 1024):
+        raise ValueError('Unexpected AAS metadata file')
+    blob = api('git/blobs/' + node['sha'])
+    if blob['encoding'] != 'base64' or blob['sha'] != node['sha'] or blob.get('truncated'):
+        raise ValueError('Invalid AAS metadata response')
+    raw = base64.b64decode(''.join(blob['content'].split()), validate=True)
+    if len(raw) != node['size']:
+        raise ValueError('Incomplete AAS metadata')
+    return json.loads(raw)
+
+
+def normalized(value):
+    return re.sub('[^a-z0-9]', '', value.casefold())
+
+
+def origin(value):
+    url = urlsplit(value or '')
+    if url.hostname != 'github.com' or url.scheme != 'https':
+        return '', ''
+    parts = unquote(url.path).strip('/').split('/')
+    if len(parts) < 2:
+        return '', ''
+    repo = '/'.join(parts[:2]).lower().removesuffix('.git')
+    path = '/'.join(parts[4:]) if len(parts) >= 5 and parts[2] in ('tree', 'blob') else ''
+    return repo, path.removesuffix('/SKILL.md')
+
+
+def market_index(root):
+    ids, labels, paths, repos = (defaultdict(set) for _ in range(4))
+    for folder in sorted((root / 'skills').iterdir()):
+        pointer = folder / 'entry.json'
         if not folder.is_dir():
             continue
-        known.add(folder.name.casefold())
-        pointer = folder / 'entry.json'
-        if not pointer.is_file():
-            continue
-        entry = json.loads(pointer.read_text(encoding='utf-8'))
-        source = entry['source']
-        children = entry.get('children', [])
-        known.update(child['id'].casefold() for child in children)
-        url = (source.get('repoUrl') or '').rstrip('/').removesuffix('.git')
-        if url.casefold() == f'https://github.com/{REPO}'.casefold():
-            for item in [source, *children]:
-                path = (item.get('path') or '').strip('/')
-                if path.startswith('skills/'):
-                    known.add(path.split('/')[1].casefold())
-    return known
+        entry = json.loads(pointer.read_text(encoding='utf-8')) if pointer.exists() else {}
+        metadata = folder / 'catalog-metadata.v1.json'
+        if metadata.is_file():
+            presentation = json.loads(metadata.read_text(encoding='utf-8'))['presentation']
+            label = presentation['i18n'].get('en-US', {}).get('name')
+            if label and normalized(label):
+                labels[normalized(label)].add(folder.name)
+        source = entry.get('source', {})
+        repo = origin(source.get('repoUrl'))[0]
+        for item in [entry, *entry.get('children', [])]:
+            name = folder.name if item is entry else item['id']
+            key = folder.name if item is entry else f'{folder.name}/{name}'
+            ids[name.casefold()].add(key)
+            for label in (name, item.get('name'), item.get('i18n', {}).get('en-US', {}).get('name')):
+                if label and normalized(label):
+                    labels[normalized(label)].add(key)
+            if repo:
+                repos[repo].add(folder.name)
+                path = ((source if item is entry else item).get('path') or '').strip('/')
+                if path or not entry.get('children'):
+                    paths[repo, path].add(key)
+                    if path:
+                        labels[normalized(path.split('/')[-1])].add(key)
+    return ids, labels, paths, repos
 
 
-def shortlist(nodes: list[dict], known: set[str]) -> list[str]:
-    folders = {}
-    for node in nodes:
-        name, _, path = node['path'].partition('/')
-        if not path or name in known or not SLUG.fullmatch(name):
+def classify(root, source_repo, entries, aliases, files):
+    ids, labels, paths, repos = market_index(root)
+    by_path = {x['path']: x for x in entries}
+    if (not entries or len(by_path) != len(entries) or len({x['id'] for x in entries}) != len(entries)
+            or set(by_path) != {k[:-9] for k in files if k.endswith('/SKILL.md')}):
+        raise ValueError('AAS index and skill tree disagree')
+    renamed = defaultdict(set)
+    for alias, target in aliases.items():
+        renamed['skills/' + target].update(ids.get(alias.casefold(), ()))
+        renamed['skills/' + target].update(labels.get(normalized(alias), ()))
+    counts = Counter(normalized(x['id']) for x in entries)
+    hashes = Counter(files[x['path'] + '/SKILL.md']['sha'] for x in entries)
+    seen = Counter()
+    # Flag linked, executable or oversized content anywhere below a skill.
+    unsafe = set()
+    for filename, node in files.items():
+        if node['type'] == 'tree':
             continue
-        folders.setdefault(name, {})[path] = node
-    # A license filename is a lead only. Exclude extras, executable files,
-    # submodules and symlinks even when their file names appear to match.
-    return sorted(name for name, files in folders.items()
-                  if files.keys() == {'SKILL.md', 'LICENSE'}
-                  and all(f['type'] == 'blob' and f['mode'] == '100644'
-                          and 0 < f['size'] <= 1024 * 1024 for f in files.values()))
+        if node['mode'] != '100644' or node['type'] != 'blob' or not 0 < node['size'] <= 1024 * 1024:
+            unsafe.update(str(parent) for parent in Path(filename).parents)
+    results = []
+    for path, item in sorted(by_path.items()):
+        name = item['id']
+        if (not re.fullmatch(r'skills/[a-zA-Z0-9._/-]+', path) or
+                any(part in ('', '.', '..') for part in path.split('/')) or name != path.split('/')[-1]):
+            raise ValueError('Invalid skill path or identity')
+        key = normalized(name)
+        repo, sub = origin(item.get('source'))
+        declared = (item.get('source_repo') or '').casefold().removesuffix('.git')
+        repo = repo or declared
+        info = files[path + '/SKILL.md']
+        reason, match = 'candidate', set()
+        if (source_repo.casefold(), path) in paths:
+            reason, match = 'registered', paths[source_repo.casefold(), path]
+        elif sub and (repo, sub) in paths:
+            reason, match = 'source-path', paths[repo, sub]
+        elif name.casefold() in ids:
+            reason, match = 'occupied-id', ids[name.casefold()]
+        elif renamed[path] or labels.get(key) or labels.get(normalized(item.get('name') or '')):
+            reason = 'alias-or-name'
+            match = renamed[path] | labels[key] | labels[normalized(item.get('name') or '')]
+        elif repo in repos or declared in repos:
+            reason, match = 'shared-origin', repos.get(repo, set()) | repos.get(declared, set())
+        elif counts[key] > 1 or hashes[info['sha']] > 1:
+            reason = 'source-collision'
+        elif not SLUG.fullmatch(name) or path in unsafe:
+            reason = 'manual-check'
+        elif item.get('risk') not in ('safe', 'none'):
+            reason = 'risk-review'
+        seen[reason] += 1
+        results.append(dict(id=name, path=path, reason=reason, market=sorted(match),
+                            licenseFile=path + '/LICENSE' in files))
+    return results, dict(seen)
 
 
 def discover(root: Path, ref: str, keyword: str) -> dict:
-    skills = next((n for n in tree(ref) if n['path'] == 'skills' and n['type'] == 'tree'), None)
-    if not skills:
-        raise ValueError('Missing skills tree')
-    ids = shortlist(tree(skills['sha'], recursive=True), registered(root))
-    return {
-        'repository': REPO, 'ref': ref, 'reviewRequired': True,
-        'candidates': [{'id': name, 'path': f'skills/{name}',
-                        'url': f'https://github.com/{REPO}/tree/{ref}/skills/{name}'}
-                       for name in ids if keyword.casefold() in name],
-    }
+    dirs = {n['path']: n['sha'] for n in tree(ref) if n['type'] == 'tree'}
+    nodes = tree(dirs['skills'], recursive=True)
+    files = {'skills/' + n['path']: n for n in nodes}
+    data = {n['path']: n for n in tree(dirs['data'])}
+    entries = index_json(data['skills_index.json'])
+    aliases = index_json(data['aliases.json'])['aliases']
+    rows, counts = classify(root, REPO, entries, aliases, files)
+    report = dict(repository=REPO, ref=ref, reviewRequired=True, scanned=len(rows),
+                  counts=counts, candidates=[], excluded=[])
+    for row in rows:
+        if keyword.casefold() not in row['id'].casefold():
+            continue
+        if row['reason'] == 'candidate':
+            row['url'] = f"https://github.com/{REPO}/tree/{ref}/{row['path']}"
+            report['candidates'].append(row)
+        else:
+            report['excluded'].append(row)
+    return report
 
 
 def daily_report(report: dict, directory: Path) -> str:
     """Only a successful scheduled workflow may promote this output to baseline."""
     previous = directory / 'previous.json'
-    current = {item['id'] for item in report['candidates']}
+    current = {item['id']: item['path'] for item in report['candidates']}
     lines = ['## AAS 候选技能 / Skill discovery', '',
              f"上游 / Upstream [{report['ref'][:12]}](https://github.com/{REPO}/tree/{report['ref']}/skills)",
+             f"扫描总数 / Scanned: {report['scanned']}",
              f'候选总数 / Candidates: {len(current)}']
     if previous.exists():
         old = json.loads(previous.read_text(encoding='utf-8'))
@@ -92,11 +183,11 @@ def daily_report(report: dict, directory: Path) -> str:
                 or not isinstance(old['candidates'], list)):
             raise ValueError('Invalid discovery baseline')
         prior = {item['id'] for item in old['candidates']}
-        added, removed = sorted(current - prior), sorted(prior - current)
+        added, removed = sorted(current.keys() - prior), sorted(prior - current.keys())
         report['comparison'] = dict(previousRef=old['ref'], added=added, removed=removed)
         lines += [f'新入选 / Added: {len(added)} · 不再入选 / Removed: {len(removed)}', '']
         for name in added[:20]:
-            lines.append(f"- [{name}](https://github.com/{REPO}/tree/{report['ref']}/skills/{name})")
+            lines.append(f"- [{name}](https://github.com/{REPO}/tree/{report['ref']}/{current[name]})")
     else:
         report['comparison'] = None
         lines.append('缺少历史基线，不统计新增。 / No prior baseline. No delta calculated.')

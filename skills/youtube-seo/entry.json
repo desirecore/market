@@ -1,0 +1,37 @@
+{
+  "id": "youtube-seo",
+  "name": "YouTube SEO",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/><path d=\"m10 9 5 3-5 3Z\"/></svg>",
+  "tags": [
+    "youtube",
+    "chapters",
+    "video-seo"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "YouTube 章节与发布文案",
+      "shortDesc": "用带时间戳的字幕制作 YouTube 章节、标题和简介。可选 Scribiz 转录与 AI SEO Tracker 跟踪服务需另行配置，可能收费。"
+    },
+    "en-US": {
+      "name": "YouTube SEO",
+      "shortDesc": "Draft YouTube chapters, titles and descriptions from timed captions. Optional Scribiz and AI SEO Tracker require separate setup and may charge fees."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/youtube-seo"
+  }
+}
