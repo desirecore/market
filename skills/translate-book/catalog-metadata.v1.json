@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-14T01:36:14Z",
+      "value": "2026-12-20T01:25:17Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-14",
+      "value": "2026-12-20",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-14T01:36:14Z",
+      "value": "2026-12-20T01:25:17Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/deusyu/translate-book.git",
-      "ref": "26c87c51e306d5f1bca2b282932bccfa14ba4085"
+      "ref": "edf30bf749a18412e1ad7c6d0c860a0eb3d17e9b"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "26c87c51e306d5f1bca2b282932bccfa14ba4085",
-      "reviewedAt": "2026-12-14",
+      "reviewedRef": "edf30bf749a18412e1ad7c6d0c860a0eb3d17e9b",
+      "reviewedAt": "2026-12-20",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
