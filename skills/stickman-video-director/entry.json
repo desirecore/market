@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "火柴人视频导演",
-      "shortDesc": "保持原路径与完整资源的火柴人视频技能。仅收录受市场审核/默认客户端预算及根 MIT 通知未随路径安装约束，不代表上游不可用。"
+      "shortDesc": "支持 20 种风格（含火柴人、VideoScribe 白板动画及 FFmpeg 零 API 纯代码风格）的视频生成技能，保留完整参考音视频素材。维持仅收录（不预拉取大体积静态素材缓存，用户使用时按需从固定上游快照获取）。"
     },
     "en-US": {
       "name": "Stickman Video Director",
-      "shortDesc": "Stickman video skill retaining its original path and complete resources. Listing-only reflects Market/default-client budgets and the root MIT notice not reaching path-scoped installs, not upstream unusability."
+      "shortDesc": "2D stickman and whiteboard video skill across 20 styles (including VideoScribe whiteboard and zero-API FFmpeg pure-code styles), retaining complete reference assets. Kept listing-only so static media caches are not prefetched and are downloaded on demand when used."
     }
   },
   "maintainer": {
@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/kaomei/stickman-video-director.git",
     "repoBranch": "main",
-    "ref": "10287822ba47579321068da1b93801face9160dd",
+    "ref": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
     "path": "skills/directing-stickman-videos"
   }
 }
