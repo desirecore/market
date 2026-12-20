@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/blader/humanizer.git",
     "repoBranch": "main",
-    "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+    "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
   },
-  "latestVersion": "5.0.0"
+  "latestVersion": "5.0.2"
 }

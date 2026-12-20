@@ -1316,5 +1316,66 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(entry['source']['ref'], new_doc)
         self.assertTrue(any('安装子目录外的仓库根依赖清单' in item for item in report['limitations']))
 
+    def test_deferred_static_media_audit_for_listing_only_entry(self):
+        from jsonschema import Draft7Validator
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
+        (self.repo / 'skills/sample/LICENSE').unlink()
+        self.metadata['governance']['availability'] = 'listing-only'
+        self._rebind_old(self.commit())
+
+        # Multi-MiB static media (.mp4) + audited sample archive (.zip) inside install scope
+        big_video = self.repo / 'skills/sample/assets/demo.mp4'
+        big_video.parent.mkdir(parents=True, exist_ok=True)
+        big_video.write_bytes(b'0' * (3 * 1024 * 1024))
+        sample_zip = self.repo / 'skills/sample/examples/demo-pack.zip'
+        sample_zip.parent.mkdir(parents=True, exist_ok=True)
+        sample_zip.write_bytes(b'PK' + b'0' * (2 * 1024 * 1024))
+        self.write('skills/sample/scripts/tool.py', 'print("updated code under 1MiB")\n')
+        new_media = self.commit()
+
+        # Without allowDeferredStaticMediaAudit, listing-only and >1MiB files block
+        with self.assertRaisesRegex(AuditBlocked, '可继承的许可与准入证据|单文件超过自动审核预算'):
+            audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_media}, '2026-12-19T01:02:03Z')
+
+        review = {
+            'schemaVersion': 1,
+            'reviewedBy': 'mashagua',
+            'reviewedAt': '2026-12-19',
+            'notes': 'Media-heavy listing-only skill fetched on demand without client cache prefetch.',
+            'allowDeferredStaticMediaAudit': True,
+            'deferredStaticAssetPaths': ['skills/sample/examples'],
+        }
+        Draft7Validator(schema).validate(review)
+
+        # Must reject if availability is installable (never silently bloat client cache)
+        installable_meta = copy.deepcopy(self.metadata)
+        installable_meta['governance']['availability'] = 'installable'
+        with self.assertRaisesRegex(AuditBlocked, '仅适用于 listing-only'):
+            audit_snapshots(self.repo, self.entry, installable_meta, {'ref': self.old, 'head': new_media},
+                            '2026-12-19T01:02:03Z', special_review=review)
+
+        # Passes for listing-only and preserves availability == 'listing-only'
+        updated_entry, updated_meta, report = audit_snapshots(
+            self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_media},
+            '2026-12-19T01:02:03Z', special_review=review)
+        self.assertEqual(updated_entry['source']['ref'], new_media)
+        self.assertEqual(updated_meta['governance']['availability'], 'listing-only')
+        self.assertEqual(updated_meta['governance']['compliance']['reviewedRef'], new_media)
+        self.assertTrue(any('免除大体积静态素材缓存下载' in item for item in report['limitations']))
+
+        # Fail-closed: executable (100755) media file must NOT be treated as deferred static asset
+        big_video.chmod(0o755)
+        exec_media = self.commit()
+        with self.assertRaisesRegex(AuditBlocked, '单文件超过自动审核预算'):
+            audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': exec_media},
+                            '2026-12-19T01:02:03Z', special_review=review)
+        big_video.chmod(0o644)
+
+        # Fail-closed: deferredStaticAssetPaths must never exempt LICENSE or dependency manifests
+        bad_review = {**review, 'deferredStaticAssetPaths': ['skills/sample/package.json']}
+        with self.assertRaisesRegex(AuditBlocked, '不能用于许可、Notice 或依赖清单'):
+            audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_media},
+                            '2026-12-19T01:02:03Z', special_review=bad_review)
+
 
 if __name__ == '__main__': unittest.main()
