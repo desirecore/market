@@ -537,6 +537,55 @@ class DiscoveryTests(unittest.TestCase):
         return [dict(path=f'{name}/{filename}', type='blob', mode='100644', size=100)
                 for filename in ('SKILL.md', 'LICENSE')]
 
+    def test_daily_baseline_and_delta_do_not_repeat_existing_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def report(*names):
+                return dict(repository=aas.REPO, ref='a'*40, candidates=[dict(id=n) for n in names])
+            output = root / 'aas-candidates.json'
+            prior = root / 'previous.json'
+            first = aas.daily_report(report('kept', 'old'), root)
+            self.assertIn('No prior baseline', first)
+            self.assertIsNone(json.loads(output.read_text())['comparison'])
+            output.rename(prior)
+            before = prior.read_bytes()
+            unchanged = aas.daily_report(report('kept', 'old'), root)
+            self.assertIn('Added: 0', unchanged)
+            added = [f'skill-{i:02}' for i in range(23)]
+            summary = aas.daily_report(report('kept', *added), root)
+            diff = json.loads(output.read_text())['comparison']
+            self.assertEqual(diff['added'], added)
+            self.assertEqual(diff['removed'], ['old'])
+            self.assertEqual(summary.count('- [skill-'), 20)
+            self.assertNotIn('kept', summary)
+            self.assertEqual(prior.read_bytes(), before)
+
+    def test_daily_does_not_replace_invalid_baseline_or_accept_filtered_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'previous.json').write_text('{}')
+            with self.assertRaises(ValueError):
+                aas.daily_report(dict(ref='a'*40, candidates=[]), root)
+            self.assertFalse((root/'aas-candidates.json').exists())
+            with patch.object(sys, 'argv', ['discover', '--daily', tmp, '--filter', 'demo']), \
+                    patch.object(aas, 'api') as request, patch('sys.stderr'), self.assertRaises(SystemExit):
+                aas.main()
+            request.assert_not_called()
+
+    def test_discovery_job_is_read_only_and_independent(self):
+        import yaml
+        workflow = yaml.safe_load((aas.ROOT / '.github/workflows/upstream-health.yml').read_text())
+        job = workflow['jobs']['discover-aas']
+        self.assertEqual(job['permissions'], {'contents': 'read'})
+        self.assertNotIn('needs', job)
+        self.assertNotIn('needs', workflow['jobs']['check'])
+        self.assertNotIn('MARKET_MAINTAINER_TOKEN', str(job))
+        self.assertIn('--daily aas-report', str(job))
+        steps = job['steps']
+        save = next(s for s in steps if s.get('uses', '').startswith('actions/cache/save'))
+        self.assertEqual(save['if'], "github.event_name == 'schedule'")
+        self.assertNotIn('always()', str(save))
+
     def test_discovery_excludes_local_pointers_aliases_and_collection_children(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -79,11 +79,40 @@ def discover(root: Path, ref: str, keyword: str) -> dict:
     }
 
 
+def daily_report(report: dict, directory: Path) -> str:
+    """Only a successful scheduled workflow may promote this output to baseline."""
+    previous = directory / 'previous.json'
+    current = {item['id'] for item in report['candidates']}
+    lines = ['## AAS 候选技能 / Skill discovery', '',
+             f"上游 / Upstream [{report['ref'][:12]}](https://github.com/{REPO}/tree/{report['ref']}/skills)",
+             f'候选总数 / Candidates: {len(current)}']
+    if previous.exists():
+        old = json.loads(previous.read_text(encoding='utf-8'))
+        if (old.get('repository') != REPO or not SHA.fullmatch(old['ref'])
+                or not isinstance(old['candidates'], list)):
+            raise ValueError('Invalid discovery baseline')
+        prior = {item['id'] for item in old['candidates']}
+        added, removed = sorted(current - prior), sorted(prior - current)
+        report['comparison'] = dict(previousRef=old['ref'], added=added, removed=removed)
+        lines += [f'新入选 / Added: {len(added)} · 不再入选 / Removed: {len(removed)}', '']
+        for name in added[:20]:
+            lines.append(f"- [{name}](https://github.com/{REPO}/tree/{report['ref']}/skills/{name})")
+    else:
+        report['comparison'] = None
+        lines.append('缺少历史基线，不统计新增。 / No prior baseline. No delta calculated.')
+    lines += ['', '完整名单见 aas-candidates，需人工审核。 / Full list in aas-candidates. Manual review required.']
+    (directory / 'aas-candidates.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    return '\n'.join(lines)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', help='Full commit SHA. Defaults to the current main commit.')
     parser.add_argument('--filter', default='', help='Filter by skill ID substring.')
+    parser.add_argument('--daily', type=Path, help='Write an unfiltered report and print a Markdown summary.')
     args = parser.parse_args()
+    if args.daily and (args.filter or args.ref):
+        parser.error('--daily requires the full current upstream scan')
     if args.ref is not None and not SHA.fullmatch(args.ref):
         parser.error('--ref requires a full lowercase commit SHA')
     try:
@@ -91,6 +120,10 @@ def main() -> None:
         if args.ref and ref != args.ref:
             raise ValueError('Commit does not match requested revision')
         report = discover(ROOT, ref, args.filter)
+        if args.daily:
+            args.daily.mkdir(parents=True, exist_ok=True)
+            print(daily_report(report, args.daily))
+            return
     except (KeyError, ValueError, OSError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Discovery failed: {error}\n')
     print(json.dumps(report, indent=2))

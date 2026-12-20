@@ -1,5 +1,18 @@
 # 从 Agentic Awesome Skills 筛选候选技能
 
+## 每日发现
+
+合入主分支后，[Upstream Health](../.github/workflows/upstream-health.yml) 每天北京时间 09:20 计划运行。
+打开 [Actions](https://github.com/desirecore/market/actions/workflows/upstream-health.yml) 中的 `discover-aas` 任务即可查看候选总数、新入选及不再入选数量。摘要最多列出 20 个新入选 ID。
+下载 `aas-candidates` 工件可查看完整名单、上游提交与差集。名单变化也可能由市场收录或目录结构变化引起。
+
+任务只读，独立于已收录条目的更新检查。不会自动发起 PR、建 Issue 或合并。
+首次运行或缓存过期时只建立基线，不把历史候选全部算作新增。只有计划任务成功生成并上传报告后才保存下一次对照名单。
+主分支手动运行且技能 ID 留空时也会检查，不修改基线。指定技能 ID 时跳过发现。
+读取失败或上游目录被截断时，发现任务失败并保留原基线。
+
+## 本地筛选
+
 维护者可用 Python 3.10+ 和已登录的 GitHub CLI 在仓库根目录手动运行。
 工具只读取 GitHub 的提交和文件目录，以及本地市场条目。它不会安装技能、改动目录或发起 PR。
 
