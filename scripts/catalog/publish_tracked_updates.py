@@ -10,6 +10,7 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from local_watches import watch_local_sources
 from tracked_updates import (AuditBlocked, CONFIG, LOGIN, EMAIL, check_identity, discover_target,
                              digest, encoded, gh, load_config, plan)
 
@@ -197,7 +198,7 @@ def main():
         draft_cap = ready_cap
     ready_count=0
     draft_count=0
-    rows=[]
+    rows=watch_local_sources(ROOT, cfg, id_filter)
     tracking_items = list(cfg['tracking'].items())
     if args.order == 'oldest-updated':
         tracking_items.sort(key=lambda kv: _catalog_updated_sort_key(ROOT, kv[0]))

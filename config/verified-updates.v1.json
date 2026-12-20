@@ -312,5 +312,35 @@
         }
       }
     }
-  }
+  },
+  "localWatches": [
+    {
+      "repoUrl": "https://github.com/op7418/guizang-ppt-skill.git",
+      "branch": "main",
+      "pinnedRef": "014c572454065e905477a7432ae331dfc0fe6070",
+      "paths": {
+        "guizang-ppt": ""
+      }
+    },
+    {
+      "repoUrl": "https://github.com/mashagua/presentation-forge.git",
+      "branch": "main",
+      "pinnedRef": "3c8e6ffa5fa97d0c14c6af8fec4beb440802b9a0",
+      "paths": {
+        "presentation-forge": ""
+      }
+    },
+    {
+      "repoUrl": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "observedRef": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "paths": {
+        "docx": "skills/docx",
+        "frontend-design": "skills/frontend-design",
+        "pdf": "skills/pdf",
+        "pptx": "skills/pptx",
+        "xlsx": "skills/xlsx"
+      }
+    }
+  ]
 }

@@ -518,3 +518,92 @@ def test_tracked_late_validation_failure_respects_draft_policy(tmp_path, cli_fla
     rows = json.loads(report.read_text())
     assert [row['status'] for row in rows] == ['manual-review-required'] * 2
     assert all('mock catalog failure' in row['reason'] for row in rows)
+
+
+def test_local_watches_share_fetch_scope_changes_and_keep_observations_separate(tmp_path):
+    import local_watches as w
+    from unhealthy_report import render
+    for name in ('docx', 'pdf'):
+        folder = tmp_path / 'skills' / name
+        folder.mkdir(parents=True)
+        (folder / 'SKILL.md').write_text('local edits')
+    group = dict(observedRef='a'*40, paths={'docx':'skills/docx', 'pdf':'skills/pdf'})
+    cfg = dict(tracking={}, localWatches=[group])
+    before = {b'skills/docx/SKILL.md': b'100644 blob a', b'skills/pdf/SKILL.md': b'100644 blob b'}
+    after = {**before, b'skills/pdf/helper': b'100644 blob c'}
+    with patch.object(w, 'snapshots', return_value='b'*40) as fetch, \
+            patch.object(w, 'inventory', side_effect=[before, after]):
+        rows = w.watch_local_sources(tmp_path, cfg)
+        fetch.assert_called_once()
+    assert [r['status'] for r in rows] == ['watch-unchanged', 'manual-review-required']
+    assert all(r['baseline'] == 'observed' for r in rows)
+    assert (folder / 'SKILL.md').read_text() == 'local edits'
+    assert not render([], [], rows[:1])[1]
+    assert render([], [], rows)[1]
+    with patch.object(w, 'snapshots', return_value='b'*40), \
+            patch.object(w, 'inventory', side_effect=[before, {**before, b'NOTICE': b'100644 blob d'}]):
+        assert all(r['status'] == 'manual-review-required' for r in w.watch_local_sources(tmp_path, cfg))
+    with patch.object(w, 'snapshots', side_effect=t.AuditBlocked('offline')):
+        rows = w.watch_local_sources(tmp_path, cfg, {'pdf'})
+        assert [(r['id'], r['status']) for r in rows] == [('pdf', 'not-checked')]
+    with pytest.raises(t.AuditBlocked):
+        w.scoped({b'skills/pdf/SKILL.md':b'120000 blob a'}, 'skills/pdf')
+
+
+def test_watch_pinned_source_requires_matching_provenance(tmp_path):
+    import local_watches as w
+    folder = tmp_path / 'skills' / 'sample'
+    folder.mkdir(parents=True)
+    (folder / 'SKILL.md').write_text('local')
+    (folder / 'catalog-metadata.v1.json').write_text(json.dumps({'provenance':{'content':{'ref':'b'*40}}}))
+    group = dict(pinnedRef='a'*40, repoUrl='https://github.com/example/foo.git', paths={'sample':''})
+    with patch.object(w, 'snapshots') as fetch:
+        assert w.watch_local_sources(tmp_path, dict(tracking={}, localWatches=[group]))[0]['status'] == 'not-checked'
+        fetch.assert_not_called()
+
+
+def test_group_gate_checks_every_source_pin_file_and_receipt(tmp_path):
+    from update_groups import group_branch, members
+    names = ['sample', 'sample-zh']
+    ref = 'b'*40
+    branch = group_branch(names, ref)
+    assert not members(branch.replace('sample-zh', 'sample'))
+    assert not members('updates/group/../sample+sample-zh-' + ref[:12])
+    pr = {'state':'open','draft':False,'user':{'login':'mashagua'},'number':1,
+          'base':{'ref':'main','repo':{'full_name':m.REPO}},
+          'head':{'ref':branch,'sha':'a'*40,'repo':{'full_name':m.REPO}}}
+    assert not m.trusted_pr(dict(pr, labels=[{'name':'do-not-merge'}]))
+    payload = {}
+    for name in names:
+        folder = tmp_path / 'skills' / name
+        folder.mkdir(parents=True)
+        entry = dict(id=name, source=dict(kind='git', repoUrl='https://github.com/example/foo.git',
+                                          path='skills/'+name, ref='a'*40))
+        meta = dict(governance=dict(availability='installable', compliance={'reviewedRef':ref}))
+        (folder / 'entry.json').write_text(json.dumps(entry))
+        (folder / 'catalog-metadata.v1.json').write_text(json.dumps(meta))
+        payload[f'skills/{name}/entry.json'] = {'source':{'ref':ref}}
+        payload[f'skills/{name}/catalog-metadata.v1.json'] = meta
+        payload[f'skills/{name}/upstream-audit.v1.json'] = dict(id=name)
+    files = [dict(filename=k,status='modified') for k in payload]
+    def plan(root, name, head, reviewed):
+        assert head == ref and not reviewed
+        return {k:v for k,v in payload.items() if k.split('/')[1] == name}
+    with patch.object(m,'git_plan',side_effect=plan), patch.object(m,'pages',return_value=files), \
+            patch.object(m,'read_json',side_effect=lambda sha, path:payload[path]), \
+            patch.object(m,'validate_record',return_value=[]) as check:
+        assert m.assess(tmp_path, pr, {})
+        assert check.call_count == 2
+        check.side_effect = [[], ['bad receipt']]
+        with pytest.raises(t.AuditBlocked, match='receipt'):
+            m.assess(tmp_path, pr, {})
+        files.append(dict(filename='extra',status='added'))
+        with pytest.raises(t.AuditBlocked, match='scope'):
+            m.assess(tmp_path, pr, {})
+        payload['skills/sample-zh/entry.json']['source']['ref'] = ref[:12] + 'c'*28
+        with pytest.raises(t.AuditBlocked, match='pin'):
+            m.assess(tmp_path, pr, {})
+        entry['source']['repoBranch'] = 'other'
+        (folder / 'entry.json').write_text(json.dumps(entry))
+        with pytest.raises(t.AuditBlocked, match='sources'):
+            m.assess(tmp_path, pr, {})

@@ -354,7 +354,8 @@ def process_queue(
 
             if behind:
                 if not do_merge:
-                    results.append(RunResult(number, title, 'dry-run', f'behind main (CI currently {state}: {reason}); would update-branch and merge'))
+                    action = 'await verified group audit' if pr['head'].get('ref', '').startswith('updates/group/') else 'merge'
+                    results.append(RunResult(number, title, 'dry-run', f'behind main (CI currently {state}: {reason}); would update-branch and {action}'))
                     continue
                 head_sha = _update_branch_and_wait_sha(
                     client, number, head_sha, sleep_fn=sleep_fn, monotonic_fn=monotonic_fn,
@@ -386,6 +387,11 @@ def process_queue(
 
             if state != 'passed':
                 results.append(RunResult(number, title, 'held', reason))
+                continue
+
+            # Grouped updates must pass per-member verification, even after a branch refresh.
+            if pr['head'].get('ref', '').startswith('updates/group/'):
+                results.append(RunResult(number, title, 'held', 'requires verified group audit'))
                 continue
 
             # Final pre-merge re-check (reviews, main HEAD, exact head SHA, mergeable state).
