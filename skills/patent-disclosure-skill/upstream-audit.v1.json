@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-17T01:25:23Z",
+  "reviewedAt": "2026-12-22T01:26:12Z",
   "source": {
     "url": "https://github.com/handsomestWei/patent-disclosure-skill.git",
-    "previousRef": "ee5e778c0d08217e70ed3fdbebb61f7e73c7c203",
-    "ref": "48c739066bcf62954881de8c79876c47a46299c4",
+    "previousRef": "48c739066bcf62954881de8c79876c47a46299c4",
+    "ref": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e",
     "paths": [
       "skills/patent-application",
       "skills/patent-chart",
@@ -31,7 +31,7 @@
     "LICENSE": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
   },
   "observedVersions": {},
-  "contentManifestSha256": "24748aa2a08f3d420a08f9ac0279b1f4bcbba35aa7d69c1020276af2835e1589",
+  "contentManifestSha256": "9b71bb1618380bd0fdc6dbd20ebd18079aa62a9d115c9770215f67e557906f38",
   "fileCount": 622,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

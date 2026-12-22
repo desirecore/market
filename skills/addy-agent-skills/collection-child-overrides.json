@@ -1,4 +1,14 @@
 {
+  "accessibility-engineering": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "按 WCAG 2.2 AA 检查并修复界面无障碍问题。可选脚本需 Bash、Node.js 和 npx，运行前确认目标访问及工具下载权限。"
+      },
+      "en-US": {
+        "shortDesc": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found."
+      }
+    }
+  },
   "api-and-interface-design": {
     "i18n": {
       "zh-CN": {
