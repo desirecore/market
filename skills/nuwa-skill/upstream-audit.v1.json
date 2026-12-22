@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-13T03:45:00Z",
+  "reviewedAt": "2026-12-22T01:26:04Z",
   "source": {
     "url": "https://github.com/alchaincyf/nuwa-skill.git",
-    "previousRef": "fe0374687037c4cc51a65c1e0c145afe2981dc69",
-    "ref": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+    "previousRef": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+    "ref": "5512559b3a37f2466e28a421216c152bca2ccb5f",
     "paths": [
       ""
     ]
@@ -23,11 +23,12 @@
   "observedVersions": {
     "": "2.0.2"
   },
-  "contentManifestSha256": "f1cae5c08549598cb2134e5bf927c9c65ebbddc3bfc5bbf5d1e1e3bd3518d321",
-  "fileCount": 196,
+  "contentManifestSha256": "ab26a92bd17eb5d776a52ccb32f4d34d319a385c331821c00703221f82252519",
+  "fileCount": 205,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
-    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。"
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
