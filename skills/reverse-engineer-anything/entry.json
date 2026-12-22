@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "REA 逆向分析",
-      "shortDesc": "基于证据分析二进制、软件包与应用行为，也可录制网页应用生成智能体环境包。需另备受支持的 Node.js/npm、rea-agents CLI 或已注册的 REA MCP；原生分析、插桩调试、抓包与信号记录等流程需另备目标相关工具及权限，Hopper、IDA、Fiddler Everywhere 等商业提供方须另行授权付费，运行环境包还需 AgentEnv 与 Docker；代为操作浏览器、录制环境或插桩调试目标前须获授权。安装本技能仅提供指引，不安装工具或注册服务；依赖不可用时先处理阻碍，不编造结果。"
+      "shortDesc": "分析获授权的软件包、原生应用和 JVM 字节码，可为网页或 Linux 桌面应用录制 AgentEnv 环境。需 Node.js、npm 和 REA CLI 或已注册的 REA MCP。JVM 导出另需 Vineflower 和 Java，运行环境包另需 AgentEnv 和 Docker。录制、调试和访问设备须获授权，Hopper、IDA 等商业工具需另行授权付费。仅安装技能说明，缺依赖时停止对应操作。"
     },
     "en-US": {
       "name": "REA: Reverse Engineer Anything",
-      "shortDesc": "Evidence-led reverse analysis of binaries, packages and app behavior, plus agent environment bundles recorded from web applications. Requires supported Node.js/npm and rea-agents CLI or a registered REA MCP server; target-specific tools, permissions and any commercial provider licenses (e.g. Hopper, IDA, Fiddler Everywhere) are separate, and running an environment bundle needs AgentEnv and Docker. Agent-driven browser actions, environment recording and native instrumentation or debugging need operator authorization. Installing this skill only supplies instructions; it does not install tools or register services. Resolve missing dependencies before claiming results."
+      "shortDesc": "Analyze authorized packages, native apps and JVM bytecode, or record AgentEnv bundles for web and Linux desktop apps. Requires Node.js, npm and the REA CLI or registered REA MCP. JVM export needs Vineflower and Java. Running bundles needs AgentEnv and Docker. Recording, debugging and device access require permission. Commercial tools such as Hopper and IDA require separate licenses and fees. Installs instructions only. Stop if prerequisites are missing."
     }
   },
   "maintainer": {

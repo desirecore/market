@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T01:27:48Z",
+  "reviewedAt": "2026-12-22T06:49:19Z",
   "source": {
     "url": "https://github.com/morluto/rea.git",
-    "previousRef": "d92e7774d9a9b68ca707623ce62197ebf265fb1a",
-    "ref": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
+    "previousRef": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
+    "ref": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0",
     "paths": [
       ".agents/skills/reverse-engineer-anything"
     ]
@@ -26,7 +26,7 @@
     "licenses/MIT-template.txt": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
     "licenses/MinGW-w64-runtime.txt": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
     "licenses/Node-22.19.0-LICENSE.txt": "e991d81497a85bb24fc6bffae0a3637a6accd6c6bc5ce1f2c5698bd555cf9d49",
-    "licenses/README.md": "bf604de5d484f63ed9f7b25c0270e90991a2b81b896e02e41399cfa1b37deb23",
+    "licenses/README.md": "1465e93afa4819e390d7b49de37e5a4a59cd5849012853bc37a63f47f0041cf7",
     "licenses/cfworker-MIT.txt": "376944252ab78ca6b41aee44ddea8894927ee67891e77e61eb9d59af63e35094",
     "licenses/dotnet-runtime-MIT.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
     "licenses/dotnet-wpf-MIT.txt": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
@@ -47,18 +47,20 @@
   "observedVersions": {
     ".agents/skills/reverse-engineer-anything": "64.0.0"
   },
-  "contentManifestSha256": "ebff3a66152c78a1ad37b44a4f13c8d5781b26334695a9c4ddc999bdc80110dd",
+  "contentManifestSha256": "517a3fd8f055923d3c42a7cff240b37f62441b37c2f4af32399fe5b61c1f4ca6",
   "fileCount": 12,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
     "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
-    "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。"
+    "上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。",
+    "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。",
+    "所选安装子目录外的根 licenses/ 等第三方许可目录如有变化，已更新文件摘要而不阻断；根 LICENSE/NOTICE/COPYING 文件及安装范围内的通知仍严格核对。"
   ],
   "specialReview": {
-    "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-16",
+    "reviewedBy": "automated:static-diff-review",
+    "reviewedAt": "2026-12-22",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
