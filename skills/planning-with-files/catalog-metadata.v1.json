@@ -27,13 +27,13 @@
   },
   "release": {
     "state": "known",
-    "version": "3.34.2",
+    "version": "3.35.0",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-20T01:26:09Z",
+      "value": "2026-12-22T06:44:03Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-20",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-20T01:26:09Z",
+      "value": "2026-12-22T06:44:03Z",
       "precision": "second"
     }
   },
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "3cc19dff50082b3e3bb79b92a48393ce1fcb91ce",
-      "reviewedAt": "2026-12-20",
+      "reviewedRef": "c4f7d19c38c5459c7e37c4ac66399a403963338a",
+      "reviewedAt": "2026-12-22",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -88,6 +88,10 @@
       {
         "kind": "runtime",
         "value": "An agent host that runs skill lifecycle hooks through sh, plus Python 3 for hook plan injection and session-catchup.py; without Python 3 the hooks skip plan injection instead of failing. Hooks run only after the skill is invoked, read project planning files as framed data, keep a hash-only cache under the user's cache directory (pwf-pretool) and have no network upload path."
+      },
+      {
+        "kind": "permission",
+        "value": "指定 --plan-root 时会在选定项目下创建 .planning。仅使用已授权的本地目录。PWF_SKIP_SLASH=1 可让斜杠命令跳过计划注入。 / An explicit --plan-root creates .planning under the selected project. Use only an authorized local directory. PWF_SKIP_SLASH=1 skips plan injection for slash commands."
       }
     ]
   },
