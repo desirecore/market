@@ -10,11 +10,11 @@
     "i18n": {
       "zh-CN": {
         "name": "REA 逆向分析",
-        "summary": "基于证据分析二进制、软件包与应用行为，也可录制网页应用生成智能体环境包。需另备受支持的 Node.js/npm、rea-agents CLI 或已注册的 REA MCP；原生分析、插桩调试、抓包与信号记录等流程需另备目标相关工具及权限，Hopper、IDA、Fiddler Everywhere 等商业提供方须另行授权付费，运行环境包还需 AgentEnv 与 Docker；代为操作浏览器、录制环境或插桩调试目标前须获授权。安装本技能仅提供指引，不安装工具或注册服务；依赖不可用时先处理阻碍，不编造结果。"
+        "summary": "分析获授权的软件包、原生应用和 JVM 字节码，可为网页或 Linux 桌面应用录制 AgentEnv 环境。需 Node.js、npm 和 REA CLI 或已注册的 REA MCP。JVM 导出另需 Vineflower 和 Java，运行环境包另需 AgentEnv 和 Docker。录制、调试和访问设备须获授权，Hopper、IDA 等商业工具需另行授权付费。仅安装技能说明，缺依赖时停止对应操作。"
       },
       "en-US": {
         "name": "REA: Reverse Engineer Anything",
-        "summary": "Evidence-led reverse analysis of binaries, packages and app behavior, plus agent environment bundles recorded from web applications. Requires supported Node.js/npm and rea-agents CLI or a registered REA MCP server; target-specific tools, permissions and any commercial provider licenses (e.g. Hopper, IDA, Fiddler Everywhere) are separate, and running an environment bundle needs AgentEnv and Docker. Agent-driven browser actions, environment recording and native instrumentation or debugging need operator authorization. Installing this skill only supplies instructions; it does not install tools or register services. Resolve missing dependencies before claiming results."
+        "summary": "Analyze authorized packages, native apps and JVM bytecode, or record AgentEnv bundles for web and Linux desktop apps. Requires Node.js, npm and the REA CLI or registered REA MCP. JVM export needs Vineflower and Java. Running bundles needs AgentEnv and Docker. Recording, debugging and device access require permission. Commercial tools such as Hopper and IDA require separate licenses and fees. Installs instructions only. Stop if prerequisites are missing."
       }
     },
     "category": "development",
@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-19T01:27:48Z",
+      "value": "2026-12-22T06:49:19Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-19",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-19T01:27:48Z",
+      "value": "2026-12-22T06:49:19Z",
       "precision": "second"
     }
   },
@@ -56,7 +56,7 @@
       "kind": "git",
       "url": "https://github.com/morluto/rea.git",
       "path": ".agents/skills/reverse-engineer-anything",
-      "ref": "6080e99e24e612fc8dae512599f2327e1b8c8e74"
+      "ref": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0"
     }
   },
   "governance": {
@@ -75,8 +75,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
-      "reviewedAt": "2026-12-19",
+      "reviewedRef": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0",
+      "reviewedAt": "2026-12-22",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -88,7 +88,7 @@
     "requirements": [
       {
         "kind": "runtime",
-        "value": "rea-agents 7.0.0 需 Node.js ^22.23.4 || ^24.22.1 || >=26.12.1（含安全修复的版本）及 npm；SQLite 快照检查另需 Node.js 24.15+ 或 26+。Requires the supported Node.js range (patched security releases, per rea-agents 7.0.0) and npm; SQLite snapshot inspection needs Node.js 24.15+ or 26+."
+        "value": "rea-agents 7.1.0 需 Node.js ^22.23.4 || ^24.22.1 || >=26.12.1（含安全修复的版本）及 npm；SQLite 快照检查另需 Node.js 24.15+ 或 26+。Requires the supported Node.js range (patched security releases, per rea-agents 7.1.0) and npm; SQLite snapshot inspection needs Node.js 24.15+ or 26+."
       },
       {
         "kind": "connection",
@@ -121,6 +121,10 @@
       {
         "kind": "runtime",
         "value": "SKILL description now also covers Linux desktop AgentEnv recording from a task/request, still requiring separately installed AgentEnv and Docker, which this skill does not provide. / 技能简介现亦涵盖按请求任务录制 Linux 桌面应用的 AgentEnv 包，仍需另备 AgentEnv 与 Docker，本技能不提供。"
+      },
+      {
+        "kind": "runtime",
+        "value": "仅 JVM 导出需本地 Vineflower 启动器及配套 Java 运行时（Vineflower 1.12 需 Java 17+）。先确认工具可用、输入已授权且输出目录为新目录，缺少工具时停止，安装前另行确认。 / JVM export requires a local Vineflower launcher and matching Java runtime (Java 17+ for Vineflower 1.12). Confirm an authorized input and a new output directory. Stop if unavailable and ask before installing anything."
       }
     ],
     "requiredClientVersion": "10.0.220"
