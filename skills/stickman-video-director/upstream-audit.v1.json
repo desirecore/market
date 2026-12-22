@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T03:15:00Z",
+  "reviewedAt": "2026-12-22T06:46:07Z",
   "source": {
     "url": "https://github.com/kaomei/stickman-video-director.git",
-    "previousRef": "10287822ba47579321068da1b93801face9160dd",
-    "ref": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
+    "previousRef": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
+    "ref": "d0a258a6d01139b2671c23f39d218ad15f287da2",
     "paths": [
       "skills/directing-stickman-videos"
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3"
   },
   "observedVersions": {},
-  "contentManifestSha256": "d108aaf25b05cdd5b8b0b34986e56d266f562468cfebb0ff68a91297652585df",
-  "fileCount": 2576,
+  "contentManifestSha256": "06d8f1a252768c8031489ae4e28c58d25fddff8506d7aa22a2d52b42bc5389ac",
+  "fileCount": 2624,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -31,8 +31,8 @@
     "静态媒体/字体素材已通过不可变 Git 目录树校验普通非可执行文件模式（100644）与对象哈希（免除大体积静态素材缓存下载）；条目维持 listing-only，仅在用户实际使用时从固定上游快照按需获取。"
   ],
   "specialReview": {
-    "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-19",
+    "reviewedBy": "automated:static-diff-review",
+    "reviewedAt": "2026-12-22",
     "excludePaths": [],
     "budgetExemptPaths": [
       "skills/directing-stickman-videos/assets/b-audio-library/catalog.json"
