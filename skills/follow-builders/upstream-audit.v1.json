@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T01:27:32Z",
+  "reviewedAt": "2026-12-21T01:32:14Z",
   "source": {
     "url": "https://github.com/zarazhangrui/follow-builders.git",
-    "previousRef": "f660ff5e97ff2567875be439208adaffc1214a64",
-    "ref": "bba9a041630e79ea3bb462a91ce9d721b2b92d48",
+    "previousRef": "40816b345b44f18bce5aaec4ec514ea5adaa1112",
+    "ref": "2123cb60fe399e1d302ede6b237dbbe87c1857f1",
     "paths": [
       ""
     ]
@@ -21,7 +21,7 @@
     "README.md": "ed622ec7b1c36417b3b5d684cb995611ce55c2f1987d8a7a6815c314f4447db7"
   },
   "observedVersions": {},
-  "contentManifestSha256": "1eac8724360bbcdf6ed9f7b6a7f96a41eab86d6afd458a888d194f5441743846",
+  "contentManifestSha256": "1d9543430fdc963940f79f3cb81ae821132c1d036f0b17ce7bc8839d12cec7f9",
   "fileCount": 22,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
