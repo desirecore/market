@@ -28,13 +28,13 @@
   },
   "release": {
     "state": "known",
-    "version": "5.0.0",
+    "version": "5.0.2",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-14T01:35:44Z",
+      "value": "2026-12-20T01:25:10Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-14",
+      "value": "2026-12-20",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-14T01:35:44Z",
+      "value": "2026-12-20T01:25:10Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/blader/humanizer.git",
-      "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-      "reviewedAt": "2026-12-14",
+      "reviewedRef": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "reviewedAt": "2026-12-20",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

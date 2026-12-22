@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T02:35:00Z",
+  "reviewedAt": "2026-12-20T01:26:09Z",
   "source": {
     "url": "https://github.com/OthmanAdi/planning-with-files.git",
-    "previousRef": "15109ceb006076635ef57e136848e822b07661b7",
-    "ref": "2451f63cd12150f87838bb92737eb2fd327c892a",
+    "previousRef": "2451f63cd12150f87838bb92737eb2fd327c892a",
+    "ref": "3cc19dff50082b3e3bb79b92a48393ce1fcb91ce",
     "paths": [
       "skills/planning-with-files"
     ]
@@ -21,16 +21,15 @@
     "LICENSE": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84"
   },
   "observedVersions": {
-    "skills/planning-with-files": "3.34.1"
+    "skills/planning-with-files": "3.34.2"
   },
-  "contentManifestSha256": "947aa813b4844ff9bb4cbfb7c950f7efe4d5d75024a491bd41832bc7918a99c0",
+  "contentManifestSha256": "017074e5221a37dc3857afc3c4fffbd2d760fcf96815067ca528dc67b1219634",
   "fileCount": 36,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
-    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
-    "上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。"
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
