@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Stickman Video Director",
-        "summary": "2D stickman and whiteboard video skill across 20 styles (including VideoScribe whiteboard and zero-API FFmpeg pure-code styles), retaining complete reference assets. Kept listing-only so static media caches are not prefetched and are downloaded on demand when used.",
-        "description": "Pinned at ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a; source.path=skills/directing-stickman-videos. Non-media code, prompts and manifests total ~10.71 MiB (audited byte-for-byte), while static PNG/MP4/WAV/MP3/JPG/TTF reference assets are verified via immutable Git tree entries (regular 100644 blobs and object hashes). Kept listing-only so multi-hundred-MiB static media caches are not prefetched and are downloaded on demand when used."
+        "summary": "Listing only. Create stickman and whiteboard videos across 20 styles and design YouTube thumbnails. Local composition requires Node.js 20+, FFmpeg and FFprobe, with Python for some workflows. External models and voice services require separate access and may charge fees.",
+        "description": "Guides and thumbnail templates are under skills/directing-stickman-videos at the pinned commit. This listing does not prefetch large assets. Checks for deferred media and fonts cover Git object IDs and regular file modes only. Verify asset rights and get permission before uploading reference images or spending credits. Stop if access or tools are missing."
       },
       "zh-CN": {
         "name": "火柴人视频导演",
-        "summary": "支持 20 种风格（含火柴人、VideoScribe 白板动画及 FFmpeg 零 API 纯代码风格）的视频生成技能，保留完整参考音视频素材。维持仅收录（不预拉取大体积静态素材缓存，用户使用时按需从固定上游快照获取）。",
-        "description": "固定版本 ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a，source.path=skills/directing-stickman-videos。非媒体代码、提示词与配置合计约 10.71 MiB（逐字节全量核验），其余静态 PNG/MP4/WAV/MP3/JPG/TTF 参考素材通过不可变 Git 目录树校验普通非可执行文件模式（100644）与对象哈希。维持 listing-only，客户端不预拉取几百 MB 静态素材缓存，仅在用户实际选择使用时按需从固定上游快照下载。"
+        "summary": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地合成需 Node.js 20+、FFmpeg 和 FFprobe，部分流程另需 Python。外部模型及配音服务需自行授权，可能收费。",
+        "description": "从固定快照的 skills/directing-stickman-videos 目录获取制作指南和缩略图模板。市场仅展示条目，不预取大型素材。静态媒体和字体只核对 Git 对象标识和普通文件模式。请自行确认素材使用权，在上传参考图或消耗额度前取得授权。缺少工具或授权时停止对应步骤。"
       }
     },
     "category": "media",
@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-19T03:15:00Z",
+      "value": "2026-12-22T06:46:07Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-19",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-19T03:15:00Z",
+      "value": "2026-12-22T06:46:07Z",
       "precision": "second"
     }
   },
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
-      "reviewedAt": "2026-12-19",
+      "reviewedRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
+      "reviewedAt": "2026-12-22",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -83,7 +83,17 @@
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "本地合成需 Node.js 20+、FFmpeg、FFprobe 和可用字体。视风格另需 Python、Pillow、NumPy、SciPy 或 OpenCV。 / Local composition needs Node.js 20+, FFmpeg, FFprobe and suitable fonts. Some styles also require Python, Pillow, NumPy, SciPy or OpenCV."
+      },
+      {
+        "kind": "permission",
+        "value": "外部图像、视频和配音服务按各自条款授权计费。上传和消费前分别确认，缺少授权或连接时停止。 / Image, video and voice providers have separate terms and fees. Confirm uploads and spending separately. Stop without access or connectivity."
+      }
+    ]
   },
   "spec": {
     "kind": "skill"

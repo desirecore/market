@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "火柴人视频导演",
-      "shortDesc": "支持 20 种风格（含火柴人、VideoScribe 白板动画及 FFmpeg 零 API 纯代码风格）的视频生成技能，保留完整参考音视频素材。维持仅收录（不预拉取大体积静态素材缓存，用户使用时按需从固定上游快照获取）。"
+      "shortDesc": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地合成需 Node.js 20+、FFmpeg 和 FFprobe，部分流程另需 Python。外部模型及配音服务需自行授权，可能收费。"
     },
     "en-US": {
       "name": "Stickman Video Director",
-      "shortDesc": "2D stickman and whiteboard video skill across 20 styles (including VideoScribe whiteboard and zero-API FFmpeg pure-code styles), retaining complete reference assets. Kept listing-only so static media caches are not prefetched and are downloaded on demand when used."
+      "shortDesc": "Listing only. Create stickman and whiteboard videos across 20 styles and design YouTube thumbnails. Local composition requires Node.js 20+, FFmpeg and FFprobe, with Python for some workflows. External models and voice services require separate access and may charge fees."
     }
   },
   "maintainer": {
