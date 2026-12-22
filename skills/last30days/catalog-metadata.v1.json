@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Last 30 Days",
-        "summary": "Research the last 30 days across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub and the web; built-in doctor diagnoses broken or missing sources. Requires Python 3.12+; optional sources use separately authorized CLIs, API keys or browser sessions."
+        "summary": "Research recent discussions with optional Bilibili, Weibo, Zhihu, Douyin and FXMacroData sources. Requires Python 3.12+. Some sources need separate access, browsers or paid APIs. Interactive runs may check GitHub star status. Starring requires separate consent."
       },
       "zh-CN": {
         "name": "近 30 天研究",
-        "summary": "聚合过去 30 天内 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、GitHub 与网页讨论，内置 doctor 诊断失效或缺失数据源。需 Python 3.12+，可选渠道需另行授权命令行工具、API 密钥或浏览器登录态。"
+        "summary": "聚合近 30 天的讨论，按需检索哔哩哔哩、微博、知乎、抖音及 FXMacroData。需 Python 3.12+，部分渠道需独立授权、浏览器或付费 API。交互模式可能查询 GitHub 星标状态，添加星标须另行确认。"
       }
     },
     "category": "research",
@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "5.0.1",
+    "version": "5.1.0",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-19T02:35:00Z",
+      "value": "2026-12-22T06:46:55Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-19",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-19T02:35:00Z",
+      "value": "2026-12-22T06:46:55Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/mvanhorn/last30days-skill.git",
       "path": "skills/last30days",
-      "ref": "38a6cfb52081aa77c3bf9264cc254bc959d3903a"
+      "ref": "827d1080b3dfde26158dc8705176d3dfbef8061c"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
-      "reviewedAt": "2026-12-19",
+      "reviewedRef": "827d1080b3dfde26158dc8705176d3dfbef8061c",
+      "reviewedAt": "2026-12-22",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -118,6 +118,18 @@
       {
         "kind": "connection",
         "value": "The TikTok and Instagram fallback may send queries to configured SearXNG, Serper, Exa or Brave, or use host-supplied public URLs. It extracts public metadata with yt-dlp without browser cookies. An explicitly configured yt-dlp SSH host or proxy also applies here. Search services, credentials and charges are separate. Skip the lane if its prerequisites are unavailable."
+      },
+      {
+        "kind": "connection",
+        "value": "可选中文检索将查询词发往哔哩哔哩、微博、知乎，或通过 DuckDuckGo 和 Startpage 搜索抖音。FXMacroData 按需接收币种与日期，美元以外的查询需自备密钥。 / Opt-in searches send terms to Bilibili, Weibo and Zhihu or to DuckDuckGo and Startpage for Douyin. Optional FXMacroData receives currencies and dates. Non-USD requests need a separate key."
+      },
+      {
+        "kind": "connection",
+        "value": "配置 DataForTok 后，TikTok 回退会在 yt-dlp 前将公开视频链接发往计费接口。可选 Threads 搜索使用 ScrapeCreators、官方 API 或 Playwright 搭配 Chrome 或 Chromium。另行确认依赖下载、账号授权和费用。缺少许可时停用相应渠道。 / With DataForTok configured, TikTok fallback sends public video links to its metered service before yt-dlp. Threads can use ScrapeCreators, official APIs or Playwright with Chrome or Chromium. Authorize downloads, credentials and fees separately. Skip unauthorized sources."
+      },
+      {
+        "kind": "permission",
+        "value": "交互模式可能保存本地计数并通过 gh 查询一次上游仓库的星标状态。设置 LAST30DAYS_NO_STAR_PROMPT=1 可关闭。添加星标会修改 GitHub 账号，须先明确征得同意并核对账号。 / Interactive runs may store a local counter and use gh to check the upstream star status once. Set LAST30DAYS_NO_STAR_PROMPT=1 to disable the offer. Starring changes the GitHub account and requires explicit consent and an account check."
       }
     ]
   },
