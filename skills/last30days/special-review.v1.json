@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-19",
-  "notes": "Read-only review of last30days f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf -> 38a6cfb52081aa77c3bf9264cc254bc959d3903a (v4.10.0 -> v5.0.1, PR #619). Root MIT LICENSE is byte-identical (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab) under DesireCore v10.0.214 carry-forward. Reviewed env.py (adds TREG_DISCLOSURE consent state preserving declined opt-in behavior), http.py (preserves response headers on HTTPError without changing credential/redirect guards), private_files.py, and person_privacy.py (PII/family/wealth redaction). See docs/reviews/last30days-38a6cfb52081.md.",
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2026-12-22",
+  "notes": "PR #632, 38a6cfb52081aa77c3bf9264cc254bc959d3903a -> 827d1080b3dfde26158dc8705176d3dfbef8061c. 5.0.1 to 5.1.0 adds source tags and optional providers. Reviewed the 11 flagged paths and the additional star prompt, metered fallback and network paths. New account writes require explicit consent. See docs/reviews/last30days-827d1080b3df.md. Root MIT LICENSE unchanged (SHA-256 31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab). Static review only. No upstream execution, independent approval or runtime certification.",
   "excludePaths": [
     "skills/last30days/assets"
   ],
@@ -28,14 +28,26 @@
       }
     ]
   },
+  "allowOutOfScopeRootDependencyCarryForward": true,
   "acceptedBehavioralSecurityReview": {
-    "fromRef": "f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf",
-    "toRef": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
-    "reviewDoc": "docs/reviews/last30days-38a6cfb52081.md",
+    "fromRef": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
+    "toRef": "827d1080b3dfde26158dc8705176d3dfbef8061c",
+    "reviewDoc": "docs/reviews/last30days-827d1080b3df.md",
     "reviewedPaths": [
+      "skills/last30days/scripts/lib/agentcookie.py",
+      "skills/last30days/scripts/lib/chrome_cookies.py",
+      "skills/last30days/scripts/lib/cookie_extract.py",
       "skills/last30days/scripts/lib/env.py",
-      "skills/last30days/scripts/lib/http.py"
+      "skills/last30days/scripts/lib/http.py",
+      "skills/last30days/scripts/lib/permission_preflight.py",
+      "skills/last30days/scripts/lib/reddit_envelope.py",
+      "skills/last30days/scripts/lib/safari_cookies.py",
+      "skills/last30days/scripts/lib/shortform_envelope.py",
+      "skills/last30days/scripts/lib/x_envelope.py",
+      "skills/last30days/scripts/test_device_auth.py"
     ]
   },
-  "allowOutOfScopeRootDependencyCarryForward": true
+  "acceptedFrontmatterSha256": {
+    "skills/last30days": "66645e252449d3a4232591a12fc7ee5a3829f213eeab75fdb5120ac65434dc35"
+  }
 }
