@@ -11,12 +11,12 @@
       "en-US": {
         "name": "Addy Agent Skills",
         "summary": "26 selectable engineering skills for specification, development, testing, review and release. Browser checks need Chrome DevTools MCP. Provide scripts’ runtimes and deployment tools as required by the selected skill.",
-        "description": "Lists the 26 skills in the canonical skills/ directory of release 0.6.19. Choose individual skills and retain their upstream IDs and paths. Localized summaries aid discovery. The market copies selected skill directories, including their own files. Host plugins, workflow commands, subagents and repository-level references/ remain separate. Consult references/ at the same pinned snapshot when a workflow points to a shared checklist.\n\nBrowser testing requires a separately configured compatible Chrome DevTools MCP server, Chrome and appropriate access. Optional constraint and idea-refinement scripts require Node.js and Bash respectively. Check the Git, test, CI/CD, deployment, credential and access requirements for the task. External services retain their own terms and costs. Review scripts and arguments before execution. Skip or stop affected steps when prerequisites are missing and report incomplete verification. Obtain appropriate authorization before pushing, deploying or sending data to an external service. Review covers pinned source, inventory, metadata, prerequisites and license. Runtime and cross-platform behavior remain untested."
+        "description": "Lists the 26 skills in the canonical skills/ directory at the pinned commit. Choose individual skills and retain their upstream IDs and paths. Localized summaries aid discovery. The market copies selected skill directories, including their own files. Host plugins, workflow commands, subagents and repository-level references/ remain separate. Consult references/ at the same pinned snapshot when a workflow points to a shared checklist.\n\nBrowser testing requires a separately configured compatible Chrome DevTools MCP server, Chrome and appropriate access. Optional constraint and idea-refinement scripts require Node.js and Bash respectively. Check the Git, test, CI/CD, deployment, credential and access requirements for the task. External services retain their own terms and costs. Review scripts and arguments before execution. Skip or stop affected steps when prerequisites are missing and report incomplete verification. Obtain appropriate authorization before pushing, deploying or sending data to an external service. Review covers pinned source, inventory, metadata, prerequisites and license. Runtime and cross-platform behavior remain untested."
       },
       "zh-CN": {
         "name": "Addy 软件工程技能合集",
         "summary": "26 个可按需选择的软件工程技能，涵盖规格、开发、测试、评审和发布。浏览器检查需另配 Chrome DevTools MCP，脚本和部署工具按所选技能准备。",
-        "description": "收录 0.6.19 发行版规范 skills/ 目录中的 26 个子技能。按需选择，保留上游 ID 和目录路径。市场中文摘要用于发现技能，安装的正文沿用上游内容。市场安装复制所选技能目录及其中的文件，宿主插件、工作流命令、子 Agent 和仓库级 references/ 不在安装范围内。某些流程引用共享清单时，请在同一固定快照的 references/ 中查阅。\n\n浏览器测试需另配兼容的 Chrome DevTools MCP、Chrome 和对应权限。约束检查与创意澄清的可选脚本分别需 Node.js 和 Bash。按任务核对 Git、测试框架、CI/CD、部署环境、凭据和权限。外部服务适用各自条款和费用。执行脚本前阅读其内容并核对参数，缺依赖时跳过或停止相关操作，并说明未完成的验证。推送、部署或向外部服务传输数据需相应授权。审核覆盖固定来源、清单、元数据、依赖说明和许可，实际运行及跨平台表现尚未验收。"
+        "description": "收录固定快照 skills/ 目录中的 26 个子技能。按需选择，保留上游 ID 和目录路径。市场中文摘要用于发现技能，安装的正文沿用上游内容。市场安装复制所选技能目录及其中的文件，宿主插件、工作流命令、子 Agent 和仓库级 references/ 不在安装范围内。某些流程引用共享清单时，请在同一固定快照的 references/ 中查阅。\n\n浏览器测试需另配兼容的 Chrome DevTools MCP、Chrome 和对应权限。约束检查与创意澄清的可选脚本分别需 Node.js 和 Bash。按任务核对 Git、测试框架、CI/CD、部署环境、凭据和权限。外部服务适用各自条款和费用。执行脚本前阅读其内容并核对参数，缺依赖时跳过或停止相关操作，并说明未完成的验证。推送、部署或向外部服务传输数据需相应授权。审核覆盖固定来源、清单、元数据、依赖说明和许可，实际运行及跨平台表现尚未验收。"
       }
     },
     "category": "development",
@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-05T02:01:43Z",
+      "value": "2026-12-22T06:46:08Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-05",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-05T02:01:43Z",
+      "value": "2026-12-22T06:46:08Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/addyosmani/agent-skills.git",
-      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+      "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
     }
   },
   "governance": {
@@ -82,8 +82,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-      "reviewedAt": "2026-12-05",
+      "reviewedRef": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "reviewedAt": "2026-12-22",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -104,6 +104,10 @@
       {
         "kind": "permission",
         "value": "实际执行前核对工具版本、参数和权限。缺依赖时停止相关步骤并说明影响。推送、部署和数据外传需授权。 / Verify versions, arguments and permissions before execution. Stop affected steps when prerequisites are missing and explain the impact. Obtain authorization for pushes, deployments and external data transfers."
+      },
+      {
+        "kind": "runtime",
+        "value": "无障碍检查脚本可通过 npx 下载 @axe-core/cli 和 pa11y，需要 Bash、Node.js、网络及目标访问权限。未经授权或工具不可用时跳过检查。 / The optional accessibility script downloads @axe-core/cli and pa11y with npx. It needs Bash, Node.js, network and target access. Skip if tools or permission are missing."
       }
     ]
   },
@@ -130,7 +134,7 @@
               },
               "zh-CN": {
                 "name": "accessibility-engineering",
-                "summary": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found."
+                "summary": "按 WCAG 2.2 AA 检查并修复界面无障碍问题。可选脚本需 Bash、Node.js 和 npx，运行前确认目标访问及工具下载权限。"
               }
             },
             "tags": []
