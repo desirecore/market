@@ -50,6 +50,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  discover-aas:
+    if: github.repository == 'desirecore/market' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.skill_ids == '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Restore last scheduled shortlist
+        uses: actions/cache/restore@v4
+        with:
+          path: aas-report/previous.json
+          key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            aas-inventory-v2-
+
+      - name: Discover unlisted skills
+        id: discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/catalog/discover_aas_skills.py --daily aas-report >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report an incomplete scan
+        if: failure() && steps.discovery.outcome != 'success'
+        run: echo 'AAS 检查未完成，保留上次基线。 / Scan incomplete. Previous baseline retained.' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aas-candidates
+          path: aas-report/aas-candidates.json
+          if-no-files-found: error
+
+      - name: Keep baseline for the next scheduled scan
+        if: github.event_name == 'schedule'
+        run: cp aas-report/aas-candidates.json aas-report/previous.json
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'schedule'
+        with:
+          path: aas-report/previous.json
+          key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
+
   check:
     if: github.repository == 'desirecore/market'
     runs-on: ubuntu-latest

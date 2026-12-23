@@ -1,0 +1,37 @@
+{
+  "id": "understand-customers",
+  "name": "Understand Customers",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 20v-1a6 6 0 0 1 10-4M17 5a3 3 0 0 1 0 6M17 15h5m-5 4h3\"/></svg>",
+  "tags": [
+    "customer-research",
+    "customer-insights",
+    "copywriting"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "客户研究梳理",
+      "shortDesc": "从已获授权的访谈和反馈中提炼痛点、购买顾虑与客户原话，为撰写文案提供依据。"
+    },
+    "en-US": {
+      "name": "Understand Customers",
+      "shortDesc": "Extract pain points, buying objections and customer language from authorized interviews and feedback for copywriting."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/understand-customers"
+  }
+}

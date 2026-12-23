@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "understand-customers"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "客户研究梳理",
+        "summary": "从已获授权的访谈和反馈中提炼痛点、购买顾虑与客户原话，为撰写文案提供依据。",
+        "description": "按角色与目标、遇到的困难、期望结果和常用表达整理研究笔记。使用脱敏材料，区分有出处的原话和推断。资料不足时列出待追问的问题。 收录 Agentic Awesome Skills 中改编自 Ilias Ism 的指引。仅安装该技能的 Markdown 和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Understand Customers",
+        "summary": "Extract pain points, buying objections and customer language from authorized interviews and feedback for copywriting.",
+        "description": "Organize research by role, goals, frustrations, desired outcomes and vocabulary. Use redacted inputs. Distinguish sourced quotes from hypotheses and list unanswered questions. Adapted from Ilias Ism in Agentic Awesome Skills. Only the Markdown guide and its MIT license are installed. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "customer-research",
+      "customer-insights",
+      "copywriting"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/understand-customers"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/understand-customers/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/understand-customers/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要能读取 SKILL.md 的宿主，无独立 CLI 或 MCP 依赖。 / Requires an Agent Skills host. No separate CLI or MCP server required."
+      },
+      {
+        "kind": "permission",
+        "value": "仅使用获授权、已脱敏的调研资料。向外部服务发送资料前需另行授权。 / Use consented, redacted research. Get permission before any external transfer."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

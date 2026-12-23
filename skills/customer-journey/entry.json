@@ -1,0 +1,37 @@
+{
+  "id": "customer-journey",
+  "name": "Customer Journey",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"6\" r=\"2\"/><circle cx=\"19\" cy=\"18\" r=\"2\"/><path d=\"M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10\"/></svg>",
+  "tags": [
+    "customer-journey",
+    "search-intent",
+    "content-strategy"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "客户旅程分析",
+      "shortDesc": "按五个认知阶段整理客户会搜索的问题和内容建议。核对实际搜索结果需要已授权的联网搜索工具。"
+    },
+    "en-US": {
+      "name": "Customer Journey",
+      "shortDesc": "Map likely queries and content ideas across five awareness stages. Checking live search results requires an authorized web search tool."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/customer-journey"
+  }
+}

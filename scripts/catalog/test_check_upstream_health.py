@@ -17,6 +17,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+import discover_aas_skills as aas
 from coverage_step_summary import MAX_INLINE_BYTES, render
 
 
@@ -528,6 +529,144 @@ class UpstreamHealthTests(unittest.TestCase):
         text = CHECKER.render_markdown(results)
         self.assertEqual(text.count("/compare/"), 1)
         self.assertIn("更新前审核路径 / x \\| y |", text)
+
+
+class DiscoveryTests(unittest.TestCase):
+    @staticmethod
+    def files(name):
+        return [dict(path=f'{name}/{filename}', type='blob', sha=name, mode='100644', size=100)
+                for filename in ('SKILL.md', 'LICENSE')]
+
+    def test_daily_baseline_and_delta_do_not_repeat_existing_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def report(*names):
+                return dict(repository=aas.REPO, ref='a'*40, scanned=len(names), candidates=[dict(id=n, path='skills/nested/'+n) for n in names])
+            output = root / 'aas-candidates.json'
+            prior = root / 'previous.json'
+            first = aas.daily_report(report('kept', 'old'), root)
+            self.assertIn('No prior baseline', first)
+            self.assertIsNone(json.loads(output.read_text())['comparison'])
+            output.rename(prior)
+            before = prior.read_bytes()
+            unchanged = aas.daily_report(report('kept', 'old'), root)
+            self.assertIn('Added: 0', unchanged)
+            added = [f'skill-{i:02}' for i in range(23)]
+            summary = aas.daily_report(report('kept', *added), root)
+            diff = json.loads(output.read_text())['comparison']
+            self.assertEqual(diff['added'], added)
+            self.assertEqual(diff['removed'], ['old'])
+            self.assertEqual(summary.count('- [skill-'), 20)
+            self.assertIn('/skills/nested/skill-00)', summary)
+            self.assertNotIn('kept', summary)
+            self.assertEqual(prior.read_bytes(), before)
+
+    def test_daily_does_not_replace_invalid_baseline_or_accept_filtered_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'previous.json').write_text('{}')
+            with self.assertRaises(ValueError):
+                aas.daily_report(dict(ref='a'*40, scanned=0, candidates=[]), root)
+            self.assertFalse((root/'aas-candidates.json').exists())
+            with patch.object(sys, 'argv', ['discover', '--daily', tmp, '--filter', 'demo']), \
+                    patch.object(aas, 'api') as request, patch('sys.stderr'), self.assertRaises(SystemExit):
+                aas.main()
+            request.assert_not_called()
+
+    def test_discovery_job_is_read_only_and_independent(self):
+        import yaml
+        workflow = yaml.safe_load((aas.ROOT / '.github/workflows/upstream-health.yml').read_text())
+        job = workflow['jobs']['discover-aas']
+        self.assertEqual(job['permissions'], {'contents': 'read'})
+        self.assertNotIn('needs', job)
+        self.assertNotIn('needs', workflow['jobs']['check'])
+        self.assertNotIn('MARKET_MAINTAINER_TOKEN', str(job))
+        self.assertIn('--daily aas-report', str(job))
+        steps = job['steps']
+        save = next(s for s in steps if s.get('uses', '').startswith('actions/cache/save'))
+        self.assertEqual(save['if'], "github.event_name == 'schedule'")
+        self.assertNotIn('always()', str(save))
+
+    def inventory(self, root, paths, aliases=None):
+        entries = [dict(id=p.split('/')[-1], path='skills/'+p, risk='safe') for p in paths]
+        files = {'skills/'+f['path']: f for p in paths for f in self.files(p)}
+        return entries, aliases or {}, files
+
+    def test_discovery_excludes_local_ids_aliases_collection_children_and_reposts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'skills'/'local').mkdir(parents=True)
+            folder = root/'skills'/'bundle'
+            folder.mkdir()
+            (folder/'entry.json').write_text(json.dumps({
+                'source': {'repoUrl': 'https://github.com/user/repo.git'},
+                'children': [{'id':'member', 'path':'skills/alias'}],
+            }))
+            inputs = self.inventory(root, ['local','member','alias','nested/new','renamed','copy','other'],
+                                    {'local':'renamed'})
+            inputs[0][-2]['source'] = 'https://github.com/User/repo/blob/main/skills/alias/SKILL.md'
+            inputs[0][-1]['source_repo'] = 'User/repo'
+            rows, counts = aas.classify(root, aas.REPO, *inputs)
+            self.assertEqual([r['path'] for r in rows if r['reason']=='candidate'], ['skills/nested/new'])
+            self.assertEqual(counts, {'candidate':1, 'occupied-id':2, 'source-path':1,
+                                      'shared-origin':1, 'alias-or-name':2})
+
+    def test_review_holds_unsafe_files_and_detects_index_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'skills').mkdir()
+            entries, aliases, files = self.inventory(root, ['one','two','three','four','five','six'])
+            files['skills/one/LICENSE']['mode'] = '120000'
+            files['skills/two/extra'] = dict(mode='100755', type='blob', size=100)
+            files['skills/three/SKILL.md']['size'] = 1024*1024+1
+            entries[3]['risk'] = 'unknown'
+            files['skills/five/SKILL.md']['sha'] = 'six'
+            _, counts = aas.classify(root, aas.REPO, entries, aliases, files)
+            self.assertEqual(counts, {'manual-check':3, 'risk-review':1, 'source-collision':2})
+            with self.assertRaises(ValueError):
+                aas.classify(root, aas.REPO, entries[:-1], aliases, files)
+            with self.assertRaises(ValueError):
+                aas.classify(root, aas.REPO, *self.inventory(root, ['../one']))
+
+    def test_rejects_incomplete_or_redirected_metadata(self):
+        node = dict(type='blob', mode='100644', size=2, sha='a'*40)
+        for content, sha in [('e30=', 'b'*40), ('ew==', 'a'*40)]:
+            with patch.object(aas, 'api', return_value=dict(sha=sha, encoding='base64', content=content)):
+                with self.assertRaises(ValueError):
+                    aas.index_json(node)
+
+    def test_partial_trees_and_invalid_revisions_fail_closed(self):
+        with patch.object(aas, 'api', return_value={'truncated':True, 'tree':[]}) as request:
+            with self.assertRaises(ValueError):
+                aas.tree('main')
+            request.assert_not_called()
+            with self.assertRaises(ValueError):
+                aas.tree('b'*40)
+
+    def test_filter_stays_bound_to_commit_and_reads_only_tree_and_indexes(self):
+        import base64
+        sha = 'a'*40
+        with tempfile.TemporaryDirectory() as tmp, patch.object(aas,'api') as request:
+            root = Path(tmp)
+            (root/'skills').mkdir()
+            entries, _, _ = self.inventory(root, ['nested/sample', 'other'])
+            nodes, blobs = [], []
+            for name, data, oid in [('skills_index.json', entries, 'd'*40), ('aliases.json', {'aliases':{}}, 'e'*40)]:
+                raw = json.dumps(data).encode()
+                nodes.append(dict(type='blob', mode='100644', size=len(raw), path=name, sha=oid))
+                blobs.append(dict(encoding='base64', content=base64.b64encode(raw).decode(), sha=oid))
+            request.side_effect = [
+                dict(truncated=False, tree=[dict(path='skills', type='tree', sha='b'*40),
+                                            dict(path='data', type='tree', sha='c'*40)]),
+                dict(truncated=False, tree=self.files('nested/sample') + self.files('other')[:1]),
+                dict(truncated=False, tree=nodes), *blobs]
+            result = aas.discover(root, sha, 'SAM')
+            self.assertEqual(result['scanned'], 2)
+            self.assertEqual([r['id'] for r in result['candidates']], ['sample'])
+            self.assertIn(sha+'/skills/nested/sample', result['candidates'][0]['url'])
+            self.assertTrue(result['reviewRequired'])
+            self.assertEqual(request.call_count, 5)
+            self.assertFalse(list((root/'skills').iterdir()))
 
 
 if __name__ == "__main__":

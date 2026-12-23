@@ -1,0 +1,37 @@
+{
+  "id": "document-app",
+  "name": "Document App",
+  "category": "development",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h10l4 4v14H5zM9 10h6M9 14h3m1 3 2 2 6-7\"/></svg>",
+  "tags": [
+    "system-documentation",
+    "source-code",
+    "drift"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "应用文档与代码核对",
+      "shortDesc": "从授权源码梳理系统文档，或用只读模式列出文档与实际实现的差异。"
+    },
+    "en-US": {
+      "name": "Document App",
+      "shortDesc": "Derive system documentation from authorized code or report discrepancies in check-only mode."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/document-app"
+  }
+}
