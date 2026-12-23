@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T01:30:58Z",
+  "reviewedAt": "2026-12-23T01:29:58Z",
   "source": {
     "kind": "git",
     "url": "https://github.com/LearnPrompt/ai-news-radar.git",
     "previousUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
-    "previousRef": "0cc40f2cf41e7135b51ade29335f1aea60155914",
-    "ref": "e1fac50e4d5955ca714fd99a94f418a0dd03548a",
+    "previousRef": "e1fac50e4d5955ca714fd99a94f418a0dd03548a",
+    "ref": "dfcf6ff0f2a1d7b0977dcd578b7dec33398a1614",
     "paths": [
       ""
     ]
