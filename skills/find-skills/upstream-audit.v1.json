@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-21T01:29:28Z",
+  "reviewedAt": "2026-12-23T13:56:09Z",
   "source": {
     "url": "https://github.com/vercel-labs/skills.git",
-    "previousRef": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
-    "ref": "ae794f197bd21a61b4056c55d8f35da1338aab5f",
+    "previousRef": "ae794f197bd21a61b4056c55d8f35da1338aab5f",
+    "ref": "248fea646fa7fdc2ebee05b7c083550047bc884b",
     "paths": [
       "skills/find-skills"
     ]
@@ -21,18 +21,17 @@
     "LICENSE": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"
   },
   "observedVersions": {},
-  "contentManifestSha256": "db4474cf75ffe3b3053c110b3104944edea60329721ad87f6d82ce4117267a16",
+  "contentManifestSha256": "9c6b9e4ae3e2808e4f7a3423575332d9e673697043af70e6a960d984002e34c8",
   "fileCount": 3,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
-    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
-    "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。"
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-23",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
