@@ -1,35 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-16",
-  "notes": "Read-only review and official DesireCore v10.0.220 install-copy readback of find-skills 18f96ea131da -> 589a5553fa12 (#588). Root MIT LICENSE is byte-identical (SHA-256 661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca). Installed subtree skills/find-skills contains only SKILL.md, which narrows trigger guidance to explicit skill discovery/install requests and skips ordinary how-to questions; updated zh-CN/en-US listing shortDesc/summary accordingly. Official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) install-copy readback in an isolated DESIRECORE_HOME verified root MIT LICENSE attached on disk and in skills.lock (contentDigest 5a2983915769a9127df4e8c6a18504687754b1164a67a2245d99e0d1d7ba00a9) with allowCarryForwardWhenUnchanged: true and allowOutOfScopeRootDependencyCarryForward: true.",
+  "reviewedAt": "2026-12-23",
+  "notes": "Read-only Class-C review of find-skills ae794f197bd21a61b4056c55d8f35da1338aab5f -> 248fea646fa7fdc2ebee05b7c083550047bc884b. Complete Git-object comparison of the install scope shows only skills/find-skills/SKILL.md changed; the subtree still contains only that file. Frontmatter name and description are byte-stable (stable frontmatter SHA-256 e0e9244b84300bbee62fd88b87c0ab00f00ba320037edd520414cb47ac74ad95), so the existing zh-CN/en-US listing shortDesc/summary remain accurate and were not rewritten. The SKILL.md body now documents `npx skills check` and named `npx skills update <skill>` with `-p`/`-g`, and warns that updating replaces local edits; discovery still requires Node.js (npx) plus access to skills.sh and GitHub, and install still requires explicit user confirmation. Root MIT LICENSE is byte-identical at both pins (SHA-256 661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca). Root ThirdPartyNoticeText.txt changed for the Skills CLI package (added @clack/core@1.6.0 and sisteransi@2.0.1 notices) and is outside the installed skill subtree; catalog license evidence remains LICENSE. The prior acceptedDescriptionAndLocales record belonged to 18f96ea131da -> 589a5553fa12 and is not a completed previous hop relative to ae794f197bd2, so it was removed rather than rebound to this pin. Client-attached LICENSE delivery continues under allowCarryForwardWhenUnchanged: the original official DesireCore v10.0.220 install-copy readback remains bound to sourceRef 589a5553fa12fdb489a2b551c3a289f4db7ad4c4, client commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990, and LICENSE SHA-256 661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca; this review re-verified LICENSE bytes, unchanged install scope, and absence of a colliding top-level LICENSE/NOTICE/COPYING file in skills/find-skills, and does not claim a new install readback at 248fea646fa7. allowOutOfScopeRootDependencyCarryForward remains true because the installed skill is documentation-only and does not execute the host repository package manifests (package.json version 1.11.0 -> 1.12.2).",
   "allowOutOfScopeRootDependencyCarryForward": true,
   "acceptedFrontmatterSha256": {
     "skills/find-skills": "e0e9244b84300bbee62fd88b87c0ab00f00ba320037edd520414cb47ac74ad95"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "18f96ea131dab3b0fcc9b27cf7c6f6cbb6174680",
-    "toRef": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
-    "files": [
-      {
-        "path": "skills/find-skills",
-        "oldDescription": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
-        "newDescription": "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
-        "newFrontmatterSha256": "e0e9244b84300bbee62fd88b87c0ab00f00ba320037edd520414cb47ac74ad95",
-        "locales": {
-          "en-US": {
-            "shortDesc": "Discover and install agent skills when asked to find or install a skill or check whether one exists for a task, skipping ordinary how-to questions. Requires Node.js (npx) and access to skills.sh and GitHub.",
-            "previousShortDesc": "Search the skills ecosystem for what you need and install it. Requires Node.js (npx) and access to skills.sh and GitHub.",
-            "sha256": "010fb1e621854c2011dc927ea233950653a8393632b7ea498374abb833775429"
-          },
-          "zh-CN": {
-            "shortDesc": "在用户明确查找、安装 Agent 技能或询问某项任务是否有现成可安装技能时检索并安装技能（跳过无需新能力的普通用法问答）。需 Node.js（npx）并能访问 skills.sh 与 GitHub。",
-            "previousShortDesc": "按需求搜索 skills 生态并安装合适的技能。需 Node.js（npx）并能访问 skills.sh 与 GitHub。",
-            "sha256": "a4b036a692e21772de81b3a77e9110c6d5ce9ca4a9516970e64e5dacb442db4c"
-          }
-        }
-      }
-    ]
   },
   "acceptedClientAttachedNotices": {
     "sourceRef": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
