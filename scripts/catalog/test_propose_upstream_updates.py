@@ -536,6 +536,44 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(cov2['alpha-blocked']['status'], 'manual-review-required')
             self.assertEqual(cov2['delta-ready']['status'], 'not-checked')
 
+    def test_deferred_static_media_listing_only_entry_is_proposed_instead_of_governance_blocked(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw_results = []
+            for item_id, enable_deferred in (('plain-listing', False), ('deferred-media-listing', True)):
+                folder = root / 'skills' / item_id
+                folder.mkdir(parents=True)
+                entry = json.loads(json.dumps(self.entry))
+                entry['id'] = item_id
+                sidecar = json.loads(json.dumps(self.sidecar))
+                sidecar['governance']['availability'] = 'listing-only'
+                (folder / 'entry.json').write_text(json.dumps(entry))
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+                if enable_deferred:
+                    (folder / 'special-review.v1.json').write_text(json.dumps({
+                        'schemaVersion': 1,
+                        'reviewedBy': 'mashagua',
+                        'reviewedAt': '2026-12-19',
+                        'notes': 'Deferred static media audit enabled.',
+                        'allowDeferredStaticMediaAudit': True,
+                    }))
+                raw_results.append({**self.result, 'id': item_id})
+            results_file = root / 'results.json'
+            results_file.write_text(json.dumps(raw_results))
+
+            def fake_prepare(entry, sidecar, result, candidate_view=None):
+                updated, meta = candidate(entry, sidecar, result)
+                meta['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+                return (updated, meta), {'reviewer': 'automated:test'}, ''
+
+            with patch.object(proposer, 'ROOT', root), \
+                 patch.object(proposer, 'prepare_proposal', side_effect=fake_prepare), \
+                 patch('sys.argv', ['propose', str(results_file), '--limit', '0', '--coverage-file', str(root / 'cov.json')]):
+                proposer.main()
+            cov = {r['id']: r for r in json.loads((root / 'cov.json').read_text())}
+            self.assertEqual(cov['plain-listing']['status'], 'governance-blocked')
+            self.assertEqual(cov['deferred-media-listing']['status'], 'audit-passed')
+
 
 class UpstreamPublishWorkflowTests(unittest.TestCase):
     def test_tracked_evidence_is_audit_only_after_failed_proposal(self):

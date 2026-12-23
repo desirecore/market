@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-16T14:42:00Z",
+      "value": "2026-12-21T01:29:28Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-16",
+      "value": "2026-12-21",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-16T14:42:00Z",
+      "value": "2026-12-21T01:29:28Z",
       "precision": "second"
     }
   },
@@ -53,7 +53,7 @@
       "kind": "git",
       "url": "https://github.com/vercel-labs/skills.git",
       "path": "skills/find-skills",
-      "ref": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4"
+      "ref": "ae794f197bd21a61b4056c55d8f35da1338aab5f"
     }
   },
   "governance": {
@@ -72,8 +72,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
-      "reviewedAt": "2026-12-16",
+      "reviewedRef": "ae794f197bd21a61b4056c55d8f35da1338aab5f",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

@@ -1,9 +1,36 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "mashagua",
-  "reviewedAt": "2026-11-22",
-  "notes": "Class C review of translate-book 1c531b49c688a7e8e601b176ce489790bcd10284 against a663b1b4f1e625b286cd2a81dffd16571e6f2aa2. Root MIT LICENSE is byte-identical (git blob c4af18ae2ff18b550d7fbeec0ccb15981cb97dca). The only file over the 1 MiB audit budget is tests/baselines/standard-alice/standard-alice.epub (10,635,439 bytes, git blob 95f8c2387f2475bab8a56b6fb7e3ffc22bc0c75a), a conversion test baseline already present at the same blob on the old pin; it is not a runtime skill file. budgetExemptPaths names that exact path so the audit may finish; this is not an install exclusion and does not raise the global file budget. Because the catalog source has no path prefix, install scope is the repository root, so the DesireCore installer may still copy this test EPUB. LICENSE, SKILL.md and scripts remain in scope. SKILL.md has no YAML frontmatter; the body and scripts (including convert.py, merge_and_build.py, new figure_text.py, templates and tests) were reviewed as documentation and tooling updates for book conversion, not executed. Review covers the pinned source, licensing and catalog metadata. Upstream programs were not executed; runtime acceptance remains untested.",
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2026-12-22",
+  "notes": "PR #648, edf30bf749a18412e1ad7c6d0c860a0eb3d17e9b -> 74a356b2eb49c730f00bf6c1d9ab9aab2a831ae3. The new SKILL description adds Markdown input. Both summaries cover Markdown and section preservation. The required binaries and sub-agent requirement remain unchanged. The existing test EPUB remains inside the root install scope with the same Git object and size. Its existing file-budget exemption is unchanged. Root MIT LICENSE unchanged (SHA-256 efb91b35750f098c75d64379fb383ce19eb35d81ebe84998b6e497b3e33adde6). Static review only. No upstream execution, independent approval or runtime certification.",
   "budgetExemptPaths": [
     "tests/baselines/standard-alice/standard-alice.epub"
-  ]
+  ],
+  "acceptedFrontmatterSha256": {
+    "": "0665a944ef91014c8e5d8346216cf4ceea65e4c4cb9e97ae9597cd046bbe7625"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "edf30bf749a18412e1ad7c6d0c860a0eb3d17e9b",
+    "toRef": "74a356b2eb49c730f00bf6c1d9ab9aab2a831ae3",
+    "files": [
+      {
+        "path": "",
+        "oldDescription": "Translate books (PDF/DOCX/EPUB) into any language using parallel sub-agents. Converts input -> Markdown chunks -> translated chunks -> HTML/DOCX/EPUB/PDF.",
+        "newDescription": "Translate books (PDF/DOCX/EPUB/Markdown) into any language using parallel sub-agents. Converts input -> Markdown chunks -> translated chunks -> HTML/DOCX/EPUB/PDF.",
+        "newFrontmatterSha256": "0665a944ef91014c8e5d8346216cf4ceea65e4c4cb9e97ae9597cd046bbe7625",
+        "locales": {
+          "zh-CN": {
+            "previousShortDesc": "把 PDF/DOCX/EPUB 整本书翻成目标语言。需 Python 3、pandoc 与 Calibre ebook-convert；消耗 token 较多，需支持子智能体。",
+            "shortDesc": "并行翻译 PDF、DOCX、EPUB 或 Markdown 书稿，可保留指定章节的原文。需 Python 3、pandoc、Calibre ebook-convert 和支持子智能体的宿主，长文会消耗较多模型额度。",
+            "sha256": "4af66fa4d06bfe7736f440acbf8823b5737f2440cb9c1fa20e84b9c8fc529185"
+          },
+          "en-US": {
+            "previousShortDesc": "Translate whole PDF, DOCX or EPUB books into a target language. Requires Python 3, pandoc and Calibre ebook-convert; uses many tokens and needs sub-agent support.",
+            "shortDesc": "Translate PDF, DOCX, EPUB or Markdown books in parallel and optionally keep selected sections in the original language. Requires Python 3, pandoc, Calibre ebook-convert and sub-agents. Long books can use substantial model credits.",
+            "sha256": "a3c08a22b89f8f7da7bbc9ec4ca66e4d83fa2107f7f5f43080ecf90ccb366a1a"
+          }
+        }
+      }
+    ]
+  }
 }

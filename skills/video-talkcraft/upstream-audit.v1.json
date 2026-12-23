@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-15T01:32:17Z",
+  "reviewedAt": "2026-12-22T01:30:34Z",
   "source": {
     "url": "https://github.com/Vincentwei1021/video-talkcraft.git",
-    "previousRef": "9ec3cb4386f92bb46865c15c84be945f83afb42c",
-    "ref": "7fa5bccc20acbd34407733c5c94224068bde26f3",
+    "previousRef": "c61e79f09555102169aae93a815b3099448f54e6",
+    "ref": "60ddf8da235a8746b00100b4922f84ce594ea64d",
     "paths": [
       ""
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "ebe8b7ad95a04a78e6f233db4ffcfa2c03a1d8cfa2c49d537658b36e81603b7c"
   },
   "observedVersions": {},
-  "contentManifestSha256": "84ad869d2cef68d8710a616f5a1417be7bdb57d40047ea6ad4af60240d026fab",
+  "contentManifestSha256": "ea544470fd8279b0538f82c0aeb49556e9260fc09f93e776e1a0860480eedcce",
   "fileCount": 928,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

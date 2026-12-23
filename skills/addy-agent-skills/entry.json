@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/addyosmani/agent-skills.git",
     "repoBranch": "main",
-    "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+    "ref": "702dac3bb2282d8c88c003acb15070e21331cd08"
   },
   "children": [
     {
@@ -41,7 +41,7 @@
       "path": "skills/accessibility-engineering",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found."
+          "shortDesc": "按 WCAG 2.2 AA 检查并修复界面无障碍问题。可选脚本需 Bash、Node.js 和 npx，运行前确认目标访问及工具下载权限。"
         },
         "en-US": {
           "shortDesc": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found."

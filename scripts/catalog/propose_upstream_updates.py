@@ -607,7 +607,20 @@ def main() -> None:
                 continue
             sidecar_data = json.loads(metadata_path.read_text())
             non_installable = _non_installable_availability(sidecar_data)
-            if non_installable is not None:
+            special_review_path = folder / "special-review.v1.json"
+            deferred_media_listing = False
+            if non_installable == "listing-only" and special_review_path.is_file():
+                try:
+                    sr_data = json.loads(special_review_path.read_text())
+                    comp_data = (sidecar_data.get("governance") or {}).get("compliance") or {}
+                    deferred_media_listing = (
+                        isinstance(sr_data, dict)
+                        and sr_data.get("allowDeferredStaticMediaAudit") is True
+                        and bool(comp_data.get("reviewedRef"))
+                    )
+                except (OSError, ValueError):
+                    deferred_media_listing = False
+            if non_installable is not None and not deferred_media_listing:
                 if item_id in by_id:
                     by_id[item_id].update(
                         status="governance-blocked",

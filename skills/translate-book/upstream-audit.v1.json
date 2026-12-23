@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-14T01:36:14Z",
+  "reviewedAt": "2026-12-22T06:45:08Z",
   "source": {
     "url": "https://github.com/deusyu/translate-book.git",
-    "previousRef": "0625cee5f1ffd6f97915b69ebbb254779ca63e69",
-    "ref": "26c87c51e306d5f1bca2b282932bccfa14ba4085",
+    "previousRef": "edf30bf749a18412e1ad7c6d0c860a0eb3d17e9b",
+    "ref": "74a356b2eb49c730f00bf6c1d9ab9aab2a831ae3",
     "paths": [
       ""
     ]
@@ -21,16 +21,17 @@
     "LICENSE": "efb91b35750f098c75d64379fb383ce19eb35d81ebe84998b6e497b3e33adde6"
   },
   "observedVersions": {},
-  "contentManifestSha256": "84f56f2594425843d8bec6c65108b2d92dae71b1e67c24d1d495c6845c37d595",
-  "fileCount": 62,
+  "contentManifestSha256": "b47f615a23ddaed6fd91585bae6c6e31b5fb2213a573861477c251026956949f",
+  "fileCount": 86,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
-    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。"
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。"
   ],
   "specialReview": {
-    "reviewedBy": "mashagua",
-    "reviewedAt": "2026-11-22",
+    "reviewedBy": "automated:static-diff-review",
+    "reviewedAt": "2026-12-22",
     "excludePaths": [],
     "budgetExemptPaths": [
       "tests/baselines/standard-alice/standard-alice.epub"
