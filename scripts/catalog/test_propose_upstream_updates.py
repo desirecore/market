@@ -29,6 +29,70 @@ class CandidateTests(unittest.TestCase):
         self.result = {"id": "sample", "kind": "skill", "url": self.entry["source"]["repoUrl"],
                        "ref": self.old, "head": self.new, "issues": [{"status": "outdated"}]}
 
+    def exercise_group(self, *, opened='', closed='', blocked='', fail=False, invalid=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            items = []
+            for name in ('sample', 'sample-zh'):
+                folder = root / 'skills' / name
+                folder.mkdir(parents=True)
+                entry = copy.deepcopy(self.entry)
+                entry.update(id=name)
+                entry['source']['path'] = 'skills/' + name
+                self.sidecar['governance']['availability'] = 'installable'
+                (folder / 'entry.json').write_text(json.dumps(entry))
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+                items.append(dict(self.result, id=name))
+            (root / 'results').write_text(json.dumps(items))
+            calls = []
+            def audit(entry, meta, result, **kw):
+                if entry['id'] == blocked:
+                    raise proposer.AuditBlocked('license changed')
+                return (*candidate(entry, meta, result), {'id':entry['id']})
+            def run(*args, cwd=None):
+                if args[:3] == ('gh','pr','list'):
+                    head = {'open':opened, 'closed':closed}.get(args[args.index('--state')+1])
+                    return json.dumps([dict(headRefName=head)] if head else [])
+                if args[:2] == ('git','ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('git','worktree','add'):
+                    shutil.copytree(root/'skills', Path(args[4])/'skills')
+                if args[0] == 'uv' and invalid and len(list(cwd.glob('skills/*/upstream-audit*'))) > 1:
+                    raise subprocess.CalledProcessError(1, args)
+                if args[:3] == ('gh','pr','create'):
+                    branch = args[args.index('--head')+1]
+                    calls.append((branch, '--draft' in args))
+                    if fail:
+                        raise subprocess.CalledProcessError(1, args)
+                    if proposer.members(branch):
+                        self.assertEqual({json.loads(p.read_text())['id'] for p in cwd.glob('skills/*/upstream-audit*')},
+                                         {'sample', 'sample-zh'})
+                return ''
+            with patch.object(proposer,'ROOT',root), patch.object(proposer,'check_identity'), \
+                    patch.object(proposer,'run',side_effect=run), patch.object(proposer,'audit_update',side_effect=audit), \
+                    patch.dict(os.environ, {'GITHUB_REPOSITORY':'desirecore/market'}), \
+                    patch('sys.argv',['propose',str(root/'results'),'--publish','--coverage-file',str(root/'out')]):
+                if fail:
+                    with self.assertRaises(SystemExit):
+                        proposer.main()
+                else:
+                    proposer.main()
+            return calls, [r['status'] for r in json.loads((root/'out').read_text())]
+
+    def test_same_source_one_ready_and_no_republishing(self):
+        branch = 'updates/group/sample+sample-zh-' + self.new[:12]
+        self.assertEqual(self.exercise_group(), ([(branch,False)], ['audit-passed']*2))
+        self.assertEqual(self.exercise_group(opened=branch), ([], ['already-open']*2))
+        self.assertEqual(self.exercise_group(closed=branch), ([], ['already-proposed']*2))
+        self.assertEqual(self.exercise_group(fail=True), ([(branch,False)], ['publish-failed']*2))
+        calls, _ = self.exercise_group(opened='updates/sample-zh-' + self.new[:12])
+        self.assertEqual(calls, [('updates/sample-' + self.new[:12],False)])
+
+    def test_group_validation_failure_falls_back_before_push_and_blocked_stays_separate(self):
+        singles = ['updates/' + name + '-' + self.new[:12] for name in ('sample','sample-zh')]
+        self.assertEqual(self.exercise_group(invalid=True)[0], [(n,False) for n in singles])
+        self.assertEqual(self.exercise_group(blocked='sample-zh')[0], [(singles[0],False),(singles[1],True)])
+
     def test_same_version_content_change_is_proposed_without_fake_review(self):
         before = copy.deepcopy((self.entry, self.sidecar))
         entry, sidecar = candidate(self.entry, self.sidecar, self.result)

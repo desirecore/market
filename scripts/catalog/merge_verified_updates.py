@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 from audit_skill_update import AuditBlocked, audit_update, git, tree
 from automated_review import validate_record
+from update_groups import members, single_id, source_key, group_branch
 from tracked_updates import CONFIG, LOGIN, check_identity, discover_target, gh, load_config, plan, version_only_change
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,6 +81,9 @@ def workflow_runs_pass(runs):
 
 
 def trusted_pr(pr):
+    if any(label.get('name', '').strip().lower() in {'hold', 'wip', 'do-not-merge'}
+           for label in pr.get('labels', [])):
+        return False
     return (pr.get('state')=='open' and not pr.get('draft') and not pr.get('merged')
             and pr.get('user',{}).get('login')==LOGIN and pr.get('base',{}).get('ref')=='main'
             and pr.get('base',{}).get('repo',{}).get('full_name')==REPO
@@ -131,12 +135,18 @@ def assess(root,pr,cfg,reviewed=False):
         raise AuditBlocked('not an update branch')
     # Bind id against trusted main's real IDs; never derive arbitrary filesystem paths.
     ids=[p.name for p in (root/'skills').iterdir() if p.is_dir()]
-    matches=[i for i in ids if branch.startswith(prefix+i+'-')]
-    if len(matches)!=1:
+    group = members(branch)
+    names = group or (single_id(branch),)
+    if not set(names) <= set(ids):
         raise AuditBlocked('ambiguous/unregistered update id')
-    item_id=matches[0]
-    if (root/'skills'/item_id/'upstream-health-hold.json').exists():
+    if any((root/'skills'/name/'upstream-health-hold.json').exists() for name in names):
         raise AuditBlocked('held update')
+    item_id = names[0]
+    if group:
+        keys = [source_key(root/'skills'/name) for name in names]
+        if (None in keys or len({k[:2] for k in keys}) != 1
+                or len({k[2] for k in keys}) != len(names)):
+            raise AuditBlocked('incompatible group sources')
     if prefix=='tracked-updates/':
         target=discover_target(root,item_id,cfg['tracking'][item_id])
         result=plan(root,item_id,cfg,target)
@@ -144,18 +154,26 @@ def assess(root,pr,cfg,reviewed=False):
             raise AuditBlocked('installed payload changed or proposal stale; manual review required')
         expected={p:json.loads(b) if p.endswith('.json') else b for p,b in result[0].items()}
     else:
-        proposed=read_json(pr['head']['sha'],f'skills/{item_id}/entry.json')
-        expected=git_plan(root,item_id,proposed['source']['ref'],reviewed=reviewed)
+        expected = {}
+        target = None
+        for name in names:
+            ref = read_json(pr['head']['sha'], f'skills/{name}/entry.json')['source']['ref']
+            if group and (not re.fullmatch('[a-f0-9]{40}', ref) or group_branch(group, ref) != branch
+                          or (target is not None and target != ref)):
+                raise AuditBlocked('inconsistent group pin')
+            target = ref
+            expected.update(git_plan(root, name, ref, reviewed=reviewed))
     files=pages(f"repos/{REPO}/pulls/{pr['number']}/files?per_page=100")
     if len(files)!=len(expected) or {f['filename'] for f in files}!=set(expected) or any(f['status'] in ('removed','renamed') for f in files):
         raise AuditBlocked('candidate diff differs from independently regenerated scope')
     for path,value in expected.items():
         if canonical(read_json(pr['head']['sha'],path))!=canonical(value):
             raise AuditBlocked('candidate content differs from fresh trusted-base audit')
-    metadata=read_json(pr['head']['sha'],f'skills/{item_id}/catalog-metadata.v1.json')
-    report=read_json(pr['head']['sha'],f'skills/{item_id}/upstream-audit.v1.json')
-    if validate_record(metadata,report):
-        raise AuditBlocked('candidate receipt binding is invalid')
+    for item_id in names:
+        metadata=read_json(pr['head']['sha'],f'skills/{item_id}/catalog-metadata.v1.json')
+        report=read_json(pr['head']['sha'],f'skills/{item_id}/upstream-audit.v1.json')
+        if validate_record(metadata,report):
+            raise AuditBlocked('candidate receipt binding is invalid')
     return True
 
 

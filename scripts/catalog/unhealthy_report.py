@@ -53,7 +53,7 @@ def render(results, coverage, tracked, complete=True, *, header=None):
               'already-proposed':'同 pin 已提案，本轮未重审 / same pin already proposed, not re-audited',
               'publish-failed':'发布失败 / publishing failed', 'not-checked':'未检查 / not checked',
               'held':'已暂缓 / held', 'current':'来源无待处理更新 / source current'}
-    for row in [r for r in coverage if not r.get('parentId') and r['status'] not in ('current','market-release')] + tracked:
+    for row in [r for r in coverage if not r.get('parentId') and r['status'] not in ('current','market-release')] + [r for r in tracked if r['status'] != 'watch-unchanged']:
         reason = str(row.get('reason', '')).split('\n')[0].replace('|', '\\|')
         out.append(f"| {row['id']} | {labels.get(row['status'], '需按原始详情复核 / see evidence: ' + row['status'])} | {row.get('oldRef', '未读取 / not read')} → {row.get('newRef', '未读取 / not read')} | {reason} |")
     if rows:
@@ -65,7 +65,7 @@ def render(results, coverage, tracked, complete=True, *, header=None):
     # omitted diagnostics passed or fabricate a shortened receipt.
     if len(text) > 42000:
         text = text[:41000].rsplit('\n', 1)[0] + '\n\n展示已截断，完整证据必须查看 audit-results 工件；不是检查通过。 / Display truncated; consult the complete audit-results artifact. This is not a pass.\n'
-    pending = any(r['status'] not in ('current', 'market-release', 'audit-passed', 'held', 'governance-blocked', 'requires-version-feed')
+    pending = any(r['status'] not in ('current', 'watch-unchanged', 'market-release', 'audit-passed', 'held', 'governance-blocked', 'requires-version-feed')
                   for r in [*coverage, *tracked] if not r.get('parentId'))
     summary = summarize(results)
     actionable = not complete or pending or summary['actionable'] or summary['unknown']
