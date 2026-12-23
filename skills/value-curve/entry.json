@@ -1,0 +1,37 @@
+{
+  "id": "value-curve",
+  "name": "Value Curve",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M5 15l5-7 5 4 6-7M5 9l5 6 5-8 6 7\"/></svg>",
+  "tags": [
+    "value-curve",
+    "competitor-analysis",
+    "positioning"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "产品价值曲线",
+      "shortDesc": "针对同一客群，按需求满足度与相对价格比较产品和替代方案，绘制价值曲线。"
+    },
+    "en-US": {
+      "name": "Value Curve",
+      "shortDesc": "Chart how products and alternatives compare on customer needs and relative price for a single segment."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/value-curve"
+  }
+}
