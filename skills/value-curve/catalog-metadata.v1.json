@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "value-curve"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "产品价值曲线",
+        "summary": "针对同一客群，按需求满足度与相对价格比较产品和替代方案，绘制价值曲线。",
+        "description": "提供单一客群、竞品与调研依据，生成标有评分尺度和出处的对照表，区分应领先与保持持平的因素。附带案例说明。 收录 Agentic Awesome Skills 中改编自 Pawel Huryn 的指引。安装内容为 Markdown 文档和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Value Curve",
+        "summary": "Chart how products and alternatives compare on customer needs and relative price for a single segment.",
+        "description": "Supply one segment, alternatives and evidence. Compare scores with sources and scales to identify where to lead or match. Includes example notes. Adapted from Pawel Huryn in Agentic Awesome Skills. Includes Markdown documentation and the MIT license. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "value-curve",
+      "competitor-analysis",
+      "positioning"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/value-curve"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/value-curve/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/value-curve/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要支持读取 SKILL.md 的宿主。 / Requires an Agent Skills host."
+      },
+      {
+        "kind": "permission",
+        "value": "仅使用获授权的竞品与客户资料，缺少数据时标注假设。 / Use authorized research and label assumptions."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

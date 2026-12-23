@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "document-app"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "应用文档与代码核对",
+        "summary": "从授权源码梳理系统文档，或用只读模式列出文档与实际实现的差异。",
+        "description": "梳理应用的数据流、业务规则与自动化行为。仅检查时报告不一致、缺失与未核查部分，生成或刷新文档时需要写入权限。 收录 Agentic Awesome Skills 中改编自 Pawel Huryn 的指引。安装内容为 Markdown 文档和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Document App",
+        "summary": "Derive system documentation from authorized code or report discrepancies in check-only mode.",
+        "description": "Map data flow, business rules and automation. Check mode reports conflicts, gaps and unchecked areas. Generating docs requires write access. Adapted from Pawel Huryn in Agentic Awesome Skills. Includes Markdown documentation and the MIT license. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "development",
+    "tags": [
+      "system-documentation",
+      "source-code",
+      "drift"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/document-app"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/document-app/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/document-app/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要支持读取 SKILL.md 的宿主。 / Requires an Agent Skills host."
+      },
+      {
+        "kind": "permission",
+        "value": "需要项目读取权限。写入文档或对外发送代码前需另行确认。 / Authorize project reads. Confirm writes and external transfers separately."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

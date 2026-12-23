@@ -1,0 +1,37 @@
+{
+  "id": "value-proposition",
+  "name": "Value Proposition",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 9 5-6h8l5 6-9 12ZM3 9h18M8 3l4 6 4-6M12 9v12\"/></svg>",
+  "tags": [
+    "value-proposition",
+    "positioning",
+    "product-strategy"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "产品价值主张",
+      "shortDesc": "从目标用户、问题、原有做法、解决方案、使用效果和替代品六方面梳理产品价值。可选在线模板需联网。"
+    },
+    "en-US": {
+      "name": "Value Proposition",
+      "shortDesc": "Explain product value through audience, problem, prior workflow, solution, outcome and alternatives. The optional online template requires internet access."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/value-proposition"
+  }
+}

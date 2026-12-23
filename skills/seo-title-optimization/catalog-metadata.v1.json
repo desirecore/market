@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "seo-title-optimization"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "网页搜索标题优化",
+        "summary": "逐页检查标题、H1 和搜索意图是否一致，给出批量修改建议。",
+        "description": "根据页面内容、目标关键词与现有搜索数据给出新旧标题对照。可使用本地导出，无法联网时注明未核实搜索结果。 收录 Agentic Awesome Skills 中改编自 Ilias Ism 的指引。安装内容为 Markdown 文档和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "SEO Title Optimization",
+        "summary": "Audit title tags and H1 headings against search intent and propose bulk revisions.",
+        "description": "Compare current and proposed titles using page content, target queries and local exports. Flag unverified search results when offline. Adapted from Ilias Ism in Agentic Awesome Skills. Includes Markdown documentation and the MIT license. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "seo",
+      "title-tags",
+      "mdx"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/seo-title-optimization"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/seo-title-optimization/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/seo-title-optimization/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要支持读取 SKILL.md 的宿主。 / Requires an Agent Skills host."
+      },
+      {
+        "kind": "permission",
+        "value": "仅处理已授权站点。联网查询可能收费，批量写入前需确认。 / Authorized sites only. Online lookups may incur fees. Confirm bulk edits."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

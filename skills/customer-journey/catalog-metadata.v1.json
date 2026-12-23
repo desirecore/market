@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "customer-journey"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "客户旅程分析",
+        "summary": "按五个认知阶段整理客户会搜索的问题和内容建议。核对实际搜索结果需要已授权的联网搜索工具。",
+        "description": "从尚未意识到需求到准备购买，按阶段生成搜索词和提问示例。真实搜索需要联网和工具权限，服务商可能收费。工具不可用时仅提供待验证假设，不能声称已核实搜索结果。 收录 Agentic Awesome Skills 中改编自 Ilias Ism 的指引。仅安装该技能的 Markdown 和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Customer Journey",
+        "summary": "Map likely queries and content ideas across five awareness stages. Checking live search results requires an authorized web search tool.",
+        "description": "Draft queries from initial awareness through purchase. Live research requires network access and an authorized search tool. Provider fees may apply. Without search, label suggestions as hypotheses and disclose the missing verification. Adapted from Ilias Ism in Agentic Awesome Skills. Only the Markdown guide and its MIT license are installed. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "customer-journey",
+      "search-intent",
+      "content-strategy"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/customer-journey"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/customer-journey/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/customer-journey/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要能读取 SKILL.md 的宿主，无独立 CLI 或 MCP 依赖。 / Requires an Agent Skills host. No separate CLI or MCP server required."
+      },
+      {
+        "kind": "permission",
+        "value": "联网搜索需已配置的授权工具，可能收费。付费或发送外部数据前需确认，不可用时标注未核验。 / Live search needs an authorized tool and may incur fees. Confirm charges or transfers first. Disclose unavailable checks."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

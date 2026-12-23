@@ -1,0 +1,37 @@
+{
+  "id": "beachhead-segment",
+  "name": "Beachhead Segment",
+  "category": "business",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V3m0 1h14l-4 5 4 5H5\"/></svg>",
+  "tags": [
+    "market-selection",
+    "prioritization",
+    "product-strategy"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "首个目标市场选择",
+      "shortDesc": "从已有客群中挑选最适合率先进入的市场，比较需求强度、付费意愿、可争取份额和转介绍潜力。"
+    },
+    "en-US": {
+      "name": "Beachhead Segment",
+      "shortDesc": "Choose a first market by comparing pain, willingness to pay, attainable share and referral potential."
+    }
+  },
+  "maintainer": {
+    "name": "sickn33",
+    "verified": false,
+    "account": "sickn33",
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/sickn33/agentic-awesome-skills.git",
+    "repoBranch": "main",
+    "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+    "path": "skills/beachhead-segment"
+  }
+}

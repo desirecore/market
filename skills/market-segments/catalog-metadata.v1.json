@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "market-segments"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "市场细分",
+        "summary": "根据产品信息和调研资料，梳理 3 至 5 个客群，比较各自的需求、痛点和产品适配度。",
+        "description": "适合确定产品优先服务哪些人。按客群整理使用场景、购买动力、替代方案及待验证假设。缺少调研依据时标明信息缺口。 收录 Agentic Awesome Skills 中改编自 Pawel Huryn 的指引。仅安装该技能的 Markdown 和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "Market Segments",
+        "summary": "Compare three to five customer segments by needs, pain points and product fit using product and research notes.",
+        "description": "Identify whom to serve first. Describe use cases, buying motives, alternatives and assumptions for each segment. Flag gaps in the evidence. Adapted from Pawel Huryn in Agentic Awesome Skills. Only the Markdown guide and its MIT license are installed. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "market-segmentation",
+      "audience",
+      "product-strategy"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/market-segments"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/market-segments/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/market-segments/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要能读取 SKILL.md 的宿主，无独立 CLI 或 MCP 依赖。 / Requires an Agent Skills host. No separate CLI or MCP server required."
+      },
+      {
+        "kind": "permission",
+        "value": "只使用获授权的产品和调研资料。 / Use authorized product and research materials only."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}

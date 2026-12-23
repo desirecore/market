@@ -155,6 +155,15 @@ def test_evaluate_checks_waits_for_non_optional_in_progress_check():
     assert state == 'pending' and 'Analyze (python)' in reason
 
 
+def test_green_group_cannot_bypass_individual_audits():
+    client = FakeGitHubClient()
+    client.prs[10] = _pr(10, 'sha10', head_ref='updates/group/sample+sample-zh-0123456789ab')
+    client.checks['sha10'] = _green_checks()
+    results = am.process_queue(client, do_merge=True)
+    assert results[0].outcome == 'held'
+    assert not client.merge_calls
+
+
 def test_process_queue_drains_multiple_same_repo_prs_with_update_branch():
     client = FakeGitHubClient()
     client.prs[10] = _pr(10, 'sha10')
