@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:04Z",
+      "value": "2026-12-23T01:25:48Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-22",
+      "value": "2026-12-23",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:04Z",
+      "value": "2026-12-23T01:25:48Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/alchaincyf/nuwa-skill.git",
-      "ref": "5512559b3a37f2466e28a421216c152bca2ccb5f"
+      "ref": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "5512559b3a37f2466e28a421216c152bca2ccb5f",
-      "reviewedAt": "2026-12-22",
+      "reviewedRef": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
