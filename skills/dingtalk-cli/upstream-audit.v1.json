@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T01:26:31Z",
+  "reviewedAt": "2026-12-23T13:56:31Z",
   "source": {
     "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-    "previousRef": "c4966965eb94d90eb1d9dbdaf485a4773960d8ab",
-    "ref": "6a854d44c12d58ded317c30c95e777fb0f13406c",
+    "previousRef": "6a854d44c12d58ded317c30c95e777fb0f13406c",
+    "ref": "9ebbd25b8dcb3e3a7bd7213ad73d232852a1074d",
     "paths": [
       "skills/multi/dingtalk-aicard",
       "skills/multi/dingtalk-aisearch",
@@ -41,7 +41,7 @@
     "skills/multi/dingtalk-aicard/references/protocol/NOTICE": "1416e46cd8e91578bbbd57fe24a5fb35d6548f5dedd875295426a6556cfb2784"
   },
   "observedVersions": {},
-  "contentManifestSha256": "e4cca604fd95fe6f9cdc80f69322228e92de3033c1cd6f9cb8bf801b0b457a1f",
+  "contentManifestSha256": "07cc72953a165b80551961287faec938430edff2ad32c1f8d3add4054abfd674",
   "fileCount": 424,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
@@ -51,7 +51,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-19",
+    "reviewedAt": "2026-12-23",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
