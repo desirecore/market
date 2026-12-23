@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-19",
-  "notes": "Upstream update review of dingtalk-cli 02d0a180652bdff29bfc75bc93e839e7072b4c03 -> c4966965eb94d90eb1d9dbdaf485a4773960d8ab (PR #602). Collection inventory remains 16 children and all dual root/child Apache-2.0 LICENSE+NOTICE attachments remain byte-identical under DesireCore v10.0.220 carry-forward. Reviewed all 24 changed Markdown paths across skills/multi/* (adding references/event-mail.md and updating dws CLI reference docs); updated bilingual summaries for dingtalk-event to include new mail event streaming.",
+  "reviewedAt": "2026-12-23",
+  "notes": "Exact-target special review of dingtalk-cli 6a854d44c12d58ded317c30c95e777fb0f13406c -> 9ebbd25b8dcb3e3a7bd7213ad73d232852a1074d (remediation of blocked draft PR #660). Installed-scope Git-object comparison shows one changed path: skills/multi/dingtalk-chat/references/chat/message-media.md, which adds forwarded-media download identity guidance (outer readable message IDs; quotedMessage keeps its own download identity; resourceRefs download.ready/missing handling). All 16 child SKILL.md files, including dingtalk-chat, are byte-identical, so frontmatter names/descriptions did not change and existing entry/catalog bilingual summaries remain accurate. Collection inventory remains 16. Root LICENSE (SHA-256 1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd) and NOTICE (SHA-256 b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80), plus dingtalk-aicard LICENSE/NOTICE and protocol LICENSE/NOTICE, are byte-identical; DesireCore v10.0.220 client-attached notice carry-forward remains applicable. Root go.mod/go.sum are unchanged. The previous acceptedDescriptionAndLocales record was bound to 02d0a180652bdff29bfc75bc93e839e7072b4c03 -> c4966965eb94d90eb1d9dbdaf485a4773960d8ab and is not reused for this pin pair; this hop has no description change, so a new description-and-locales acceptance is not applicable. CLI install, DingTalk OAuth, scopes and entitlements remain operator prerequisites. Upstream programs were not executed; this is not a security certification or runtime acceptance and does not extend to later pins.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "f3d1119d551cc561875e8f449e5a2f4204d0a423",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
@@ -274,29 +274,5 @@
   "allowOutOfScopeRootDependencyCarryForward": true,
   "acceptedFrontmatterSha256": {
     "skills/multi/dingtalk-event": "7d054aef50990fa84578d7da83bec032da99a6b7a99f55f5954bdfbbcdad49a5"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "02d0a180652bdff29bfc75bc93e839e7072b4c03",
-    "toRef": "c4966965eb94d90eb1d9dbdaf485a4773960d8ab",
-    "files": [
-      {
-        "path": "skills/multi/dingtalk-event",
-        "oldDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出、审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/添加、员工职位/部门变更、听记创建/纪要生成、互动卡片回调、AI 表格对象、文档节点/评论/成员/共享范围、监听宜搭审批/普通表单变化、会议开始/入会/结束/邀请，或发现应用事件、查询 Schema、消费事件。前缀：dws event。",
-        "newDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出、审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请、待办创建/更新/删除、新邮件、日程创建/新增参与/修改/取消、好友申请/添加、员工职位/部门变更、听记创建/纪要生成、互动卡片回调、AI 表格对象、文档节点/评论/成员/共享范围、监听宜搭审批/普通表单变化、会议开始/入会/结束/邀请，或发现应用事件、查询 Schema、消费事件。前缀：dws event。",
-        "newFrontmatterSha256": "7d054aef50990fa84578d7da83bec032da99a6b7a99f55f5954bdfbbcdad49a5",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。",
-            "sha256": "1a92514cc42b666d03cd725a2e8392f2a8daaaea7e42b2112543ae92cd90548b",
-            "previousShortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
-          },
-          "en-US": {
-            "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event.",
-            "sha256": "f385778209c6af1d9629c8e21d9c03ffeea65a7b04102950bf67bee328540c0d",
-            "previousShortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
-          }
-        }
-      }
-    ]
   }
 }
