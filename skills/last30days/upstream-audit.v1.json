@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T06:46:55Z",
+  "reviewedAt": "2026-12-23T01:29:32Z",
   "source": {
     "url": "https://github.com/mvanhorn/last30days-skill.git",
-    "previousRef": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
-    "ref": "827d1080b3dfde26158dc8705176d3dfbef8061c",
+    "previousRef": "827d1080b3dfde26158dc8705176d3dfbef8061c",
+    "ref": "d95277f2d684b4004383158cd71772e82dfd5cdb",
     "paths": [
       "skills/last30days"
     ]
@@ -22,9 +22,9 @@
     "skills/last30days/scripts/lib/vendor/bird-search/LICENSE": "62316704df7426e5a79d2827ff8aca36e9abb3a73b8e68557030749ebefec667"
   },
   "observedVersions": {
-    "skills/last30days": "5.1.0"
+    "skills/last30days": "5.1.2"
   },
-  "contentManifestSha256": "004b3e3ea8eee188de1640902ab4a6f012b9222190dd00868ec787415db7eaa2",
+  "contentManifestSha256": "44c28c88f2f3f1ab3b4d2098e132d398bc5604335e74e8cb1240d8c8250c8219",
   "fileCount": 213,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
