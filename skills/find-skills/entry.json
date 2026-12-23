@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/vercel-labs/skills.git",
     "repoBranch": "main",
-    "ref": "ae794f197bd21a61b4056c55d8f35da1338aab5f",
+    "ref": "248fea646fa7fdc2ebee05b7c083550047bc884b",
     "path": "skills/find-skills"
   },
   "requiredClientVersion": "10.0.220"
