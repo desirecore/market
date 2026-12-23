@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Stickman Video Director",
-        "summary": "Stickman video skill retaining its original path and complete resources. Listing-only reflects Market/default-client budgets and the root MIT notice not reaching path-scoped installs, not upstream unusability.",
-        "description": "Pinned at 10287822ba47579321068da1b93801face9160dd; source.path=skills/directing-stickman-videos. The full repository has 2207 files/955317387 bytes (911.06 MiB); the selected path has 1970 files/579433740 bytes (552.59 MiB). Files over 1 MiB sum to 812.54 MiB repository-wide and 465.81 MiB within the path; neither is the complete package size. Assets in the path total about 543.61 MiB, including voice/video, audio-library and reference-image resources; none are stripped. The selected path is below 2000 files but exceeds the Market 1 MiB/file and 50 MiB total budgets; budgetExemptPaths cannot raise the total. At e817d57e the pinned-Git cache defaults are 200 MiB checkout/256 MiB object repository, overridable via internal SourceFetchOptions.limits, not absolute non-configurable limits; ZIP settings are separate. The root MIT LICENSE is outside the path and staging does not attach it, so the installed copy lacks that notice; this does not mean Market cannot reference the MIT upstream. Original structure/resources/install method are preserved, without slimming or custom fetch."
+        "summary": "Listing only. Create stickman and whiteboard videos across 20 styles and design YouTube thumbnails. Local composition requires Node.js 20+, FFmpeg and FFprobe, with Python for some workflows. External models and voice services require separate access and may charge fees.",
+        "description": "Guides and thumbnail templates are under skills/directing-stickman-videos at the pinned commit. This listing does not prefetch large assets. Checks for deferred media and fonts cover Git object IDs and regular file modes only. Verify asset rights and get permission before uploading reference images or spending credits. Stop if access or tools are missing."
       },
       "zh-CN": {
         "name": "火柴人视频导演",
-        "summary": "保持原路径与完整资源的火柴人视频技能。仅收录受市场审核/默认客户端预算及根 MIT 通知未随路径安装约束，不代表上游不可用。",
-        "description": "固定版本 10287822ba47579321068da1b93801face9160dd，source.path=skills/directing-stickman-videos。整库 2207 文件/955317387 bytes（911.06 MiB）；所选路径 1970 文件/579433740 bytes（552.59 MiB）。整库超 1 MiB 文件合计 812.54 MiB，所选路径合计 465.81 MiB，均不是完整包大小。路径内 assets 约 543.61 MiB，包含口播音视频、音频库、参考图等原资源，不擅删。路径未超过市场 2000 文件阈值，但超过单文件 1 MiB 和总计 50 MiB；budgetExemptPaths 不提高总量。e817d57e 固定 SHA Git 缓存默认检出 200 MiB、对象库 256 MiB，内部 SourceFetchOptions.limits 可覆盖，不能把默认值说成不可配置硬限制；ZIP 设置不适用。根 MIT LICENSE 在所选路径外，当前 staging 不补入，安装产物缺少该通知；这不等于市场无权引用 MIT 上游。保留原上游结构/资源/安装方式，不精简或自创 fetch。"
+        "summary": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地合成需 Node.js 20+、FFmpeg 和 FFprobe，部分流程另需 Python。外部模型及配音服务需自行授权，可能收费。",
+        "description": "从固定快照的 skills/directing-stickman-videos 目录获取制作指南和缩略图模板。市场仅展示条目，不预取大型素材。静态媒体和字体只核对 Git 对象标识和普通文件模式。请自行确认素材使用权，在上传参考图或消耗额度前取得授权。缺少工具或授权时停止对应步骤。"
       }
     },
     "category": "media",
@@ -33,28 +33,28 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25",
-      "precision": "day"
+      "value": "2026-12-22T06:46:07Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2026-12-22",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-24",
-      "precision": "day"
+      "value": "2026-12-22T06:46:07Z",
+      "precision": "second"
     }
   },
   "provenance": {
     "content": {
       "kind": "git",
       "url": "https://github.com/kaomei/stickman-video-director.git",
-      "ref": "10287822ba47579321068da1b93801face9160dd",
+      "ref": "d0a258a6d01139b2671c23f39d218ad15f287da2",
       "path": "skills/directing-stickman-videos"
     }
   },
@@ -71,12 +71,29 @@
       "name": "kaomei",
       "url": "https://github.com/kaomei/stickman-video-director",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "automated:source-license-metadata-v1",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "本地合成需 Node.js 20+、FFmpeg、FFprobe 和可用字体。视风格另需 Python、Pillow、NumPy、SciPy 或 OpenCV。 / Local composition needs Node.js 20+, FFmpeg, FFprobe and suitable fonts. Some styles also require Python, Pillow, NumPy, SciPy or OpenCV."
+      },
+      {
+        "kind": "permission",
+        "value": "外部图像、视频和配音服务按各自条款授权计费。上传和消费前分别确认，缺少授权或连接时停止。 / Image, video and voice providers have separate terms and fees. Confirm uploads and spending separately. Stop without access or connectivity."
+      }
+    ]
   },
   "spec": {
     "kind": "skill"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-19",
-  "notes": "Upstream update review of planning-with-files 15109ceb006076635ef57e136848e822b07661b7 -> 2451f63cd12150f87838bb92737eb2fd327c892a (PR #616). Root MIT LICENSE is byte-identical (SHA-256 4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84) under DesireCore v10.0.214 carry-forward. Reviewed all 24 changed paths in skills/planning-with-files: hook commands harden CLAUDE_PLUGIN_ROOT path validation, scripts/verify-plan.py rejects symlinks/reparse points and executes only caller-supplied argv after `--` (never Markdown content), and no network upload path exists. Updated bilingual summaries to cover explicit local history modes and verify-plan.py.",
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2026-12-22",
+  "notes": "PR #649, 3cc19dff50082b3e3bb79b92a48393ce1fcb91ce -> c4f7d19c38c5459c7e37c4ac66399a403963338a. The only SKILL header change is metadata.version (3.34.2 to 3.35.0). The prior locale exception ended at 2451f63cd121, so retire it without extending it. The installed scripts now support an explicit project root and skipping hook injection on slash commands. Root MIT LICENSE unchanged (SHA-256 4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84). Static review only. No upstream execution, independent approval or runtime certification.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "fcd8e8c6657043b540e92665af2dff56237aa221",
     "clientCommit": "85fba4abf4c60c5704557b2c76568a3da3323967",
@@ -25,32 +25,5 @@
     ],
     "allowCarryForwardWhenUnchanged": true
   },
-  "allowOutOfScopeRootDependencyCarryForward": true,
-  "acceptedFrontmatterSha256": {
-    "skills/planning-with-files": "49b5b39ef9719c9b6a21eb3177baca0bfcbbe37f66d7df4744936fcaa0969691"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "15109ceb006076635ef57e136848e822b07661b7",
-    "toRef": "2451f63cd12150f87838bb92737eb2fd327c892a",
-    "files": [
-      {
-        "path": "skills/planning-with-files",
-        "oldDescription": "Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks inject selected project planning context. Automatic recovery reads project planning files only. Explicit session-catchup.py --metadata reads same-project local agent session records and emits aggregate counts only; --replay may emit bounded nonce-framed excerpts. Optional gated mode can request continuation only when the host supports it and never runs commands declared in Markdown. The skill has no network upload path. Use for research or work needing 5+ tool calls.",
-        "newDescription": "Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks inject selected project planning context. Automatic recovery reads project planning files only. Explicit local history modes inspect project identity and parse matching sessions. --metadata gives counts, --replay gives bounded excerpts. Only an authorized verify-plan.py check launches the supplied command with caller privileges. Optional gated mode can request continuation only when the host supports it and never runs commands declared in Markdown. The skill has no network upload path. Use for research, saved plans, multi-step work, verification and handoffs.",
-        "newFrontmatterSha256": "49b5b39ef9719c9b6a21eb3177baca0bfcbbe37f66d7df4744936fcaa0969691",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "用三份 Markdown 文件充当 Agent 的磁盘记忆，由生命周期钩子自动注入计划上下文，支持显式同项目会话历史回溯与 verify-plan.py 显式命令核验（不执行 Markdown 内命令，无网络上传）。需支持 sh 技能钩子的 Agent 环境与 Python 3。",
-            "sha256": "b8ca694da4a6e5b1fe75f70bda8ee4c5afdd3e4a678dbba23d7f99fa06f6cd4f",
-            "previousShortDesc": "用三份 Markdown 文件充当 Agent 的磁盘记忆，调用后由生命周期钩子自动注入计划上下文。需支持技能钩子（sh 脚本）的 Agent 环境；计划注入与 session-catchup.py 需 Python 3。"
-          },
-          "en-US": {
-            "shortDesc": "Use three Markdown files as the agent's on-disk working memory with lifecycle hooks that inject plan context, explicit local session history modes, and authorized verify-plan.py checks (never runs commands declared in Markdown; no network upload path). Needs an agent supporting sh skill hooks and Python 3.",
-            "sha256": "adf2f947fa772543d714b89f71c74ea8d13d8c5d1397750c1de415e7a0c433bd",
-            "previousShortDesc": "Use three Markdown files as the agent's on-disk working memory; once invoked, lifecycle hooks inject plan context automatically. Needs an agent that supports skill hooks (run through sh) and Python 3 for plan injection and session-catchup.py."
-          }
-        }
-      }
-    ]
-  }
+  "allowOutOfScopeRootDependencyCarryForward": true
 }

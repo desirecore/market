@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-14T01:35:44Z",
+  "reviewedAt": "2026-12-20T01:25:10Z",
   "source": {
     "url": "https://github.com/blader/humanizer.git",
-    "previousRef": "a32f24407364c74c812b43c15926d638bee1e072",
-    "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+    "previousRef": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+    "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
     "paths": [
       ""
     ]
@@ -21,9 +21,9 @@
     "LICENSE": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
   },
   "observedVersions": {
-    "": "5.0.0"
+    "": "5.0.2"
   },
-  "contentManifestSha256": "293cd4e99f45848125c32db899a992e8d34a7bebcfbd0bdd14f9c60e505de79e",
+  "contentManifestSha256": "49d9e76aac3937d5053078b0c3773d21e15b86150900dc92b44ff5ca304f745e",
   "fileCount": 23,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

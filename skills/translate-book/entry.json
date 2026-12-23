@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "整书并行翻译",
-      "shortDesc": "把 PDF/DOCX/EPUB 整本书翻成目标语言。需 Python 3、pandoc 与 Calibre ebook-convert；消耗 token 较多，需支持子智能体。"
+      "shortDesc": "并行翻译 PDF、DOCX、EPUB 或 Markdown 书稿，可保留指定章节的原文。需 Python 3、pandoc、Calibre ebook-convert 和支持子智能体的宿主，长文会消耗较多模型额度。"
     },
     "en-US": {
       "name": "Translate Book",
-      "shortDesc": "Translate whole PDF, DOCX or EPUB books into a target language. Requires Python 3, pandoc and Calibre ebook-convert; uses many tokens and needs sub-agent support."
+      "shortDesc": "Translate PDF, DOCX, EPUB or Markdown books in parallel and optionally keep selected sections in the original language. Requires Python 3, pandoc, Calibre ebook-convert and sub-agents. Long books can use substantial model credits."
     }
   },
   "maintainer": {
@@ -32,6 +32,6 @@
     "kind": "git",
     "repoUrl": "https://github.com/deusyu/translate-book.git",
     "repoBranch": "main",
-    "ref": "26c87c51e306d5f1bca2b282932bccfa14ba4085"
+    "ref": "74a356b2eb49c730f00bf6c1d9ab9aab2a831ae3"
   }
 }

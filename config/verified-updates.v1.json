@@ -16,7 +16,7 @@
       "adapter": "local-git",
       "repoUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
       "branch": "master",
-      "ref": "1394879290a302a0ec7f6b49a1c009de2ebf372e",
+      "ref": "dfcf6ff0f2a1d7b0977dcd578b7dec33398a1614",
       "files": {
         "LICENSE": {
           "upstream": "LICENSE",
@@ -312,5 +312,35 @@
         }
       }
     }
-  }
+  },
+  "localWatches": [
+    {
+      "repoUrl": "https://github.com/op7418/guizang-ppt-skill.git",
+      "branch": "main",
+      "pinnedRef": "014c572454065e905477a7432ae331dfc0fe6070",
+      "paths": {
+        "guizang-ppt": ""
+      }
+    },
+    {
+      "repoUrl": "https://github.com/mashagua/presentation-forge.git",
+      "branch": "main",
+      "pinnedRef": "3c8e6ffa5fa97d0c14c6af8fec4beb440802b9a0",
+      "paths": {
+        "presentation-forge": ""
+      }
+    },
+    {
+      "repoUrl": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "observedRef": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "paths": {
+        "docx": "skills/docx",
+        "frontend-design": "skills/frontend-design",
+        "pdf": "skills/pdf",
+        "pptx": "skills/pptx",
+        "xlsx": "skills/xlsx"
+      }
+    }
+  ]
 }
