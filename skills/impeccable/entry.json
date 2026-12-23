@@ -33,8 +33,8 @@
     "repoUrl": "https://github.com/pbakaus/impeccable.git",
     "repoBranch": "main",
     "path": "plugin/skills/impeccable",
-    "ref": "637e3adaa1adc72a38bbb80c82e1f200f239ceec"
+    "ref": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7"
   },
-  "latestVersion": "4.13.16",
+  "latestVersion": "4.13.20",
   "requiredClientVersion": "10.0.220"
 }
