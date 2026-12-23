@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-22T06:49:19Z",
+      "value": "2026-12-23T01:29:43Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-22",
+      "value": "2026-12-23",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-22T06:49:19Z",
+      "value": "2026-12-23T01:29:43Z",
       "precision": "second"
     }
   },
@@ -56,7 +56,7 @@
       "kind": "git",
       "url": "https://github.com/morluto/rea.git",
       "path": ".agents/skills/reverse-engineer-anything",
-      "ref": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0"
+      "ref": "b96f5bec71dadfea81ac71b550f7f91819976c81"
     }
   },
   "governance": {
@@ -75,8 +75,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0",
-      "reviewedAt": "2026-12-22",
+      "reviewedRef": "b96f5bec71dadfea81ac71b550f7f91819976c81",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
