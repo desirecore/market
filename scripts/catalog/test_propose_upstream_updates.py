@@ -207,6 +207,105 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.old)
         self.assertEqual(result['coverage'][0]['status'], 'manual-review-required')
 
+    def _frontmatter_block(self, extra_gates=()):
+        error = proposer.AuditBlocked('名称、简介、依赖、兼容性或其他结构化声明有变化，需同步审核元数据和翻译')
+        error.findings = [
+            dict(id='sample', path='.', oldRef=self.old, newRef=self.new,
+                 gate='actual-pipeline-failure', state='blocked', origin='unknown',
+                 reason=str(error), repair='sync'),
+            dict(id='sample', path='SKILL.md', oldRef=self.old, newRef=self.new,
+                 gate='description-and-locales', state='manual_review', origin='changed',
+                 reason='Upstream description changed', repair='sync locales'),
+        ]
+        for gate in extra_gates:
+            error.findings.append(dict(id='sample', path='LICENSE', oldRef=self.old, newRef=self.new,
+                                       gate=gate, state='blocked', origin='changed',
+                                       reason='license changed', repair='human review'))
+        return error
+
+    def exercise_frontmatter_publish(self, *, recover=True, extra_gates=()):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); folder = root / 'skills/sample'; folder.mkdir(parents=True)
+            (folder/'entry.json').write_text(json.dumps(self.entry))
+            (folder/'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+            results = root/'results.json'; results.write_text(json.dumps([self.result]))
+            updated, metadata = candidate(self.entry, self.sidecar, self.result)
+            metadata['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:source-license-metadata-v1')
+            metadata.setdefault('presentation', {}).setdefault('i18n', {})
+            updated.setdefault('i18n', {
+                'zh-CN': {'shortDesc': '已按当前上游简介更新的中文简介。'},
+                'en-US': {'shortDesc': 'Updated English listing summary for the current upstream description.'},
+            })
+            review = {
+                'schemaVersion': 1,
+                'reviewedBy': 'automated:static-diff-review',
+                'reviewedAt': '2026-12-24',
+                'notes': 'Static frontmatter/description sync.',
+                'acceptedFrontmatterSha256': {'': 'a' * 64},
+                'acceptedDescriptionAndLocales': {
+                    'fromRef': self.old, 'toRef': self.new,
+                    'files': [{'path': '', 'oldDescription': 'old', 'newDescription': 'new',
+                               'newFrontmatterSha256': 'a' * 64,
+                               'locales': {
+                                   'zh-CN': {'shortDesc': updated['i18n']['zh-CN']['shortDesc'],
+                                             'sha256': 'b' * 64, 'previousShortDesc': '旧'},
+                                   'en-US': {'shortDesc': updated['i18n']['en-US']['shortDesc'],
+                                             'sha256': 'c' * 64, 'previousShortDesc': 'old english'},
+                               }}],
+                },
+            }
+            files = {'skills/sample/special-review.v1.json': json.dumps(review, ensure_ascii=False, indent=2) + '\n'}
+            seen = {'created': [], 'draft': None, 'files': []}
+
+            def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return '[]'
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root/'skills', Path(args[4])/'skills'); return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    seen['created'].append(args[args.index('--head') + 1])
+                    seen['draft'] = '--draft' in args
+                    seen['review'] = json.loads((cwd/'skills/sample/special-review.v1.json').read_text()) if (cwd/'skills/sample/special-review.v1.json').exists() else None
+                    seen['entry'] = json.loads((cwd/'skills/sample/entry.json').read_text())
+                    seen['audit'] = json.loads((cwd/'skills/sample/upstream-audit.v1.json').read_text()) if (cwd/'skills/sample/upstream-audit.v1.json').exists() else None
+                    seen['metadata'] = json.loads((cwd/'skills/sample/catalog-metadata.v1.json').read_text())
+                return ''
+
+            recovered = ((updated, metadata), {'reviewer': 'automated:source-license-metadata-v1',
+                                               'source': {'previousRef': self.old, 'ref': self.new},
+                                               '_files': files}, None)
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'audit_update', side_effect=self._frontmatter_block(extra_gates)), \
+                 patch.object(proposer, 'try_recover_frontmatter_update',
+                              return_value=((updated, metadata, recovered[1] | {'_files': files}, review, files)
+                                            if recover else None)), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY':'desirecore/market', 'MARKET_MAINTAINER_LOGIN':'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results), '--publish', '--coverage-file', str(root/'coverage.json')]):
+                proposer.main()
+            seen['coverage'] = json.loads((root/'coverage.json').read_text())
+            return seen
+
+    def test_description_only_change_creates_ready_pr_with_synced_evidence(self):
+        result = self.exercise_frontmatter_publish(recover=True)
+        self.assertFalse(result['draft'])
+        self.assertEqual(result['coverage'][0]['status'], 'audit-passed')
+        self.assertEqual(result['review']['reviewedBy'], 'automated:static-diff-review')
+        self.assertEqual(result['review']['acceptedDescriptionAndLocales']['fromRef'], self.old)
+        self.assertEqual(result['review']['acceptedDescriptionAndLocales']['toRef'], self.new)
+        self.assertEqual(result['entry']['i18n']['zh-CN']['shortDesc'], '已按当前上游简介更新的中文简介。')
+        self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.new)
+        self.assertNotIn('_files', result['audit'])
+
+    def test_description_change_plus_license_blocker_stays_draft(self):
+        result = self.exercise_frontmatter_publish(recover=False, extra_gates=('installed-project-notice',))
+        self.assertTrue(result['draft'])
+        self.assertIsNone(result['review'])
+        self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.old)
+        self.assertEqual(result['coverage'][0]['status'], 'manual-review-required')
+
     def test_validator_failure_preserves_genuine_old_receipt_bytes(self):
         result = self.exercise_publish(validation_failure=True, old_receipt=True)
         self.assertEqual(result['audit'], {'source':{'ref':self.old},'genuineOldReceipt':True})

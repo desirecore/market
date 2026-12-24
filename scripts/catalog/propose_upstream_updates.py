@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 
 from audit_skill_update import audit_update, AuditBlocked
+from frontmatter_sync import try_recover_frontmatter_update
 from tracked_updates import check_identity, EMAIL
 from update_groups import MAX_ITEMS, group_branch, members, single_id, source_key
 
@@ -70,6 +71,9 @@ def prepare_proposal(entry: dict, metadata: dict, result: dict, candidate_view=N
         updated, sidecar, audit = audit_update(entry, metadata, result, special_review=special_review, candidate_view=candidate_view)
         return (updated, sidecar), audit, None
     except (AuditBlocked, OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, subprocess.SubprocessError) as error:
+        recovered = _recover_frontmatter_proposal(entry, metadata, result, error)
+        if recovered is not None:
+            return recovered
         # 保留旧审核证据；失败必须可见，不能改成机器审核已通过。
         if not hasattr(error, 'findings'):
             error.findings = [dict(id=entry['id'], path=entry.get('source', {}).get('path') or '.', oldRef=result['ref'], newRef=result['head'], gate='source-static-audit', state='blocked', origin='unknown', reason=type(error).__name__ + ': ' + str(error), repair='读取精确来源并重跑实际失败审核；不能推断未执行阶段已通过。 / Read exact source objects and rerun the failed audit; unexecuted stages are not passes.')]
@@ -79,6 +83,41 @@ def prepare_proposal(entry: dict, metadata: dict, result: dict, candidate_view=N
                 reason='审核已阻断，本提案器没有运行其后的目录/本地化/合集生成校验。 / Audit blocked; this proposer did not run subsequent catalog, localization or collection-generation validators.',
                 repair='先修复审核门槛，再实际运行并记录每条校验；不得把未运行说成通过。 / Fix audit gates, then execute and record each validator; unrun checks are not passes.'))
         return proposed, None, FailureReason(error)
+
+
+def _load_child_overrides(item_id: str) -> dict | None:
+    path = ROOT / "skills" / item_id / "collection-child-overrides.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text())
+    return data if isinstance(data, dict) else None
+
+
+def _recover_frontmatter_proposal(entry: dict, metadata: dict, result: dict, error: BaseException):
+    """If the only blocker is a name/description/frontmatter change, sync listing copy and re-audit."""
+    if not isinstance(error, AuditBlocked):
+        return None
+    review_path = ROOT / "skills" / entry["id"] / "special-review.v1.json"
+    try:
+        special_review = json.loads(review_path.read_text()) if review_path.is_file() else None
+    except (OSError, ValueError):
+        return None
+    recovered = try_recover_frontmatter_update(
+        entry, metadata, result, special_review, error, overrides=_load_child_overrides(entry["id"]),
+    )
+    if recovered is None:
+        return None
+    updated, sidecar, audit, _review, files = recovered
+    audit = dict(audit)
+    audit["_files"] = files
+    return (updated, sidecar), audit, None
+
+
+def _proposal_extra_files(audit: dict | None) -> dict:
+    if not isinstance(audit, dict):
+        return {}
+    extra = audit.pop("_files", None)
+    return extra if isinstance(extra, dict) else {}
 
 
 def coverage(results: list[dict], root: Path = ROOT) -> list[dict]:
@@ -266,6 +305,8 @@ def _is_automated_draft_only(item_id: str, pr_details: dict) -> bool:
         f"skills/{item_id}/entry.json",
         f"skills/{item_id}/catalog-metadata.v1.json",
         f"skills/{item_id}/upstream-audit.v1.json",
+        f"skills/{item_id}/special-review.v1.json",
+        f"skills/{item_id}/collection-child-overrides.json",
     }
     review_prefix = f"docs/update-reviews/{item_id}-"
     files = pr_details.get("files") or []
@@ -319,6 +360,7 @@ def promote_verified_draft_pr(
                 return False, "同步 main 时存在冲突，保持草稿由人工处理 / Merge with main conflicted; kept as draft"
 
             paths = []
+            extra_files = _proposal_extra_files(audit)
             for path, data in zip((entry_path, metadata_path), proposed):
                 rel = path.relative_to(ROOT)
                 (checkout / rel).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
@@ -326,6 +368,11 @@ def promote_verified_draft_pr(
             audit_path = f"skills/{item_id}/upstream-audit.v1.json"
             (checkout / audit_path).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
             paths.append(audit_path)
+            for rel, text in extra_files.items():
+                destination = checkout / rel
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_text(text)
+                paths.append(rel)
 
             # Remove any stale blocked review JSON for this item if present on the draft branch
             review_dir = checkout / "docs/update-reviews"
@@ -495,10 +542,16 @@ def publish_batch(repository, actor, branch, ready):
             paths, pins = [], []
             for name, (result, proposed, audit) in ready.items():
                 pins.append(f"| {name} | {result['ref']} | {result['head']} |")
+                extra_files = _proposal_extra_files(audit)
                 for file, value in zip(('entry.json', 'catalog-metadata.v1.json', 'upstream-audit.v1.json'),
                                        (*proposed, audit)):
                     path = f'skills/{name}/{file}'
                     (checkout / path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+                    paths.append(path)
+                for path, text in extra_files.items():
+                    destination = checkout / path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_text(text)
                     paths.append(path)
             try:
                 run('uv', 'run', '--quiet', 'scripts/catalog/validate_catalog_metadata.py', '--require-complete', cwd=checkout)
@@ -772,10 +825,20 @@ def main() -> None:
                     for path, data in zip((entry_path, metadata_path), proposed):
                         (checkout / path.relative_to(ROOT)).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
                     paths = [f"skills/{item_id}/entry.json", f"skills/{item_id}/catalog-metadata.v1.json"]
+                    extra_files = _proposal_extra_files(audit) if audit else {}
+                    extra_baselines = {
+                        rel: ((checkout / rel).read_bytes() if (checkout / rel).exists() else None)
+                        for rel in extra_files
+                    }
                     if audit:
                         audit_path = f"skills/{item_id}/upstream-audit.v1.json"
                         baseline_audit = (checkout / audit_path).read_bytes() if (checkout / audit_path).exists() else None
                         (checkout / audit_path).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+                        for rel, text in extra_files.items():
+                            destination = checkout / rel
+                            destination.parent.mkdir(parents=True, exist_ok=True)
+                            destination.write_text(text)
+                            paths.append(rel)
                         try:
                             # 只运行受审仓库自己的元数据校验，不运行上游代码。
                             run("uv", "run", "--quiet", "scripts/catalog/validate_catalog_metadata.py", "--require-complete", cwd=checkout)
@@ -787,6 +850,15 @@ def main() -> None:
                             fallback = candidate(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
                             for path, data in zip((entry_path, metadata_path), fallback):
                                 (checkout / path.relative_to(ROOT)).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+                            for rel, content in extra_baselines.items():
+                                target = checkout / rel
+                                if content is None:
+                                    if target.exists():
+                                        target.unlink()
+                                else:
+                                    target.write_bytes(content)
+                                if rel in paths:
+                                    paths.remove(rel)
                             # Preserve an actual old receipt; failures are separate evidence,
                             # never a replacement or a forged successful new receipt.
                             if baseline_audit is None:

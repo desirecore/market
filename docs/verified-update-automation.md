@@ -145,8 +145,19 @@ Non-installable entries (`availability != "installable"`, such as `listing-only`
 are reported as `governance-blocked` in coverage rather than opening doomed Draft
 PRs. For single-file size budgets, non-executable raster images (`.png`, `.jpg`,
 `.jpeg`, `.webp`) are permitted up to 5 MiB while scripts, code, SVGs, docs, and
-other files remain strictly capped at 1 MiB. Discovery/audit/validation failures retain old admission and
-become drafts/manual findings. Nothing automatically promotes listing-only.
+other files remain strictly capped at 1 MiB. When the only audit blocker is a skill name, description, or other frontmatter
+declaration change, the proposer syncs catalog metadata and bilingual listing
+descriptions, writes `special-review.v1.json` evidence bound to the exact old and
+new pins (`reviewedBy: automated:static-diff-review`), reruns the audit plus
+catalog, i18n and translation checks, and opens a normal ready-for-review PR if
+all of that passes. The resulting PR is for human review and is not auto-merged.
+If the sync or any check fails, or if the description change appears with any
+other blocker, the existing draft behavior is kept. Adding or removing any
+physical `SKILL.md` in the upstream repository, including files outside the
+declared collection paths, counts as a collection membership change and stays a
+draft for human review. Discovery/audit/validation
+failures otherwise retain old admission and become drafts/manual findings.
+Nothing automatically promotes listing-only.
 
 ## Offline checks
 
