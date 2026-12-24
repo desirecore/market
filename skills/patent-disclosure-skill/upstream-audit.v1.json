@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T01:26:12Z",
+  "reviewedAt": "2026-12-24T01:27:22Z",
   "source": {
     "url": "https://github.com/handsomestWei/patent-disclosure-skill.git",
-    "previousRef": "48c739066bcf62954881de8c79876c47a46299c4",
-    "ref": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e",
+    "previousRef": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e",
+    "ref": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09",
     "paths": [
       "skills/patent-application",
       "skills/patent-chart",
@@ -31,8 +31,8 @@
     "LICENSE": "d9329ae3b2de58aebaa015d8d1570513d48f1702318e6423896a4620845ab798"
   },
   "observedVersions": {},
-  "contentManifestSha256": "9b71bb1618380bd0fdc6dbd20ebd18079aa62a9d115c9770215f67e557906f38",
-  "fileCount": 622,
+  "contentManifestSha256": "7edc74f6c47b303e73d265f2b241744e33ae6705804b0f4c4a68b08ad1949738",
+  "fileCount": 623,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
