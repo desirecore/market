@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:12Z",
+      "value": "2026-12-24T01:27:22Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-22",
+      "value": "2026-12-24",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:12Z",
+      "value": "2026-12-24T01:27:22Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/handsomestWei/patent-disclosure-skill.git",
-      "ref": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e"
+      "ref": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09"
     }
   },
   "governance": {
@@ -73,8 +73,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e",
-      "reviewedAt": "2026-12-22",
+      "reviewedRef": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09",
+      "reviewedAt": "2026-12-24",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
