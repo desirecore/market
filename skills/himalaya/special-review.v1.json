@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-25",
+  "notes": "PR #680: himalaya 9adda02605ec -> ac78406a3e23. Registered DesireCore v10.0.220 client-attached root MIT LICENSE (SHA-256 9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4, byte-identical) with allowCarryForwardWhenUnchanged=true, and enabled allowOutOfScopeRootDependencyCarryForward=true because skills/himalaya is a pure documentation subdirectory that does not use openclaw's root package.json.",
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "ac78406a3e237e584caf3eeae7c48c798f942d9d",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-25T02:05:00Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+    "scopes": [
+      {
+        "path": "skills/himalaya",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4"
+          }
+        ]
+      }
+    ]
+  }
+}
