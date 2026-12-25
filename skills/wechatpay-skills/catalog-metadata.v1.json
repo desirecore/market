@@ -24,13 +24,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-22T05:32:05Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-22",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-22T05:32:05Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
       "kind": "git",
       "url": "https://github.com/wechatpay-apiv3/wechatpay-skills.git",
       "path": "wechatpay-payment-integration",
-      "ref": "1220a8404e3aa38d8f12f8310f9c1d292a28c4bd"
+      "ref": "3f400f670fec934a55ed9a4ded343febfe92adee"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE.md",
-      "reviewedRef": "1220a8404e3aa38d8f12f8310f9c1d292a28c4bd",
-      "reviewedAt": "2026-11-22",
+      "reviewedRef": "3f400f670fec934a55ed9a4ded343febfe92adee",
+      "reviewedAt": "2026-12-25",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

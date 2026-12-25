@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-11-22T05:32:05Z",
+  "reviewedAt": "2026-12-25T02:05:00Z",
   "source": {
     "url": "https://github.com/wechatpay-apiv3/wechatpay-skills.git",
-    "previousRef": "039b0ae50d6b5d4631be8ea991155f8a7958a2d9",
-    "ref": "1220a8404e3aa38d8f12f8310f9c1d292a28c4bd",
+    "previousRef": "1220a8404e3aa38d8f12f8310f9c1d292a28c4bd",
+    "ref": "3f400f670fec934a55ed9a4ded343febfe92adee",
     "paths": [
       "wechatpay-payment-integration"
     ]
@@ -21,12 +21,20 @@
     "LICENSE.md": "a8dbe95ff684ca39567ba8d238cc10b9b5380b9c25c4e91e0e5ebc9b349a0a8e"
   },
   "observedVersions": {
-    "wechatpay-payment-integration": "1.5.0"
+    "wechatpay-payment-integration": "1.5.1"
   },
-  "contentManifestSha256": "827e067e8bc893c1f6b20c79c28a0d68357fb101dfd72f85c32efff49218c47d",
+  "contentManifestSha256": "6cf86122d4afd54f0880466aa64b973aa9ff99aff5a116b0166dcc7fe1145837",
   "fileCount": 12,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
-    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。"
-  ]
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
+  ],
+  "specialReview": {
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-25",
+    "excludePaths": [],
+    "budgetExemptPaths": []
+  }
 }
