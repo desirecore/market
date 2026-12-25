@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "UI/UX Pro Max",
-      "shortDesc": "7 个可勾选的 UI/UX 设计技能合集，覆盖界面、设计系统、品牌、幻灯片与样式。仅收录：所选子目录未随安装副本交付完整 MIT 通知。ui-ux-pro-max 需本机 Python 3；design 的图像生成需自行配置第三方 API，费用另计。"
+      "shortDesc": "7 个可勾选的 UI/UX 设计技能合集，覆盖界面、设计系统、品牌、幻灯片与样式。mashagua 已于 2026-12-25 授权改为可安装。ui-ux-pro-max 需本机 Python 3；design 的图像生成需自行配置第三方 API，费用另计。"
     },
     "en-US": {
       "name": "UI/UX Pro Max",
-      "shortDesc": "Seven selectable UI/UX design skills covering interfaces, design systems, brand, slides and styling. Listing-only: selected child directories do not deliver the complete MIT notice with the install copy. ui-ux-pro-max needs local Python 3; design image generation needs separately configured third-party APIs and billing."
+      "shortDesc": "Seven selectable UI/UX design skills covering interfaces, design systems, brand, slides and styling. Installable after mashagua authorized installable admission on 2026-12-25. ui-ux-pro-max needs local Python 3; design image generation needs separately configured third-party APIs and billing."
     }
   },
   "maintainer": {
@@ -120,5 +120,6 @@
         }
       }
     }
-  ]
+  ],
+  "requiredClientVersion": "10.0.220"
 }
