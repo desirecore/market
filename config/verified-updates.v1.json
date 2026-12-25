@@ -16,7 +16,7 @@
       "adapter": "local-git",
       "repoUrl": "https://github.com/LearnPrompt/ai-news-radar.git",
       "branch": "master",
-      "ref": "691deab63446846655c9882bade79388a78c7704",
+      "ref": "66d2e365010621ae0d71e89ca5446be640ea7db7",
       "files": {
         "LICENSE": {
           "upstream": "LICENSE",
