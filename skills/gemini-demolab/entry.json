@@ -13,11 +13,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Gemini DemoLab 技能合集",
-      "shortDesc": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 3 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
+      "shortDesc": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 4 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
     },
     "en-US": {
       "name": "Gemini DemoLab",
-      "shortDesc": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
+      "shortDesc": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax, research-visuals). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
     }
   },
   "maintainer": {
@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/google-gemini/demolab.git",
     "repoBranch": "main",
-    "ref": "482f4ef68d6faf4daca4443aca7a63d073f8f21d"
+    "ref": "19edd061dae1c4d792928177b7b8a16f0de8e7b6"
   },
   "children": [
     {
@@ -69,6 +69,18 @@
         },
         "en-US": {
           "shortDesc": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Optional cloud image generation sends prompts and any selected reference images to the Google Gemini API, which stores interactions by default. Use only material approved for upload to that service."
+        }
+      }
+    },
+    {
+      "id": "research-visuals",
+      "path": "skills/research-visuals",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "研究报告配图技能：在完成证据核查后按需生成图表、架构图、硬件剖面图、编辑或科学插画与地图；原生表格保持文本形式，纯文字需求不强行配图。"
+        },
+        "en-US": {
+          "shortDesc": "Research report visuals. Use after gathering verified evidence for charts, diagrams, hardware cutaways, editorial or science illustrations, and maps. Keep tables native; skip visuals on text-only asks or when prose suffices."
         }
       }
     }
