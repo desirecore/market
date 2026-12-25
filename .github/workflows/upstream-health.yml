@@ -19,7 +19,7 @@ on:
       draft_limit:
         description: "Max new blocked Draft PRs per run (0 = unlimited)"
         required: false
-        default: "10"
+        default: "30"
         type: string
       only_ready:
         description: "Only open verified Ready PRs (skip new blocked Draft PRs)"
@@ -134,7 +134,7 @@ jobs:
           MAINTAINER_TOKEN_AVAILABLE: ${{ secrets.MARKET_MAINTAINER_TOKEN != '' }}
           MARKET_MAINTAINER_LOGIN: mashagua
           PROPOSE_LIMIT: ${{ inputs.limit || '0' }}
-          PROPOSE_DRAFT_LIMIT: ${{ inputs.draft_limit || '10' }}
+          PROPOSE_DRAFT_LIMIT: ${{ inputs.draft_limit || '30' }}
           PROPOSE_ONLY_READY: ${{ inputs.only_ready || 'false' }}
           PROPOSE_SKILL_IDS: ${{ inputs.skill_ids || '' }}
           PROPOSE_ORDER: ${{ inputs.order || 'oldest-updated' }}
@@ -148,7 +148,7 @@ jobs:
           else
             echo 'Maintainer authentication not configured: audit-only, no bot-authored PR fallback.' >> "$GITHUB_STEP_SUMMARY"
           fi
-          common_args=(--limit "${PROPOSE_LIMIT:-0}" --draft-limit "${PROPOSE_DRAFT_LIMIT:-10}" --order "${PROPOSE_ORDER:-oldest-updated}")
+          common_args=(--limit "${PROPOSE_LIMIT:-0}" --draft-limit "${PROPOSE_DRAFT_LIMIT:-30}" --order "${PROPOSE_ORDER:-oldest-updated}")
           if [ "${PROPOSE_ONLY_READY:-false}" = true ]; then
             common_args+=(--only-ready)
           fi

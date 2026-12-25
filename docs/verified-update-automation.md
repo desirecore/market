@@ -101,7 +101,7 @@ be reviewed/merged separately by a maintainer.
 
 Daily discovery is scheduled for 09:20 Asia/Singapore (GitHub can delay execution).
 Git and configured-source publishers each default to unlimited Ready PRs and
-10 new blocked drafts, ordered by oldest catalog update first.
+30 new blocked drafts, ordered by oldest catalog update first.
 
 ### Local source watches
 
