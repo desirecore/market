@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-10T14:40:16Z",
+  "reviewedAt": "2026-12-25T02:05:00Z",
   "source": {
     "url": "https://github.com/JuneYaooo/rea-video.git",
-    "previousRef": "fc69e194bdb4da91f72420c58debbc38eee647f5",
-    "ref": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
+    "previousRef": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
+    "ref": "f5226aeb83968d03dc2f6a557e119accb34c44e9",
     "paths": [
       "skills/rea-video"
     ]
@@ -22,7 +22,7 @@
     "NOTICE": "abffceeef67cb20d0fd6cf997eec7c7ac4b2de19f389a08b67a1f75bc7dd025b"
   },
   "observedVersions": {},
-  "contentManifestSha256": "392170fdc7e7183b985484b2d4f46a4bd64500f65aa9fa9ed4f9769fbf41cb4c",
+  "contentManifestSha256": "dcafd0044877b03ce2ce0a886bc93980226171806bd9f1e20fde739523f9c6c9",
   "fileCount": 16,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
@@ -32,7 +32,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-25",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
