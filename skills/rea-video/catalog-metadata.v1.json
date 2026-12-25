@@ -35,7 +35,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-10T14:40:16Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -43,12 +43,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-10",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-10T14:40:16Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     }
   },
@@ -57,7 +57,7 @@
       "kind": "git",
       "url": "https://github.com/JuneYaooo/rea-video.git",
       "path": "skills/rea-video",
-      "ref": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de"
+      "ref": "f5226aeb83968d03dc2f6a557e119accb34c44e9"
     }
   },
   "governance": {
@@ -82,8 +82,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de",
-      "reviewedAt": "2026-12-10",
+      "reviewedRef": "f5226aeb83968d03dc2f6a557e119accb34c44e9",
+      "reviewedAt": "2026-12-25",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
