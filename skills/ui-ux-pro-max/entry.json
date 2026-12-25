@@ -1,0 +1,124 @@
+{
+  "id": "ui-ux-pro-max",
+  "name": "UI/UX Pro Max",
+  "category": "design",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><path d=\"M3.5 8.5h17\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><circle cx=\"6.2\" cy=\"6.5\" r=\"0.7\" fill=\"#2563EB\"/><circle cx=\"8.4\" cy=\"6.5\" r=\"0.7\" fill=\"#2563EB\"/><path d=\"M7 12.2h4.2M7 15.2h7.5M14.2 12.2H17\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>",
+  "tags": [
+    "design",
+    "ui",
+    "ux",
+    "design-system",
+    "skill-collection"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "UI/UX Pro Max",
+      "shortDesc": "7 个可勾选的 UI/UX 设计技能合集，覆盖界面、设计系统、品牌、幻灯片与样式。仅收录：所选子目录未随安装副本交付完整 MIT 通知。ui-ux-pro-max 需本机 Python 3；design 的图像生成需自行配置第三方 API，费用另计。"
+    },
+    "en-US": {
+      "name": "UI/UX Pro Max",
+      "shortDesc": "Seven selectable UI/UX design skills covering interfaces, design systems, brand, slides and styling. Listing-only: selected child directories do not deliver the complete MIT notice with the install copy. ui-ux-pro-max needs local Python 3; design image generation needs separately configured third-party APIs and billing."
+    }
+  },
+  "maintainer": {
+    "name": "NextLevelBuilder",
+    "verified": false,
+    "account": "nextlevelbuilder",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+    "repoBranch": "main",
+    "ref": "ff766afaf358fc23462bc1c59a0a94839bfcdee4"
+  },
+  "children": [
+    {
+      "id": "banner-design",
+      "path": ".claude/skills/banner-design",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Design banners for social media, ads, website heroes, creative assets and print, with optional generated or supplied visuals."
+        },
+        "zh-CN": {
+          "shortDesc": "为社交媒体、广告、网站主视觉、创意物料和印刷设计横幅，可选用生成图或自备素材。"
+        }
+      }
+    },
+    {
+      "id": "brand",
+      "path": ".claude/skills/brand",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Brand voice, visual identity, messaging frameworks, asset management and brand consistency for branded content and style guides."
+        },
+        "zh-CN": {
+          "shortDesc": "处理品牌语气、视觉识别、信息框架、物料管理和品牌一致性，适用于品牌内容与风格指南。"
+        }
+      }
+    },
+    {
+      "id": "design",
+      "path": ".claude/skills/design",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Unified design skill for brand identity, tokens, UI styling, logos, CIP mockups, slides, banners, icons and social photos. Logo and image generation can call Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter; those APIs, keys and costs are separate."
+        },
+        "zh-CN": {
+          "shortDesc": "统一设计技能，覆盖品牌识别、设计令牌、界面样式、标志、企业形象样机、幻灯片、横幅、图标与社交图片。标志和图像生成可调用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter；这些 API、密钥和费用需自行承担。"
+        }
+      }
+    },
+    {
+      "id": "design-system",
+      "path": ".claude/skills/design-system",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Token architecture, component specifications and slide generation with primitive, semantic and component tokens, CSS variables, and spacing or typography scales."
+        },
+        "zh-CN": {
+          "shortDesc": "设计令牌架构、组件规格与幻灯片生成，包含原始/语义/组件三层令牌、CSS 变量以及间距和字体阶梯。"
+        }
+      }
+    },
+    {
+      "id": "slides",
+      "path": ".claude/skills/slides",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas and contextual slide strategies."
+        },
+        "zh-CN": {
+          "shortDesc": "用 Chart.js、设计令牌、响应式布局、文案公式和情境化幻灯片策略制作 HTML 演示文稿。"
+        }
+      }
+    },
+    {
+      "id": "ui-styling",
+      "path": ".claude/skills/ui-styling",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Build accessible interfaces with shadcn/ui, Radix UI, Tailwind CSS and canvas-based visuals. Optional shadcn CLI use needs Node.js/npx; bundled canvas fonts keep their own OFL notices."
+        },
+        "zh-CN": {
+          "shortDesc": "用 shadcn/ui、Radix UI、Tailwind CSS 和画布视觉做无障碍界面。可选 shadcn CLI 需本机 Node.js/npx；随附画布字体保留各自的 OFL 通知。"
+        }
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "UI/UX design intelligence for web, mobile and desktop, with local searchable styles, palettes, font pairings, UX guidelines, charts and stack guidance. Requires Python 3.x and no extra packages."
+        },
+        "zh-CN": {
+          "shortDesc": "面向网页、移动端和桌面的 UI/UX 设计智能，提供可检索的风格、配色、字体搭配、UX 指南、图表和栈指南。需本机 Python 3.x，无额外软件包依赖。"
+        }
+      }
+    }
+  ]
+}
