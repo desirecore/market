@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-14T01:36:37Z",
+      "value": "2026-12-25T02:28:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,7 +38,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-14",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/mattpocock/skills.git",
-      "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"
+      "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
     }
   },
   "governance": {
@@ -70,8 +70,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
-      "reviewedAt": "2026-12-14",
+      "reviewedRef": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "reviewedAt": "2026-12-25",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -95,7 +95,7 @@
     "kind": "skill",
     "collection": {
       "role": "parent",
-      "childCount": 40,
+      "childCount": 38,
       "children": [
         {
           "identity": {
@@ -600,31 +600,6 @@
         {
           "identity": {
             "kind": "skill",
-            "id": "chief-of-staff",
-            "parentId": "mattpocock-skills"
-          },
-          "path": "skills/in-progress/chief-of-staff",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "chief-of-staff",
-                "summary": "Upstream in-progress, explicitly user-invoked coordination skill: delegates work to fresh-context background subagents, keeps the conversation in the main session, and records dated, commit-cited knowledge in an agreed wiki for later sessions. After friction, offers environment changes before acting on acceptance. May propose recurring work where the host supports it; wiki, Git, tracker writes and schedules still require user authorization."
-              },
-              "zh-CN": {
-                "name": "chief-of-staff",
-                "summary": "上游 in-progress（测试中）、仅显式手动调用的统筹技能：将工作委派给新上下文后台子 Agent，主会话保留问答，并把有日期与提交依据的知识写入约定的 wiki，供后续会话续接；任务遇到阻力时先提议环境改进，用户接受后再执行。重复任务可在宿主支持时提议定期运行，仍需用户授权；需要子 Agent 能力及另行授权的 wiki、Git 和任务跟踪工具访问。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
             "id": "claude-handoff",
             "parentId": "mattpocock-skills"
           },
@@ -889,31 +864,6 @@
               "zh-CN": {
                 "name": "scaffold-exercises",
                 "summary": "创建包含章节、习题、答案与讲解且通过 lint 检查的练习目录结构。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "setup-pre-commit",
-            "parentId": "mattpocock-skills"
-          },
-          "path": "skills/misc/setup-pre-commit",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "setup-pre-commit",
-                "summary": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
-              },
-              "zh-CN": {
-                "name": "setup-pre-commit",
-                "summary": "在当前仓库配置 Husky pre-commit hooks，执行 lint-staged（Prettier）、类型检查与测试。"
               }
             },
             "tags": []

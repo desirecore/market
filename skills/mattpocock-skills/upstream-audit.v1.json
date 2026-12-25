@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-14T01:36:37Z",
+  "reviewedAt": "2026-12-25T02:28:00Z",
   "source": {
     "url": "https://github.com/mattpocock/skills.git",
     "previousRef": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-    "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+    "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "paths": [
       "skills/engineering/ask-matt",
       "skills/engineering/code-review",
@@ -27,7 +27,6 @@
       "skills/engineering/triage",
       "skills/engineering/wayfinder",
       "skills/engineering/wizard",
-      "skills/in-progress/chief-of-staff",
       "skills/in-progress/claude-handoff",
       "skills/in-progress/loop-me",
       "skills/in-progress/perfect-docs",
@@ -39,7 +38,6 @@
       "skills/misc/git-guardrails-claude-code",
       "skills/misc/migrate-to-shoehorn",
       "skills/misc/scaffold-exercises",
-      "skills/misc/setup-pre-commit",
       "skills/productivity/grill-me",
       "skills/productivity/grilling",
       "skills/productivity/handoff",
