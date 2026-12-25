@@ -1128,5 +1128,265 @@
         "shortDesc": "Deploy a container app to Lightsail Container Service with an HTTPS URL; confirm capacity and flat monthly charges first."
       }
     }
+  },
+  "aws-app-monetization": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用 AWS App Monetization 为面向付费终端用户的应用配置定价与计费。"
+      },
+      "en-US": {
+        "shortDesc": "Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization."
+      }
+    }
+  },
+  "aws-cdk-blocks": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用 AWS CDK Blocks（原 AWS Blocks）构建或扩展基础设施应用。"
+      },
+      "en-US": {
+        "shortDesc": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK."
+      }
+    }
+  },
+  "aws-emulator": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "安装、启动并排查 AWS Emulator 本地 AWS 服务 API 模拟器。"
+      },
+      "en-US": {
+        "shortDesc": "Installs, starts and troubleshoots AWS Emulator, the local emulator of AWS service APIs, and checks whether a project or a single operation works on the install…"
+      }
+    }
+  },
+  "aws-investigation": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "基于 AWS 账户内已有记录与证据排查当前发生的问题。"
+      },
+      "en-US": {
+        "shortDesc": "Investigates what is happening in an AWS account from evidence already recorded there."
+      }
+    }
+  },
+  "aws-sdk-usage": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "编写与审阅调用 AWS 服务的各语言 AWS SDK 应用代码。"
+      },
+      "en-US": {
+        "shortDesc": "Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or…"
+      }
+    }
+  },
+  "amazon-opensearch-memory": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将 AI Agent 与 Amazon OpenSearch Memory 记忆服务集成。"
+      },
+      "en-US": {
+        "shortDesc": "Integrates an AI agent with Amazon OpenSearch Memory (OpenSearch Memory, CLI `aws opensearchmemory`, IAM prefix `osm:`), a managed service that stores conversat…"
+      }
+    }
+  },
+  "managing-glue-jobs": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "指导 AWS Glue 作业进行版本自动升级与管理。"
+      },
+      "en-US": {
+        "shortDesc": "Guides AWS Glue customers through automatic version upgrades (auto upgrade, GlueVersion = auto) for Spark ETL jobs, step by step as the AWS Glue user guide desc…"
+      }
+    }
+  },
+  "migrate-to-amazon-mq-rabbitmq": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划并执行从 ActiveMQ 到 Amazon MQ for RabbitMQ 的迁移。"
+      },
+      "en-US": {
+        "shortDesc": "Plans and runs a migration from ActiveMQ (self-managed or Amazon MQ for ActiveMQ) with JMS client applications, or from a self-managed RabbitMQ cluster, to Amaz…"
+      }
+    }
+  },
+  "migrating-hive-tables-to-s3-tables": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将 Glue Data Catalog 中的 Hive（Parquet）表迁移到 Amazon S3 Tables（Iceberg）。"
+      },
+      "en-US": {
+        "shortDesc": "Migrates a Glue Data Catalog Hive table (Parquet) into Amazon S3 Tables as managed Iceberg using the native S3 Tables migration API (StartTableMigration, SyncTa…"
+      }
+    }
+  },
+  "troubleshoot-spark-job": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "诊断并修复 AWS Glue、EMR on EC2 或 EMR Serverless 上失败或缓慢的 Spark 作业。"
+      },
+      "en-US": {
+        "shortDesc": "Diagnoses and fixes failed or slow Apache Spark workloads on AWS Glue, EMR on EC2, EMR Serverless, and EMR on EKS with the analyze_spark_workload MCP tool, whic…"
+      }
+    }
+  },
+  "estimating-aws-workload-costs": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "根据架构设计估算计划中 AWS 工作负载的月度成本。"
+      },
+      "en-US": {
+        "shortDesc": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings tha…"
+      }
+    }
+  },
+  "aws-marketplace-agentic-commerce": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将 x402 卖方端点接入 AWS Marketplace Agentic Commerce 法币支付。"
+      },
+      "en-US": {
+        "shortDesc": "Onboards an x402 seller endpoint to AWS Marketplace Agentic Commerce fiat payments with the Fiat Extension for x402 SDKs - Python `fiat-extension-for-x402` (Fas…"
+      }
+    }
+  },
+  "finding-aws-customer-stories": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "针对业务挑战检索并核验公开的 AWS 客户案例。"
+      },
+      "en-US": {
+        "shortDesc": "Helps users work backwards from a business challenge by finding and verifying public AWS customer success stories: case studies, customer pages, AWS blog posts…"
+      }
+    }
+  },
+  "distributed-kv-caching": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "在 Amazon ElastiCache for Valkey 上为自托管 LLM 推理配置共享 L2 KV 缓存。"
+      },
+      "en-US": {
+        "shortDesc": "Sets up a shared L2 KV cache for self-hosted LLM inference on Amazon ElastiCache for Valkey, so GPU servers load prefill KV state over EFA RDMA instead of recom…"
+      }
+    }
+  },
+  "odb-aws": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "Oracle Database@AWS（Exadata 与 Autonomous Database）工具集。"
+      },
+      "en-US": {
+        "shortDesc": "Oracle Database@AWS (ODB@AWS) toolkit for Exadata Database Service and Autonomous Database running on OCI-managed Exadata inside AWS."
+      }
+    }
+  },
+  "setting-up-workspaces-applications": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "配置 Amazon WorkSpaces Applications（AppStream 2.0）环境。"
+      },
+      "en-US": {
+        "shortDesc": "Provisions Amazon WorkSpaces Applications (AppStream 2.0) environments, from images and image builders to fleets and stacks, through a guided flow, for an AI ag…"
+      }
+    }
+  },
+  "aws-media-services": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计、部署、审查与排查 AWS 视频流媒体服务工作流。"
+      },
+      "en-US": {
+        "shortDesc": "Designs, deploys, reviews, evaluates, audits, and troubleshoots video streaming workflows across AWS media services (MediaConnect, MediaLive, MediaConvert, Medi…"
+      }
+    }
+  },
+  "migrating-evaluators-to-agentcore": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将 DeepEval、RAGAS、Phoenix、Strands Evals 等离线评估套件迁移至 AgentCore。"
+      },
+      "en-US": {
+        "shortDesc": "Moves an existing offline agent-evaluation suite — DeepEval, RAGAS, Phoenix, Strands Evals, or a judge script already scoring an agent locally — onto AWS AgentC…"
+      }
+    }
+  },
+  "ocr-document-processing-skill": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "无需 MCP 服务器直接使用 Amazon Textract 进行文档 OCR 处理。"
+      },
+      "en-US": {
+        "shortDesc": "Amazon Textract document processing without an MCP server."
+      }
+    }
+  },
+  "aws-systems-manager": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "运维 AWS Systems Manager（SSM）托管节点并执行 Patch Manager 补丁工作流。"
+      },
+      "en-US": {
+        "shortDesc": "Operates AWS Systems Manager (SSM) managed nodes and runs detailed Patch Manager workflows."
+      }
+    }
+  },
+  "aws-user-notifications": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理 AWS User Notifications 通知规则与删除操作（CLI/CloudFormation）。"
+      },
+      "en-US": {
+        "shortDesc": "Manages AWS User Notifications (CLI, CloudFormation), including deletes."
+      }
+    }
+  },
+  "querying-aws-athena": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "对导出至 S3 Tables 的 Amazon Athena 查询历史 Iceberg 表执行 SQL 查询。"
+      },
+      "en-US": {
+        "shortDesc": "Runs SQL queries on Amazon Athena query history exported as an Apache Iceberg table in S3 Tables."
+      }
+    }
+  },
+  "querying-aws-catalog": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "对 aws-catalog S3 Tables 桶中的 Glue Data Catalog 系统表执行 SQL 查询。"
+      },
+      "en-US": {
+        "shortDesc": "Runs SQL over Glue Data Catalog system tables exported to the aws-catalog S3 Tables bucket: catalog assets (Glue, Redshift, DynamoDB, SageMaker AI), lineage and…"
+      }
+    }
+  },
+  "querying-aws-sagemaker-unified-studio-system-tables": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "对 Amazon SageMaker Unified Studio 系统表执行 SQL 查询。"
+      },
+      "en-US": {
+        "shortDesc": "Runs SQL on the Amazon SageMaker Unified Studio system tables, Apache Iceberg tables in the AWS-managed aws-sagemaker-unified-studio S3 table bucket, with Athen…"
+      }
+    }
+  },
+  "troubleshooting-aws-device-farm-runs": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "诊断 Android 与 iOS 上失败、出错或跳过的 AWS Device Farm 测试运行。"
+      },
+      "en-US": {
+        "shortDesc": "Diagnoses failed, errored, or skipped AWS Device Farm mobile app test runs on Android and iOS devices (runs, jobs, suites, tests, and their uploads) from their…"
+      }
+    }
+  },
+  "writing-agentcore-policy": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "编写、校验并提交 Amazon Bedrock AgentCore Policy（Cedar/Dogwood）策略。"
+      },
+      "en-US": {
+        "shortDesc": "Authors, validates and submits Amazon Bedrock AgentCore Policy statements (Cedar and Dogwood) for an AgentCore Gateway."
+      }
+    }
   }
 }

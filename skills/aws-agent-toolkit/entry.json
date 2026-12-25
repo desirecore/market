@@ -62,6 +62,30 @@
       }
     },
     {
+      "id": "aws-amplify",
+      "path": "skills/core-skills/aws-amplify",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"
+        },
+        "en-US": {
+          "shortDesc": "Build and deploy full-stack web and mobile apps with Amplify Gen2, including auth, data, storage, functions and AI."
+        }
+      }
+    },
+    {
+      "id": "aws-app-monetization",
+      "path": "skills/core-skills/aws-app-monetization",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "使用 AWS App Monetization 为面向付费终端用户的应用配置定价与计费。"
+        },
+        "en-US": {
+          "shortDesc": "Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization."
+        }
+      }
+    },
+    {
       "id": "aws-auth",
       "path": "skills/core-skills/aws-auth",
       "i18n": {
@@ -94,6 +118,18 @@
         },
         "en-US": {
           "shortDesc": "Author, deploy and troubleshoot AWS CDK infrastructure and stacks in TypeScript or Python."
+        }
+      }
+    },
+    {
+      "id": "aws-cdk-blocks",
+      "path": "skills/core-skills/aws-cdk-blocks",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "使用 AWS CDK Blocks（原 AWS Blocks）构建或扩展基础设施应用。"
+        },
+        "en-US": {
+          "shortDesc": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK."
         }
       }
     },
@@ -158,6 +194,18 @@
       }
     },
     {
+      "id": "aws-emulator",
+      "path": "skills/core-skills/aws-emulator",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "安装、启动并排查 AWS Emulator 本地 AWS 服务 API 模拟器。"
+        },
+        "en-US": {
+          "shortDesc": "Installs, starts and troubleshoots AWS Emulator, the local emulator of AWS service APIs, and checks whether a project or a single operation works on the install…"
+        }
+      }
+    },
+    {
       "id": "aws-iam",
       "path": "skills/core-skills/aws-iam",
       "i18n": {
@@ -166,6 +214,18 @@
         },
         "en-US": {
           "shortDesc": "Check commonly misunderstood IAM policy evaluation, trust policies, STS sessions and Organizations behavior."
+        }
+      }
+    },
+    {
+      "id": "aws-investigation",
+      "path": "skills/core-skills/aws-investigation",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "基于 AWS 账户内已有记录与证据排查当前发生的问题。"
+        },
+        "en-US": {
+          "shortDesc": "Investigates what is happening in an AWS account from evidence already recorded there."
         }
       }
     },
@@ -202,6 +262,18 @@
         },
         "en-US": {
           "shortDesc": "Build, configure and troubleshoot AWS observability, distinguishing CloudWatch Omni from classic workflows."
+        }
+      }
+    },
+    {
+      "id": "aws-sdk-usage",
+      "path": "skills/core-skills/aws-sdk-usage",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "编写与审阅调用 AWS 服务的各语言 AWS SDK 应用代码。"
+        },
+        "en-US": {
+          "shortDesc": "Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or…"
         }
       }
     },
@@ -274,6 +346,19 @@
         },
         "en-US": {
           "shortDesc": "Obtain CLI/SDK credentials through aws login; this login flow requires AWS CLI 2.32.0 or later."
+        }
+      }
+    },
+    {
+      "id": "amazon-opensearch-memory",
+      "path": "skills/specialized-skills/analytics-skills/amazon-opensearch-memory",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "将 AI Agent 与 Amazon OpenSearch Memory 记忆服务集成。"
+        },
+        "en-US": {
+          "shortDesc": "Integrates an AI agent with Amazon OpenSearch Memory (OpenSearch Memory, CLI `aws opensearchmemory`, IAM prefix `osm:`), a managed service that stores conversat…"
         }
       }
     },
@@ -389,7 +474,7 @@
     {
       "id": "managing-amazon-kinesis-data-streams",
       "path": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "运维 Amazon Kinesis Data Streams，核对流模式、目标、区域与 IAM 前置条件。"
@@ -436,6 +521,31 @@
       }
     },
     {
+      "id": "managing-glue-jobs",
+      "path": "skills/specialized-skills/analytics-skills/managing-glue-jobs",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "指导 AWS Glue 作业进行版本自动升级与管理。"
+        },
+        "en-US": {
+          "shortDesc": "Guides AWS Glue customers through automatic version upgrades (auto upgrade, GlueVersion = auto) for Spark ETL jobs, step by step as the AWS Glue user guide desc…"
+        }
+      }
+    },
+    {
+      "id": "migrate-to-amazon-mq-rabbitmq",
+      "path": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "规划并执行从 ActiveMQ 到 Amazon MQ for RabbitMQ 的迁移。"
+        },
+        "en-US": {
+          "shortDesc": "Plans and runs a migration from ActiveMQ (self-managed or Amazon MQ for ActiveMQ) with JMS client applications, or from a self-managed RabbitMQ cluster, to Amaz…"
+        }
+      }
+    },
+    {
       "id": "migrate-to-msk",
       "path": "skills/specialized-skills/analytics-skills/migrate-to-msk",
       "i18n": {
@@ -448,9 +558,22 @@
       }
     },
     {
+      "id": "migrating-hive-tables-to-s3-tables",
+      "path": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "将 Glue Data Catalog 中的 Hive（Parquet）表迁移到 Amazon S3 Tables（Iceberg）。"
+        },
+        "en-US": {
+          "shortDesc": "Migrates a Glue Data Catalog Hive table (Parquet) into Amazon S3 Tables as managed Iceberg using the native S3 Tables migration API (StartTableMigration, SyncTa…"
+        }
+      }
+    },
+    {
       "id": "migrating-to-amazon-redshift",
       "path": "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "指导数据仓库迁移到 Redshift，涵盖发现、SQL/模式转换、数据迁移、验证与性能调优。"
@@ -497,6 +620,18 @@
       }
     },
     {
+      "id": "troubleshoot-spark-job",
+      "path": "skills/specialized-skills/analytics-skills/troubleshoot-spark-job",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "诊断并修复 AWS Glue、EMR on EC2 或 EMR Serverless 上失败或缓慢的 Spark 作业。"
+        },
+        "en-US": {
+          "shortDesc": "Diagnoses and fixes failed or slow Apache Spark workloads on AWS Glue, EMR on EC2, EMR Serverless, and EMR on EKS with the analyze_spark_workload MCP tool, whic…"
+        }
+      }
+    },
+    {
       "id": "upgrading-mwaa-environments",
       "path": "skills/specialized-skills/analytics-skills/upgrading-mwaa-environments",
       "i18n": {
@@ -509,9 +644,35 @@
       }
     },
     {
+      "id": "estimating-aws-workload-costs",
+      "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "根据架构设计估算计划中 AWS 工作负载的月度成本。"
+        },
+        "en-US": {
+          "shortDesc": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings tha…"
+        }
+      }
+    },
+    {
+      "id": "aws-marketplace-agentic-commerce",
+      "path": "skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "将 x402 卖方端点接入 AWS Marketplace Agentic Commerce 法币支付。"
+        },
+        "en-US": {
+          "shortDesc": "Onboards an x402 seller endpoint to AWS Marketplace Agentic Commerce fiat payments with the Fiat Extension for x402 SDKs - Python `fiat-extension-for-x402` (Fas…"
+        }
+      }
+    },
+    {
       "id": "aws-marketplace-metering",
       "path": "skills/specialized-skills/aws-marketplace-skills/aws-marketplace-metering",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "部署、查询和排查 AWS Marketplace 按量计费的用量计量集成。"
@@ -522,9 +683,22 @@
       }
     },
     {
+      "id": "finding-aws-customer-stories",
+      "path": "skills/specialized-skills/business-research-skills/finding-aws-customer-stories",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "针对业务挑战检索并核验公开的 AWS 客户案例。"
+        },
+        "en-US": {
+          "shortDesc": "Helps users work backwards from a business challenge by finding and verifying public AWS customer success stories: case studies, customer pages, AWS blog posts…"
+        }
+      }
+    },
+    {
       "id": "amazon-ses",
       "path": "skills/specialized-skills/customer-communications-skills/amazon-ses",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "指导 Amazon SES 域名邮件发送的接入流程。"
@@ -602,7 +776,7 @@
     {
       "id": "amazon-dynamodb",
       "path": "skills/specialized-skills/database-skills/amazon-dynamodb",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "根据访问模式设计和审查 DynamoDB 数据层，选择主键、GSI 与单表或多表方案。"
@@ -615,7 +789,7 @@
     {
       "id": "amazon-elasticache",
       "path": "skills/specialized-skills/database-skills/amazon-elasticache",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "识别缓存需求，评估和配置 ElastiCache，以处理应用延迟、数据库瓶颈与成本压力。"
@@ -641,7 +815,7 @@
     {
       "id": "amazon-neptune",
       "path": "skills/specialized-skills/database-skills/amazon-neptune",
-      "version": "2.0.0",
+      "version": "4.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "指导 Neptune Database 与 Neptune Analytics 的图数据库、知识图谱及关系分析工作负载。"
@@ -654,7 +828,7 @@
     {
       "id": "aurora-dsql",
       "path": "skills/specialized-skills/database-skills/aurora-dsql",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "配置和连接 Aurora DSQL，管理模式、执行查询、迁移 MySQL 并诊断执行计划。"
@@ -678,6 +852,19 @@
       }
     },
     {
+      "id": "distributed-kv-caching",
+      "path": "skills/specialized-skills/database-skills/distributed-kv-caching",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "在 Amazon ElastiCache for Valkey 上为自托管 LLM 推理配置共享 L2 KV 缓存。"
+        },
+        "en-US": {
+          "shortDesc": "Sets up a shared L2 KV cache for self-hosted LLM inference on Amazon ElastiCache for Valkey, so GPU servers load prefill KV state over EFA RDMA instead of recom…"
+        }
+      }
+    },
+    {
       "id": "exporting-rds-to-s3",
       "path": "skills/specialized-skills/database-skills/exporting-rds-to-s3",
       "version": "1.0.0",
@@ -687,6 +874,19 @@
         },
         "en-US": {
           "shortDesc": "Export RDS or Aurora snapshots to S3 in Apache Parquet format for analytics, backup or migration."
+        }
+      }
+    },
+    {
+      "id": "odb-aws",
+      "path": "skills/specialized-skills/database-skills/odb-aws",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "Oracle Database@AWS（Exadata 与 Autonomous Database）工具集。"
+        },
+        "en-US": {
+          "shortDesc": "Oracle Database@AWS (ODB@AWS) toolkit for Exadata Database Service and Autonomous Database running on OCI-managed Exadata inside AWS."
         }
       }
     },
@@ -745,7 +945,7 @@
     {
       "id": "timestream-influxdb",
       "path": "skills/specialized-skills/database-skills/timestream-influxdb",
-      "version": "2.0.0",
+      "version": "4.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "按引擎版本核对 Amazon Timestream for InfluxDB 的使用与运维指引。"
@@ -758,7 +958,7 @@
     {
       "id": "amazon-ec2-image-builder",
       "path": "skills/specialized-skills/ec2-skills/amazon-ec2-image-builder",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "使用 EC2 Image Builder 自动构建 Linux、Windows、macOS AMI 及 ECR 容器镜像。"
@@ -797,13 +997,52 @@
     {
       "id": "amazon-workspaces-agent-access",
       "path": "skills/specialized-skills/end-user-computing-skills/amazon-workspaces-agent-access",
-      "version": "1.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "通过另行配置的 Agent Access MCP，将 AI Agent 接入 WorkSpaces Applications 的远程 Windows 应用。"
         },
         "en-US": {
           "shortDesc": "Connect AI agents to remote Windows apps in WorkSpaces Applications through a separately configured Agent Access MCP server."
+        }
+      }
+    },
+    {
+      "id": "setting-up-workspaces-applications",
+      "path": "skills/specialized-skills/end-user-computing-skills/setting-up-workspaces-applications",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "配置 Amazon WorkSpaces Applications（AppStream 2.0）环境。"
+        },
+        "en-US": {
+          "shortDesc": "Provisions Amazon WorkSpaces Applications (AppStream 2.0) environments, from images and image builders to fleets and stacks, through a guided flow, for an AI ag…"
+        }
+      }
+    },
+    {
+      "id": "aws-media-services",
+      "path": "skills/specialized-skills/media-services-skills/aws-media-services",
+      "version": "2.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "设计、部署、审查与排查 AWS 视频流媒体服务工作流。"
+        },
+        "en-US": {
+          "shortDesc": "Designs, deploys, reviews, evaluates, audits, and troubleshoots video streaming workflows across AWS media services (MediaConnect, MediaLive, MediaConvert, Medi…"
+        }
+      }
+    },
+    {
+      "id": "migrating-evaluators-to-agentcore",
+      "path": "skills/specialized-skills/migrating-evaluators-to-agentcore",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "将 DeepEval、RAGAS、Phoenix、Strands Evals 等离线评估套件迁移至 AgentCore。"
+        },
+        "en-US": {
+          "shortDesc": "Moves an existing offline agent-evaluation suite — DeepEval, RAGAS, Phoenix, Strands Evals, or a judge script already scoring an agent locally — onto AWS AgentC…"
         }
       }
     },
@@ -822,7 +1061,7 @@
     {
       "id": "dms-schema-conversion",
       "path": "skills/specialized-skills/migration-and-modernization-skills/dms-schema-conversion",
-      "version": "4.0.0",
+      "version": "5.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "管理 DMS Schema Conversion 的迁移项目、数据库模式转换与兼容性评估流程。"
@@ -835,7 +1074,7 @@
     {
       "id": "cloudfront",
       "path": "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "配置 CloudFront 内容分发，处理缓存、源站、边缘计算与相关安全服务集成。"
@@ -913,7 +1152,7 @@
     {
       "id": "route53",
       "path": "skills/specialized-skills/networking-and-content-delivery-skills/route53",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "配置 Route 53 DNS、路由策略、健康检查、DNS Firewall、Profiles 与 VPC Resolver。"
@@ -976,15 +1215,54 @@
       }
     },
     {
+      "id": "ocr-document-processing-skill",
+      "path": "skills/specialized-skills/ocr-document-processing-skill",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "无需 MCP 服务器直接使用 Amazon Textract 进行文档 OCR 处理。"
+        },
+        "en-US": {
+          "shortDesc": "Amazon Textract document processing without an MCP server."
+        }
+      }
+    },
+    {
       "id": "aws-network-monitoring",
       "path": "skills/specialized-skills/operations-skills/aws-network-monitoring",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "安装、配置和排查 EC2 上的 Network Flow Monitor Agent，监测网络路径健康状况。"
         },
         "en-US": {
           "shortDesc": "Install, configure and troubleshoot Network Flow Monitor agents on EC2 to monitor network path health."
+        }
+      }
+    },
+    {
+      "id": "aws-systems-manager",
+      "path": "skills/specialized-skills/operations-skills/aws-systems-manager",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "运维 AWS Systems Manager（SSM）托管节点并执行 Patch Manager 补丁工作流。"
+        },
+        "en-US": {
+          "shortDesc": "Operates AWS Systems Manager (SSM) managed nodes and runs detailed Patch Manager workflows."
+        }
+      }
+    },
+    {
+      "id": "aws-user-notifications",
+      "path": "skills/specialized-skills/operations-skills/aws-user-notifications",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "管理 AWS User Notifications 通知规则与删除操作（CLI/CloudFormation）。"
+        },
+        "en-US": {
+          "shortDesc": "Manages AWS User Notifications (CLI, CloudFormation), including deletes."
         }
       }
     },
@@ -1017,7 +1295,7 @@
     {
       "id": "setting-up-cloudwatch-observability",
       "path": "skills/specialized-skills/operations-skills/setting-up-cloudwatch-observability",
-      "version": "3.0.0",
+      "version": "10.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "首次设置 CloudWatch Omni 应用可观测性或经典 CloudWatch 方案。"
@@ -1185,7 +1463,7 @@
     {
       "id": "aws-lambda-durable-functions",
       "path": "skills/specialized-skills/serverless-skills/aws-lambda-durable-functions",
-      "version": "1.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "使用 Lambda durable functions 构建长时多步骤应用，处理状态持久化、重试、回放与回调。"
@@ -1198,7 +1476,7 @@
     {
       "id": "aws-lambda-managed-instances",
       "path": "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances",
-      "version": "3.0.0",
+      "version": "6.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "评估、配置并迁移到 Lambda Managed Instances，在用户账户的 EC2 上运行 Lambda。"
@@ -1211,7 +1489,7 @@
     {
       "id": "aws-lambda-microvms",
       "path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms",
-      "version": "2.0.0",
+      "version": "4.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "使用 Lambda MicroVMs 构建和运维隔离、可快照恢复的无服务器执行环境。"
@@ -1224,7 +1502,7 @@
     {
       "id": "aws-lambda-web-functions",
       "path": "skills/specialized-skills/serverless-skills/aws-lambda-web-functions",
-      "version": "2.0.0",
+      "version": "4.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "使用 Lambda Web Functions 构建、打包和部署 Node.js HTTP 应用与 API。"
@@ -1289,7 +1567,7 @@
     {
       "id": "debugging-lambda-timeouts",
       "path": "skills/specialized-skills/serverless-skills/debugging-lambda-timeouts",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "分析 Lambda 配置、日志、网络、冷启动、内存与下游依赖，定位超时根因。"
@@ -1389,6 +1667,32 @@
       }
     },
     {
+      "id": "querying-aws-athena",
+      "path": "skills/specialized-skills/system-table-skills/querying-aws-athena",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "对导出至 S3 Tables 的 Amazon Athena 查询历史 Iceberg 表执行 SQL 查询。"
+        },
+        "en-US": {
+          "shortDesc": "Runs SQL queries on Amazon Athena query history exported as an Apache Iceberg table in S3 Tables."
+        }
+      }
+    },
+    {
+      "id": "querying-aws-catalog",
+      "path": "skills/specialized-skills/system-table-skills/querying-aws-catalog",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "对 aws-catalog S3 Tables 桶中的 Glue Data Catalog 系统表执行 SQL 查询。"
+        },
+        "en-US": {
+          "shortDesc": "Runs SQL over Glue Data Catalog system tables exported to the aws-catalog S3 Tables bucket: catalog assets (Glue, Redshift, DynamoDB, SageMaker AI), lineage and…"
+        }
+      }
+    },
+    {
       "id": "querying-aws-cloudwatch",
       "path": "skills/specialized-skills/system-table-skills/querying-aws-cloudwatch",
       "version": "1.0.0",
@@ -1441,14 +1745,14 @@
       }
     },
     {
-      "id": "aws-amplify",
-      "path": "skills/core-skills/aws-amplify",
+      "id": "querying-aws-sagemaker-unified-studio-system-tables",
+      "path": "skills/specialized-skills/system-table-skills/querying-aws-sagemaker-unified-studio-system-tables",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"
+          "shortDesc": "对 Amazon SageMaker Unified Studio 系统表执行 SQL 查询。"
         },
         "en-US": {
-          "shortDesc": "Build and deploy full-stack web and mobile apps with Amplify Gen2, including auth, data, storage, functions and AI."
+          "shortDesc": "Runs SQL on the Amazon SageMaker Unified Studio system tables, Apache Iceberg tables in the AWS-managed aws-sagemaker-unified-studio S3 table bucket, with Athen…"
         }
       }
     },
@@ -1462,6 +1766,32 @@
         },
         "en-US": {
           "shortDesc": "Deploy a container app to Lightsail Container Service with an HTTPS URL; confirm capacity and flat monthly charges first."
+        }
+      }
+    },
+    {
+      "id": "troubleshooting-aws-device-farm-runs",
+      "path": "skills/specialized-skills/web-and-mobile-development/troubleshooting-aws-device-farm-runs",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "诊断 Android 与 iOS 上失败、出错或跳过的 AWS Device Farm 测试运行。"
+        },
+        "en-US": {
+          "shortDesc": "Diagnoses failed, errored, or skipped AWS Device Farm mobile app test runs on Android and iOS devices (runs, jobs, suites, tests, and their uploads) from their…"
+        }
+      }
+    },
+    {
+      "id": "writing-agentcore-policy",
+      "path": "skills/specialized-skills/writing-agentcore-policy",
+      "version": "1.0.0",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "编写、校验并提交 Amazon Bedrock AgentCore Policy（Cedar/Dogwood）策略。"
+        },
+        "en-US": {
+          "shortDesc": "Authors, validates and submits Amazon Bedrock AgentCore Policy statements (Cedar and Dogwood) for an AgentCore Gateway."
         }
       }
     }

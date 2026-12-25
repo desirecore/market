@@ -130,7 +130,7 @@
     "riskLevel": "high",
     "collection": {
       "role": "parent",
-      "childCount": 113,
+      "childCount": 139,
       "children": [
         {
           "identity": {
@@ -174,6 +174,56 @@
               "zh-CN": {
                 "name": "aws-ai-ml",
                 "summary": "使用 Amazon SageMaker 选择、训练、定制、评估和部署 AI 模型，排查推理端点问题。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-amplify",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-amplify",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-amplify",
+                "summary": "Build and deploy full-stack web and mobile apps with Amplify Gen2, including auth, data, storage, functions and AI."
+              },
+              "zh-CN": {
+                "name": "aws-amplify",
+                "summary": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-app-monetization",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-app-monetization",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-app-monetization",
+                "summary": "Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization."
+              },
+              "zh-CN": {
+                "name": "aws-app-monetization",
+                "summary": "使用 AWS App Monetization 为面向付费终端用户的应用配置定价与计费。"
               }
             },
             "tags": []
@@ -249,6 +299,31 @@
               "zh-CN": {
                 "name": "aws-cdk",
                 "summary": "使用 TypeScript 或 Python 编写、部署和排查 AWS CDK 基础设施与堆栈。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-cdk-blocks",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-cdk-blocks",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-cdk-blocks",
+                "summary": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK."
+              },
+              "zh-CN": {
+                "name": "aws-cdk-blocks",
+                "summary": "使用 AWS CDK Blocks（原 AWS Blocks）构建或扩展基础设施应用。"
               }
             },
             "tags": []
@@ -385,6 +460,31 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "aws-emulator",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-emulator",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-emulator",
+                "summary": "Installs, starts and troubleshoots AWS Emulator, the local emulator of AWS service APIs, and checks whether a project or a single operation works on the install…"
+              },
+              "zh-CN": {
+                "name": "aws-emulator",
+                "summary": "安装、启动并排查 AWS Emulator 本地 AWS 服务 API 模拟器。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "aws-iam",
             "parentId": "aws-agent-toolkit"
           },
@@ -399,6 +499,31 @@
               "zh-CN": {
                 "name": "aws-iam",
                 "summary": "核对 IAM 策略求值、信任策略、STS 会话和 Organizations 等容易误判的权限行为。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-investigation",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-investigation",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-investigation",
+                "summary": "Investigates what is happening in an AWS account from evidence already recorded there."
+              },
+              "zh-CN": {
+                "name": "aws-investigation",
+                "summary": "基于 AWS 账户内已有记录与证据排查当前发生的问题。"
               }
             },
             "tags": []
@@ -474,6 +599,31 @@
               "zh-CN": {
                 "name": "aws-observability",
                 "summary": "构建、配置和排查 AWS 可观测性方案，区分 CloudWatch Omni 与经典工作流。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-sdk-usage",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/core-skills/aws-sdk-usage",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-sdk-usage",
+                "summary": "Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or…"
+              },
+              "zh-CN": {
+                "name": "aws-sdk-usage",
+                "summary": "编写与审阅调用 AWS 服务的各语言 AWS SDK 应用代码。"
               }
             },
             "tags": []
@@ -635,6 +785,32 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "amazon-opensearch-memory",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/analytics-skills/amazon-opensearch-memory",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "amazon-opensearch-memory",
+                "summary": "Integrates an AI agent with Amazon OpenSearch Memory (OpenSearch Memory, CLI `aws opensearchmemory`, IAM prefix `osm:`), a managed service that stores conversat…"
+              },
+              "zh-CN": {
+                "name": "amazon-opensearch-memory",
+                "summary": "将 AI Agent 与 Amazon OpenSearch Memory 记忆服务集成。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "amazon-opensearch-service",
             "parentId": "aws-agent-toolkit"
           },
@@ -705,8 +881,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -882,8 +1057,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -964,6 +1138,57 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "managing-glue-jobs",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/analytics-skills/managing-glue-jobs",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "managing-glue-jobs",
+                "summary": "Guides AWS Glue customers through automatic version upgrades (auto upgrade, GlueVersion = auto) for Spark ETL jobs, step by step as the AWS Glue user guide desc…"
+              },
+              "zh-CN": {
+                "name": "managing-glue-jobs",
+                "summary": "指导 AWS Glue 作业进行版本自动升级与管理。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "migrate-to-amazon-mq-rabbitmq",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "migrate-to-amazon-mq-rabbitmq",
+                "summary": "Plans and runs a migration from ActiveMQ (self-managed or Amazon MQ for ActiveMQ) with JMS client applications, or from a self-managed RabbitMQ cluster, to Amaz…"
+              },
+              "zh-CN": {
+                "name": "migrate-to-amazon-mq-rabbitmq",
+                "summary": "规划并执行从 ActiveMQ 到 Amazon MQ for RabbitMQ 的迁移。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "migrate-to-msk",
             "parentId": "aws-agent-toolkit"
           },
@@ -989,6 +1214,32 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "migrating-hive-tables-to-s3-tables",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "migrating-hive-tables-to-s3-tables",
+                "summary": "Migrates a Glue Data Catalog Hive table (Parquet) into Amazon S3 Tables as managed Iceberg using the native S3 Tables migration API (StartTableMigration, SyncTa…"
+              },
+              "zh-CN": {
+                "name": "migrating-hive-tables-to-s3-tables",
+                "summary": "将 Glue Data Catalog 中的 Hive（Parquet）表迁移到 Amazon S3 Tables（Iceberg）。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "migrating-to-amazon-redshift",
             "parentId": "aws-agent-toolkit"
           },
@@ -1009,8 +1260,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1091,6 +1341,31 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "troubleshoot-spark-job",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/analytics-skills/troubleshoot-spark-job",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "troubleshoot-spark-job",
+                "summary": "Diagnoses and fixes failed or slow Apache Spark workloads on AWS Glue, EMR on EC2, EMR Serverless, and EMR on EKS with the analyze_spark_workload MCP tool, whic…"
+              },
+              "zh-CN": {
+                "name": "troubleshoot-spark-job",
+                "summary": "诊断并修复 AWS Glue、EMR on EC2 或 EMR Serverless 上失败或缓慢的 Spark 作业。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "upgrading-mwaa-environments",
             "parentId": "aws-agent-toolkit"
           },
@@ -1116,6 +1391,58 @@
         {
           "identity": {
             "kind": "skill",
+            "id": "estimating-aws-workload-costs",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "estimating-aws-workload-costs",
+                "summary": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings tha…"
+              },
+              "zh-CN": {
+                "name": "estimating-aws-workload-costs",
+                "summary": "根据架构设计估算计划中 AWS 工作负载的月度成本。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-marketplace-agentic-commerce",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-marketplace-agentic-commerce",
+                "summary": "Onboards an x402 seller endpoint to AWS Marketplace Agentic Commerce fiat payments with the Fiat Extension for x402 SDKs - Python `fiat-extension-for-x402` (Fas…"
+              },
+              "zh-CN": {
+                "name": "aws-marketplace-agentic-commerce",
+                "summary": "将 x402 卖方端点接入 AWS Marketplace Agentic Commerce 法币支付。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
             "id": "aws-marketplace-metering",
             "parentId": "aws-agent-toolkit"
           },
@@ -1136,8 +1463,33 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "finding-aws-customer-stories",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/business-research-skills/finding-aws-customer-stories",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "finding-aws-customer-stories",
+                "summary": "Helps users work backwards from a business challenge by finding and verifying public AWS customer success stories: case studies, customer pages, AWS blog posts…"
+              },
+              "zh-CN": {
+                "name": "finding-aws-customer-stories",
+                "summary": "针对业务挑战检索并核验公开的 AWS 客户案例。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -1163,8 +1515,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
           }
         },
         {
@@ -1190,8 +1541,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1217,8 +1567,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1244,8 +1593,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1271,8 +1619,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1298,8 +1645,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1325,8 +1671,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
           }
         },
         {
@@ -1352,8 +1697,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
           }
         },
         {
@@ -1379,8 +1723,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1406,8 +1749,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "4.0.0"
           }
         },
         {
@@ -1433,8 +1775,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1460,8 +1801,33 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "distributed-kv-caching",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/database-skills/distributed-kv-caching",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "distributed-kv-caching",
+                "summary": "Sets up a shared L2 KV cache for self-hosted LLM inference on Amazon ElastiCache for Valkey, so GPU servers load prefill KV state over EFA RDMA instead of recom…"
+              },
+              "zh-CN": {
+                "name": "distributed-kv-caching",
+                "summary": "在 Amazon ElastiCache for Valkey 上为自托管 LLM 推理配置共享 L2 KV 缓存。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -1487,8 +1853,33 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "odb-aws",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/database-skills/odb-aws",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "odb-aws",
+                "summary": "Oracle Database@AWS (ODB@AWS) toolkit for Exadata Database Service and Autonomous Database running on OCI-managed Exadata inside AWS."
+              },
+              "zh-CN": {
+                "name": "odb-aws",
+                "summary": "Oracle Database@AWS（Exadata 与 Autonomous Database）工具集。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -1514,8 +1905,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1541,8 +1931,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1568,8 +1957,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1595,8 +1983,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1622,8 +2009,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "4.0.0"
           }
         },
         {
@@ -1649,8 +2035,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1676,8 +2061,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1703,8 +2087,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1730,8 +2113,85 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "setting-up-workspaces-applications",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/end-user-computing-skills/setting-up-workspaces-applications",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "setting-up-workspaces-applications",
+                "summary": "Provisions Amazon WorkSpaces Applications (AppStream 2.0) environments, from images and image builders to fleets and stacks, through a guided flow, for an AI ag…"
+              },
+              "zh-CN": {
+                "name": "setting-up-workspaces-applications",
+                "summary": "配置 Amazon WorkSpaces Applications（AppStream 2.0）环境。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-media-services",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/media-services-skills/aws-media-services",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-media-services",
+                "summary": "Designs, deploys, reviews, evaluates, audits, and troubleshoots video streaming workflows across AWS media services (MediaConnect, MediaLive, MediaConvert, Medi…"
+              },
+              "zh-CN": {
+                "name": "aws-media-services",
+                "summary": "设计、部署、审查与排查 AWS 视频流媒体服务工作流。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "2.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "migrating-evaluators-to-agentcore",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/migrating-evaluators-to-agentcore",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "migrating-evaluators-to-agentcore",
+                "summary": "Moves an existing offline agent-evaluation suite — DeepEval, RAGAS, Phoenix, Strands Evals, or a judge script already scoring an agent locally — onto AWS AgentC…"
+              },
+              "zh-CN": {
+                "name": "migrating-evaluators-to-agentcore",
+                "summary": "将 DeepEval、RAGAS、Phoenix、Strands Evals 等离线评估套件迁移至 AgentCore。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -1782,8 +2242,7 @@
           },
           "release": {
             "state": "known",
-            "version": "4.0.0",
-            "versionScheme": "semver"
+            "version": "5.0.0"
           }
         },
         {
@@ -1809,8 +2268,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1836,8 +2294,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1863,8 +2320,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1890,8 +2346,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1917,8 +2372,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1944,8 +2398,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -1971,8 +2424,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -1998,8 +2450,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2025,8 +2476,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2052,8 +2502,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2079,8 +2528,33 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "ocr-document-processing-skill",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/ocr-document-processing-skill",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "ocr-document-processing-skill",
+                "summary": "Amazon Textract document processing without an MCP server."
+              },
+              "zh-CN": {
+                "name": "ocr-document-processing-skill",
+                "summary": "无需 MCP 服务器直接使用 Amazon Textract 进行文档 OCR 处理。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -2106,8 +2580,59 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-systems-manager",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/operations-skills/aws-systems-manager",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-systems-manager",
+                "summary": "Operates AWS Systems Manager (SSM) managed nodes and runs detailed Patch Manager workflows."
+              },
+              "zh-CN": {
+                "name": "aws-systems-manager",
+                "summary": "运维 AWS Systems Manager（SSM）托管节点并执行 Patch Manager 补丁工作流。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "aws-user-notifications",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/operations-skills/aws-user-notifications",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "aws-user-notifications",
+                "summary": "Manages AWS User Notifications (CLI, CloudFormation), including deletes."
+              },
+              "zh-CN": {
+                "name": "aws-user-notifications",
+                "summary": "管理 AWS User Notifications 通知规则与删除操作（CLI/CloudFormation）。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -2133,8 +2658,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2160,8 +2684,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2187,8 +2710,7 @@
           },
           "release": {
             "state": "known",
-            "version": "3.0.0",
-            "versionScheme": "semver"
+            "version": "10.0.0"
           }
         },
         {
@@ -2214,8 +2736,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -2266,8 +2787,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2293,8 +2813,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2320,8 +2839,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2347,8 +2865,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2374,8 +2891,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2401,8 +2917,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2428,8 +2943,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2455,8 +2969,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2482,8 +2995,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2509,8 +3021,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -2536,8 +3047,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "3.0.0"
           }
         },
         {
@@ -2563,8 +3073,7 @@
           },
           "release": {
             "state": "known",
-            "version": "3.0.0",
-            "versionScheme": "semver"
+            "version": "6.0.0"
           }
         },
         {
@@ -2590,8 +3099,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "4.0.0"
           }
         },
         {
@@ -2617,8 +3125,7 @@
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
-            "versionScheme": "semver"
+            "version": "4.0.0"
           }
         },
         {
@@ -2644,8 +3151,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2671,8 +3177,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2698,8 +3203,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2725,8 +3229,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2752,8 +3255,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "2.0.0"
           }
         },
         {
@@ -2779,8 +3281,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2806,8 +3307,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2858,8 +3358,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2910,8 +3409,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2937,8 +3435,59 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "querying-aws-athena",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/system-table-skills/querying-aws-athena",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "querying-aws-athena",
+                "summary": "Runs SQL queries on Amazon Athena query history exported as an Apache Iceberg table in S3 Tables."
+              },
+              "zh-CN": {
+                "name": "querying-aws-athena",
+                "summary": "对导出至 S3 Tables 的 Amazon Athena 查询历史 Iceberg 表执行 SQL 查询。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "querying-aws-catalog",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/system-table-skills/querying-aws-catalog",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "querying-aws-catalog",
+                "summary": "Runs SQL over Glue Data Catalog system tables exported to the aws-catalog S3 Tables bucket: catalog assets (Glue, Redshift, DynamoDB, SageMaker AI), lineage and…"
+              },
+              "zh-CN": {
+                "name": "querying-aws-catalog",
+                "summary": "对 aws-catalog S3 Tables 桶中的 Glue Data Catalog 系统表执行 SQL 查询。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         },
         {
@@ -2964,8 +3513,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -2991,8 +3539,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -3018,8 +3565,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
@@ -3045,27 +3591,26 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
           }
         },
         {
           "identity": {
             "kind": "skill",
-            "id": "aws-amplify",
+            "id": "querying-aws-sagemaker-unified-studio-system-tables",
             "parentId": "aws-agent-toolkit"
           },
-          "path": "skills/core-skills/aws-amplify",
+          "path": "skills/specialized-skills/system-table-skills/querying-aws-sagemaker-unified-studio-system-tables",
           "presentation": {
             "defaultLocale": "en-US",
             "i18n": {
               "en-US": {
-                "name": "aws-amplify",
-                "summary": "Build and deploy full-stack web and mobile apps with Amplify Gen2, including auth, data, storage, functions and AI."
+                "name": "querying-aws-sagemaker-unified-studio-system-tables",
+                "summary": "Runs SQL on the Amazon SageMaker Unified Studio system tables, Apache Iceberg tables in the AWS-managed aws-sagemaker-unified-studio S3 table bucket, with Athen…"
               },
               "zh-CN": {
-                "name": "aws-amplify",
-                "summary": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"
+                "name": "querying-aws-sagemaker-unified-studio-system-tables",
+                "summary": "对 Amazon SageMaker Unified Studio 系统表执行 SQL 查询。"
               }
             },
             "tags": []
@@ -3097,8 +3642,59 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "troubleshooting-aws-device-farm-runs",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/web-and-mobile-development/troubleshooting-aws-device-farm-runs",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "troubleshooting-aws-device-farm-runs",
+                "summary": "Diagnoses failed, errored, or skipped AWS Device Farm mobile app test runs on Android and iOS devices (runs, jobs, suites, tests, and their uploads) from their…"
+              },
+              "zh-CN": {
+                "name": "troubleshooting-aws-device-farm-runs",
+                "summary": "诊断 Android 与 iOS 上失败、出错或跳过的 AWS Device Farm 测试运行。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "writing-agentcore-policy",
+            "parentId": "aws-agent-toolkit"
+          },
+          "path": "skills/specialized-skills/writing-agentcore-policy",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "writing-agentcore-policy",
+                "summary": "Authors, validates and submits Amazon Bedrock AgentCore Policy statements (Cedar and Dogwood) for an AgentCore Gateway."
+              },
+              "zh-CN": {
+                "name": "writing-agentcore-policy",
+                "summary": "编写、校验并提交 Amazon Bedrock AgentCore Policy（Cedar/Dogwood）策略。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "known",
+            "version": "1.0.0"
           }
         }
       ]
