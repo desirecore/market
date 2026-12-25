@@ -378,5 +378,15 @@
         "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
       }
     }
+  },
+  "ea": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "你的执行助理（EA）：把任务交由独立后台子代理执行，并在跨会话的 Wiki 中持续沉淀所获记忆，无需手动管理上下文。决策权始终保留在用户手中。"
+      },
+      "en-US": {
+        "shortDesc": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
+      }
+    }
   }
 }

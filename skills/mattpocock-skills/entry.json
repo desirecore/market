@@ -287,6 +287,18 @@
       }
     },
     {
+      "id": "ea",
+      "path": "skills/in-progress/ea",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "你的执行助理（EA）：把任务交由独立后台子代理执行，并在跨会话的 Wiki 中持续沉淀所获记忆，无需手动管理上下文。决策权始终保留在用户手中。"
+        },
+        "en-US": {
+          "shortDesc": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
+        }
+      }
+    },
+    {
       "id": "loop-me",
       "path": "skills/in-progress/loop-me",
       "i18n": {

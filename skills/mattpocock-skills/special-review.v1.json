@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
   "reviewedAt": "2026-12-25",
-  "notes": "Removed upstream-deleted collection members chief-of-staff and setup-pre-commit and repinned mattpocock-skills dc4eb4d7e5e8 -> 688f28b1fffc (40 -> 38 children). Upstream update review of mattpocock-skills f72828b1 (from main pin d6539114; supersedes stale draft #447 at 72188b29). The collection gains one member, skills/in-progress/perfect-docs (40 members; acceptedCollectionPaths updated); its frontmatter identity is bound in acceptedFrontmatterSha256 and reviewed bilingual shortDesc is stored in collection-child-overrides.json and mirrored to the catalog child (childCount 39 -> 40). No other member's stable frontmatter changed. The previous acceptedDescriptionAndLocales record was bound to 5863806d -> d6539114 and is removed because no listed description changed at this pin. Install-copy readback: the collection child staging path of DesireCore v10.0.219 (stageMarketSkillDirectory with attachNoticeFilesFrom = fetched collection root; skill-staging.ts blob c7cb8a19, source-fetch.ts 92ec3b35, source-cache.ts 20c61ba0, identical to tag v10.0.219) was executed against pin f72828b1963140a33111a18bb3c4c64ebac305bc for all 40 child scopes at 2026-12-06T04:05:32Z; per-scope contentDigest is recorded; the 25 children unchanged since d6539114 reproduce their previous contentDigest exactly and the 14 differing ones are exactly the children upstream changed; every staged copy received LICENSE (sourceName LICENSE, SHA-256 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5). Verified implementation 28128a15 (tree e8c1321e) is an ancestor of v10.0.219; for collection children without a colliding top-level notice the attach behaviour is equivalent (later changes: case-insensitive collision naming, COPYFILE_EXCL, lock records attachedNotices). Upstream programs were not executed; not a security certification or runtime acceptance, and does not extend to future pins. Previous review: Honest install-copy readback after desirecore#6426 landed on dev as 28128a15b3abd76e1529b983ca8a921bdfe9ff30. stageMarketSkillDirectory attached the root MIT LICENSE (SHA-256 0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5) into all 39 selected child copies at pin d65391149dbb5fe76478e76fa8d5122b2aa5a70e. Source child directories still lack LICENSE. Also recorded human review of the new chief-of-staff upstream description against updated zh-CN/en-US shortDesc and catalog summaries, and of the root package.json/package-lock.json change that adds yaml@^2.9.1 plus the check-frontmatter script. This is not a license exception and does not automatically extend to a later pin.",
+  "notes": "Synced mattpocock-skills to 688f28b1fffc (39 children): removed chief-of-staff and setup-pre-commit, added replacement skills/in-progress/ea with reviewed bilingual summary.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "f72828b1963140a33111a18bb3c4c64ebac305bc",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
@@ -430,6 +430,16 @@
           }
         ],
         "contentDigest": "51c6334f07314d778116238f3c1b2392266e93bab7a718a8b6b3e14d69554630"
+      },
+      {
+        "path": "skills/in-progress/ea",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+          }
+        ]
       }
     ]
   },
@@ -455,6 +465,7 @@
     "skills/engineering/wayfinder",
     "skills/engineering/wizard",
     "skills/in-progress/claude-handoff",
+    "skills/in-progress/ea",
     "skills/in-progress/loop-me",
     "skills/in-progress/perfect-docs",
     "skills/in-progress/setup-ts-deep-modules",
@@ -475,7 +486,8 @@
   ],
   "acceptedFrontmatterSha256": {
     "skills/in-progress/software-factory": "e95fca3691f1ad75d5b6e5d85543e30f8ad7125c9ba7f1c7ccfcd910386bc0c1",
-    "skills/in-progress/perfect-docs": "f45b677e11b32afd4716b9639a394a39898dd4552b39c03d86f916009b31912e"
+    "skills/in-progress/perfect-docs": "f45b677e11b32afd4716b9639a394a39898dd4552b39c03d86f916009b31912e",
+    "skills/in-progress/ea": "0f905cd4a1b932c8663d06fdc3bbb1169919479c7235cacf715317d708222b17"
   },
   "acceptedDependencyIdentities": {
     "package-lock.json": "2787482775ab39d301710ce8b78ce1bb3730a98b",
