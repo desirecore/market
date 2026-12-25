@@ -39,16 +39,6 @@
       }
     }
   },
-  "aws-blocks": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "使用 AWS Blocks 的 Infrastructure-from-Code 模式构建、调试和部署全栈应用。"
-      },
-      "en-US": {
-        "shortDesc": "Build, debug and deploy full-stack applications with the Infrastructure-from-Code framework AWS Blocks."
-      }
-    }
-  },
   "aws-cdk": {
     "i18n": {
       "zh-CN": {
@@ -146,36 +136,6 @@
       },
       "en-US": {
         "shortDesc": "Build, configure and troubleshoot AWS observability, distinguishing CloudWatch Omni from classic workflows."
-      }
-    }
-  },
-  "aws-sdk-js-v3-usage": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "指导 AWS SDK for JavaScript v3 的开发模式、依赖和版本要求。"
-      },
-      "en-US": {
-        "shortDesc": "Guide AWS SDK for JavaScript v3 development patterns, dependencies and version requirements."
-      }
-    }
-  },
-  "aws-sdk-python-usage": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "指导 AWS SDK for Python（boto3/botocore）的开发模式。"
-      },
-      "en-US": {
-        "shortDesc": "Guide AWS SDK for Python development patterns with boto3 and botocore."
-      }
-    }
-  },
-  "aws-sdk-swift-usage": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "指导 AWS SDK for Swift 的开发模式。"
-      },
-      "en-US": {
-        "shortDesc": "Guide AWS SDK for Swift development patterns."
       }
     }
   },
@@ -746,16 +706,6 @@
       },
       "en-US": {
         "shortDesc": "Configure Route 53 DNS, routing policies, health checks, DNS Firewall, Profiles and VPC Resolver."
-      }
-    }
-  },
-  "routing-traffic-with-route53-and-cloudfront": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "配置 Route 53，将自定义域名的流量路由到 CloudFront 分发。"
-      },
-      "en-US": {
-        "shortDesc": "Configure Route 53 to route a custom domain to a CloudFront distribution."
       }
     }
   },

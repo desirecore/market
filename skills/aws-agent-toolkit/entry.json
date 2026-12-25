@@ -34,7 +34,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/aws/agent-toolkit-for-aws.git",
     "repoBranch": "main",
-    "ref": "e8c630949189f03b3dd77388c86b06a7f2f911a9"
+    "ref": "554ab0a7d67c5f12181c09873c1cf19afa3b270a"
   },
   "children": [
     {
@@ -82,18 +82,6 @@
         },
         "en-US": {
           "shortDesc": "Analyze AWS bills, budgets and cost anomalies; evaluate Savings Plans, Reserved Instances and resource right-sizing."
-        }
-      }
-    },
-    {
-      "id": "aws-blocks",
-      "path": "skills/core-skills/aws-blocks",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "使用 AWS Blocks 的 Infrastructure-from-Code 模式构建、调试和部署全栈应用。"
-        },
-        "en-US": {
-          "shortDesc": "Build, debug and deploy full-stack applications with the Infrastructure-from-Code framework AWS Blocks."
         }
       }
     },
@@ -214,42 +202,6 @@
         },
         "en-US": {
           "shortDesc": "Build, configure and troubleshoot AWS observability, distinguishing CloudWatch Omni from classic workflows."
-        }
-      }
-    },
-    {
-      "id": "aws-sdk-js-v3-usage",
-      "path": "skills/core-skills/aws-sdk-js-v3-usage",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "指导 AWS SDK for JavaScript v3 的开发模式、依赖和版本要求。"
-        },
-        "en-US": {
-          "shortDesc": "Guide AWS SDK for JavaScript v3 development patterns, dependencies and version requirements."
-        }
-      }
-    },
-    {
-      "id": "aws-sdk-python-usage",
-      "path": "skills/core-skills/aws-sdk-python-usage",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "指导 AWS SDK for Python（boto3/botocore）的开发模式。"
-        },
-        "en-US": {
-          "shortDesc": "Guide AWS SDK for Python development patterns with boto3 and botocore."
-        }
-      }
-    },
-    {
-      "id": "aws-sdk-swift-usage",
-      "path": "skills/core-skills/aws-sdk-swift-usage",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "指导 AWS SDK for Swift 的开发模式。"
-        },
-        "en-US": {
-          "shortDesc": "Guide AWS SDK for Swift development patterns."
         }
       }
     },
@@ -972,19 +924,6 @@
       }
     },
     {
-      "id": "routing-traffic-with-route53-and-cloudfront",
-      "path": "skills/specialized-skills/networking-and-content-delivery-skills/routing-traffic-with-route53-and-cloudfront",
-      "version": "1.0.0",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "配置 Route 53，将自定义域名的流量路由到 CloudFront 分发。"
-        },
-        "en-US": {
-          "shortDesc": "Configure Route 53 to route a custom domain to a CloudFront distribution."
-        }
-      }
-    },
-    {
       "id": "shieldadvanced",
       "path": "skills/specialized-skills/networking-and-content-delivery-skills/shieldadvanced",
       "version": "1.0.0",
@@ -1503,7 +1442,7 @@
     },
     {
       "id": "aws-amplify",
-      "path": "skills/specialized-skills/web-and-mobile-development/aws-amplify",
+      "path": "skills/core-skills/aws-amplify",
       "i18n": {
         "zh-CN": {
           "shortDesc": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"

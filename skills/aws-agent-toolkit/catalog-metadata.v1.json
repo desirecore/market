@@ -34,15 +34,15 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-25",
-      "precision": "day"
+      "value": "2026-12-25T02:28:00Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-25",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/aws/agent-toolkit-for-aws.git",
-      "ref": "e8c630949189f03b3dd77388c86b06a7f2f911a9"
+      "ref": "554ab0a7d67c5f12181c09873c1cf19afa3b270a"
     }
   },
   "governance": {
@@ -84,8 +84,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "e8c630949189f03b3dd77388c86b06a7f2f911a9",
-      "reviewedAt": "2026-10-25",
+      "reviewedRef": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+      "reviewedAt": "2026-12-25",
       "reviewedBy": "mashagua",
       "upstreamEndorsed": false
     }
@@ -130,7 +130,7 @@
     "riskLevel": "high",
     "collection": {
       "role": "parent",
-      "childCount": 118,
+      "childCount": 113,
       "children": [
         {
           "identity": {
@@ -224,31 +224,6 @@
               "zh-CN": {
                 "name": "aws-billing-and-cost-management",
                 "summary": "分析 AWS 账单、预算和成本异常，评估 Savings Plans、预留实例及资源规格优化。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "aws-blocks",
-            "parentId": "aws-agent-toolkit"
-          },
-          "path": "skills/core-skills/aws-blocks",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "aws-blocks",
-                "summary": "Build, debug and deploy full-stack applications with the Infrastructure-from-Code framework AWS Blocks."
-              },
-              "zh-CN": {
-                "name": "aws-blocks",
-                "summary": "使用 AWS Blocks 的 Infrastructure-from-Code 模式构建、调试和部署全栈应用。"
               }
             },
             "tags": []
@@ -499,81 +474,6 @@
               "zh-CN": {
                 "name": "aws-observability",
                 "summary": "构建、配置和排查 AWS 可观测性方案，区分 CloudWatch Omni 与经典工作流。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "aws-sdk-js-v3-usage",
-            "parentId": "aws-agent-toolkit"
-          },
-          "path": "skills/core-skills/aws-sdk-js-v3-usage",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "aws-sdk-js-v3-usage",
-                "summary": "Guide AWS SDK for JavaScript v3 development patterns, dependencies and version requirements."
-              },
-              "zh-CN": {
-                "name": "aws-sdk-js-v3-usage",
-                "summary": "指导 AWS SDK for JavaScript v3 的开发模式、依赖和版本要求。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "aws-sdk-python-usage",
-            "parentId": "aws-agent-toolkit"
-          },
-          "path": "skills/core-skills/aws-sdk-python-usage",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "aws-sdk-python-usage",
-                "summary": "Guide AWS SDK for Python development patterns with boto3 and botocore."
-              },
-              "zh-CN": {
-                "name": "aws-sdk-python-usage",
-                "summary": "指导 AWS SDK for Python（boto3/botocore）的开发模式。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "aws-sdk-swift-usage",
-            "parentId": "aws-agent-toolkit"
-          },
-          "path": "skills/core-skills/aws-sdk-swift-usage",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "aws-sdk-swift-usage",
-                "summary": "Guide AWS SDK for Swift development patterns."
-              },
-              "zh-CN": {
-                "name": "aws-sdk-swift-usage",
-                "summary": "指导 AWS SDK for Swift 的开发模式。"
               }
             },
             "tags": []
@@ -2078,33 +1978,6 @@
         {
           "identity": {
             "kind": "skill",
-            "id": "routing-traffic-with-route53-and-cloudfront",
-            "parentId": "aws-agent-toolkit"
-          },
-          "path": "skills/specialized-skills/networking-and-content-delivery-skills/routing-traffic-with-route53-and-cloudfront",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "routing-traffic-with-route53-and-cloudfront",
-                "summary": "Configure Route 53 to route a custom domain to a CloudFront distribution."
-              },
-              "zh-CN": {
-                "name": "routing-traffic-with-route53-and-cloudfront",
-                "summary": "配置 Route 53，将自定义域名的流量路由到 CloudFront 分发。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "known",
-            "version": "1.0.0",
-            "versionScheme": "semver"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
             "id": "shieldadvanced",
             "parentId": "aws-agent-toolkit"
           },
@@ -3182,7 +3055,7 @@
             "id": "aws-amplify",
             "parentId": "aws-agent-toolkit"
           },
-          "path": "skills/specialized-skills/web-and-mobile-development/aws-amplify",
+          "path": "skills/core-skills/aws-amplify",
           "presentation": {
             "defaultLocale": "en-US",
             "i18n": {
