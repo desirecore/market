@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Obsidian Bases",
-      "shortDesc": "创建和编辑 Obsidian 数据库式视图文件。需支持 Bases 的 Obsidian 版本。"
+      "shortDesc": "创建和编辑 Obsidian 数据库式视图文件（表格、卡片、看板、筛选与公式）。需支持 Bases 的 Obsidian 版本。"
     },
     "en-US": {
       "name": "Obsidian Bases",
-      "shortDesc": "Create and edit Obsidian database-style view files. Needs a version of Obsidian that supports Bases."
+      "shortDesc": "Create and edit Obsidian database-style view files (tables, cards, kanban boards, filters, and formulas). Needs a version of Obsidian that supports Bases."
     }
   },
   "maintainer": {
@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/kepano/obsidian-skills.git",
     "repoBranch": "main",
-    "ref": "3ccff5338ea700537839b21900aa5358a0402c98",
-    "path": "skills/obsidian-bases"
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "path": "plugins/obsidian/skills/obsidian-bases"
   }
 }

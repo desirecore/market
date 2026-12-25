@@ -32,7 +32,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/kepano/obsidian-skills.git",
     "repoBranch": "main",
-    "ref": "3ccff5338ea700537839b21900aa5358a0402c98",
-    "path": "skills/obsidian-cli"
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "path": "plugins/obsidian/skills/obsidian-cli"
   }
 }
