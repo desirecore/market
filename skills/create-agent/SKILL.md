@@ -2,8 +2,8 @@
 license: "MIT"
 name: create-agent
 description: >-
-  通过多轮对话收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
-version: 2.9.0
+  通过自然语言收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
+version: 2.9.1
 compatibility: "DesireCore ManageAgent; optional avatar generation requires a configured image provider under its own terms and quota, with separate charges; unavailable generation retains the existing avatar."
 type: meta
 risk_level: low
@@ -15,7 +15,7 @@ tags:
   - meta
 metadata:
   author: desirecore
-  updated_at: '2026-12-18'
+  updated_at: '2026-12-24'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -26,17 +26,17 @@ metadata:
       name: 创建智能体
       short_desc: 通过自然语言对话收集需求，一键创建专业化数字智能体
       description: >-
-        通过多轮对话收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
+        通过自然语言收集需求，调用 ManageAgent 内置工具创建新的 AgentFS v2 智能体，支持自定义 persona、principles 和可选 instructions。Use when 用户要求创建新智能体、培养某领域助手、或快速基于模板生成可治理 Agent。可选头像生成需配置图像服务，适用供应商条款/额度及独立费用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:76d4e805cca04c38
+      source_hash: sha256:c2267e732109d895
       translated_by: human
     en-US:
       name: Create Agent
       short_desc: Collect requirements through natural-language conversation and create a specialized digital Agent in one step
       description: >-
-        Collect requirements through multi-turn conversation and call the ManageAgent builtin tool to create a new AgentFS v2 Agent, with customizable persona, principles and optional standing instructions. Use when the user asks to create a new Agent, raise a domain assistant, or quickly produce a governable Agent from a template. Optional avatar generation requires a configured image service under provider terms/quota and separate charges.
+        Collect requirements through natural-language conversation and call the ManageAgent builtin tool to create a new AgentFS v2 Agent, with customizable persona, principles and optional standing instructions. Use when the user asks to create a new Agent, raise a domain assistant, or quickly produce a governable Agent from a template. Optional avatar generation requires a configured image service under provider terms/quota and separate charges.
       body: ./SKILL.md
-      source_hash: sha256:76d4e805cca04c38
+      source_hash: sha256:c2267e732109d895
       translated_by: human
 market:
   icon: >-
@@ -69,15 +69,15 @@ Collect requirements through natural-language conversation and call the ManageAg
 
 ## L1: Overview
 
-Meta-skill: gather requirements over multi-turn conversation → generate persona/principles and standing instructions → land via `ManageAgent(action='create')`. Use it to raise a domain specialist (legal advisor, financial analyst), deploy a customized business Agent quickly, or produce a prototype from a template. The created repo conforms to the AgentFS v2 spec and is version-managed by git (governable, traceable). Its value is what the tool can't give: domain-tailored persona/principles generation + a pre-create preview confirmation.
+Meta-skill: gather requirements from the conversation → generate persona/principles and standing instructions → land via `ManageAgent(action='create')`. Use it to raise a domain specialist (legal advisor, financial analyst), deploy a customized business Agent quickly, or produce a prototype from a template. The created repo conforms to the AgentFS v2 spec and is version-managed by git (governable, traceable). Tailor the persona, principles, and standing instructions to the responsibilities.
 
 ## L2: Detailed Spec
 
-Flow: intent recognition → requirement gathering → content generation → user confirmation → creation → receipt.
+Flow: intent recognition → requirement gathering → content generation → preview if needed → creation → receipt.
 
 ### Stage 1: Intent Recognition
 
-Trigger (any): user explicitly says "create an Agent / make me an assistant"; describes a domain-specific need the current Agent lacks; asks "can you raise a …". Confirm intent, then move to requirement gathering.
+Trigger (any): user explicitly says "create an Agent / make me an assistant"; describes a domain-specific need the current Agent lacks; asks "can you raise a …". Distinguish a request to create from a request for advice. Proceed with a clear creation request and give a proposal when the user asks for advice.
 
 ### Stage 2: Requirement Gathering
 
@@ -104,9 +104,9 @@ Organize persona, principles and optional standing instructions as structured fi
 | Code / development / architecture | Logical, pragmatic, direct | No direct production access; no credential storage |
 | General / other | Friendly, helpful | Standard safety norms |
 
-### Stage 4: User Confirmation
+### Stage 4: Preview and Clarify When Needed
 
-Preview the name, job title, description, persona, principles and optional standing instructions in plain language or a table. For example,
+When the user explicitly asks to create an assistant and the scope is clear, proceed to Stage 5. Use the defaults above for the name, title, and style where appropriate. The existing approval policy governs the tool call. Offer a preview when the user asks for a proposal or to see the plan first. Ask only about missing details that could change the creation target or scope of authorization. A preview can be written in plain language or as a table.
 
 > Maya Chen will be your legal advisor for contract review and legal risk assessment.
 > **Persona**: digital legal advisor; professional, rigorous, prudent; uses legal terms accurately with plain-language explanations.
@@ -116,6 +116,8 @@ Preview the name, job title, description, persona, principles and optional stand
 If the user picks "Modify": ask which field → re-collect that field → update the preview → show and confirm again.
 
 ### Stage 5: Create via ManageAgent
+
+On clients that support external A2A onboarding, submit creation, channel setup, and team invitation together when the user requests them for a manager assistant. When a user provides a collaboration code with a creation request, use the original code to join. The assistant can collect workplace background after creation and onboarding registration. Use the receipt to distinguish enrollment progress from verified messaging, and return the complete generated member prompt verbatim in the current chat.
 
 Structured call (persona/principles also accept markdown strings; unprovided fields are auto-filled):
 

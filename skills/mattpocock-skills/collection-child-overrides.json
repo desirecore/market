@@ -1,14 +1,4 @@
 {
-  "chief-of-staff": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "上游 in-progress（测试中）、仅显式手动调用的统筹技能：将工作委派给新上下文后台子 Agent，主会话保留问答，并把有日期与提交依据的知识写入约定的 wiki，供后续会话续接；任务遇到阻力时先提议环境改进，用户接受后再执行。重复任务可在宿主支持时提议定期运行，仍需用户授权；需要子 Agent 能力及另行授权的 wiki、Git 和任务跟踪工具访问。"
-      },
-      "en-US": {
-        "shortDesc": "Upstream in-progress, explicitly user-invoked coordination skill: delegates work to fresh-context background subagents, keeps the conversation in the main session, and records dated, commit-cited knowledge in an agreed wiki for later sessions. After friction, offers environment changes before acting on acceptance. May propose recurring work where the host supports it; wiki, Git, tracker writes and schedules still require user authorization."
-      }
-    }
-  },
   "implement-spec": {
     "i18n": {
       "zh-CN": {
@@ -299,16 +289,6 @@
       }
     }
   },
-  "setup-pre-commit": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "在当前仓库配置 Husky pre-commit hooks，执行 lint-staged（Prettier）、类型检查与测试。"
-      },
-      "en-US": {
-        "shortDesc": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
-      }
-    }
-  },
   "grill-me": {
     "i18n": {
       "zh-CN": {
@@ -396,6 +376,16 @@
       },
       "en-US": {
         "shortDesc": "Upstream in-progress docs-site standard: defines a library documentation site's target state with quick starts, Learn, Guides and Reference, one home per fact, learning-order concepts, code examples checked against the source, full export coverage, cross-links and redirects. Use to write, restructure or audit a docs site, or to add checks that keep docs true to the code."
+      }
+    }
+  },
+  "ea": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "手动调用执行助理，委派子任务并将要点记入用户授权的 Wiki。需宿主支持子代理，发布任务前另需授权。"
+      },
+      "en-US": {
+        "shortDesc": "Invoke manually to delegate tasks and keep an approved wiki. Requires host subagents and separate authorization before filing issues."
       }
     }
   }

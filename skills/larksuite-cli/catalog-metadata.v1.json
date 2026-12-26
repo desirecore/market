@@ -28,7 +28,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-11T01:33:26Z",
+      "value": "2026-12-23T14:03:34Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -36,12 +36,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-11",
+      "value": "2026-12-23",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-11T01:33:26Z",
+      "value": "2026-12-23T14:03:34Z",
       "precision": "second"
     }
   },
@@ -49,7 +49,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/larksuite/cli.git",
-      "ref": "8c3fe096675f7acf8faa8638be10e6527e9ab2e8"
+      "ref": "7f640c3ba298099fe0234e110da1b8eab00b5d79"
     }
   },
   "governance": {
@@ -68,8 +68,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "8c3fe096675f7acf8faa8638be10e6527e9ab2e8",
-      "reviewedAt": "2026-12-11",
+      "reviewedRef": "7f640c3ba298099fe0234e110da1b8eab00b5d79",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

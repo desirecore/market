@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T06:46:08Z",
+  "reviewedAt": "2026-12-23T01:29:24Z",
   "source": {
     "url": "https://github.com/addyosmani/agent-skills.git",
-    "previousRef": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "previousRef": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
     "paths": [
       "skills/accessibility-engineering",
       "skills/api-and-interface-design",
@@ -46,7 +46,7 @@
     "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
   },
   "observedVersions": {},
-  "contentManifestSha256": "54902885f90b47198a061c6cc016cf30e60f4fb0b179a9c43ea87c803068a43f",
+  "contentManifestSha256": "767cae5c2c9eb9eec4e3caaa763064c0116528b62964ea4eeee11197f0aa9628",
   "fileCount": 55,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

@@ -29,6 +29,70 @@ class CandidateTests(unittest.TestCase):
         self.result = {"id": "sample", "kind": "skill", "url": self.entry["source"]["repoUrl"],
                        "ref": self.old, "head": self.new, "issues": [{"status": "outdated"}]}
 
+    def exercise_group(self, *, opened='', closed='', blocked='', fail=False, invalid=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            items = []
+            for name in ('sample', 'sample-zh'):
+                folder = root / 'skills' / name
+                folder.mkdir(parents=True)
+                entry = copy.deepcopy(self.entry)
+                entry.update(id=name)
+                entry['source']['path'] = 'skills/' + name
+                self.sidecar['governance']['availability'] = 'installable'
+                (folder / 'entry.json').write_text(json.dumps(entry))
+                (folder / 'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+                items.append(dict(self.result, id=name))
+            (root / 'results').write_text(json.dumps(items))
+            calls = []
+            def audit(entry, meta, result, **kw):
+                if entry['id'] == blocked:
+                    raise proposer.AuditBlocked('license changed')
+                return (*candidate(entry, meta, result), {'id':entry['id']})
+            def run(*args, cwd=None):
+                if args[:3] == ('gh','pr','list'):
+                    head = {'open':opened, 'closed':closed}.get(args[args.index('--state')+1])
+                    return json.dumps([dict(headRefName=head)] if head else [])
+                if args[:2] == ('git','ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('git','worktree','add'):
+                    shutil.copytree(root/'skills', Path(args[4])/'skills')
+                if args[0] == 'uv' and invalid and len(list(cwd.glob('skills/*/upstream-audit*'))) > 1:
+                    raise subprocess.CalledProcessError(1, args)
+                if args[:3] == ('gh','pr','create'):
+                    branch = args[args.index('--head')+1]
+                    calls.append((branch, '--draft' in args))
+                    if fail:
+                        raise subprocess.CalledProcessError(1, args)
+                    if proposer.members(branch):
+                        self.assertEqual({json.loads(p.read_text())['id'] for p in cwd.glob('skills/*/upstream-audit*')},
+                                         {'sample', 'sample-zh'})
+                return ''
+            with patch.object(proposer,'ROOT',root), patch.object(proposer,'check_identity'), \
+                    patch.object(proposer,'run',side_effect=run), patch.object(proposer,'audit_update',side_effect=audit), \
+                    patch.dict(os.environ, {'GITHUB_REPOSITORY':'desirecore/market'}), \
+                    patch('sys.argv',['propose',str(root/'results'),'--publish','--coverage-file',str(root/'out')]):
+                if fail:
+                    with self.assertRaises(SystemExit):
+                        proposer.main()
+                else:
+                    proposer.main()
+            return calls, [r['status'] for r in json.loads((root/'out').read_text())]
+
+    def test_same_source_one_ready_and_no_republishing(self):
+        branch = 'updates/group/sample+sample-zh-' + self.new[:12]
+        self.assertEqual(self.exercise_group(), ([(branch,False)], ['audit-passed']*2))
+        self.assertEqual(self.exercise_group(opened=branch), ([], ['already-open']*2))
+        self.assertEqual(self.exercise_group(closed=branch), ([], ['already-proposed']*2))
+        self.assertEqual(self.exercise_group(fail=True), ([(branch,False)], ['publish-failed']*2))
+        calls, _ = self.exercise_group(opened='updates/sample-zh-' + self.new[:12])
+        self.assertEqual(calls, [('updates/sample-' + self.new[:12],False)])
+
+    def test_group_validation_failure_falls_back_before_push_and_blocked_stays_separate(self):
+        singles = ['updates/' + name + '-' + self.new[:12] for name in ('sample','sample-zh')]
+        self.assertEqual(self.exercise_group(invalid=True)[0], [(n,False) for n in singles])
+        self.assertEqual(self.exercise_group(blocked='sample-zh')[0], [(singles[0],False),(singles[1],True)])
+
     def test_same_version_content_change_is_proposed_without_fake_review(self):
         before = copy.deepcopy((self.entry, self.sidecar))
         entry, sidecar = candidate(self.entry, self.sidecar, self.result)
@@ -140,6 +204,105 @@ class CandidateTests(unittest.TestCase):
     def test_audit_failure_keeps_old_review_and_draft(self):
         result = self.exercise_publish(audited=False)
         self.assertTrue(result['draft'])
+        self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.old)
+        self.assertEqual(result['coverage'][0]['status'], 'manual-review-required')
+
+    def _frontmatter_block(self, extra_gates=()):
+        error = proposer.AuditBlocked('名称、简介、依赖、兼容性或其他结构化声明有变化，需同步审核元数据和翻译')
+        error.findings = [
+            dict(id='sample', path='.', oldRef=self.old, newRef=self.new,
+                 gate='actual-pipeline-failure', state='blocked', origin='unknown',
+                 reason=str(error), repair='sync'),
+            dict(id='sample', path='SKILL.md', oldRef=self.old, newRef=self.new,
+                 gate='description-and-locales', state='manual_review', origin='changed',
+                 reason='Upstream description changed', repair='sync locales'),
+        ]
+        for gate in extra_gates:
+            error.findings.append(dict(id='sample', path='LICENSE', oldRef=self.old, newRef=self.new,
+                                       gate=gate, state='blocked', origin='changed',
+                                       reason='license changed', repair='human review'))
+        return error
+
+    def exercise_frontmatter_publish(self, *, recover=True, extra_gates=()):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); folder = root / 'skills/sample'; folder.mkdir(parents=True)
+            (folder/'entry.json').write_text(json.dumps(self.entry))
+            (folder/'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar))
+            results = root/'results.json'; results.write_text(json.dumps([self.result]))
+            updated, metadata = candidate(self.entry, self.sidecar, self.result)
+            metadata['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:source-license-metadata-v1')
+            metadata.setdefault('presentation', {}).setdefault('i18n', {})
+            updated.setdefault('i18n', {
+                'zh-CN': {'shortDesc': '已按当前上游简介更新的中文简介。'},
+                'en-US': {'shortDesc': 'Updated English listing summary for the current upstream description.'},
+            })
+            review = {
+                'schemaVersion': 1,
+                'reviewedBy': 'automated:static-diff-review',
+                'reviewedAt': '2026-12-24',
+                'notes': 'Static frontmatter/description sync.',
+                'acceptedFrontmatterSha256': {'': 'a' * 64},
+                'acceptedDescriptionAndLocales': {
+                    'fromRef': self.old, 'toRef': self.new,
+                    'files': [{'path': '', 'oldDescription': 'old', 'newDescription': 'new',
+                               'newFrontmatterSha256': 'a' * 64,
+                               'locales': {
+                                   'zh-CN': {'shortDesc': updated['i18n']['zh-CN']['shortDesc'],
+                                             'sha256': 'b' * 64, 'previousShortDesc': '旧'},
+                                   'en-US': {'shortDesc': updated['i18n']['en-US']['shortDesc'],
+                                             'sha256': 'c' * 64, 'previousShortDesc': 'old english'},
+                               }}],
+                },
+            }
+            files = {'skills/sample/special-review.v1.json': json.dumps(review, ensure_ascii=False, indent=2) + '\n'}
+            seen = {'created': [], 'draft': None, 'files': []}
+
+            def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return '[]'
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root/'skills', Path(args[4])/'skills'); return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    seen['created'].append(args[args.index('--head') + 1])
+                    seen['draft'] = '--draft' in args
+                    seen['review'] = json.loads((cwd/'skills/sample/special-review.v1.json').read_text()) if (cwd/'skills/sample/special-review.v1.json').exists() else None
+                    seen['entry'] = json.loads((cwd/'skills/sample/entry.json').read_text())
+                    seen['audit'] = json.loads((cwd/'skills/sample/upstream-audit.v1.json').read_text()) if (cwd/'skills/sample/upstream-audit.v1.json').exists() else None
+                    seen['metadata'] = json.loads((cwd/'skills/sample/catalog-metadata.v1.json').read_text())
+                return ''
+
+            recovered = ((updated, metadata), {'reviewer': 'automated:source-license-metadata-v1',
+                                               'source': {'previousRef': self.old, 'ref': self.new},
+                                               '_files': files}, None)
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'audit_update', side_effect=self._frontmatter_block(extra_gates)), \
+                 patch.object(proposer, 'try_recover_frontmatter_update',
+                              return_value=((updated, metadata, recovered[1] | {'_files': files}, review, files)
+                                            if recover else None)), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY':'desirecore/market', 'MARKET_MAINTAINER_LOGIN':'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results), '--publish', '--coverage-file', str(root/'coverage.json')]):
+                proposer.main()
+            seen['coverage'] = json.loads((root/'coverage.json').read_text())
+            return seen
+
+    def test_description_only_change_creates_ready_pr_with_synced_evidence(self):
+        result = self.exercise_frontmatter_publish(recover=True)
+        self.assertFalse(result['draft'])
+        self.assertEqual(result['coverage'][0]['status'], 'audit-passed')
+        self.assertEqual(result['review']['reviewedBy'], 'automated:static-diff-review')
+        self.assertEqual(result['review']['acceptedDescriptionAndLocales']['fromRef'], self.old)
+        self.assertEqual(result['review']['acceptedDescriptionAndLocales']['toRef'], self.new)
+        self.assertEqual(result['entry']['i18n']['zh-CN']['shortDesc'], '已按当前上游简介更新的中文简介。')
+        self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.new)
+        self.assertNotIn('_files', result['audit'])
+
+    def test_description_change_plus_license_blocker_stays_draft(self):
+        result = self.exercise_frontmatter_publish(recover=False, extra_gates=('installed-project-notice',))
+        self.assertTrue(result['draft'])
+        self.assertIsNone(result['review'])
         self.assertEqual(result['metadata']['governance']['compliance']['reviewedRef'], self.old)
         self.assertEqual(result['coverage'][0]['status'], 'manual-review-required')
 

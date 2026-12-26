@@ -99,8 +99,38 @@ skill scripts/prompts. A real exact-head human no-expansion review is the
 additional behavioral authority; automation does not invent that attestation. This mechanism PR itself is outside the allowed diff and must
 be reviewed/merged separately by a maintainer.
 
-Daily discovery remains 09:23 Asia/Singapore (GitHub can delay execution). Git
-and configured-source publishers each have a five-candidate cap. An existing
+Daily discovery is scheduled for 09:20 Asia/Singapore (GitHub can delay execution).
+Git and configured-source publishers each default to unlimited Ready PRs and
+30 new blocked drafts, ordered by oldest catalog update first.
+
+### Local source watches
+
+The optional `localWatches` list in `config/verified-updates.v1.json` is read-only.
+Each group fetches one repository and compares the selected paths, file modes
+and root license/notice files. A missing source or path is reported separately.
+Guizang PPT and Presentation Forge use their recorded `pinnedRef`. The five
+Anthropic paths named in [third-party notices](../THIRD_PARTY_NOTICES.md) use
+an `observedRef` because the original import revisions are unknown. This detects
+changes **after** that observation and makes no claim that local copies match it.
+Unchanged watches remain in `tracked-results.json` without individual issue rows.
+Review changes and reconcile local adaptations before advancing the baseline.
+Watches never grant admission, modify skill files or consume PR quotas.
+
+### Shared Git updates
+
+Up to eight installable Git pointers with distinct skill paths, the same repo,
+branch and target commit can share one Ready PR and one quota slot. The branch
+is `updates/group/<sorted-ids-joined-by-+>-<12-hex-pin>`. Held entries, collections
+and blocked audits stay out. A failed combined validation falls back to individual
+handling before any push. Publication failures never trigger duplicate submissions.
+The verified merge job rebuilds every member and checks the whole diff, pins and
+receipts. The general green-PR queue may refresh a branch but cannot merge a group.
+Existing grouped PRs stay untouched. Closed group pins are also suppressed when
+processing a subset using the latest 1,000 closed PRs.
+
+### Individual proposals
+
+An existing
 open PR for a skill is preserved, not overwritten; the same closed candidate is
 not recreated. When an existing **bot-authored Draft PR** for the exact same
 target SHA passes fresh re-audit under updated `main` policy/special-review
@@ -115,8 +145,19 @@ Non-installable entries (`availability != "installable"`, such as `listing-only`
 are reported as `governance-blocked` in coverage rather than opening doomed Draft
 PRs. For single-file size budgets, non-executable raster images (`.png`, `.jpg`,
 `.jpeg`, `.webp`) are permitted up to 5 MiB while scripts, code, SVGs, docs, and
-other files remain strictly capped at 1 MiB. Discovery/audit/validation failures retain old admission and
-become drafts/manual findings. Nothing automatically promotes listing-only.
+other files remain strictly capped at 1 MiB. When the only audit blocker is a skill name, description, or other frontmatter
+declaration change, the proposer syncs catalog metadata and bilingual listing
+descriptions, writes `special-review.v1.json` evidence bound to the exact old and
+new pins (`reviewedBy: automated:static-diff-review`), reruns the audit plus
+catalog, i18n and translation checks, and opens a normal ready-for-review PR if
+all of that passes. The resulting PR is for human review and is not auto-merged.
+If the sync or any check fails, or if the description change appears with any
+other blocker, the existing draft behavior is kept. Adding or removing any
+physical `SKILL.md` in the upstream repository, including files outside the
+declared collection paths, counts as a collection membership change and stays a
+draft for human review. Discovery/audit/validation
+failures otherwise retain old admission and become drafts/manual findings.
+Nothing automatically promotes listing-only.
 
 ## Offline checks
 

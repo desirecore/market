@@ -16,7 +16,9 @@ import tempfile
 from pathlib import Path
 
 from audit_skill_update import audit_update, AuditBlocked
+from frontmatter_sync import try_recover_frontmatter_update
 from tracked_updates import check_identity, EMAIL
+from update_groups import MAX_ITEMS, group_branch, members, single_id, source_key
 
 ROOT = Path(__file__).resolve().parents[2]
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -69,6 +71,9 @@ def prepare_proposal(entry: dict, metadata: dict, result: dict, candidate_view=N
         updated, sidecar, audit = audit_update(entry, metadata, result, special_review=special_review, candidate_view=candidate_view)
         return (updated, sidecar), audit, None
     except (AuditBlocked, OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, subprocess.SubprocessError) as error:
+        recovered = _recover_frontmatter_proposal(entry, metadata, result, error)
+        if recovered is not None:
+            return recovered
         # 保留旧审核证据；失败必须可见，不能改成机器审核已通过。
         if not hasattr(error, 'findings'):
             error.findings = [dict(id=entry['id'], path=entry.get('source', {}).get('path') or '.', oldRef=result['ref'], newRef=result['head'], gate='source-static-audit', state='blocked', origin='unknown', reason=type(error).__name__ + ': ' + str(error), repair='读取精确来源并重跑实际失败审核；不能推断未执行阶段已通过。 / Read exact source objects and rerun the failed audit; unexecuted stages are not passes.')]
@@ -78,6 +83,41 @@ def prepare_proposal(entry: dict, metadata: dict, result: dict, candidate_view=N
                 reason='审核已阻断，本提案器没有运行其后的目录/本地化/合集生成校验。 / Audit blocked; this proposer did not run subsequent catalog, localization or collection-generation validators.',
                 repair='先修复审核门槛，再实际运行并记录每条校验；不得把未运行说成通过。 / Fix audit gates, then execute and record each validator; unrun checks are not passes.'))
         return proposed, None, FailureReason(error)
+
+
+def _load_child_overrides(item_id: str) -> dict | None:
+    path = ROOT / "skills" / item_id / "collection-child-overrides.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text())
+    return data if isinstance(data, dict) else None
+
+
+def _recover_frontmatter_proposal(entry: dict, metadata: dict, result: dict, error: BaseException):
+    """If the only blocker is a name/description/frontmatter change, sync listing copy and re-audit."""
+    if not isinstance(error, AuditBlocked):
+        return None
+    review_path = ROOT / "skills" / entry["id"] / "special-review.v1.json"
+    try:
+        special_review = json.loads(review_path.read_text()) if review_path.is_file() else None
+    except (OSError, ValueError):
+        return None
+    recovered = try_recover_frontmatter_update(
+        entry, metadata, result, special_review, error, overrides=_load_child_overrides(entry["id"]),
+    )
+    if recovered is None:
+        return None
+    updated, sidecar, audit, _review, files = recovered
+    audit = dict(audit)
+    audit["_files"] = files
+    return (updated, sidecar), audit, None
+
+
+def _proposal_extra_files(audit: dict | None) -> dict:
+    if not isinstance(audit, dict):
+        return {}
+    extra = audit.pop("_files", None)
+    return extra if isinstance(extra, dict) else {}
 
 
 def coverage(results: list[dict], root: Path = ROOT) -> list[dict]:
@@ -265,6 +305,8 @@ def _is_automated_draft_only(item_id: str, pr_details: dict) -> bool:
         f"skills/{item_id}/entry.json",
         f"skills/{item_id}/catalog-metadata.v1.json",
         f"skills/{item_id}/upstream-audit.v1.json",
+        f"skills/{item_id}/special-review.v1.json",
+        f"skills/{item_id}/collection-child-overrides.json",
     }
     review_prefix = f"docs/update-reviews/{item_id}-"
     files = pr_details.get("files") or []
@@ -318,6 +360,7 @@ def promote_verified_draft_pr(
                 return False, "同步 main 时存在冲突，保持草稿由人工处理 / Merge with main conflicted; kept as draft"
 
             paths = []
+            extra_files = _proposal_extra_files(audit)
             for path, data in zip((entry_path, metadata_path), proposed):
                 rel = path.relative_to(ROOT)
                 (checkout / rel).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
@@ -325,6 +368,11 @@ def promote_verified_draft_pr(
             audit_path = f"skills/{item_id}/upstream-audit.v1.json"
             (checkout / audit_path).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
             paths.append(audit_path)
+            for rel, text in extra_files.items():
+                destination = checkout / rel
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_text(text)
+                paths.append(rel)
 
             # Remove any stale blocked review JSON for this item if present on the draft branch
             review_dir = checkout / "docs/update-reviews"
@@ -429,12 +477,181 @@ def order_results(results: list[dict], root: Path, order: str) -> list[dict]:
     return sorted(results, key=lambda r: _catalog_updated_sort_key(root, str(r.get("id", ""))))
 
 
+def batch_index(results, by_id, id_filter, excluded):
+    buckets = {}
+    for result in results:
+        name = result.get('id', '')
+        if (result.get('kind') != 'skill' or not SLUG.fullmatch(name) or name in excluded
+                or (id_filter is not None and name not in id_filter)
+                or by_id.get(name, {}).get('status') != 'queued'):
+            continue
+        folder = ROOT / 'skills' / name
+        if not (folder / 'catalog-metadata.v1.json').is_file():
+            continue
+        key = source_key(folder)
+        if key:
+            url, branch, path = key
+            buckets.setdefault((url, branch, result.get('head')), {})[name] = (result, path)
+    batches = {}
+    for bucket in buckets.values():
+        items = list(bucket.values())
+        for offset in range(0, len(items), MAX_ITEMS):
+            chunk = items[offset:offset + MAX_ITEMS]
+            if len(chunk) > 1 and len({path for _, path in chunk}) == len(chunk):
+                batches[chunk[0][0]['id']] = [r for r, _ in chunk]
+    return batches
+
+
+def prepare_batch(batch, repository, publish, prepared):
+    ready = {}
+    for result in batch:
+        name = result['id']
+        folder = ROOT / 'skills' / name
+        entry, meta = (json.loads((folder / file).read_text())
+                       for file in ('entry.json', 'catalog-metadata.v1.json'))
+        if not candidate(entry, meta, result):
+            continue
+        single = f"updates/{name}-{result['head'][:12]}"
+        if publish and (prior_pr(repository, single) or remote_branch_tip(single, ROOT) is not None):
+            continue
+        prepared[name] = prepare_proposal(entry, meta, result)
+        proposed, audit, _ = prepared[name]
+        if proposed and audit:
+            ready[name] = (result, proposed, audit)
+    return ready
+
+
+def prior_pr(repository, branch):
+    return json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "all",
+                          "--head", branch, "--json", "number"))
+
+
+def validate_skill(checkout, name, entry):
+    run("uv", "run", "--quiet", "scripts/i18n/validate-i18n.py", f"skills/{name}", cwd=checkout)
+    run("uv", "run", "--quiet", "scripts/i18n/translate.py", "--check", f"skills/{name}", cwd=checkout)
+    if entry.get('children'):
+        run("uv", "run", "--quiet", "scripts/gen-collection-children.py", "--check", name, cwd=checkout)
+
+
+def publish_batch(repository, actor, branch, ready):
+    """Fall back to single-item handling only before any remote write."""
+    with tempfile.TemporaryDirectory(prefix='market-group-') as tmp:
+        checkout = Path(tmp) / 'checkout'
+        run('git', 'worktree', 'add', '--detach', str(checkout), 'HEAD')
+        try:
+            paths, pins = [], []
+            for name, (result, proposed, audit) in ready.items():
+                pins.append(f"| {name} | {result['ref']} | {result['head']} |")
+                extra_files = _proposal_extra_files(audit)
+                for file, value in zip(('entry.json', 'catalog-metadata.v1.json', 'upstream-audit.v1.json'),
+                                       (*proposed, audit)):
+                    path = f'skills/{name}/{file}'
+                    (checkout / path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+                    paths.append(path)
+                for path, text in extra_files.items():
+                    destination = checkout / path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_text(text)
+                    paths.append(path)
+            try:
+                run('uv', 'run', '--quiet', 'scripts/catalog/validate_catalog_metadata.py', '--require-complete', cwd=checkout)
+                for name, (_, proposed, _) in ready.items():
+                    validate_skill(checkout, name, proposed[0])
+            except subprocess.CalledProcessError:
+                return False
+            title = 'chore(market): 更新同源技能 ' + ', '.join(sorted(ready))
+            body = Path(tmp) / 'body.md'
+            body.write_text('## 改了什么 / What Changed\n\n合并同源技能快照更新。 / Group related Git pins.\n\n'
+                            '## 修改前 / Before\n\n各技能固定在下表的旧提交。 / Each skill used the previous pin below.\n\n'
+                            '## 修改后 / After\n\n| 技能 / Skill | 旧 / Before | 新 / After |\n|---|---|---|\n'
+                            + '\n'.join(pins) + '\n\n## 影响了什么 / Impact\n\n仅更新以下文件。 / Changed files only\n\n'
+                            + '\n'.join('- ' + path for path in paths) +
+                            '\n\n## 怎么验证 / Verification\n\n逐项静态审核、目录及翻译检查通过。未安装或运行上游代码。'
+                            ' / Per-skill audits, catalog and translation checks passed. No installation or runtime tests.\n')
+            run('git', 'add', '--', *paths, cwd=checkout)
+            run('git', '-c', f'user.name={actor}', '-c', f'user.email={EMAIL}', 'commit', '-m', title, cwd=checkout)
+            push_new_branch(branch, checkout)
+            run('gh', 'pr', 'create', '--repo', repository, '--base', 'main', '--head', branch,
+                '--title', title, '--body-file', str(body), cwd=checkout)
+            return True
+        finally:
+            run('git', 'worktree', 'remove', '--force', str(checkout))
+
+
+def propose_collection_drafts(results, rows, id_filter, open_heads, repository, actor, publish, budget):
+    """Share the ordinary proposer's reviewer, ordering, draft budget and failure handling."""
+    from sync_collection_drift import is_drift, prepare_draft, read_collection
+
+    for result in results:
+        if budget <= 0:
+            break
+        name = result.get("id")
+        if (not is_drift(result) or name not in rows or (id_filter is not None and name not in id_filter)
+                or rows[name]["status"] != "manual-review-required"):
+            continue
+        branch = f"collection-sync/{name}-{result['head'][:12]}"
+        phase = "snapshot"
+        try:
+            if not read_collection(ROOT / "skills" / name, result):
+                continue
+            if publish:
+                phase = "existing-pr"
+                if any(name in members(head) or (
+                    head.startswith(("updates/", "collection-sync/")) and single_id(head) == name
+                ) for head in open_heads):
+                    rows[name].update(status="already-open", reason="已有更新草稿或 PR，保留原提交")
+                    continue
+                if prior_pr(repository, branch) or prior_pr(repository, f"updates/{name}-{result['head'][:12]}"):
+                    rows[name].update(status="already-proposed", reason="同一快照已有 PR 记录")
+                    continue
+                if remote_branch_tip(branch, ROOT) is not None:
+                    raise ValueError("existing branch without matching PR")
+            phase = "generate-and-validate"
+            with tempfile.TemporaryDirectory(prefix="market-collection-") as tmp:
+                checkout = Path(tmp) / "checkout"
+                run("git", "worktree", "add", "--detach", str(checkout), "HEAD")
+                try:
+                    paths, body = prepare_draft(checkout, result)
+                    if publish:
+                        phase = "base-check"
+                        if (os.environ.get("GITHUB_REF") != "refs/heads/main"
+                                or run("git", "rev-parse", "HEAD", cwd=checkout) != remote_branch_tip("main", ROOT)):
+                            raise ValueError("publish requires current trusted main")
+                        phase = "commit"
+                        title = f"chore(market): 同步 {name} 上游合集子技能清单（草稿）"
+                        body_path = Path(tmp) / "body.md"
+                        body_path.write_text(body, encoding="utf-8")
+                        run("git", "add", "--", *paths, cwd=checkout)
+                        run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
+                            "commit", "-m", title, cwd=checkout)
+                        phase = "push"
+                        push_new_branch(branch, checkout)
+                        phase = "create-pr"
+                        run("gh", "pr", "create", "--repo", repository, "--base", "main", "--head", branch,
+                            "--draft", "--title", title, "--body-file", str(body_path), cwd=checkout)
+                        open_heads.add(branch)
+                    budget -= 1
+                    outcome = "已创建草稿" if publish else "只读预演，未创建草稿"
+                    rows[name].update(reason=f"upstream-path-change · {outcome} · {branch} · 保留旧审核，须人工复核")
+                    print(name, rows[name]["reason"])
+                finally:
+                    run("git", "worktree", "remove", "--force", str(checkout))
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+            # Never forward arbitrary upstream filenames or subprocess output into the public report.
+            status = "publish-failed" if publish else "not-checked"
+            rows[name].update(status=status, reason=f"合集草稿处理失败 / {phase} ({type(error).__name__})")
+            print(name, rows[name]["reason"])
+            return False
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--publish", action="store_true", help="显式创建 PR；默认只做来源核验并输出结果")
     parser.add_argument("--limit", type=int, default=0, help="本轮最多新开正式 PR 数；0 表示不限")
     parser.add_argument("--draft-limit", type=int, default=-1, help="本轮最多新开草稿 PR 数；0 表示不限，-1 表示与 --limit 一致")
+    parser.add_argument("--sync-collections", action="store_true", help="剩余草稿额度内最多生成五个合集路径迁移草稿")
     parser.add_argument("--only-ready", action="store_true", help="仅发布静态核验通过的正式 PR，不新开阻断草稿 PR")
     parser.add_argument("--ids", default="", help="可选：逗号分隔的技能 ID 筛选列表（留空表示全部）")
     parser.add_argument("--order", choices=("oldest-updated", "alphabetical"), default="oldest-updated",
@@ -470,11 +687,23 @@ def main() -> None:
     else:
         draft_cap = ready_cap
     try:
-        open_heads = set()
         open_prs = []
         if args.publish:
-            open_prs = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "open", "--limit", "1000", "--json", "number,headRefOid,isDraft,headRefName"))
-            open_heads = {pr['headRefName'] for pr in open_prs}
+            open_prs = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "open", "--limit", "1000", "--json", "number,headRefOid,isDraft,isCrossRepository,headRefName"))
+            open_prs = [pr for pr in open_prs if not pr.get("isCrossRepository")]
+        open_heads = {pr['headRefName'] for pr in open_prs}
+        grouped = {name: head for head in open_heads for name in members(head)}
+        singles = {single_id(head) for head in open_heads if head.startswith('updates/')}
+        closed = set()
+        if args.publish and any(row['status'] == 'queued' for row in rows):
+            history = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "closed",
+                                     "--limit", "1000", "--json", "isCrossRepository,headRefName"))
+            closed = {(pr['headRefName'][-12:], name) for pr in history
+                      if not pr.get('isCrossRepository') for name in members(pr['headRefName'])}
+        suppressed = {r['id'] for r in results if r.get('kind') == 'skill'
+                      and ((r.get('head') or '')[:12], r['id']) in closed}
+        batches = batch_index(results, by_id, id_filter, singles | set(grouped) | suppressed)
+        prepared, handled = {}, set()
         ready_count = 0
         draft_count = 0
         existing_rechecks = 0
@@ -486,6 +715,8 @@ def main() -> None:
             if id_filter is not None and item_id not in id_filter:
                 if item_id in by_id and by_id[item_id]["status"] == "queued":
                     by_id[item_id].update(status="not-checked", reason="未在本次 --ids 筛选范围内 / Excluded by --ids filter")
+                continue
+            if item_id in handled:
                 continue
             folder = ROOT / "skills" / item_id
             entry_path, metadata_path = folder / "entry.json", folder / "catalog-metadata.v1.json"
@@ -524,10 +755,16 @@ def main() -> None:
                 continue
             branch = f"updates/{item_id}-{result['head'][:12]}"
             # 保留审核者已编辑的候选；已关闭候选也不在下一轮重新创建。
-            if any(head.startswith(f"updates/{item_id}-") for head in open_heads):
+            if item_id in grouped:
+                by_id[item_id].update(status="already-open", reason="已有同源 PR，保留原提交 / " + grouped[item_id])
+                continue
+            if item_id in suppressed and item_id not in singles:
+                by_id[item_id].update(status="already-proposed", reason="同一快照已有合并提案 / Already proposed in a group")
+                continue
+            if item_id in singles:
                 if recheck_budget is None or existing_rechecks < recheck_budget:
                     existing_rechecks += 1
-                    pr = next(pr for pr in open_prs if pr['headRefName'].startswith(f"updates/{item_id}-"))
+                    pr = next(pr for pr in open_prs if pr['headRefName'].startswith("updates/") and single_id(pr['headRefName']) == item_id)
                     view_error = None
                     try:
                         view = read_existing_candidate(repository, item_id, pr)
@@ -554,7 +791,7 @@ def main() -> None:
                             except (OSError, ValueError, subprocess.SubprocessError) as error:
                                 promote_note = f"轮换过期草稿失败，保留原草稿 / Stale draft rotation failed: {error}"
                     if rotated:
-                        open_heads.discard(pr["headRefName"])
+                        singles.discard(item_id)
                     else:
                         default_ok_reason = (
                             promote_note if promoted else (
@@ -571,18 +808,44 @@ def main() -> None:
                 else:
                     by_id[item_id].update(status="not-checked", reason="已有 PR，本轮复核预算未覆盖；未修改 / Existing PR exceeds re-audit budget; untouched")
                     continue
-            existing = json.loads(run("gh", "pr", "list", "--repo", repository, "--state", "all",
-                                      "--head", branch, "--json", "number")) if args.publish else []
-            if existing:
-                by_id[item_id].update(status="already-proposed", reason="同一快照已有 PR 记录，不重复提交")
-                continue
             if not separate_draft_quota and ready_cap is not None and (ready_count + draft_count) >= ready_cap:
                 continue
             ready_full = ready_cap is not None and ready_count >= ready_cap
             draft_full = draft_cap is not None and draft_count >= draft_cap
             if ready_full and draft_full:
                 continue
-            proposed, audit, reason = prepare_proposal(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
+            if item_id in batches and not ready_full:
+                batch = batches[item_id]
+                try:
+                    ready = prepare_batch(batch, repository, args.publish, prepared)
+                    combined = group_branch(ready, result['head'])
+                    if members(combined):
+                        if args.publish and prior_pr(repository, combined):
+                            for name in ready:
+                                by_id[name].update(status='already-proposed', reason='同一组快照已有 PR / Already proposed')
+                            handled.update(ready)
+                        elif args.publish and remote_branch_tip(combined, ROOT) is not None:
+                            raise ValueError('Existing grouped branch without a matching PR')
+                        elif not args.publish or publish_batch(repository, actor, combined, ready):
+                            for name in ready:
+                                by_id[name].update(status='audit-passed', reason='逐项核验通过 / Group: ' + combined)
+                            handled.update(ready)
+                            ready_count += 1
+                except (ValueError, OSError, subprocess.SubprocessError) as error:
+                    publish_incomplete = True
+                    stage = ' '.join(error.cmd[:2]) if isinstance(error, subprocess.CalledProcessError) else type(error).__name__
+                    for member in batch:
+                        handled.add(member['id'])
+                        by_id[member['id']].update(status='publish-failed', reason=f'同源提案未确认 / Group publication unconfirmed ({stage})')
+                if item_id in handled:
+                    continue
+                ready_full = ready_cap is not None and ready_count >= ready_cap
+                if ready_full and (draft_full or not separate_draft_quota):
+                    continue
+            if args.publish and prior_pr(repository, branch):
+                by_id[item_id].update(status="already-proposed", reason="同一快照已有 PR 记录，不重复提交")
+                continue
+            proposed, audit, reason = prepared.get(item_id) or prepare_proposal(json.loads(entry_path.read_text()), sidecar_data, result)
             if proposed is None:
                 by_id[item_id].update(status="manual-review-required", reason=reason)
                 continue
@@ -630,17 +893,24 @@ def main() -> None:
                     for path, data in zip((entry_path, metadata_path), proposed):
                         (checkout / path.relative_to(ROOT)).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
                     paths = [f"skills/{item_id}/entry.json", f"skills/{item_id}/catalog-metadata.v1.json"]
+                    extra_files = _proposal_extra_files(audit) if audit else {}
+                    extra_baselines = {
+                        rel: ((checkout / rel).read_bytes() if (checkout / rel).exists() else None)
+                        for rel in extra_files
+                    }
                     if audit:
                         audit_path = f"skills/{item_id}/upstream-audit.v1.json"
                         baseline_audit = (checkout / audit_path).read_bytes() if (checkout / audit_path).exists() else None
                         (checkout / audit_path).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+                        for rel, text in extra_files.items():
+                            destination = checkout / rel
+                            destination.parent.mkdir(parents=True, exist_ok=True)
+                            destination.write_text(text)
+                            paths.append(rel)
                         try:
                             # 只运行受审仓库自己的元数据校验，不运行上游代码。
                             run("uv", "run", "--quiet", "scripts/catalog/validate_catalog_metadata.py", "--require-complete", cwd=checkout)
-                            run("uv", "run", "--quiet", "scripts/i18n/validate-i18n.py", f"skills/{item_id}", cwd=checkout)
-                            run("uv", "run", "--quiet", "scripts/i18n/translate.py", "--check", f"skills/{item_id}", cwd=checkout)
-                            if proposed[0].get('children'):
-                                run("uv", "run", "--quiet", "scripts/gen-collection-children.py", "--check", item_id, cwd=checkout)
+                            validate_skill(checkout, item_id, proposed[0])
                         except subprocess.CalledProcessError as error:
                             print(error.stdout or error.stderr or '目录校验失败')
                             audit, reason = None, '目录或本地化元数据校验未通过；保持草稿，不能发布。 / Catalog/localization validation failed: ' + str(error.cmd) + '\n' + str(error.stdout or error.stderr or '')[-6000:]
@@ -648,6 +918,15 @@ def main() -> None:
                             fallback = candidate(json.loads(entry_path.read_text()), json.loads(metadata_path.read_text()), result)
                             for path, data in zip((entry_path, metadata_path), fallback):
                                 (checkout / path.relative_to(ROOT)).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+                            for rel, content in extra_baselines.items():
+                                target = checkout / rel
+                                if content is None:
+                                    if target.exists():
+                                        target.unlink()
+                                else:
+                                    target.write_bytes(content)
+                                if rel in paths:
+                                    paths.remove(rel)
                             # Preserve an actual old receipt; failures are separate evidence,
                             # never a replacement or a forged successful new receipt.
                             if baseline_audit is None:
@@ -695,6 +974,13 @@ def main() -> None:
                     publish_incomplete = True
                 finally:
                     run("git", "worktree", "remove", "--force", str(checkout))
+        if args.sync_collections and not args.only_ready and not publish_incomplete:
+            remaining = 5 if draft_cap is None else min(5, draft_cap - draft_count)
+            if not separate_draft_quota and ready_cap is not None:
+                remaining = min(remaining, ready_cap - ready_count - draft_count)
+            publish_incomplete = not propose_collection_drafts(
+                results, by_id, id_filter, open_heads, repository, actor, args.publish, remaining,
+            )
     finally:
         write_coverage(rows, args.coverage_file)
     if publish_incomplete:

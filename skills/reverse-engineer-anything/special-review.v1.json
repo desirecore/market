@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "automated:static-diff-review",
-  "reviewedAt": "2026-12-22",
-  "notes": "PR #631, 6080e99e24e612fc8dae512599f2327e1b8c8e74 -> 98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0. Both listing summaries cover JVM bytecode and the separate Vineflower/Java prerequisites. The selected directory changes only SKILL.md and references/native-and-artifacts.md. The skill stays at 64.0.0. The root CLI declares 7.1.0. Changes to root development scripts and licenses/README.md are outside the installation scope. Root MIT LICENSE unchanged (SHA-256 798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b). Static review only. No upstream execution, independent approval or runtime certification.",
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-25",
+  "notes": "PR #686: reverse-engineer-anything b96f5bec71da -> cc554480e87a. Removed stale historical acceptedDescriptionAndLocales receipt (frontmatter and description are unchanged in this snapshot). Root MIT LICENSE unchanged under allowCarryForwardWhenUnchanged=true.",
   "acceptedClientAttachedNotices": {
     "sourceRef": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
     "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
@@ -30,29 +30,5 @@
   "allowOutOfScopeRootLicenseDirCarryForward": true,
   "acceptedFrontmatterSha256": {
     ".agents/skills/reverse-engineer-anything": "051765291934b232a2811f6f74a72d65a70715f216276fd715861dc7e8935e93"
-  },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
-    "toRef": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0",
-    "files": [
-      {
-        "path": ".agents/skills/reverse-engineer-anything",
-        "oldDescription": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
-        "newDescription": "Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
-        "newFrontmatterSha256": "051765291934b232a2811f6f74a72d65a70715f216276fd715861dc7e8935e93",
-        "locales": {
-          "zh-CN": {
-            "previousShortDesc": "基于证据分析二进制、软件包与应用行为，也可录制网页应用生成智能体环境包。需另备受支持的 Node.js/npm、rea-agents CLI 或已注册的 REA MCP；原生分析、插桩调试、抓包与信号记录等流程需另备目标相关工具及权限，Hopper、IDA、Fiddler Everywhere 等商业提供方须另行授权付费，运行环境包还需 AgentEnv 与 Docker；代为操作浏览器、录制环境或插桩调试目标前须获授权。安装本技能仅提供指引，不安装工具或注册服务；依赖不可用时先处理阻碍，不编造结果。",
-            "shortDesc": "分析获授权的软件包、原生应用和 JVM 字节码，可为网页或 Linux 桌面应用录制 AgentEnv 环境。需 Node.js、npm 和 REA CLI 或已注册的 REA MCP。JVM 导出另需 Vineflower 和 Java，运行环境包另需 AgentEnv 和 Docker。录制、调试和访问设备须获授权，Hopper、IDA 等商业工具需另行授权付费。仅安装技能说明，缺依赖时停止对应操作。",
-            "sha256": "e79b43ceadac6c7d16723ec3c71b348ba664e2a56e7856e1415b8cf5aba7441f"
-          },
-          "en-US": {
-            "previousShortDesc": "Evidence-led reverse analysis of binaries, packages and app behavior, plus agent environment bundles recorded from web applications. Requires supported Node.js/npm and rea-agents CLI or a registered REA MCP server; target-specific tools, permissions and any commercial provider licenses (e.g. Hopper, IDA, Fiddler Everywhere) are separate, and running an environment bundle needs AgentEnv and Docker. Agent-driven browser actions, environment recording and native instrumentation or debugging need operator authorization. Installing this skill only supplies instructions; it does not install tools or register services. Resolve missing dependencies before claiming results.",
-            "shortDesc": "Analyze authorized packages, native apps and JVM bytecode, or record AgentEnv bundles for web and Linux desktop apps. Requires Node.js, npm and the REA CLI or registered REA MCP. JVM export needs Vineflower and Java. Running bundles needs AgentEnv and Docker. Recording, debugging and device access require permission. Commercial tools such as Hopper and IDA require separate licenses and fees. Installs instructions only. Stop if prerequisites are missing.",
-            "sha256": "3f62a4701a3a72ae6e8958523943c0f78455d9c5cd11716f554fafd4b6f128be"
-          }
-        }
-      }
-    ]
   }
 }

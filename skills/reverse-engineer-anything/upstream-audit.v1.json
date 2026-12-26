@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-22T06:49:19Z",
+  "reviewedAt": "2026-12-25T02:05:00Z",
   "source": {
     "url": "https://github.com/morluto/rea.git",
-    "previousRef": "6080e99e24e612fc8dae512599f2327e1b8c8e74",
-    "ref": "98f8f53e9b9a20c7bcd8e9fc84c619982c37b3d0",
+    "previousRef": "b96f5bec71dadfea81ac71b550f7f91819976c81",
+    "ref": "cc554480e87a4a2e6d97750e43bb3f01f98d20a1",
     "paths": [
       ".agents/skills/reverse-engineer-anything"
     ]
@@ -26,7 +26,7 @@
     "licenses/MIT-template.txt": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
     "licenses/MinGW-w64-runtime.txt": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd",
     "licenses/Node-22.19.0-LICENSE.txt": "e991d81497a85bb24fc6bffae0a3637a6accd6c6bc5ce1f2c5698bd555cf9d49",
-    "licenses/README.md": "1465e93afa4819e390d7b49de37e5a4a59cd5849012853bc37a63f47f0041cf7",
+    "licenses/README.md": "8c0f95cbcabb79fcbd7303f0a9898b5fa8202c35c59a6c0f233ff2deedb86dad",
     "licenses/cfworker-MIT.txt": "376944252ab78ca6b41aee44ddea8894927ee67891e77e61eb9d59af63e35094",
     "licenses/dotnet-runtime-MIT.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
     "licenses/dotnet-wpf-MIT.txt": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
@@ -37,7 +37,7 @@
     "licenses/microsoft-uf2-MIT.txt": "c581accf1e5449482b70ac5fcdfb171599317ccff559cf0794d771671486f800",
     "licenses/napi-rs-MIT.txt": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
     "licenses/nativeaot-parser-MIT.txt": "7f6ad98b7d1d65a39daf369ab2bda361b617f9bb01cc3706a5217d7578ed6b05",
-    "licenses/npm-dependencies.txt": "b14173bd1db9abefb9956e25a593e0bbe77f98d4142054834629ddb717c89613",
+    "licenses/npm-dependencies.txt": "ee72ee54dfc41172ef84057498626cff61f60adf5cfd8939bf2b79d3af3b8b5e",
     "licenses/npm-runtime-notices.txt": "ca1d076851b2e06e285ba039ea80f7044a0338420882908fa96deee2e801f14f",
     "licenses/pefile-2024.8.26-LICENSE.txt": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
     "licenses/protobuf-es-v2.17.0-LICENSE.txt": "c04b4216f1cd4c5a4f7fb2f2a1b0ae70d847e9e0cac7c9dee9bf8cc03177c449",
@@ -47,20 +47,19 @@
   "observedVersions": {
     ".agents/skills/reverse-engineer-anything": "64.0.0"
   },
-  "contentManifestSha256": "517a3fd8f055923d3c42a7cff240b37f62441b37c2f4af32399fe5b61c1f4ca6",
+  "contentManifestSha256": "af34454e56e9a271de34c6512b23887db8dee630b99422ccb813ce1d4ee3409f",
   "fileCount": 12,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
     "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
     "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。",
-    "上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。",
     "所选安装子目录外的仓库根依赖清单如有变化，已按子目录隔离规则记录而不作为安装范围运行时前置条件阻断；安装子目录内的依赖清单仍逐项严格核对。",
     "所选安装子目录外的根 licenses/ 等第三方许可目录如有变化，已更新文件摘要而不阻断；根 LICENSE/NOTICE/COPYING 文件及安装范围内的通知仍严格核对。"
   ],
   "specialReview": {
-    "reviewedBy": "automated:static-diff-review",
-    "reviewedAt": "2026-12-22",
+    "reviewedBy": "mashagua",
+    "reviewedAt": "2026-12-25",
     "excludePaths": [],
     "budgetExemptPaths": []
   }

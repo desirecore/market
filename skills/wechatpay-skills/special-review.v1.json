@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-25",
+  "notes": "PR #681: wechatpay-skills 1220a8404e3a -> 3f400f670fec. Registered DesireCore v10.0.220 client-attached root MIT LICENSE.md (SHA-256 a8dbe95ff684ca39567ba8d238cc10b9b5380b9c25c4e91e0e5ebc9b349a0a8e, byte-identical) with allowCarryForwardWhenUnchanged=true. Install scope wechatpay-payment-integration has no colliding top-level notice files.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "3f400f670fec934a55ed9a4ded343febfe92adee",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-25T02:05:00Z",
+    "noticeRootPath": "LICENSE.md",
+    "noticeSha256": "a8dbe95ff684ca39567ba8d238cc10b9b5380b9c25c4e91e0e5ebc9b349a0a8e",
+    "scopes": [
+      {
+        "path": "wechatpay-payment-integration",
+        "attached": [
+          {
+            "name": "LICENSE.md",
+            "sourceName": "LICENSE.md",
+            "sha256": "a8dbe95ff684ca39567ba8d238cc10b9b5380b9c25c4e91e0e5ebc9b349a0a8e"
+          }
+        ]
+      }
+    ]
+  }
+}

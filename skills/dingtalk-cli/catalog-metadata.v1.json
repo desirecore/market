@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:31Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-22",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-22T01:26:31Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-      "ref": "6a854d44c12d58ded317c30c95e777fb0f13406c"
+      "ref": "778ab6a6844c30f8f9117aefb3ade15084aae932"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "6a854d44c12d58ded317c30c95e777fb0f13406c",
-      "reviewedAt": "2026-12-22",
+      "reviewedRef": "778ab6a6844c30f8f9117aefb3ade15084aae932",
+      "reviewedAt": "2026-12-25",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -208,11 +208,11 @@
             "i18n": {
               "en-US": {
                 "name": "dingtalk-calendar",
-                "summary": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees. Command prefix: dws calendar."
+                "summary": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
               },
               "zh-CN": {
                 "name": "dingtalk-calendar",
-                "summary": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人。命令前缀 dws calendar。"
+                "summary": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
               }
             },
             "tags": []
@@ -333,11 +333,11 @@
             "i18n": {
               "en-US": {
                 "name": "dingtalk-event",
-                "summary": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
+                "summary": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invite/end events, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
               },
               "zh-CN": {
                 "name": "dingtalk-event",
-                "summary": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
+                "summary": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请/结束、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
               }
             },
             "tags": []

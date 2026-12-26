@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/alchaincyf/nuwa-skill.git",
     "repoBranch": "main",
-    "ref": "5512559b3a37f2466e28a421216c152bca2ccb5f"
+    "ref": "c012a1adc62fe545d1d78119e75df0a96c12dd84"
   },
-  "latestVersion": "2.0.2"
+  "latestVersion": "2.0.3"
 }

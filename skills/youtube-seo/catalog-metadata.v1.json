@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "youtube-seo"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "zh-CN": {
+        "name": "YouTube 章节与发布文案",
+        "summary": "用带时间戳的字幕制作 YouTube 章节、标题和简介。可选 Scribiz 转录与 AI SEO Tracker 跟踪服务需另行配置，可能收费。",
+        "description": "可直接提供 SRT 或 VTT 字幕。没有时间戳时停止编排章节。可生成博客嵌入与视频结构化数据，写入需授权。不会代为发布。 收录 Agentic Awesome Skills 中改编自 Ilias Ism 的指引。安装内容为 Markdown 文档和 MIT 许可证，需支持 Agent Skills 的宿主。无需另装 AAS Core。"
+      },
+      "en-US": {
+        "name": "YouTube SEO",
+        "summary": "Draft YouTube chapters, titles and descriptions from timed captions. Optional Scribiz and AI SEO Tracker require separate setup and may charge fees.",
+        "description": "Use local SRT or VTT captions. Stop without timestamps. Blog embeds and structured data require permission to edit files. No automatic publishing. Adapted from Ilias Ism in Agentic Awesome Skills. Includes Markdown documentation and the MIT license. Requires an Agent Skills host. AAS Core is optional."
+      }
+    },
+    "category": "business",
+    "tags": [
+      "youtube",
+      "chapters",
+      "video-seo"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-20",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "path": "skills/youtube-seo"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "skills/youtube-seo/LICENSE"
+    },
+    "redistribution": "allowed",
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    },
+    "upstreamMaintainer": {
+      "name": "sickn33",
+      "verified": false,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "skills/youtube-seo/LICENSE",
+      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "reviewedAt": "2026-12-20",
+      "reviewedBy": "Market source and metadata review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "需要支持读取 SKILL.md 的宿主。 / Requires an Agent Skills host."
+      },
+      {
+        "kind": "permission",
+        "value": "使用授权字幕。可选 Scribiz 与 AI SEO Tracker 需另行配置、遵守服务条款并确认费用及上传授权。不可用时用本地字幕并跳过跟踪。 / Use authorized captions. Optional Scribiz and AI SEO Tracker require separate setup, terms, cost and transfer approval. Fall back to local captions without tracking."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}
