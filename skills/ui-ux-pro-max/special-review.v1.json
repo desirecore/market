@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-25",
-  "notes": "mashagua explicitly authorized converting skills/ui-ux-pro-max from listing-only to installable on 2026-12-25. Exact-pin collection review of nextlevelbuilder/ui-ux-pro-max-skill at ff766afaf358fc23462bc1c59a0a94839bfcdee4. Root MIT LICENSE is complete (SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014, Copyright (c) 2024 Next Level Builder). The seven selected .claude/skills child directories still lack that complete notice in the upstream tree. Official DesireCore 10.0.220 collection install readback at 2026-12-25T05:06:27Z attached the root LICENSE into every selected child copy; ui-styling kept its own LICENSE.txt and received LICENSE with no rename. ui-styling LICENSE.txt remains Apache-2.0 with an unfilled copyright placeholder; canvas fonts include OFL texts for 27 of 29 families, and IBMPlexSerif plus InstrumentSerif have no matching OFL file. This is not a license exception, security certification, or extension to a later pin. See docs/reviews/ui-ux-pro-max-ff766afaf358.md.",
+  "reviewedAt": "2026-12-26",
+  "notes": "Exact-pin collection review of nextlevelbuilder/ui-ux-pro-max-skill from ff766afaf358fc23462bc1c59a0a94839bfcdee4 to 90e9891cddb678badb49465bb1ebf26bdb868f07. Root MIT LICENSE remains complete and byte-identical (1075 bytes, SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014). The seven selected .claude/skills child directories are unchanged as a membership set and still lack that complete notice in the upstream tree. Isolated DesireCore v10.0.220 staging readback at 2026-12-26T02:27:36Z attached the root LICENSE into every selected child copy; ui-styling kept its own LICENSE.txt (SHA-256 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd) and received LICENSE with no rename. Because ui-styling still carries LICENSE.txt, this readback does not enable allowCarryForwardWhenUnchanged and is bound only to the current pin. Installed-scope content changes are limited to design HTML escaping and ui-ux-pro-max search matching plus tests. This is not a license exception, security certification, or extension to a later pin. See docs/reviews/ui-ux-pro-max-90e9891cddb6.md.",
   "acceptedClientAttachedNotices": {
-    "sourceRef": "ff766afaf358fc23462bc1c59a0a94839bfcdee4",
+    "sourceRef": "90e9891cddb678badb49465bb1ebf26bdb868f07",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
     "clientReleaseTag": "v10.0.220",
-    "observedAt": "2026-12-25T05:06:27Z",
+    "observedAt": "2026-12-26T02:27:36Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
     "scopes": [
@@ -36,7 +36,7 @@
       },
       {
         "path": ".claude/skills/design",
-        "contentDigest": "019b7613d427c0fa3c3073e840db0f8c6d1f15c1cc4a931cf3fed1219734015c",
+        "contentDigest": "65ac2ffa8eba41855fadd4e4f9aca61ed7f02e64ad0ef027b0555083f2fc9a96",
         "attached": [
           {
             "name": "LICENSE",
@@ -80,7 +80,7 @@
       },
       {
         "path": ".claude/skills/ui-ux-pro-max",
-        "contentDigest": "be5f48543ecf421caee55fa5dca18bce3fad59ed8aac10fc4f48e315b4a147cb",
+        "contentDigest": "0c86ce0a4e78cb0ccf9b45300e138af0a1962d5de2d7a14d6a4944605df6ff23",
         "attached": [
           {
             "name": "LICENSE",
