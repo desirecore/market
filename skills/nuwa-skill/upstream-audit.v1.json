@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-24T01:30:38Z",
+  "reviewedAt": "2026-12-26T01:27:00Z",
   "source": {
     "url": "https://github.com/alchaincyf/nuwa-skill.git",
-    "previousRef": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa",
-    "ref": "c012a1adc62fe545d1d78119e75df0a96c12dd84",
+    "previousRef": "c012a1adc62fe545d1d78119e75df0a96c12dd84",
+    "ref": "27dbc7188ce32847eb944c5e2971a63f996b7614",
     "paths": [
       ""
     ]
@@ -23,7 +23,7 @@
   "observedVersions": {
     "": "2.0.3"
   },
-  "contentManifestSha256": "52037b0552b55b9641d358819740a7fc9ade4e24d0805ab38a8c04574375043f",
+  "contentManifestSha256": "455c4b685a9f7e2dfc7342cd64d93a0631ac45f94e284e70fa7ffe9ceff353da",
   "fileCount": 191,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
