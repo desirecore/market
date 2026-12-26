@@ -36,14 +36,14 @@ metadata:
       short_desc: "制作和回读工作台演示文稿，按交付需要导出可编辑 PPTX"
       description: "制作或修改演示文稿时，按需要了解主题、用途、受众、篇幅、风格或材料。需要澄清时可以先问，再按需调用 Skill 加载 pptx（参数 {\"skill\":\"pptx\"}，省略 source）。在工作台保存、回读可编辑源稿和预览版式，需要 PowerPoint 交付时导出可编辑 PPTX。也处理已有 PowerPoint 文件。"
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:4194b5bbc5f24cd6
+      source_hash: sha256:bc2c2a81407c91ef
       translated_by: human
     en-US:
       name: Presentation Processing
       short_desc: "Create and reopen workbench presentations, and export editable PPTX"
       description: "For presentation creation or revision, clarify the topic, purpose, audience, length, style, or materials as needed. Clarification can come before loading the skill. Call Skill when needed with {\"skill\":\"pptx\"} and omit source. Save and reopen editable workbench presentations, review layouts, or export editable PPTX for PowerPoint delivery. Also handles existing PowerPoint files."
       body: ./SKILL.md
-      source_hash: sha256:4194b5bbc5f24cd6
+      source_hash: sha256:bc2c2a81407c91ef
       translated_by: human
 market:
   icon: >-
@@ -89,3 +89,7 @@ For a visual layout review, preview the deck with RenderSlides using the saved f
 ## Existing PowerPoint files
 
 For extraction, conversion, or editing an existing PPTX or template directly, open the [PowerPoint file workflows](powerpoint-file-workflows.md) next to this skill as needed. Resolve bundled files relative to the skill directory from the tool receipt.
+
+## Optional editable process diagrams
+
+When a deliverable requires editable PowerPoint connectors attached to process nodes, follow the [scenario diagram workflow](references/scenario-design.md). It describes the local Python exporter, package checks, and optional LibreOffice and Poppler rendering. Verify node movement in the intended PowerPoint client when endpoint behavior is a delivery requirement.
