@@ -40,31 +40,48 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-09",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/python-runtime",
+      "ref": "95e9ae62fed12cef009c7aa877e228792e7bcd11"
+    }
+  },
   "governance": {
     "stewardship": "official",
     "availability": "installable",
     "license": {
       "state": "known",
-      "value": "MIT"
+      "value": "MIT",
+      "evidencePath": "LICENSE"
     },
     "redistribution": "verify-package-terms",
     "listingMaintainer": {
       "name": "DesireCore Official",
       "verified": true
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "95e9ae62fed12cef009c7aa877e228792e7bcd11",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

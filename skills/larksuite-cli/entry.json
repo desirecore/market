@@ -38,10 +38,10 @@
       "version": "1.2.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。"
+          "shortDesc": "查询并处理飞书审批任务，查找现有审批流程并发起原生审批申请。"
         },
         "en-US": {
-          "shortDesc": "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。"
+          "shortDesc": "Review and act on Lark approval tasks, find available approval processes and submit native approval requests."
         }
       }
     },
@@ -51,10 +51,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "妙搭（Spark/Miaoda）应用开发与托管：应用创建、本地全栈开发、云端生成迭代、创意设计（UI mockup / 可交互原型 / 线框图 / 落地页 / 仪表盘 / 幻灯片 deck / 视觉探索）、AI相关能力和飞书平台能力或者其他外部能力集成、日志/Trace/监控指标/PV/UV 查询、环境变量管理、应用协…"
+          "shortDesc": "使用飞书妙搭开发、托管和发布应用，管理协作权限与触发器，查看运行日志和指标。"
         },
         "en-US": {
-          "shortDesc": "妙搭（Spark/Miaoda）应用开发与托管：应用创建、本地全栈开发、云端生成迭代、创意设计（UI mockup / 可交互原型 / 线框图 / 落地页 / 仪表盘 / 幻灯片 deck / 视觉探索）、AI相关能力和飞书平台能力或者其他外部能力集成、日志/Trace/监控指标/PV/UV 查询、环境变量管理、应用协…"
+          "shortDesc": "Build, host and publish apps in Lark Spark (Miaoda), manage collaborator access and triggers, and inspect logs and metrics."
         }
       }
     },
@@ -64,10 +64,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书考勤打卡：查询自己的考勤打卡记录"
+          "shortDesc": "查看自己在飞书的考勤打卡记录。"
         },
         "en-US": {
-          "shortDesc": "飞书考勤打卡：查询自己的考勤打卡记录"
+          "shortDesc": "Look up your own clock-in and clock-out records in Lark Attendance."
         }
       }
     },
@@ -77,10 +77,10 @@
       "version": "1.2.23",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书多维表格（Base）操作：建表、字段、记录、视图、统计、公式/lookup、表单、仪表盘、应用模式（BaseApp/AppMode 页面与组件）、Workspace 目录、workflow、角色权限、模板中心（多维表格模板分类/列表/搜索）；遇到 Base/多维表格/bitable、BaseApp/AppMode、…"
+          "shortDesc": "管理飞书多维表格的字段、记录、视图和权限，创建表单、仪表盘、应用页面与自动化流程。"
         },
         "en-US": {
-          "shortDesc": "飞书多维表格（Base）操作：建表、字段、记录、视图、统计、公式/lookup、表单、仪表盘、应用模式（BaseApp/AppMode 页面与组件）、Workspace 目录、workflow、角色权限、模板中心（多维表格模板分类/列表/搜索）；遇到 Base/多维表格/bitable、BaseApp/AppMode、…"
+          "shortDesc": "Manage Lark Base fields, records, views and permissions. Build forms, dashboards, app pages and automated workflows."
         }
       }
     },
@@ -90,10 +90,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。"
+          "shortDesc": "查询飞书日程和忙闲时间，创建或修改日程、管理参会人并预订会议室。"
         },
         "en-US": {
-          "shortDesc": "飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。"
+          "shortDesc": "Check Lark calendars and availability, create or update events, manage attendees and book meeting rooms."
         }
       }
     },
@@ -103,10 +103,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent)。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息时使用。不负责部…"
+          "shortDesc": "通过姓名、邮箱或 open_id 查询飞书通讯录，搜索当前账号可见的机器人和智能体。"
         },
         "en-US": {
-          "shortDesc": "飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent)。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息时使用。不负责部…"
+          "shortDesc": "Find Lark contacts by name, email or open_id and search for bots and agents visible to the current account."
         }
       }
     },
@@ -115,10 +115,10 @@
       "path": "skills/lark-doc",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书云文档（Docx / Wiki）内容操作：读取、创建、编辑文档，插入或下载图片附件，以及操作思维笔记。用户提供文档 URL/token（包括 doubao.com 的 /docx/、/wiki/）时使用；按 URL 路径/token 而非域名路由；`/page/<token>` 是妙搭应用，非飞书云文档。文档内嵌资…"
+          "shortDesc": "阅读、创建和编辑飞书云文档或知识库中的文档，处理图片、附件和思维笔记。"
         },
         "en-US": {
-          "shortDesc": "飞书云文档（Docx / Wiki）内容操作：读取、创建、编辑文档，插入或下载图片附件，以及操作思维笔记。用户提供文档 URL/token（包括 doubao.com 的 /docx/、/wiki/）时使用；按 URL 路径/token 而非域名路由；`/page/<token>` 是妙搭应用，非飞书云文档。文档内嵌资…"
+          "shortDesc": "Read, create and edit documents in Lark Docs and Wiki, work with images and attachments, and update mind notes."
         }
       }
     },
@@ -128,10 +128,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入。用户需要整理云盘目录、处理云空间资源 URL/token、判断链接类型/真实 token/标题，…"
+          "shortDesc": "管理飞书云空间文件与文件夹，上传、下载或导入文件，查看版本、评论、密级和访问权限。"
         },
         "en-US": {
-          "shortDesc": "飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入。用户需要整理云盘目录、处理云空间资源 URL/token、判断链接类型/真实 token/标题，…"
+          "shortDesc": "Manage Lark Drive files and folders, transfer or import files, and inspect versions, comments, security labels and access permissions."
         }
       }
     },
@@ -141,10 +141,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "Lark/Feishu real-time event listening / subscribing / consuming: stream events as NDJSON via `lark-cli event consume <EventKey>` (covers IM messages/reactions/c…"
+          "shortDesc": "用 lark-cli 订阅消息、审批、任务和会议等实时事件，以逐行 JSON 格式读取事件流。"
         },
         "en-US": {
-          "shortDesc": "Lark/Feishu real-time event listening / subscribing / consuming: stream events as NDJSON via `lark-cli event consume <EventKey>` (covers IM messages/reactions/c…"
+          "shortDesc": "Subscribe to Lark messages, approvals, tasks and meeting events with lark-cli and consume the live stream as newline-delimited JSON."
         }
       }
     },
@@ -154,10 +154,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送和处理交互卡片（Interactive Card）、监听卡片按钮回调（card.action.trigger）。当用户需要发消息、查看或搜索聊天记录、下载聊天中的文件、查看群成…"
+          "shortDesc": "收发和搜索飞书消息，管理群聊、附件、表情与互动卡片。发送或加急前确认对象。"
         },
         "en-US": {
-          "shortDesc": "飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送和处理交互卡片（Interactive Card）、监听卡片按钮回调（card.action.trigger）。当用户需要发消息、查看或搜索聊天记录、下载聊天中的文件、查看群成…"
+          "shortDesc": "Search and reply to Lark messages, manage groups, attachments, reactions and cards, and check recipients before sending urgent alerts."
         }
       }
     },
@@ -167,10 +167,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、监听新邮件、邮件收信规则等；use for mail/email intent only."
+          "shortDesc": "搜索、起草、回复和转发飞书邮件，整理文件夹、标签、联系人和收信规则。"
         },
         "en-US": {
-          "shortDesc": "飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、监听新邮件、邮件收信规则等；use for mail/email intent only."
+          "shortDesc": "Search, draft, reply to and forward Lark email. Organize folders, labels, contacts and inbox rules."
         }
       }
     },
@@ -180,10 +180,10 @@
       "version": "1.2.2",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管…"
+          "shortDesc": "创建、上传和编辑飞书原生 Markdown 文件，比较线上版本与本地草稿。"
         },
         "en-US": {
-          "shortDesc": "飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管…"
+          "shortDesc": "Create, upload and edit native Markdown files in Lark and compare remote versions with local drafts."
         }
       }
     },
@@ -193,10 +193,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑、机器人参与会议；查询进行中的会议、实时会议内容(发言/聊天/共享文档)问答(会上/会里)、发送会中聊天/表情；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-nod…"
+          "shortDesc": "查找飞书视频会议、纪要、转写和妙记，查询进行中的会议内容并参与会中互动。"
         },
         "en-US": {
-          "shortDesc": "飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑、机器人参与会议；查询进行中的会议、实时会议内容(发言/聊天/共享文档)问答(会上/会里)、发送会中聊天/表情；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-nod…"
+          "shortDesc": "Find Lark video meetings, notes, transcripts and Minutes. Review content and participate in live meeting chats."
         }
       }
     },
@@ -206,10 +206,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "仅当用户或上游配置显式指定 lark-note 时使用，相关请求统一交由 lark-meeting 技能处理。"
+          "shortDesc": "兼容明确指定 lark-note 的请求，将会议记录相关操作交给 lark-meeting 处理。"
         },
         "en-US": {
-          "shortDesc": "仅当用户或上游配置显式指定 lark-note 时使用，相关请求统一交由 lark-meeting 技能处理。"
+          "shortDesc": "Route explicit lark-note requests to lark-meeting for meeting records and notes."
         }
       }
     },
@@ -219,10 +219,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估"
+          "shortDesc": "查看和编辑飞书 OKR 周期、目标与关键结果，跟踪目标对齐关系、指标和进展。"
         },
         "en-US": {
-          "shortDesc": "飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估"
+          "shortDesc": "Edit Lark OKR cycles, objectives and key results. Track alignment, metrics and progress updates."
         }
       }
     },
@@ -232,10 +232,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书/Lark 原生 OpenAPI 探索：从官方文档库中挖掘未经 CLI 封装的原生 OpenAPI 接口。当用户的需求无法被现有 lark-* skill 或 lark-cli 已注册命令满足，需要查找并调用原生飞书 OpenAPI 时使用。"
+          "shortDesc": "在现有命令无法满足需求时，查阅飞书官方文档，寻找可在授权范围内调用的原生 OpenAPI。"
         },
         "en-US": {
-          "shortDesc": "飞书/Lark 原生 OpenAPI 探索：从官方文档库中挖掘未经 CLI 封装的原生 OpenAPI 接口。当用户的需求无法被现有 lark-* skill 或 lark-cli 已注册命令满足，需要查找并调用原生飞书 OpenAPI 时使用。"
+          "shortDesc": "Find native Lark OpenAPI endpoints in the official documentation when existing CLI commands fall short. Check permissions before calling them."
         }
       }
     },
@@ -245,10 +245,10 @@
       "version": "1.1.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "Use for lark-cli setup/auth tasks: auth login/status/logout, user vs bot identity, business-domain permissions (--domain, including all/docs/drive), missing sco…"
+          "shortDesc": "配置另行安装的 lark-cli，核实用户或机器人身份，检查权限、处理登录和撤销授权。"
         },
         "en-US": {
-          "shortDesc": "Use for lark-cli setup/auth tasks: auth login/status/logout, user vs bot identity, business-domain permissions (--domain, including all/docs/drive), missing sco…"
+          "shortDesc": "Configure a separately installed lark-cli, check user or bot identity and permissions, and manage sign-in and authorization revocation."
         }
       }
     },
@@ -258,10 +258,10 @@
       "version": "3.5.2",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书电子表格：创建和操作电子表格。支持工作表与行列结构（增删/合并/尺寸/隐藏/冻结/分组）、单元格读写（值/公式/样式/批注/单元格图片）、区域复制移动排序填充、查找替换、批量更新，图表、透视表、条件格式、筛选器与筛选视图、下拉列表、迷你图、浮动图片等对象的创建与维护，以及公式校验、历史版本回滚、本地 Excel/C…"
+          "shortDesc": "管理飞书电子表格，读写单元格、调整行列、检查公式并创建图表、透视表和筛选视图。"
         },
         "en-US": {
-          "shortDesc": "飞书电子表格：创建和操作电子表格。支持工作表与行列结构（增删/合并/尺寸/隐藏/冻结/分组）、单元格读写（值/公式/样式/批注/单元格图片）、区域复制移动排序填充、查找替换、批量更新，图表、透视表、条件格式、筛选器与筛选视图、下拉列表、迷你图、浮动图片等对象的创建与维护，以及公式校验、历史版本回滚、本地 Excel/C…"
+          "shortDesc": "Manage Lark Sheets, edit cells and rows, check formulas and create charts, pivot tables and filter views."
         }
       }
     },
@@ -271,10 +271,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "创建 lark-cli 的自定义 Skill。当用户需要把飞书 API 操作封装成可复用的 Skill（包装原子 API 或编排多步流程）时使用。"
+          "shortDesc": "将单个飞书 API 操作或多步工作流封装成可复用的 lark-cli 自定义技能。"
         },
         "en-US": {
-          "shortDesc": "创建 lark-cli 的自定义 Skill。当用户需要把飞书 API 操作封装成可复用的 Skill（包装原子 API 或编排多步流程）时使用。"
+          "shortDesc": "Package individual Lark API actions or multi-step workflows as reusable custom skills for lark-cli."
         }
       }
     },
@@ -284,10 +284,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书幻灯片：创建和编辑幻灯片。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。当用户给出 doubao.com 的 /slides/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由…"
+          "shortDesc": "创建和查看飞书幻灯片，添加、删除页面或替换单页中的部分内容。"
         },
         "en-US": {
-          "shortDesc": "飞书幻灯片：创建和编辑幻灯片。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。当用户给出 doubao.com 的 /slides/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由…"
+          "shortDesc": "Create and view Lark Slides presentations, add or remove slides and replace selected content on a slide."
         }
       }
     },
@@ -297,10 +297,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书任务：管理任务、清单和任务智能体。创建待办任务、查看和更新任务状态、拆分子任务、组织任务清单、分配协作成员、上传任务附件、注册或注销任务智能体、更新任务智能体的主页数据、写入智能体任务记录。当用户需要创建待办事项、查看任务列表、跟踪任务进度、管理项目清单或给他人分配任务、为任务上传附件文件、注册注销任务智能体、更新…"
+          "shortDesc": "管理飞书任务、清单、子任务、负责人和附件，维护任务智能体与执行记录。"
         },
         "en-US": {
-          "shortDesc": "飞书任务：管理任务、清单和任务智能体。创建待办任务、查看和更新任务状态、拆分子任务、组织任务清单、分配协作成员、上传任务附件、注册或注销任务智能体、更新任务智能体的主页数据、写入智能体任务记录。当用户需要创建待办事项、查看任务列表、跟踪任务进度、管理项目清单或给他人分配任务、为任务上传附件文件、注册注销任务智能体、更新…"
+          "shortDesc": "Organize Lark tasks, lists, subtasks, assignees and attachments. Manage task agents and their activity records."
         }
       }
     },
@@ -310,10 +310,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书画板：查询和编辑飞书云文档中的画板。支持导出画板为预览图片、导出原始节点结构、使用多种格式更新画板内容。"
+          "shortDesc": "查看和编辑飞书云文档中的画板，导出预览图或原始节点结构。"
         },
         "en-US": {
-          "shortDesc": "飞书画板：查询和编辑飞书云文档中的画板。支持导出画板为预览图片、导出原始节点结构、使用多种格式更新画板内容。"
+          "shortDesc": "View and edit whiteboards in Lark documents and export preview images or the underlying node structure."
         }
       }
     },
@@ -323,10 +323,10 @@
       "version": "1.0.3",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "飞书知识库：管理知识空间、空间成员和文档节点。创建和查询知识空间、查看和管理空间成员、管理节点层级结构、在知识库中组织文档和快捷方式。当用户需要在知识库中查找或创建文档、浏览知识空间结构、查看或管理空间成员、移动或复制节点时使用。当用户给出 doubao.com 的 /wiki/ URL/token 时，也应直接使用本…"
+          "shortDesc": "管理飞书知识库空间与成员，组织文档层级，移动或复制节点并创建快捷方式。"
         },
         "en-US": {
-          "shortDesc": "飞书知识库：管理知识空间、空间成员和文档节点。创建和查询知识空间、查看和管理空间成员、管理节点层级结构、在知识库中组织文档和快捷方式。当用户需要在知识库中查找或创建文档、浏览知识空间结构、查看或管理空间成员、移动或复制节点时使用。当用户给出 doubao.com 的 /wiki/ URL/token 时，也应直接使用本…"
+          "shortDesc": "Manage Lark Wiki spaces and members, organize document hierarchies, move or copy nodes and create shortcuts."
         }
       }
     },
@@ -336,10 +336,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "会议纪要整理工作流：汇总指定时间范围内的会议纪要并生成结构化报告。当用户需要整理会议纪要、生成会议周报、回顾一段时间内的会议内容时使用。"
+          "shortDesc": "结合 lark-shared 与 lark-meeting，按时间范围汇总可访问的飞书会议纪要，生成结构化报告。"
         },
         "en-US": {
-          "shortDesc": "会议纪要整理工作流：汇总指定时间范围内的会议纪要并生成结构化报告。当用户需要整理会议纪要、生成会议周报、回顾一段时间内的会议内容时使用。"
+          "shortDesc": "Use lark-shared and lark-meeting to compile accessible Lark meeting notes into a structured report for a chosen date range."
         }
       }
     },
@@ -349,10 +349,10 @@
       "version": "1.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "日程待办摘要：编排 calendar +agenda 和 task +get-my-tasks，生成指定日期的日程与未完成任务摘要。适用于了解今天/明天/本周的安排。"
+          "shortDesc": "通过 lark-cli 汇总指定日期的日程和未完成任务，需日历与任务读取权限。"
         },
         "en-US": {
-          "shortDesc": "日程待办摘要：编排 calendar +agenda 和 task +get-my-tasks，生成指定日期的日程与未完成任务摘要。适用于了解今天/明天/本周的安排。"
+          "shortDesc": "Combine calendar events and outstanding tasks for a selected date using lark-cli. Requires calendar and task read access."
         }
       }
     }

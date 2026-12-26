@@ -36,14 +36,16 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-07-07T13:14:31Z",
-      "precision": "second"
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -74,6 +76,14 @@
     "upstreamMaintainer": {
       "name": "歸藏 (op7418)",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "NOTICE.md",
+      "reviewedRef": "014c572454065e905477a7432ae331dfc0fe6070",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

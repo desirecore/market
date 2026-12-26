@@ -52,6 +52,6 @@ market:
   short_desc: Chinese toB business-presentation workflow — image decks, editable PPTX/SVG rebuild, native template filling
   category: creative
   maintainer:
-    name: Ronnie2025
-    verified: false
+    name: DesireCore Official (vendored)
+    verified: true
   channel: latest

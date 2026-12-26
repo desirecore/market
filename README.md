@@ -167,6 +167,17 @@ The [catalog metadata schema](schemas/catalog-metadata.v1.schema.json) covers pr
 - **Evidence paths follow the content.** `license.evidencePath`, `compliance.licenseEvidencePath`, and `compliance.noticePath` are relative to the item directory for vendored content, and the files must exist. For pointers they refer to the upstream snapshot; offline validation cannot fetch that evidence and warns about claims against unpinned sources.
 - **Unknown is a valid fact.** Use explicit `known` / `unknown` states. A known day uses `YYYY-MM-DD` with `precision: "day"`; a known second uses an RFC 3339 UTC timestamp ending in `Z` with `precision: "second"`. Never fill an unknown release or catalog timestamp with the current date, clone time, or synchronization time.
 
+For a reviewed local skill, bind `compliance.reviewedRef` to an immutable
+`provenance.content` revision or digest and match `timestamps.reviewedAt`.
+Use the actual source revision of the local adaptation when its original import
+revision is unknown. Record the upstream comparison separately in the item notice.
+See the [local review record](docs/reviews/local-skills-2026-12-26.md).
+
+An installable source pointer with an explicit temporary license waiver retains
+a `temporary-unknown-license` warning. The client value `not-declared` and a
+sidecar license state of `unknown` express the same absence of a declaration.
+A conflicting license claim still produces its own diagnostic.
+
 The agent, skill, and team client schemas are generated compatibility snapshots. Their `$comment` records the upstream source commit and blob. Refresh them from the corresponding TypeScript exports when compatibility changes; do not weaken them or substitute sidecar-only validation.
 
 ## Localization

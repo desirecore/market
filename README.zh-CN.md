@@ -167,6 +167,10 @@ uv run scripts/i18n/validate-i18n.py
 - **证据路径跟随实际内容。** 对随仓库分发的内容，`license.evidencePath`、`compliance.licenseEvidencePath` 和 `compliance.noticePath` 相对于条目目录解析，且文件必须真实存在。对指针，这些路径指向上游快照；离线校验无法获取该证据，并会对未固定来源的证据声明给出警告。
 - **未知也是有效事实。** 使用显式 `known` / `unknown` 状态。已知日期使用 `YYYY-MM-DD` 和 `precision: "day"`；已知秒级时间使用以 `Z` 结尾的 RFC 3339 UTC 时间戳和 `precision: "second"`。不得用当前日期、克隆时间或同步时间填补未知的发布或目录时间。
 
+本地技能的 `compliance.reviewedRef` 应绑定 `provenance.content` 的不可变提交或摘要，审核时间与 `timestamps.reviewedAt` 一致。原始引入版本不明时，记录实际复核的本地适配版本，并在条目说明中单列上游对照版本。详见[本地技能复核记录](docs/reviews/local-skills-2026-12-26.md)。
+
+使用临时许可豁免的可安装源指针仍会报告 `temporary-unknown-license`。客户端字段 `not-declared` 与目录中的 `unknown` 都表示未声明许可。如果兼容条目另有具体许可声明，校验器仍会单独报告未核实的声明。
+
 智能体、技能与团队客户端 Schema 是生成的兼容性快照，其 `$comment` 记录上游来源提交和 blob。兼容性变更时，应从相应 TypeScript 导出重新生成，不得放宽契约或用仅校验 sidecar 的方式替代。
 
 ## 多语言维护

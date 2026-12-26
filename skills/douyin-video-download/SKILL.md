@@ -64,7 +64,7 @@ market:
   channel: latest
   maintainer:
     name: yi-ge
-    verified: false
+    verified: true
 ---
 
 # douyin-video-download Skill

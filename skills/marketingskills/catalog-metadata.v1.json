@@ -34,8 +34,8 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-13T03:45:00Z",
-      "precision": "second"
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
@@ -109,11 +109,11 @@
             "i18n": {
               "en-US": {
                 "name": "ab-testing",
-                "summary": "When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program."
+                "summary": "Design A/B tests, define hypotheses, groups and metrics, and organize a recurring program of growth experiments."
               },
               "zh-CN": {
                 "name": "ab-testing",
-                "summary": "When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program."
+                "summary": "设计和实施 A/B 测试，确定实验假设、分组和衡量指标，建立持续的增长实验计划。"
               }
             },
             "tags": []
@@ -134,11 +134,11 @@
             "i18n": {
               "en-US": {
                 "name": "ad-creative",
-                "summary": "When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platfor…"
+                "summary": "Draft and refine paid ad headlines, body copy and descriptions using platform constraints and campaign results."
               },
               "zh-CN": {
                 "name": "ad-creative",
-                "summary": "When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platfor…"
+                "summary": "为付费广告撰写多版标题、正文和说明，按平台限制和已有投放表现改进素材。"
               }
             },
             "tags": []
@@ -159,11 +159,11 @@
             "i18n": {
               "en-US": {
                 "name": "ads",
-                "summary": "When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms."
+                "summary": "Plan paid ad audiences, budgets and campaigns and assess performance. Live campaigns require separate platform access and spending approval."
               },
               "zh-CN": {
                 "name": "ads",
-                "summary": "When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms."
+                "summary": "规划付费广告的受众、预算与投放策略，分析效果。实际投放需另有平台账户、授权和预算。"
               }
             },
             "tags": []
@@ -184,11 +184,11 @@
             "i18n": {
               "en-US": {
                 "name": "ai-seo",
-                "summary": "When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers."
+                "summary": "Assess visibility in AI search and generated answers. Improve content structure and sourcing so claims are easier to find and verify."
               },
               "zh-CN": {
                 "name": "ai-seo",
-                "summary": "When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers."
+                "summary": "评估内容在 AI 搜索和生成式回答中的可见度，改进结构与证据引用，让信息更易查找和核实。"
               }
             },
             "tags": []
@@ -209,11 +209,11 @@
             "i18n": {
               "en-US": {
                 "name": "analytics",
-                "summary": "When the user wants to set up, improve, or audit analytics tracking and measurement."
+                "summary": "Plan and audit analytics, check event and conversion tracking, and identify missing or duplicate measurements."
               },
               "zh-CN": {
                 "name": "analytics",
-                "summary": "When the user wants to set up, improve, or audit analytics tracking and measurement."
+                "summary": "规划和审核网站分析方案，检查事件、转化追踪和衡量指标，定位漏报或重复计数。"
               }
             },
             "tags": []
@@ -234,11 +234,11 @@
             "i18n": {
               "en-US": {
                 "name": "aso",
-                "summary": "When the user wants to audit or optimize an App Store or Google Play listing."
+                "summary": "Audit App Store or Google Play listings and improve keywords, copy and visual assets."
               },
               "zh-CN": {
                 "name": "aso",
-                "summary": "When the user wants to audit or optimize an App Store or Google Play listing."
+                "summary": "审核 App Store 或 Google Play 的应用详情页，优化关键词、文案和展示素材。"
               }
             },
             "tags": []
@@ -259,11 +259,11 @@
             "i18n": {
               "en-US": {
                 "name": "attribution",
-                "summary": "When the user wants to figure out which marketing actually drives conversions and revenue, choose or interpret an attribution model, or reconcile conflicting nu…"
+                "summary": "Compare attribution models, assess how channels contribute to conversions and revenue, and reconcile discrepancies between tools."
               },
               "zh-CN": {
                 "name": "attribution",
-                "summary": "When the user wants to figure out which marketing actually drives conversions and revenue, choose or interpret an attribution model, or reconcile conflicting nu…"
+                "summary": "比较营销归因模型，分析不同渠道对转化和收入的贡献，核对各工具间的数据差异。"
               }
             },
             "tags": []
@@ -284,11 +284,11 @@
             "i18n": {
               "en-US": {
                 "name": "churn-prevention",
-                "summary": "When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies."
+                "summary": "Investigate churn and design cancellation flows, retention offers and recovery steps for failed payments."
               },
               "zh-CN": {
                 "name": "churn-prevention",
-                "summary": "When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies."
+                "summary": "分析用户流失原因，设计取消订阅流程、挽留方案和付款失败后的恢复措施。"
               }
             },
             "tags": []
@@ -309,11 +309,11 @@
             "i18n": {
               "en-US": {
                 "name": "co-marketing",
-                "summary": "When the user wants to find co-marketing partners, plan joint campaigns, or brainstorm partnership opportunities."
+                "summary": "Identify complementary audiences and plan joint marketing campaigns, responsibilities and success measures."
               },
               "zh-CN": {
                 "name": "co-marketing",
-                "summary": "When the user wants to find co-marketing partners, plan joint campaigns, or brainstorm partnership opportunities."
+                "summary": "筛选受众互补的合作对象，规划联合推广活动、各方分工和效果评估。"
               }
             },
             "tags": []
@@ -334,11 +334,11 @@
             "i18n": {
               "en-US": {
                 "name": "cold-email",
-                "summary": "Write B2B cold emails and follow-up sequences that get replies."
+                "summary": "Draft initial B2B outreach emails and follow-ups with subject lines and requests tailored to each audience."
               },
               "zh-CN": {
                 "name": "cold-email",
-                "summary": "Write B2B cold emails and follow-up sequences that get replies."
+                "summary": "起草面向企业用户的首次联系邮件及后续跟进内容，按收件人需求调整主题和诉求。"
               }
             },
             "tags": []
@@ -359,11 +359,11 @@
             "i18n": {
               "en-US": {
                 "name": "community-marketing",
-                "summary": "Build and leverage online communities to drive product growth and brand loyalty."
+                "summary": "Plan an online community and design activities that encourage participation, retention and word of mouth."
               },
               "zh-CN": {
                 "name": "community-marketing",
-                "summary": "Build and leverage online communities to drive product growth and brand loyalty."
+                "summary": "规划线上社群的建立与运营，设计成员参与、留存和口碑传播活动。"
               }
             },
             "tags": []
@@ -384,11 +384,11 @@
             "i18n": {
               "en-US": {
                 "name": "competitor-profiling",
-                "summary": "When the user wants to research, profile, or analyze competitors from their URLs."
+                "summary": "Research competitors’ positioning, features and traffic sources from public websites. Quantitative search analysis needs a connected data provider."
               },
               "zh-CN": {
                 "name": "competitor-profiling",
-                "summary": "When the user wants to research, profile, or analyze competitors from their URLs."
+                "summary": "基于公开网页研究竞品定位、功能和流量来源。定量搜索分析需另接可用的数据服务。"
               }
             },
             "tags": []
@@ -409,11 +409,11 @@
             "i18n": {
               "en-US": {
                 "name": "competitors",
-                "summary": "When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use."
+                "summary": "Create buyer-facing comparison and alternatives pages using verified differences in features, pricing and use cases."
               },
               "zh-CN": {
                 "name": "competitors",
-                "summary": "When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use."
+                "summary": "编写面向买家的竞品对比页与替代方案页，对照功能、价格和适用场景并核实依据。"
               }
             },
             "tags": []
@@ -434,11 +434,11 @@
             "i18n": {
               "en-US": {
                 "name": "content-strategy",
-                "summary": "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover."
+                "summary": "Choose content themes for a target audience, prioritize topics and plan publication around business goals."
               },
               "zh-CN": {
                 "name": "content-strategy",
-                "summary": "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover."
+                "summary": "根据目标受众和业务目标确定内容主题，安排选题优先级与发布计划。"
               }
             },
             "tags": []
@@ -459,11 +459,11 @@
             "i18n": {
               "en-US": {
                 "name": "copy-editing",
-                "summary": "When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content."
+                "summary": "Review existing marketing copy, check outdated claims and improve structure, wording and readability."
               },
               "zh-CN": {
                 "name": "copy-editing",
-                "summary": "When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content."
+                "summary": "审校现有营销文案，核实过时信息并改进结构、措辞和可读性。"
               }
             },
             "tags": []
@@ -484,11 +484,11 @@
             "i18n": {
               "en-US": {
                 "name": "copywriting",
-                "summary": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or…"
+                "summary": "Write or rewrite headlines, benefit statements and calls to action for homepages, landing pages, pricing and feature pages."
               },
               "zh-CN": {
                 "name": "copywriting",
-                "summary": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or…"
+                "summary": "为首页、落地页、定价页和产品功能页撰写或重写标题、卖点说明和行动提示。"
               }
             },
             "tags": []
@@ -509,11 +509,11 @@
             "i18n": {
               "en-US": {
                 "name": "cro",
-                "summary": "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature page…"
+                "summary": "Identify barriers to conversion on marketing pages and forms and prioritize changes to test."
               },
               "zh-CN": {
                 "name": "cro",
-                "summary": "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature page…"
+                "summary": "分析营销页面和表单中的转化障碍，按影响排序并提出可测试的改进方案。"
               }
             },
             "tags": []
@@ -534,11 +534,11 @@
             "i18n": {
               "en-US": {
                 "name": "customer-research",
-                "summary": "When the user wants to conduct, analyze, or synthesize customer research."
+                "summary": "Plan interviews and surveys and synthesize authorized feedback and transcripts into needs and buying motivations."
               },
               "zh-CN": {
                 "name": "customer-research",
-                "summary": "When the user wants to conduct, analyze, or synthesize customer research."
+                "summary": "规划用户访谈与问卷，分析授权使用的访谈记录和反馈，提炼需求与购买动机。"
               }
             },
             "tags": []
@@ -559,11 +559,11 @@
             "i18n": {
               "en-US": {
                 "name": "directory-submissions",
-                "summary": "When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery."
+                "summary": "Choose suitable software and review directories, prepare product listings and track submissions. Confirm before submitting."
               },
               "zh-CN": {
                 "name": "directory-submissions",
-                "summary": "When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery."
+                "summary": "筛选适合产品的软件与评测目录，准备收录材料并跟踪提交状态。对外提交前须确认。"
               }
             },
             "tags": []
@@ -584,11 +584,11 @@
             "i18n": {
               "en-US": {
                 "name": "emails",
-                "summary": "When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program."
+                "summary": "Design and refine automated email sequences from welcome to reactivation, including triggers, timing and copy."
               },
               "zh-CN": {
                 "name": "emails",
-                "summary": "When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program."
+                "summary": "规划并优化从欢迎到召回的自动邮件序列，确定触发条件、发送节奏和文案。"
               }
             },
             "tags": []
@@ -634,11 +634,11 @@
             "i18n": {
               "en-US": {
                 "name": "free-tools",
-                "summary": "When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or brand awareness."
+                "summary": "Plan and evaluate free calculators, checkers and other tools for attracting visitors, generating leads or building awareness."
               },
               "zh-CN": {
                 "name": "free-tools",
-                "summary": "When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or brand awareness."
+                "summary": "规划和评估免费计算器、检查器等工具，用于吸引访问、获取意向线索或提升品牌认知。"
               }
             },
             "tags": []
@@ -659,11 +659,11 @@
             "i18n": {
               "en-US": {
                 "name": "image",
-                "summary": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visual…"
+                "summary": "Plan and produce article images, social graphics and product mockups. External generation or design tools require separate access and may incur charges."
               },
               "zh-CN": {
                 "name": "image",
-                "summary": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visual…"
+                "summary": "规划和制作文章配图、社交图片与产品展示图。使用外部生成或设计工具需另行开通，可能收费。"
               }
             },
             "tags": []
@@ -684,11 +684,11 @@
             "i18n": {
               "en-US": {
                 "name": "influencer-marketing",
-                "summary": "When the user wants to run influencer, creator, or ambassador partnerships to promote their product — finding and vetting partners, structuring deals, briefing…"
+                "summary": "Evaluate creators and brand ambassadors, outline partnership terms, prepare creative briefs and measure results."
               },
               "zh-CN": {
                 "name": "influencer-marketing",
-                "summary": "When the user wants to run influencer, creator, or ambassador partnerships to promote their product — finding and vetting partners, structuring deals, briefing…"
+                "summary": "筛选创作者和品牌推广人，设计合作条款、内容简报与效果衡量方案。"
               }
             },
             "tags": []
@@ -709,11 +709,11 @@
             "i18n": {
               "en-US": {
                 "name": "launch",
-                "summary": "When the user wants to plan a product launch, feature announcement, or release strategy."
+                "summary": "Plan product launches and feature releases, including announcements, channels, timing and follow-up."
               },
               "zh-CN": {
                 "name": "launch",
-                "summary": "When the user wants to plan a product launch, feature announcement, or release strategy."
+                "summary": "筹备产品上市和功能发布，安排公告、渠道选择、发布节奏与后续跟进。"
               }
             },
             "tags": []
@@ -734,11 +734,11 @@
             "i18n": {
               "en-US": {
                 "name": "lead-magnets",
-                "summary": "When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation."
+                "summary": "Design resources such as guides and templates and plan an opt-in process for distributing them and collecting contact details."
               },
               "zh-CN": {
                 "name": "lead-magnets",
-                "summary": "When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation."
+                "summary": "设计电子指南、模板等可下载资料，规划用户自愿提交联系方式的领取流程。"
               }
             },
             "tags": []
@@ -759,11 +759,11 @@
             "i18n": {
               "en-US": {
                 "name": "marketing-council",
-                "summary": "When the user wants multiple expert perspectives on a marketing question — a simulated board of advisors staffed by legendary marketers (Seth Godin, David Ogilv…"
+                "summary": "Simulate a panel of marketing advisers and summarize disagreements, common ground and practical recommendations."
               },
               "zh-CN": {
                 "name": "marketing-council",
-                "summary": "When the user wants multiple expert perspectives on a marketing question — a simulated board of advisors staffed by legendary marketers (Seth Godin, David Ogilv…"
+                "summary": "模拟多位营销顾问从不同角度评议同一问题，归纳分歧、共识和可执行建议。"
               }
             },
             "tags": []
@@ -784,11 +784,11 @@
             "i18n": {
               "en-US": {
                 "name": "marketing-ideas",
-                "summary": "When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product."
+                "summary": "Select marketing ideas for a software product based on its stage, audience and available resources."
               },
               "zh-CN": {
                 "name": "marketing-ideas",
-                "summary": "When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product."
+                "summary": "结合软件产品所处阶段、目标用户与可用资源，筛选适合尝试的营销策略。"
               }
             },
             "tags": []
@@ -809,11 +809,11 @@
             "i18n": {
               "en-US": {
                 "name": "marketing-loops",
-                "summary": "When the user wants to set up a recurring, self-running marketing workflow — a repeatable loop an AI agent runs on a cadence (weekly, daily, on a trigger) rathe…"
+                "summary": "Plan recurring marketing workflows with approvals, spending limits and stop conditions. Automated runs require host scheduling or trigger support."
               },
               "zh-CN": {
                 "name": "marketing-loops",
-                "summary": "When the user wants to set up a recurring, self-running marketing workflow — a repeatable loop an AI agent runs on a cadence (weekly, daily, on a trigger) rathe…"
+                "summary": "设计定时或由事件触发的重复营销流程，明确审批、费用上限与停止条件。自动运行需宿主支持。"
               }
             },
             "tags": []
@@ -834,11 +834,11 @@
             "i18n": {
               "en-US": {
                 "name": "marketing-plan",
-                "summary": "When the user needs a comprehensive marketing plan for a client, a company they advise, or their own product."
+                "summary": "Build a marketing plan covering target audiences, channels, budget, delivery schedule and measures of success."
               },
               "zh-CN": {
                 "name": "marketing-plan",
-                "summary": "When the user needs a comprehensive marketing plan for a client, a company they advise, or their own product."
+                "summary": "制定完整的营销计划，明确目标受众、渠道、预算、执行时间表和衡量指标。"
               }
             },
             "tags": []
@@ -859,11 +859,11 @@
             "i18n": {
               "en-US": {
                 "name": "marketing-psychology",
-                "summary": "When the user wants to apply psychological principles, mental models, or behavioral science to marketing."
+                "summary": "Apply behavioral science and decision models to buying motivations, messaging, choice design and marketing flows."
               },
               "zh-CN": {
                 "name": "marketing-psychology",
-                "summary": "When the user wants to apply psychological principles, mental models, or behavioral science to marketing."
+                "summary": "运用行为科学和决策模型分析购买动机，改进信息表达、选择设计和营销流程。"
               }
             },
             "tags": []
@@ -884,11 +884,11 @@
             "i18n": {
               "en-US": {
                 "name": "offers",
-                "summary": "When the user wants to design, construct, or improve an offer — the thing they actually sell — including value framing, bonus stacking, guarantee design, scarci…"
+                "summary": "Refine what a product or service offer includes, how its value is explained, and which extras, guarantees and deadlines apply."
               },
               "zh-CN": {
                 "name": "offers",
-                "summary": "When the user wants to design, construct, or improve an offer — the thing they actually sell — including value framing, bonus stacking, guarantee design, scarci…"
+                "summary": "设计或改进销售方案，梳理核心价值、附加服务、保障条款与时限。"
               }
             },
             "tags": []
@@ -909,11 +909,11 @@
             "i18n": {
               "en-US": {
                 "name": "onboarding",
-                "summary": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value."
+                "summary": "Improve first use after signup and reduce the steps needed to complete key actions and experience product value."
               },
               "zh-CN": {
                 "name": "onboarding",
-                "summary": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value."
+                "summary": "改进注册后的首次使用流程，减少用户完成关键操作和体验产品价值所需的步骤。"
               }
             },
             "tags": []
@@ -934,11 +934,11 @@
             "i18n": {
               "en-US": {
                 "name": "paywalls",
-                "summary": "When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates."
+                "summary": "Design in-app paywalls, upgrade prompts and feature limits, including timing and the benefits of upgrading."
               },
               "zh-CN": {
                 "name": "paywalls",
-                "summary": "When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates."
+                "summary": "设计应用内付费墙、升级提示和功能限制，明确触发时机与升级权益。"
               }
             },
             "tags": []
@@ -959,11 +959,11 @@
             "i18n": {
               "en-US": {
                 "name": "popups",
-                "summary": "When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes."
+                "summary": "Design popups, banners, slide-ins and overlays and refine their timing and calls to action."
               },
               "zh-CN": {
                 "name": "popups",
-                "summary": "When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes."
+                "summary": "设计和优化弹窗、横幅、侧滑提示与遮罩层，调整触发时机和转化文案。"
               }
             },
             "tags": []
@@ -984,11 +984,11 @@
             "i18n": {
               "en-US": {
                 "name": "pricing",
-                "summary": "When the user wants help with pricing decisions, packaging, or monetization strategy."
+                "summary": "Compare monetization options, including product prices, plan tiers, billing models and free trials."
               },
               "zh-CN": {
                 "name": "pricing",
-                "summary": "When the user wants help with pricing decisions, packaging, or monetization strategy."
+                "summary": "评估产品定价、套餐分层、计费方式与免费试用方案，比较不同变现策略。"
               }
             },
             "tags": []
@@ -1009,11 +1009,11 @@
             "i18n": {
               "en-US": {
                 "name": "product-marketing",
-                "summary": "When the user wants to create or update their product marketing context document."
+                "summary": "Create or update a shared product marketing brief that records the target audience, positioning and core value."
               },
               "zh-CN": {
                 "name": "product-marketing",
-                "summary": "When the user wants to create or update their product marketing context document."
+                "summary": "创建或更新产品营销背景文档，统一记录目标受众、产品定位和核心价值。"
               }
             },
             "tags": []
@@ -1034,11 +1034,11 @@
             "i18n": {
               "en-US": {
                 "name": "programmatic-seo",
-                "summary": "When the user wants to create SEO-driven pages at scale using templates and data."
+                "summary": "Use templates and data to build search pages at scale and check that each page serves a distinct need."
               },
               "zh-CN": {
                 "name": "programmatic-seo",
-                "summary": "When the user wants to create SEO-driven pages at scale using templates and data."
+                "summary": "使用数据与模板批量创建面向不同搜索需求的页面，检查每页内容是否有独立价值。"
               }
             },
             "tags": []
@@ -1059,11 +1059,11 @@
             "i18n": {
               "en-US": {
                 "name": "prospecting",
-                "summary": "When the user wants to find, qualify, and build a list of prospects to reach out to — across B2B SaaS, general B2B, or local small businesses."
+                "summary": "Find and qualify prospective buyers against a target profile and organize a list for later outreach."
               },
               "zh-CN": {
                 "name": "prospecting",
-                "summary": "When the user wants to find, qualify, and build a list of prospects to reach out to — across B2B SaaS, general B2B, or local small businesses."
+                "summary": "根据目标客户特征寻找和筛选潜在买家，整理可供后续联系的线索清单。"
               }
             },
             "tags": []
@@ -1084,11 +1084,11 @@
             "i18n": {
               "en-US": {
                 "name": "public-relations",
-                "summary": "When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests)."
+                "summary": "Plan media outreach, identify relevant publications and journalists and prepare pitches and press materials."
               },
               "zh-CN": {
                 "name": "public-relations",
-                "summary": "When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests)."
+                "summary": "制定媒体传播计划，筛选相关媒体与记者，准备选题提案和新闻材料。"
               }
             },
             "tags": []
@@ -1109,11 +1109,11 @@
             "i18n": {
               "en-US": {
                 "name": "referrals",
-                "summary": "When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy."
+                "summary": "Design and evaluate referral, affiliate and word-of-mouth programs, including incentives and performance metrics."
               },
               "zh-CN": {
                 "name": "referrals",
-                "summary": "When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy."
+                "summary": "设计并评估用户推荐、联盟推广和口碑传播方案，梳理激励机制与效果指标。"
               }
             },
             "tags": []
@@ -1134,11 +1134,11 @@
             "i18n": {
               "en-US": {
                 "name": "revops",
-                "summary": "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes."
+                "summary": "Map the lead lifecycle, define scoring, routing and sales handoff rules and assess revenue performance."
               },
               "zh-CN": {
                 "name": "revops",
-                "summary": "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes."
+                "summary": "梳理从获取线索到销售跟进的流程，制定评分、分配和交接规则并衡量收入表现。"
               }
             },
             "tags": []
@@ -1159,11 +1159,11 @@
             "i18n": {
               "en-US": {
                 "name": "sales-enablement",
-                "summary": "When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts."
+                "summary": "Prepare sales presentations, one-page summaries, product demo scripts and responses to common objections."
               },
               "zh-CN": {
                 "name": "sales-enablement",
-                "summary": "When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts."
+                "summary": "制作销售演示文稿、单页介绍、产品演示脚本和常见异议应答材料。"
               }
             },
             "tags": []
@@ -1184,11 +1184,11 @@
             "i18n": {
               "en-US": {
                 "name": "schema",
-                "summary": "When the user wants to add, fix, or optimize schema markup and structured data on their site."
+                "summary": "Add or repair structured data on a website and check that markup such as JSON-LD reflects the page content."
               },
               "zh-CN": {
                 "name": "schema",
-                "summary": "When the user wants to add, fix, or optimize schema markup and structured data on their site."
+                "summary": "为网站添加或修复结构化数据标记，检查 JSON-LD 等格式与页面内容是否一致。"
               }
             },
             "tags": []
@@ -1209,11 +1209,11 @@
             "i18n": {
               "en-US": {
                 "name": "seo-audit",
-                "summary": "When the user wants to audit, review, or diagnose SEO issues on their site."
+                "summary": "Audit crawling, indexing, page content and technical settings to diagnose problems affecting organic search visibility."
               },
               "zh-CN": {
                 "name": "seo-audit",
-                "summary": "When the user wants to audit, review, or diagnose SEO issues on their site."
+                "summary": "审核网站的抓取、索引、页面内容和技术配置，定位影响自然搜索表现的问题。"
               }
             },
             "tags": []
@@ -1234,11 +1234,11 @@
             "i18n": {
               "en-US": {
                 "name": "signup",
-                "summary": "When the user wants to optimize signup, registration, account creation, or trial activation flows."
+                "summary": "Find friction in signup, account creation and trial activation and suggest simpler steps and forms."
               },
               "zh-CN": {
                 "name": "signup",
-                "summary": "When the user wants to optimize signup, registration, account creation, or trial activation flows."
+                "summary": "排查注册、开户和试用激活流程中的阻碍，提出简化步骤和改善表单的方案。"
               }
             },
             "tags": []
@@ -1259,11 +1259,11 @@
             "i18n": {
               "en-US": {
                 "name": "site-architecture",
-                "summary": "When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking."
+                "summary": "Plan page hierarchy, navigation, URLs and internal links so visitors can find and browse website content."
               },
               "zh-CN": {
                 "name": "site-architecture",
-                "summary": "When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking."
+                "summary": "规划网站页面层级、导航、网址结构和内部链接，改善页面的查找与浏览体验。"
               }
             },
             "tags": []
@@ -1284,11 +1284,11 @@
             "i18n": {
               "en-US": {
                 "name": "sms",
-                "summary": "When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promot…"
+                "summary": "Plan SMS, MMS and WhatsApp campaigns. Sending requires recipient consent and separate messaging access and may incur charges."
               },
               "zh-CN": {
                 "name": "sms",
-                "summary": "When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promot…"
+                "summary": "规划短信、彩信和 WhatsApp 营销流程。发送需用户同意及另行授权的消息服务，可能产生费用。"
               }
             },
             "tags": []
@@ -1309,11 +1309,11 @@
             "i18n": {
               "en-US": {
                 "name": "social",
-                "summary": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social…"
+                "summary": "Plan social posts and schedules, adapt content by platform and assess engagement. Confirm the account and permission before publishing."
               },
               "zh-CN": {
                 "name": "social",
-                "summary": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social…"
+                "summary": "规划社交媒体选题和发布时间，按平台调整内容并分析互动反馈。发布前须确认账号和授权。"
               }
             },
             "tags": []
@@ -1334,11 +1334,11 @@
             "i18n": {
               "en-US": {
                 "name": "video",
-                "summary": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks."
+                "summary": "Plan and produce marketing videos, demos and explainers. Supply a video generation tool or programming framework separately. Service charges may apply."
               },
               "zh-CN": {
                 "name": "video",
-                "summary": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks."
+                "summary": "规划并制作营销视频、产品演示和讲解视频。需另备视频生成工具或编程框架，外部服务可能收费。"
               }
             },
             "tags": []

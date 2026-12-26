@@ -31,8 +31,8 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-11T03:00:20Z",
-      "precision": "second"
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
@@ -135,11 +135,11 @@
             "i18n": {
               "en-US": {
                 "name": "aihot",
-                "summary": "查询 AIHOT（aihot.news）的中文 AI 资讯。用户问今天或最近 AI 圈发生了什么、AI 新闻和 AI 日报、大模型与 AI 产品发布、OpenAI／Anthropic／Google 等公司或某个 AI 话题的最新消息、当前最热的 AI 事件及来龙去脉、AI 模型排行、Codex 额度重置，或其它 AI…"
+                "summary": "Look up Chinese AI news, rankings and releases on AIHOT. Anonymous reads are supported. External commercial use needs prior written approval."
               },
               "zh-CN": {
                 "name": "aihot",
-                "summary": "查询 AIHOT（aihot.news）的中文 AI 资讯。用户问今天或最近 AI 圈发生了什么、AI 新闻和 AI 日报、大模型与 AI 产品发布、OpenAI／Anthropic／Google 等公司或某个 AI 话题的最新消息、当前最热的 AI 事件及来龙去脉、AI 模型排行、Codex 额度重置，或其它 AI…"
+                "summary": "联网查阅 AIHOT 的中文 AI 新闻、模型排行与发布动态。可匿名只读，面向外部的商业使用需事先取得书面授权。"
               }
             },
             "tags": []
@@ -160,11 +160,11 @@
             "i18n": {
               "en-US": {
                 "name": "hv-analysis",
-                "summary": "横纵分析法深度研究：系统地研究一个产品、公司、概念、技术或人物。纵轴把它从诞生讲到今天，写成有因果的故事；横轴把它和当下的竞品或同类逐一对比；最后把两条线交叉，给出只看历史或只看现状都得不出的判断。必须联网取证。默认交付万字级的 PDF 报告和 Markdown 源稿，也可以按用户指定输出 HTML、只要 Markdo…"
+                "summary": "Research a subject’s history and compare it with peers using web sources. Write in Markdown or render a PDF with Python, WeasyPrint and Pango."
               },
               "zh-CN": {
                 "name": "hv-analysis",
-                "summary": "横纵分析法深度研究：系统地研究一个产品、公司、概念、技术或人物。纵轴把它从诞生讲到今天，写成有因果的故事；横轴把它和当下的竞品或同类逐一对比；最后把两条线交叉，给出只看历史或只看现状都得不出的判断。必须联网取证。默认交付万字级的 PDF 报告和 Markdown 源稿，也可以按用户指定输出 HTML、只要 Markdo…"
+                "summary": "结合发展历程和同类对比撰写研究报告。需联网取证，可交付 Markdown，生成 PDF 还需 Python、WeasyPrint 和 Pango。"
               }
             },
             "tags": []
@@ -185,11 +185,11 @@
             "i18n": {
               "en-US": {
                 "name": "khazix-writer",
-                "summary": "数字生命卡兹克（Khazix）的公众号长文写作skill。当用户需要撰写公众号文章、写稿子、续写文章、根据素材产出长文时使用。触发词包括但不限于：写文章、写稿子、帮我写、续写、扩写、公众号文章、长文、出稿、按我的风格写。即使用户只是说\"帮我把这个写成文章\"或\"用我的风格写一下\"，只要上下文涉及内容创作和公众号输出，都应…"
+                "summary": "Turn briefs, links or transcripts into long-form WeChat articles. Extend existing drafts and flag ideas and details for the author to confirm."
               },
               "zh-CN": {
                 "name": "khazix-writer",
-                "summary": "数字生命卡兹克（Khazix）的公众号长文写作skill。当用户需要撰写公众号文章、写稿子、续写文章、根据素材产出长文时使用。触发词包括但不限于：写文章、写稿子、帮我写、续写、扩写、公众号文章、长文、出稿、按我的风格写。即使用户只是说\"帮我把这个写成文章\"或\"用我的风格写一下\"，只要上下文涉及内容创作和公众号输出，都应…"
+                "summary": "根据简报、链接或访谈记录起草、续写和扩展微信公众号长文，标出待作者确认的观点与细节。"
               }
             },
             "tags": []
@@ -235,11 +235,11 @@
             "i18n": {
               "en-US": {
                 "name": "neat-freak",
-                "summary": "干完活的知识收尾：把项目文档、CLAUDE.md/AGENTS.md 等规则文件、Agent 记忆和会话留下的临时文件，对齐到代码和线上的真实现状，让下一个会话或接手的人读到的是唯一、正确的现役答案。触发：用户点名 \"neat-freak\"、\"洁癖\"、\"/neat\"，或明确的知识收尾意图——开发后同步文档与记忆、CLA…"
+                "summary": "Check project docs, rules and memory against code and running services. Identify temporary files and confirm the scope before deleting anything."
               },
               "zh-CN": {
                 "name": "neat-freak",
-                "summary": "干完活的知识收尾：把项目文档、CLAUDE.md/AGENTS.md 等规则文件、Agent 记忆和会话留下的临时文件，对齐到代码和线上的真实现状，让下一个会话或接手的人读到的是唯一、正确的现役答案。触发：用户点名 \"neat-freak\"、\"洁癖\"、\"/neat\"，或明确的知识收尾意图——开发后同步文档与记忆、CLA…"
+                "summary": "对照代码和实际运行情况更新项目文档、规则与记忆，列出可清理的临时文件，删除前确认范围。"
               }
             },
             "tags": []
@@ -260,11 +260,11 @@
             "i18n": {
               "en-US": {
                 "name": "storage-analyzer",
-                "summary": "macOS / Windows / Linux 只读存储分析助手（自动识别系统）。扫描整机磁盘占用，找出 占空间大户，把每一项分成 🟢可自动清理 / 🟡需人工判断 / 🔴谨慎清理 三级并给出 可执行处置方案，生成排版精美、可折叠、命令可一键复制的交互式 HTML 报告，并可 起本地服务在网页上一键删除（移废纸篓/直接删…"
+                "summary": "Use Python to scan disk usage on macOS, Windows or Linux and report findings in HTML. Scans are read-only. Optional cleanup needs explicit approval."
               },
               "zh-CN": {
                 "name": "storage-analyzer",
-                "summary": "macOS / Windows / Linux 只读存储分析助手（自动识别系统）。扫描整机磁盘占用，找出 占空间大户，把每一项分成 🟢可自动清理 / 🟡需人工判断 / 🔴谨慎清理 三级并给出 可执行处置方案，生成排版精美、可折叠、命令可一键复制的交互式 HTML 报告，并可 起本地服务在网页上一键删除（移废纸篓/直接删…"
+                "summary": "用 Python 只读分析 macOS、Windows 或 Linux 磁盘占用，生成 HTML 清理建议。可选本地服务支持删除，须明确授权。"
               }
             },
             "tags": []

@@ -1,4 +1,204 @@
 {
+  "ab-testing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计和实施 A/B 测试，确定实验假设、分组和衡量指标，建立持续的增长实验计划。"
+      },
+      "en-US": {
+        "shortDesc": "Design A/B tests, define hypotheses, groups and metrics, and organize a recurring program of growth experiments."
+      }
+    }
+  },
+  "ad-creative": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为付费广告撰写多版标题、正文和说明，按平台限制和已有投放表现改进素材。"
+      },
+      "en-US": {
+        "shortDesc": "Draft and refine paid ad headlines, body copy and descriptions using platform constraints and campaign results."
+      }
+    }
+  },
+  "ads": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划付费广告的受众、预算与投放策略，分析效果。实际投放需另有平台账户、授权和预算。"
+      },
+      "en-US": {
+        "shortDesc": "Plan paid ad audiences, budgets and campaigns and assess performance. Live campaigns require separate platform access and spending approval."
+      }
+    }
+  },
+  "ai-seo": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "评估内容在 AI 搜索和生成式回答中的可见度，改进结构与证据引用，让信息更易查找和核实。"
+      },
+      "en-US": {
+        "shortDesc": "Assess visibility in AI search and generated answers. Improve content structure and sourcing so claims are easier to find and verify."
+      }
+    }
+  },
+  "analytics": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划和审核网站分析方案，检查事件、转化追踪和衡量指标，定位漏报或重复计数。"
+      },
+      "en-US": {
+        "shortDesc": "Plan and audit analytics, check event and conversion tracking, and identify missing or duplicate measurements."
+      }
+    }
+  },
+  "aso": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "审核 App Store 或 Google Play 的应用详情页，优化关键词、文案和展示素材。"
+      },
+      "en-US": {
+        "shortDesc": "Audit App Store or Google Play listings and improve keywords, copy and visual assets."
+      }
+    }
+  },
+  "attribution": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "比较营销归因模型，分析不同渠道对转化和收入的贡献，核对各工具间的数据差异。"
+      },
+      "en-US": {
+        "shortDesc": "Compare attribution models, assess how channels contribute to conversions and revenue, and reconcile discrepancies between tools."
+      }
+    }
+  },
+  "churn-prevention": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "分析用户流失原因，设计取消订阅流程、挽留方案和付款失败后的恢复措施。"
+      },
+      "en-US": {
+        "shortDesc": "Investigate churn and design cancellation flows, retention offers and recovery steps for failed payments."
+      }
+    }
+  },
+  "co-marketing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "筛选受众互补的合作对象，规划联合推广活动、各方分工和效果评估。"
+      },
+      "en-US": {
+        "shortDesc": "Identify complementary audiences and plan joint marketing campaigns, responsibilities and success measures."
+      }
+    }
+  },
+  "cold-email": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "起草面向企业用户的首次联系邮件及后续跟进内容，按收件人需求调整主题和诉求。"
+      },
+      "en-US": {
+        "shortDesc": "Draft initial B2B outreach emails and follow-ups with subject lines and requests tailored to each audience."
+      }
+    }
+  },
+  "community-marketing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划线上社群的建立与运营，设计成员参与、留存和口碑传播活动。"
+      },
+      "en-US": {
+        "shortDesc": "Plan an online community and design activities that encourage participation, retention and word of mouth."
+      }
+    }
+  },
+  "competitor-profiling": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "基于公开网页研究竞品定位、功能和流量来源。定量搜索分析需另接可用的数据服务。"
+      },
+      "en-US": {
+        "shortDesc": "Research competitors’ positioning, features and traffic sources from public websites. Quantitative search analysis needs a connected data provider."
+      }
+    }
+  },
+  "competitors": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "编写面向买家的竞品对比页与替代方案页，对照功能、价格和适用场景并核实依据。"
+      },
+      "en-US": {
+        "shortDesc": "Create buyer-facing comparison and alternatives pages using verified differences in features, pricing and use cases."
+      }
+    }
+  },
+  "content-strategy": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "根据目标受众和业务目标确定内容主题，安排选题优先级与发布计划。"
+      },
+      "en-US": {
+        "shortDesc": "Choose content themes for a target audience, prioritize topics and plan publication around business goals."
+      }
+    }
+  },
+  "copy-editing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "审校现有营销文案，核实过时信息并改进结构、措辞和可读性。"
+      },
+      "en-US": {
+        "shortDesc": "Review existing marketing copy, check outdated claims and improve structure, wording and readability."
+      }
+    }
+  },
+  "copywriting": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为首页、落地页、定价页和产品功能页撰写或重写标题、卖点说明和行动提示。"
+      },
+      "en-US": {
+        "shortDesc": "Write or rewrite headlines, benefit statements and calls to action for homepages, landing pages, pricing and feature pages."
+      }
+    }
+  },
+  "cro": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "分析营销页面和表单中的转化障碍，按影响排序并提出可测试的改进方案。"
+      },
+      "en-US": {
+        "shortDesc": "Identify barriers to conversion on marketing pages and forms and prioritize changes to test."
+      }
+    }
+  },
+  "customer-research": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划用户访谈与问卷，分析授权使用的访谈记录和反馈，提炼需求与购买动机。"
+      },
+      "en-US": {
+        "shortDesc": "Plan interviews and surveys and synthesize authorized feedback and transcripts into needs and buying motivations."
+      }
+    }
+  },
+  "directory-submissions": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "筛选适合产品的软件与评测目录，准备收录材料并跟踪提交状态。对外提交前须确认。"
+      },
+      "en-US": {
+        "shortDesc": "Choose suitable software and review directories, prepare product listings and track submissions. Confirm before submitting."
+      }
+    }
+  },
+  "emails": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划并优化从欢迎到召回的自动邮件序列，确定触发条件、发送节奏和文案。"
+      },
+      "en-US": {
+        "shortDesc": "Design and refine automated email sequences from welcome to reactivation, including triggers, timing and copy."
+      }
+    }
+  },
   "events": {
     "i18n": {
       "zh-CN": {
@@ -6,6 +206,296 @@
       },
       "en-US": {
         "shortDesc": "Plan online or in-person marketing events, including goals, budget, promotion, execution and follow-up."
+      }
+    }
+  },
+  "free-tools": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划和评估免费计算器、检查器等工具，用于吸引访问、获取意向线索或提升品牌认知。"
+      },
+      "en-US": {
+        "shortDesc": "Plan and evaluate free calculators, checkers and other tools for attracting visitors, generating leads or building awareness."
+      }
+    }
+  },
+  "image": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划和制作文章配图、社交图片与产品展示图。使用外部生成或设计工具需另行开通，可能收费。"
+      },
+      "en-US": {
+        "shortDesc": "Plan and produce article images, social graphics and product mockups. External generation or design tools require separate access and may incur charges."
+      }
+    }
+  },
+  "influencer-marketing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "筛选创作者和品牌推广人，设计合作条款、内容简报与效果衡量方案。"
+      },
+      "en-US": {
+        "shortDesc": "Evaluate creators and brand ambassadors, outline partnership terms, prepare creative briefs and measure results."
+      }
+    }
+  },
+  "launch": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "筹备产品上市和功能发布，安排公告、渠道选择、发布节奏与后续跟进。"
+      },
+      "en-US": {
+        "shortDesc": "Plan product launches and feature releases, including announcements, channels, timing and follow-up."
+      }
+    }
+  },
+  "lead-magnets": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计电子指南、模板等可下载资料，规划用户自愿提交联系方式的领取流程。"
+      },
+      "en-US": {
+        "shortDesc": "Design resources such as guides and templates and plan an opt-in process for distributing them and collecting contact details."
+      }
+    }
+  },
+  "marketing-council": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "模拟多位营销顾问从不同角度评议同一问题，归纳分歧、共识和可执行建议。"
+      },
+      "en-US": {
+        "shortDesc": "Simulate a panel of marketing advisers and summarize disagreements, common ground and practical recommendations."
+      }
+    }
+  },
+  "marketing-ideas": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "结合软件产品所处阶段、目标用户与可用资源，筛选适合尝试的营销策略。"
+      },
+      "en-US": {
+        "shortDesc": "Select marketing ideas for a software product based on its stage, audience and available resources."
+      }
+    }
+  },
+  "marketing-loops": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计定时或由事件触发的重复营销流程，明确审批、费用上限与停止条件。自动运行需宿主支持。"
+      },
+      "en-US": {
+        "shortDesc": "Plan recurring marketing workflows with approvals, spending limits and stop conditions. Automated runs require host scheduling or trigger support."
+      }
+    }
+  },
+  "marketing-plan": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "制定完整的营销计划，明确目标受众、渠道、预算、执行时间表和衡量指标。"
+      },
+      "en-US": {
+        "shortDesc": "Build a marketing plan covering target audiences, channels, budget, delivery schedule and measures of success."
+      }
+    }
+  },
+  "marketing-psychology": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "运用行为科学和决策模型分析购买动机，改进信息表达、选择设计和营销流程。"
+      },
+      "en-US": {
+        "shortDesc": "Apply behavioral science and decision models to buying motivations, messaging, choice design and marketing flows."
+      }
+    }
+  },
+  "offers": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计或改进销售方案，梳理核心价值、附加服务、保障条款与时限。"
+      },
+      "en-US": {
+        "shortDesc": "Refine what a product or service offer includes, how its value is explained, and which extras, guarantees and deadlines apply."
+      }
+    }
+  },
+  "onboarding": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "改进注册后的首次使用流程，减少用户完成关键操作和体验产品价值所需的步骤。"
+      },
+      "en-US": {
+        "shortDesc": "Improve first use after signup and reduce the steps needed to complete key actions and experience product value."
+      }
+    }
+  },
+  "paywalls": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计应用内付费墙、升级提示和功能限制，明确触发时机与升级权益。"
+      },
+      "en-US": {
+        "shortDesc": "Design in-app paywalls, upgrade prompts and feature limits, including timing and the benefits of upgrading."
+      }
+    }
+  },
+  "popups": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计和优化弹窗、横幅、侧滑提示与遮罩层，调整触发时机和转化文案。"
+      },
+      "en-US": {
+        "shortDesc": "Design popups, banners, slide-ins and overlays and refine their timing and calls to action."
+      }
+    }
+  },
+  "pricing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "评估产品定价、套餐分层、计费方式与免费试用方案，比较不同变现策略。"
+      },
+      "en-US": {
+        "shortDesc": "Compare monetization options, including product prices, plan tiers, billing models and free trials."
+      }
+    }
+  },
+  "product-marketing": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建或更新产品营销背景文档，统一记录目标受众、产品定位和核心价值。"
+      },
+      "en-US": {
+        "shortDesc": "Create or update a shared product marketing brief that records the target audience, positioning and core value."
+      }
+    }
+  },
+  "programmatic-seo": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用数据与模板批量创建面向不同搜索需求的页面，检查每页内容是否有独立价值。"
+      },
+      "en-US": {
+        "shortDesc": "Use templates and data to build search pages at scale and check that each page serves a distinct need."
+      }
+    }
+  },
+  "prospecting": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "根据目标客户特征寻找和筛选潜在买家，整理可供后续联系的线索清单。"
+      },
+      "en-US": {
+        "shortDesc": "Find and qualify prospective buyers against a target profile and organize a list for later outreach."
+      }
+    }
+  },
+  "public-relations": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "制定媒体传播计划，筛选相关媒体与记者，准备选题提案和新闻材料。"
+      },
+      "en-US": {
+        "shortDesc": "Plan media outreach, identify relevant publications and journalists and prepare pitches and press materials."
+      }
+    }
+  },
+  "referrals": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "设计并评估用户推荐、联盟推广和口碑传播方案，梳理激励机制与效果指标。"
+      },
+      "en-US": {
+        "shortDesc": "Design and evaluate referral, affiliate and word-of-mouth programs, including incentives and performance metrics."
+      }
+    }
+  },
+  "revops": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "梳理从获取线索到销售跟进的流程，制定评分、分配和交接规则并衡量收入表现。"
+      },
+      "en-US": {
+        "shortDesc": "Map the lead lifecycle, define scoring, routing and sales handoff rules and assess revenue performance."
+      }
+    }
+  },
+  "sales-enablement": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "制作销售演示文稿、单页介绍、产品演示脚本和常见异议应答材料。"
+      },
+      "en-US": {
+        "shortDesc": "Prepare sales presentations, one-page summaries, product demo scripts and responses to common objections."
+      }
+    }
+  },
+  "schema": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "为网站添加或修复结构化数据标记，检查 JSON-LD 等格式与页面内容是否一致。"
+      },
+      "en-US": {
+        "shortDesc": "Add or repair structured data on a website and check that markup such as JSON-LD reflects the page content."
+      }
+    }
+  },
+  "seo-audit": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "审核网站的抓取、索引、页面内容和技术配置，定位影响自然搜索表现的问题。"
+      },
+      "en-US": {
+        "shortDesc": "Audit crawling, indexing, page content and technical settings to diagnose problems affecting organic search visibility."
+      }
+    }
+  },
+  "signup": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "排查注册、开户和试用激活流程中的阻碍，提出简化步骤和改善表单的方案。"
+      },
+      "en-US": {
+        "shortDesc": "Find friction in signup, account creation and trial activation and suggest simpler steps and forms."
+      }
+    }
+  },
+  "site-architecture": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划网站页面层级、导航、网址结构和内部链接，改善页面的查找与浏览体验。"
+      },
+      "en-US": {
+        "shortDesc": "Plan page hierarchy, navigation, URLs and internal links so visitors can find and browse website content."
+      }
+    }
+  },
+  "sms": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划短信、彩信和 WhatsApp 营销流程。发送需用户同意及另行授权的消息服务，可能产生费用。"
+      },
+      "en-US": {
+        "shortDesc": "Plan SMS, MMS and WhatsApp campaigns. Sending requires recipient consent and separate messaging access and may incur charges."
+      }
+    }
+  },
+  "social": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划社交媒体选题和发布时间，按平台调整内容并分析互动反馈。发布前须确认账号和授权。"
+      },
+      "en-US": {
+        "shortDesc": "Plan social posts and schedules, adapt content by platform and assess engagement. Confirm the account and permission before publishing."
+      }
+    }
+  },
+  "video": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "规划并制作营销视频、产品演示和讲解视频。需另备视频生成工具或编程框架，外部服务可能收费。"
+      },
+      "en-US": {
+        "shortDesc": "Plan and produce marketing videos, demos and explainers. Supply a video generation tool or programming framework separately. Service charges may apply."
       }
     }
   }

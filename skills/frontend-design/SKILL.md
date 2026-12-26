@@ -37,7 +37,7 @@ metadata:
       description: >-
         做有设计品质、避开千篇一律 AI 审美的前端界面：网页、落地页、仪表盘、海报、React/Vue 组件与 HTML/CSS 布局，也可美化现有界面。用户要设计或做网页、界面、组件时使用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:09fdea7503e8d341
+      source_hash: sha256:d683b803d2a037d5
       translated_by: human
     en-US:
       name: Frontend Design
@@ -45,7 +45,7 @@ metadata:
       description: >-
         Build distinctive, production-grade frontend interfaces that avoid generic AI aesthetics: websites, landing pages, dashboards, posters, React/Vue components, and HTML/CSS layouts, or restyle an existing UI. Use when the user asks to design or build a web page, interface, or component.
       body: ./SKILL.md
-      source_hash: sha256:09fdea7503e8d341
+      source_hash: sha256:d683b803d2a037d5
       translated_by: ai:claude-opus-4-7
       translated_at: '2026-05-03'
 market:
@@ -71,6 +71,8 @@ market:
 ---
 
 # frontend-design Skill
+
+> Adapted by DesireCore from Anthropic’s frontend-design with project conventions and output guidance. See [NOTICE.md](NOTICE.md) for attribution and terms.
 
 ## L0: One-line Summary
 

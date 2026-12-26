@@ -35,37 +35,60 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-17",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/douyin-video-download",
+      "ref": "7d92094b97580a76b67f5ad135ff4ebde45fb11e"
+    }
+  },
   "governance": {
     "stewardship": "community",
     "availability": "installable",
     "license": {
       "state": "known",
-      "value": "MIT"
+      "value": "MIT",
+      "evidencePath": "LICENSE"
     },
     "redistribution": "allowed",
     "listingMaintainer": {
       "name": "yi-ge",
-      "verified": false
+      "verified": true
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "7d92094b97580a76b67f5ad135ff4ebde45fb11e",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requirements": [
+      {
+        "kind": "permission",
+        "value": "Only save material you have permission to retain. Verify network access and the platform terms. Supply Python 3 and optional ffprobe separately. Report unavailable downloads or unverified media without claiming success."
+      }
+    ]
   },
   "spec": {
     "kind": "skill",

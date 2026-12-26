@@ -596,6 +596,15 @@ class CatalogMetadataValidatorTests(unittest.TestCase):
         (self.entry_path.parent / "LICENSE").write_text("MIT License\n", encoding="utf-8")
         self.assertFalse(any(issue.rule == "license-evidence" for issue in self.validate().issues))
 
+        evidence = self.entry_path.parent / "LICENSE"
+        evidence.write_bytes(b"")
+        self.assertTrue(any(issue.rule == "license-evidence" for issue in self.validate().issues))
+        evidence.unlink()
+        external = self.root / "LICENSE"
+        external.write_text("Example external terms\n", encoding="utf-8")
+        evidence.symlink_to(external)
+        self.assertTrue(any(issue.rule == "license-evidence" for issue in self.validate().issues))
+
     def test_team_requires_sidecar_under_complete_coverage(self) -> None:
         _, sidecar = self.write_team_pointer_case()
         sidecar.unlink()
@@ -1071,7 +1080,51 @@ class CatalogMetadataValidatorTests(unittest.TestCase):
         self.rewrite_sidecar(mutate)
         report = self.validate()
         self.assertFalse(report.has_errors, report.issues)
-        self.assertTrue(any(issue.rule == "temporary-unknown-license" and issue.severity == "warning" for issue in report.issues))
+        self.assertEqual([issue.rule for issue in report.issues if issue.severity == "warning"],
+                         ["temporary-unknown-license"])
+
+        # An actual license claim still needs its own warning, even under a waiver.
+        self.write_json(self.entry_path, {**entry, "license": "MIT"})
+        self.assertEqual({issue.rule for issue in self.validate().issues if issue.severity == "warning"},
+                         {"legacy-license-unverified", "temporary-unknown-license"})
+
+    def test_undeclared_skill_license_cannot_be_promoted_to_known(self) -> None:
+        self.write_skill_pointer_case(
+            lambda entry: entry.update(license="not-declared"),
+            lambda sidecar: sidecar["governance"]["license"].update(value="not-declared"),
+        )
+        self.assertTrue(any(issue.rule == "legacy-consistency" for issue in self.validate().issues))
+
+    def test_builtin_review_must_bind_immutable_source_and_review_time(self) -> None:
+        self.entry_path.unlink()
+        self.entry_path.with_name("SKILL.md").write_text(
+            "---\nname: example-skill\ndescription: Example skill.\ntags: [example]\n"
+            "market:\n  category: development\n---\nBody.\n", encoding="utf-8",
+        )
+        self.entry_path.with_name("LICENSE").write_text("Example license text\n", encoding="utf-8")
+        sidecar = valid_sidecar()
+        sidecar["timestamps"]["reviewedAt"] = {"state": "known", "precision": "day", "value": "2026-12-04"}
+        sidecar["governance"].update(
+            availability="installable",
+            license={"state": "known", "value": "MIT", "evidencePath": "LICENSE"},
+            listingMaintainer={"name": "Example", "verified": True},
+            compliance={"licenseEvidencePath": "LICENSE", "reviewedRef": "a" * 40,
+                        "reviewedAt": "2026-12-04", "reviewedBy": "example", "upstreamEndorsed": False},
+        )
+        self.write_json(self.sidecar_path, sidecar)
+        self.assertEqual(self.validate().issues, [])
+        for name, mutate in {
+            "missing source": lambda item: item.update(provenance={}),
+            "mutable source": lambda item: item["provenance"]["content"].update(ref="main"),
+            "different source": lambda item: item["governance"]["compliance"].update(reviewedRef="b" * 40),
+            "different time": lambda item: item["timestamps"]["reviewedAt"].update(value="2026-12-05"),
+        }.items():
+            with self.subTest(name):
+                candidate = copy.deepcopy(sidecar)
+                mutate(candidate)
+                self.write_json(self.sidecar_path, candidate)
+                issues = self.validate().issues
+                self.assertTrue(any(i.rule == "installable-evidence" and i.severity == "error" for i in issues))
 
     def test_rejects_invalid_temporary_unknown_license_waiver_combinations(self) -> None:
         entry = json.loads(self.entry_path.read_text(encoding="utf-8"))
@@ -1096,6 +1149,17 @@ class CatalogMetadataValidatorTests(unittest.TestCase):
             lambda p: p["governance"]["temporaryUnknownLicenseException"].update(reviewedAt="2026-12-03"),
             # non-source-pointer-only redistribution
             lambda p: p["governance"].update(redistribution="allowed"),
+            # The client accepts waivers only under pointer stewardship.
+            lambda p: p["governance"].update(stewardship="community"),
+            # If supplied, compliance must independently match both source and date.
+            lambda p: p["governance"].update(compliance={
+                "licenseEvidencePath": "README.md", "reviewedRef": "b" * 40,
+                "reviewedAt": "2026-12-04", "reviewedBy": "example", "upstreamEndorsed": False,
+            }),
+            lambda p: p["governance"].update(compliance={
+                "licenseEvidencePath": "README.md", "reviewedRef": pin,
+                "reviewedAt": "2026-12-03", "reviewedBy": "example", "upstreamEndorsed": False,
+            }),
             # stale waiver left after license becomes known
             lambda p: p["governance"].update(license={"state": "known", "value": "MIT", "evidencePath": "LICENSE"}),
         ]

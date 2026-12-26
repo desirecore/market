@@ -1,0 +1,252 @@
+{
+  "lark-approval": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查询并处理飞书审批任务，查找现有审批流程并发起原生审批申请。"
+      },
+      "en-US": {
+        "shortDesc": "Review and act on Lark approval tasks, find available approval processes and submit native approval requests."
+      }
+    }
+  },
+  "lark-apps": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用飞书妙搭开发、托管和发布应用，管理协作权限与触发器，查看运行日志和指标。"
+      },
+      "en-US": {
+        "shortDesc": "Build, host and publish apps in Lark Spark (Miaoda), manage collaborator access and triggers, and inspect logs and metrics."
+      }
+    }
+  },
+  "lark-attendance": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查看自己在飞书的考勤打卡记录。"
+      },
+      "en-US": {
+        "shortDesc": "Look up your own clock-in and clock-out records in Lark Attendance."
+      }
+    }
+  },
+  "lark-base": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理飞书多维表格的字段、记录、视图和权限，创建表单、仪表盘、应用页面与自动化流程。"
+      },
+      "en-US": {
+        "shortDesc": "Manage Lark Base fields, records, views and permissions. Build forms, dashboards, app pages and automated workflows."
+      }
+    }
+  },
+  "lark-calendar": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查询飞书日程和忙闲时间，创建或修改日程、管理参会人并预订会议室。"
+      },
+      "en-US": {
+        "shortDesc": "Check Lark calendars and availability, create or update events, manage attendees and book meeting rooms."
+      }
+    }
+  },
+  "lark-contact": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过姓名、邮箱或 open_id 查询飞书通讯录，搜索当前账号可见的机器人和智能体。"
+      },
+      "en-US": {
+        "shortDesc": "Find Lark contacts by name, email or open_id and search for bots and agents visible to the current account."
+      }
+    }
+  },
+  "lark-doc": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "阅读、创建和编辑飞书云文档或知识库中的文档，处理图片、附件和思维笔记。"
+      },
+      "en-US": {
+        "shortDesc": "Read, create and edit documents in Lark Docs and Wiki, work with images and attachments, and update mind notes."
+      }
+    }
+  },
+  "lark-drive": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理飞书云空间文件与文件夹，上传、下载或导入文件，查看版本、评论、密级和访问权限。"
+      },
+      "en-US": {
+        "shortDesc": "Manage Lark Drive files and folders, transfer or import files, and inspect versions, comments, security labels and access permissions."
+      }
+    }
+  },
+  "lark-event": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "用 lark-cli 订阅消息、审批、任务和会议等实时事件，以逐行 JSON 格式读取事件流。"
+      },
+      "en-US": {
+        "shortDesc": "Subscribe to Lark messages, approvals, tasks and meeting events with lark-cli and consume the live stream as newline-delimited JSON."
+      }
+    }
+  },
+  "lark-im": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "收发和搜索飞书消息，管理群聊、附件、表情与互动卡片。发送或加急前确认对象。"
+      },
+      "en-US": {
+        "shortDesc": "Search and reply to Lark messages, manage groups, attachments, reactions and cards, and check recipients before sending urgent alerts."
+      }
+    }
+  },
+  "lark-mail": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "搜索、起草、回复和转发飞书邮件，整理文件夹、标签、联系人和收信规则。"
+      },
+      "en-US": {
+        "shortDesc": "Search, draft, reply to and forward Lark email. Organize folders, labels, contacts and inbox rules."
+      }
+    }
+  },
+  "lark-markdown": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建、上传和编辑飞书原生 Markdown 文件，比较线上版本与本地草稿。"
+      },
+      "en-US": {
+        "shortDesc": "Create, upload and edit native Markdown files in Lark and compare remote versions with local drafts."
+      }
+    }
+  },
+  "lark-meeting": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查找飞书视频会议、纪要、转写和妙记，查询进行中的会议内容并参与会中互动。"
+      },
+      "en-US": {
+        "shortDesc": "Find Lark video meetings, notes, transcripts and Minutes. Review content and participate in live meeting chats."
+      }
+    }
+  },
+  "lark-note": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "兼容明确指定 lark-note 的请求，将会议记录相关操作交给 lark-meeting 处理。"
+      },
+      "en-US": {
+        "shortDesc": "Route explicit lark-note requests to lark-meeting for meeting records and notes."
+      }
+    }
+  },
+  "lark-okr": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查看和编辑飞书 OKR 周期、目标与关键结果，跟踪目标对齐关系、指标和进展。"
+      },
+      "en-US": {
+        "shortDesc": "Edit Lark OKR cycles, objectives and key results. Track alignment, metrics and progress updates."
+      }
+    }
+  },
+  "lark-openapi-explorer": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "在现有命令无法满足需求时，查阅飞书官方文档，寻找可在授权范围内调用的原生 OpenAPI。"
+      },
+      "en-US": {
+        "shortDesc": "Find native Lark OpenAPI endpoints in the official documentation when existing CLI commands fall short. Check permissions before calling them."
+      }
+    }
+  },
+  "lark-shared": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "配置另行安装的 lark-cli，核实用户或机器人身份，检查权限、处理登录和撤销授权。"
+      },
+      "en-US": {
+        "shortDesc": "Configure a separately installed lark-cli, check user or bot identity and permissions, and manage sign-in and authorization revocation."
+      }
+    }
+  },
+  "lark-sheets": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理飞书电子表格，读写单元格、调整行列、检查公式并创建图表、透视表和筛选视图。"
+      },
+      "en-US": {
+        "shortDesc": "Manage Lark Sheets, edit cells and rows, check formulas and create charts, pivot tables and filter views."
+      }
+    }
+  },
+  "lark-skill-maker": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "将单个飞书 API 操作或多步工作流封装成可复用的 lark-cli 自定义技能。"
+      },
+      "en-US": {
+        "shortDesc": "Package individual Lark API actions or multi-step workflows as reusable custom skills for lark-cli."
+      }
+    }
+  },
+  "lark-slides": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建和查看飞书幻灯片，添加、删除页面或替换单页中的部分内容。"
+      },
+      "en-US": {
+        "shortDesc": "Create and view Lark Slides presentations, add or remove slides and replace selected content on a slide."
+      }
+    }
+  },
+  "lark-task": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理飞书任务、清单、子任务、负责人和附件，维护任务智能体与执行记录。"
+      },
+      "en-US": {
+        "shortDesc": "Organize Lark tasks, lists, subtasks, assignees and attachments. Manage task agents and their activity records."
+      }
+    }
+  },
+  "lark-whiteboard": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查看和编辑飞书云文档中的画板，导出预览图或原始节点结构。"
+      },
+      "en-US": {
+        "shortDesc": "View and edit whiteboards in Lark documents and export preview images or the underlying node structure."
+      }
+    }
+  },
+  "lark-wiki": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理飞书知识库空间与成员，组织文档层级，移动或复制节点并创建快捷方式。"
+      },
+      "en-US": {
+        "shortDesc": "Manage Lark Wiki spaces and members, organize document hierarchies, move or copy nodes and create shortcuts."
+      }
+    }
+  },
+  "lark-workflow-meeting-summary": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "结合 lark-shared 与 lark-meeting，按时间范围汇总可访问的飞书会议纪要，生成结构化报告。"
+      },
+      "en-US": {
+        "shortDesc": "Use lark-shared and lark-meeting to compile accessible Lark meeting notes into a structured report for a chosen date range."
+      }
+    }
+  },
+  "lark-workflow-standup-report": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过 lark-cli 汇总指定日期的日程和未完成任务，需日历与任务读取权限。"
+      },
+      "en-US": {
+        "shortDesc": "Combine calendar events and outstanding tasks for a selected date using lark-cli. Requires calendar and task read access."
+      }
+    }
+  }
+}

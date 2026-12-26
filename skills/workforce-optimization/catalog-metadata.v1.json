@@ -35,25 +35,36 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-17",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/workforce-optimization",
+      "ref": "3c46512305542eaeaf8be3d30330f92a024cbcb6"
+    }
+  },
   "governance": {
     "stewardship": "community",
     "availability": "installable",
     "license": {
-      "state": "unknown"
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
     },
     "redistribution": "verify-package-terms",
     "listingMaintainer": {
@@ -63,13 +74,26 @@
     "upstreamMaintainer": {
       "name": "workforce-optimization-team",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "3c46512305542eaeaf8be3d30330f92a024cbcb6",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
     },
-    "requiredClientVersion": "10.0.180"
+    "requiredClientVersion": "10.0.180",
+    "requirements": [
+      {
+        "kind": "connection",
+        "value": "MindOpt is an external solver. Check the operator’s license, deployment and configured connector before solving. Usage and hosting may cost extra. If unavailable, clarify the problem only and do not claim a solution."
+      }
+    ]
   },
   "spec": {
     "kind": "skill",

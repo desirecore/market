@@ -9,7 +9,7 @@
 - **规范源仓库 / Canonical repo**：https://github.com/mashagua/presentation-forge
 - **许可证 / License**：MIT（见同目录 `LICENSE`）
 
-DesireCore 仅对原作品进行打包分发与元数据适配（`_desirecore/frontmatter.yaml` 覆盖层），未修改 `references/`、`assets/`、`scripts/`、`styles/`、`templates/`、`schemas/` 与 `SKILL.md` 的实质内容。上游 commit 溯源记录见 `_desirecore/upstream.json`。
+DesireCore 维护市场条目和打包副本。上游作者与许可保持不变。对照 `_desirecore/upstream.json` 中的固定提交，本地适配包括双语说明、市场元数据、`SKILL.md` 中的项目说明和 `references/editor-ui-integration.md` 中的脚本路径修正。
 
 ## 许可与合规 / License & Compliance
 
