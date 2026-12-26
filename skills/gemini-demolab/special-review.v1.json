@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-09",
-  "notes": "Verified root Apache-2.0 LICENSE attachment for gemini-demolab pin 482f4ef68d6faf4daca4443aca7a63d073f8f21d (collection of 3 selected child directories: skills/deep-research, skills/gemini-frontend-design, skills/nano-banana-parallax). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice file LICENSE (11358 bytes, SHA-256 c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 3 install scopes and no root NOTICE file. allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "reviewedAt": "2026-12-25",
+  "notes": "PR #682: gemini-demolab 482f4ef68d6f -> 19edd061dae1. Admitted 4th member skills/research-visuals (Apache-2.0 root LICENSE byte-identical SHA-256 c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c) and updated collection scopes/bilingual summaries.",
   "acceptedClientAttachedNotices": {
-    "sourceRef": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+    "sourceRef": "19edd061dae1c4d792928177b7b8a16f0de8e7b6",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
-    "clientReleaseTag": "v10.0.214",
+    "clientReleaseTag": "v10.0.220",
     "allowCarryForwardWhenUnchanged": true,
-    "observedAt": "2026-12-09T09:20:00Z",
+    "observedAt": "2026-12-25T02:05:00Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
     "scopes": [
@@ -42,7 +42,26 @@
             "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
           }
         ]
+      },
+      {
+        "path": "skills/research-visuals",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+          }
+        ]
       }
     ]
+  },
+  "acceptedCollectionPaths": [
+    "skills/deep-research",
+    "skills/gemini-frontend-design",
+    "skills/nano-banana-parallax",
+    "skills/research-visuals"
+  ],
+  "acceptedFrontmatterSha256": {
+    "skills/research-visuals": "ce0f5ffd258f3b5abd51edc3f1f3d3f4acbd9ed5f17ce863bbf3d5e3f6a9fe19"
   }
 }

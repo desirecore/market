@@ -1,6 +1,6 @@
 {
   "id": "wechatpay-skills",
-  "latestVersion": "1.5.0",
+  "latestVersion": "1.5.1",
   "name": "WeChat Pay Skills",
   "category": "business",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><rect x=\"4\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><path d=\"M4 10h16m-8 4h4\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"14\" r=\"1.5\" fill=\"#2563EB\"/></svg>",
@@ -31,6 +31,6 @@
     "repoUrl": "https://github.com/wechatpay-apiv3/wechatpay-skills.git",
     "repoBranch": "main",
     "path": "wechatpay-payment-integration",
-    "ref": "1220a8404e3aa38d8f12f8310f9c1d292a28c4bd"
+    "ref": "3f400f670fec934a55ed9a4ded343febfe92adee"
   }
 }

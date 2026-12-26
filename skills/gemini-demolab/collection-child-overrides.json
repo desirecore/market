@@ -28,5 +28,15 @@
         "shortDesc": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Optional cloud image generation sends prompts and any selected reference images to the Google Gemini API, which stores interactions by default. Use only material approved for upload to that service."
       }
     }
+  },
+  "research-visuals": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "研究报告配图技能：在完成证据核查后按需生成图表、架构图、硬件剖面图、编辑或科学插画与地图；原生表格保持文本形式，纯文字需求不强行配图。"
+      },
+      "en-US": {
+        "shortDesc": "Research report visuals. Use after gathering verified evidence for charts, diagrams, hardware cutaways, editorial or science illustrations, and maps. Keep tables native; skip visuals on text-only asks or when prose suffices."
+      }
+    }
   }
 }

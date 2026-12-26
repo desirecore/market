@@ -10,11 +10,11 @@
     "i18n": {
       "en-US": {
         "name": "Gemini DemoLab",
-        "summary": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
+        "summary": "Google Gemini team's open-source collection of creative, frontend, and research agent skills (deep-research, gemini-frontend-design, nano-banana-parallax, research-visuals). Some child skills require host subagent support or separately configured Gemini image generation and Node.js / Playwright."
       },
       "zh-CN": {
         "name": "Gemini DemoLab 技能合集",
-        "summary": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 3 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
+        "summary": "Google Gemini 团队开源的创意与前端 Agent 技能合集，包含深度多代理研究、前端设计与 4K 2.5D 视差网站构建 4 个子技能。部分子技能需宿主支持并行子代理，或另行配置 Gemini 图像生成服务与 Node.js / Playwright 环境。"
       }
     },
     "category": "creative",
@@ -32,7 +32,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-09T09:20:00Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -40,12 +40,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-09",
+      "value": "2026-12-25",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-08T16:46:51Z",
+      "value": "2026-12-25T02:05:00Z",
       "precision": "second"
     }
   },
@@ -53,7 +53,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/google-gemini/demolab.git",
-      "ref": "482f4ef68d6faf4daca4443aca7a63d073f8f21d"
+      "ref": "19edd061dae1c4d792928177b7b8a16f0de8e7b6"
     }
   },
   "governance": {
@@ -72,9 +72,9 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
-      "reviewedAt": "2026-12-09",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "19edd061dae1c4d792928177b7b8a16f0de8e7b6",
+      "reviewedAt": "2026-12-25",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
@@ -97,7 +97,7 @@
     "kind": "skill",
     "collection": {
       "role": "parent",
-      "childCount": 3,
+      "childCount": 4,
       "children": [
         {
           "identity": {
@@ -166,6 +166,31 @@
               "zh-CN": {
                 "name": "nano-banana-parallax",
                 "summary": "结合 Gemini Nano Banana 3 原生透明图与 Playwright 对比度质检，构建滚动驱动的 4K 多层 2.5D 视差叙事网站。 可选的云端生图会将提示词和所选参考图发送至 Google Gemini API；当前固定版本使用 Google 的默认设置，交互记录默认会保存。请仅使用允许上传至该服务的素材。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "id": "research-visuals",
+            "kind": "skill",
+            "parentId": "gemini-demolab"
+          },
+          "path": "skills/research-visuals",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "research-visuals",
+                "summary": "Research report visuals. Use after gathering verified evidence for charts, diagrams, hardware cutaways, editorial or science illustrations, and maps. Keep tables native; skip visuals on text-only asks or when prose suffices."
+              },
+              "zh-CN": {
+                "name": "research-visuals",
+                "summary": "研究报告配图技能：在完成证据核查后按需生成图表、架构图、硬件剖面图、编辑或科学插画与地图；原生表格保持文本形式，纯文字需求不强行配图。"
               }
             },
             "tags": []

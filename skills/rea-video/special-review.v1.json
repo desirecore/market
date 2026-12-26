@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-10",
-  "notes": "Exact-pin read-only review of rea-video fc69e194bdb4 -> a83b78691d72. Root Apache-2.0 LICENSE, root NOTICE, and pyproject.toml are byte-identical to the previous pin. Install subtree skills/rea-video contains only Markdown prompts/references (code-render.md replacing hyperframes.md, explicit sponsor disclosure in doubao.md and remake-tools.md, updated VLM transparency rules in SKILL.md and review.md); stable frontmatter is unchanged. Install-copy readback at 2026-12-10T14:15:36Z ran official DesireCore v10.0.220 (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) in a clean isolated DESIRECORE_HOME and verified both LICENSE and NOTICE attached on skills/rea-video in skills.lock and on disk with matching SHA-256 and no name collision. Requires client 10.0.220 and compliance.noticePath NOTICE. Does not carry forward to later pins. No upstream code was executed. See docs/reviews/rea-video-a83b78691d72.md.",
+  "reviewedAt": "2026-12-25",
+  "notes": "PR #683: rea-video a83b78691d72 -> f5226aeb8396. Enabled allowCarryForwardWhenUnchanged=true on the verified v10.0.220 standalone root MIT LICENSE attachment (SHA-256 2beb280b855389587b12dfda5f61a7baf09d1c4a20aac833b1c96f9569c5e458, byte-identical).",
   "acceptedDependencyIdentities": {
     "pyproject.toml": "f5e77dcda12c54ba4a1af8d6018df585ccb1cf1a"
   },
