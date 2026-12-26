@@ -96,7 +96,7 @@ jobs:
           key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
   check:
-    if: github.repository == 'desirecore/market'
+    if: github.repository == 'desirecore/market' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -155,7 +155,7 @@ jobs:
           if [ -n "${PROPOSE_SKILL_IDS:-}" ]; then
             common_args+=(--ids "${PROPOSE_SKILL_IDS}")
           fi
-          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" "${common_args[@]}" --coverage-file coverage.json; then
+          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" "${common_args[@]}" --sync-collections --coverage-file coverage.json; then
             uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" "${common_args[@]}" --report-file tracked-results.json
           else
             proposal_status=$?
@@ -163,6 +163,7 @@ jobs:
             uv run --quiet scripts/catalog/publish_tracked_updates.py "${common_args[@]}" --report-file tracked-results.json || true
             exit "$proposal_status"
           fi
+
       - name: 展示所有技能的覆盖与阻碍
         if: always()
         run: |
