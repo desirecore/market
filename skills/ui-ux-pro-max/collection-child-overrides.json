@@ -12,30 +12,30 @@
   "brand": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Brand voice, visual identity, messaging frameworks, asset management and brand consistency for branded content and style guides."
+        "shortDesc": "Define a brand voice and visual identity. Asset and color scripts need Node.js. Select design-system for token generation."
       },
       "zh-CN": {
-        "shortDesc": "处理品牌语气、视觉识别、信息框架、物料管理和品牌一致性，适用于品牌内容与风格指南。"
+        "shortDesc": "品牌语言、视觉识别、资产核验与配色提取。运行脚本需 Node.js，生成设计令牌时请同时选择 design-system。"
       }
     }
   },
   "design": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Unified design skill for brand identity, tokens, UI styling, logos, CIP mockups, slides, banners, icons and social photos. Logo and image generation can call Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter; those APIs, keys and costs are separate."
+        "shortDesc": "Design logos, banners, brand assets and slides. Select the related skills for delegated steps. Image generation needs Python, separate provider credentials and billing."
       },
       "zh-CN": {
-        "shortDesc": "统一设计技能，覆盖品牌识别、设计令牌、界面样式、标志、企业形象样机、幻灯片、横幅、图标与社交图片。标志和图像生成可调用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter；这些 API、密钥和费用需自行承担。"
+        "shortDesc": "设计品牌、标志、横幅和幻灯片。按任务选择相关子技能。生成图像需另配 Python、提供商密钥和计费权限。"
       }
     }
   },
   "design-system": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Token architecture, component specifications and slide generation with primitive, semantic and component tokens, CSS variables, and spacing or typography scales."
+        "shortDesc": "Generate CSS from tokens, check components and prepare slides. Select brand and ui-styling too. Token scripts need Node.js."
       },
       "zh-CN": {
-        "shortDesc": "设计令牌架构、组件规格与幻灯片生成，包含原始/语义/组件三层令牌、CSS 变量以及间距和字体阶梯。"
+        "shortDesc": "从设计令牌生成 CSS、检查组件规范并制作幻灯片。需同时选择 brand 和 ui-styling，令牌脚本需 Node.js。"
       }
     }
   },
@@ -52,10 +52,10 @@
   "ui-styling": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Build accessible interfaces with shadcn/ui, Radix UI, Tailwind CSS and canvas-based visuals. Optional shadcn CLI use needs Node.js/npx; bundled canvas fonts keep their own OFL notices."
+        "shortDesc": "Build interfaces with shadcn/ui, Radix UI and Tailwind CSS. The CLI needs Node.js and npx. Canvas fonts use the OFL. Some credits are embedded in the font files."
       },
       "zh-CN": {
-        "shortDesc": "用 shadcn/ui、Radix UI、Tailwind CSS 和画布视觉做无障碍界面。可选 shadcn CLI 需本机 Node.js/npx；随附画布字体保留各自的 OFL 通知。"
+        "shortDesc": "用 shadcn/ui、Radix UI 和 Tailwind CSS 构建界面。CLI 需 Node.js 与 npx。画布字体采用 OFL，部分版权信息嵌在字体文件中。"
       }
     }
   },

@@ -562,6 +562,7 @@
           }
         ]
       }
-    ]
+    ],
+    "allowCarryForwardWhenUnchanged": true
   }
 }

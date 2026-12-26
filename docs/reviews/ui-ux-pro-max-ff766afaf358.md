@@ -32,3 +32,16 @@
 - 目录要求客户端 `10.0.220`。
 
 本次复核记录安装通知交付与许可缺口，不执行上游技能代码，不构成安全认证或运行验收。
+
+## 3. 按子项复验与字体通知（2026-12-26）
+
+在隔离目录使用 v10.0.220 标签源码的 `stageMarketSkillDirectory` 和 `commitStagedSkillDirectory` 分别复制 7 个子项，每项从空目标开始。逐个重读安装目录，7 个内容摘要和所附文件均与第 2 节一致。未写入用户目录或客户端锁文件，未运行技能代码。单独选择能完成文件安装，但执行 design-system 仍需另选 brand 和 ui-styling。单独安装时须先检查同级技能，缺少依赖的操作应停止。
+
+对照固定快照逐字节检查安装副本的 `ui-styling/canvas-fonts`，54 个 TTF 和 27 份 OFL 文本均保留。27 份文本均含 OFL 1.1 的许可条件、终止和免责声明。两个没有独立同名通知的家族可用字体信息查看器查看 OpenType `name` 表的 0、13、14 字段。
+
+| 文件 | 数量 | 内嵌版权与许可 |
+| --- | ---: | --- |
+| IBMPlexSerif | 4 | Copyright 2020 IBM Corp. All rights reserved. · SIL Open Font License 1.1 |
+| InstrumentSerif | 2 | Copyright 2022 The Instrument Serif Project Authors · SIL Open Font License 1.1 |
+
+这 6 个文件均保留上述版权、许可版本和链接。同目录可阅读完整的 OFL 1.1 条文（例如 `InstrumentSans-OFL.txt` 中的许可正文，文件头的署名只适用于对应字体）。参阅 [OFL 1.1 第 2 条](https://openfontlicense.org/open-font-license-official-text/)。应保留原字体元数据及随附条款，单独提取或再分发时需重新核对。未新增授权，也未用根 MIT 替代第三方条款。

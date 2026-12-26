@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "UI/UX Pro Max",
-        "summary": "Seven selectable UI/UX design skills covering interfaces, design systems, brand, slides and styling. Installable after mashagua authorized installable admission on 2026-12-25. ui-ux-pro-max needs local Python 3; design image generation needs separately configured third-party APIs and billing.",
-        "description": "Pinned collection at ff766afaf358fc23462bc1c59a0a94839bfcdee4. The market lists seven sibling skills discovered under .claude/skills; duplicate cli/assets/skills copies of six of those IDs are skipped by the collection generator. Users can select children independently. Upstream structure, demo/preview assets, LICENSE and bundled fonts are unchanged. mashagua explicitly authorized converting this listing from listing-only to installable on 2026-12-25. The repository MIT LICENSE is at the root (SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014). None of the seven selected child directories contains that complete MIT notice in the upstream tree. Official DesireCore 10.0.220 collection install readback attached that root LICENSE into every selected child copy; ui-styling kept LICENSE.txt and also received LICENSE. ui-styling also ships an Apache-2.0 LICENSE.txt with an unfilled copyright placeholder, OFL texts for 27 of 29 canvas font families, and no OFL file for IBM Plex Serif or Instrument Serif. Plugin and skill.json versions read 2.15.0, but that release tag points at a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5, not this pin, so the catalog release stays unknown. ui-ux-pro-max search scripts need local Python 3.x. design image generation may call Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter with operator-owned keys and billing. ui-styling may invoke npx shadcn. DesireCore does not bundle, license, pay for or operate those third-party services. Stop the affected step if Python, Node.js/npx, network access or API credentials are missing. This listing is not runtime acceptance. See docs/reviews/ui-ux-pro-max-ff766afaf358.md."
+        "summary": "Seven selectable skills for UI, branding, design systems and slides. Scripts may require Python 3 or Node.js. External image APIs require your own keys and may incur charges.",
+        "description": "Select brand and ui-styling alongside design-system. For design, select brand, design-system, ui-styling or ui-ux-pro-max for the corresponding brand, token, styling or banner palette step. Verify sibling directories and scripts first. Skip a missing integration and continue with manual design where possible. Brand and token scripts need Node.js. Search and some design scripts require Python 3. Gemini workflows also need google-genai and some image operations need Pillow.\n\nImage generation can use Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter. You supply the tools and services under their own terms and pay any fees. Check connectivity, credentials, billing and permission to send the selected material before calling a provider. Stop if unavailable and never claim that an image was generated.\n\nEach installed child receives the root MIT license. The ui-styling directory also includes Apache-2.0 text and 27 OFL 1.1 texts. IBM Plex Serif and Instrument Serif have embedded credits and license identifiers without separate family-named notices. Preserve the fonts, metadata and included terms."
       },
       "zh-CN": {
         "name": "UI/UX Pro Max",
-        "summary": "7 个可勾选的 UI/UX 设计技能合集，覆盖界面、设计系统、品牌、幻灯片与样式。mashagua 已于 2026-12-25 授权改为可安装。ui-ux-pro-max 需本机 Python 3；design 的图像生成需自行配置第三方 API，费用另计。",
-        "description": "固定合集版本 ff766afaf358fc23462bc1c59a0a94839bfcdee4。市场收录 .claude/skills 下发现的 7 个并列技能；其中 6 个 ID 在 cli/assets/skills 有重复副本，合集生成器会跳过这些重复项。用户可分别勾选子技能。上游结构、演示/预览资源、LICENSE 与随附字体均未改动。mashagua 已于 2026-12-25 明确授权将本条目从仅列出改为可安装。仓库 MIT LICENSE 位于根目录（SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014）。7 个入选子目录在上游树中均未包含完整 MIT 通知。官方 DesireCore 10.0.220 合集实装回读已把该根 LICENSE 附进每个所选子技能安装副本；ui-styling 保留 LICENSE.txt，并同时收到 LICENSE。ui-styling 另附 Apache-2.0 LICENSE.txt（版权占位未填写）、29 个画布字体家族中 27 个的 OFL 文本，IBM Plex Serif 与 Instrument Serif 没有对应 OFL 文件。plugin 与 skill.json 版本写作 2.15.0，但该发行标签指向 a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5，不是本次 pin，因此目录发行版本保持未知。ui-ux-pro-max 检索脚本需本机 Python 3.x。design 的图像生成可能调用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter，密钥与费用由操作者自行承担。ui-styling 可能调用 npx shadcn。DesireCore 不捆绑、许可、付费或运营这些第三方服务。若缺少 Python、Node.js/npx、网络或 API 凭据，应停止对应步骤。本条目不是运行验收。详见 docs/reviews/ui-ux-pro-max-ff766afaf358.md。"
+        "summary": "7 个可选设计技能，涵盖界面、品牌、设计系统和幻灯片。脚本按需另备 Python 3 或 Node.js，图像 API 需自备密钥并可能收费。",
+        "description": "按需勾选。运行 design-system 前请同时安装 brand 和 ui-styling。design 的品牌、令牌、样式和横幅配色步骤分别需要 brand、design-system、ui-styling 和 ui-ux-pro-max。检查同级目录与脚本路径。缺少依赖时停止相关步骤，可继续手工设计。品牌和令牌脚本需 Node.js，检索和部分设计脚本需 Python 3。Gemini 流程还需 google-genai，部分图像处理需 Pillow。\n\n生成图像可使用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter。服务和工具由用户另行配置，适用各自条款，可能另收费。使用前确认网络、凭据、计费和外发素材授权，缺少条件时不要调用或宣称生成成功。\n\n客户端随每个子项附上根 MIT 许可。ui-styling 另含 Apache-2.0 文本和 27 份 OFL 1.1 文本。IBM Plex Serif 与 Instrument Serif 的版权和许可标识嵌在字体中，没有同名字体通知文件。保留字体、元数据和随附条款。"
       }
     },
     "category": "design",
@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-25T05:04:59Z",
+      "value": "2026-12-26T00:37:00Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -91,15 +91,19 @@
     "requirements": [
       {
         "kind": "runtime",
-        "value": "The ui-ux-pro-max child runs local Python 3.x search scripts with no extra packages. Other children may need a browser for HTML output. ui-styling can optionally run npx shadcn, which needs Node.js/npx. DesireCore does not install Python, Node.js or shadcn."
+        "value": "Check Node.js for brand and design-system scripts and Node.js/npx for shadcn. Python 3 runs local searches and selected design scripts. Gemini requires google-genai and some image operations require Pillow. Supply these separately."
+      },
+      {
+        "kind": "runtime",
+        "value": "design-system requires brand and ui-styling. Check sibling SKILL.md files and the selected scripts before use. For design, check the sibling for the delegated task, including ui-ux-pro-max for banner colors. Stop affected steps if unavailable."
       },
       {
         "kind": "connection",
-        "value": "The design child can call third-party image APIs (Gemini, Atlas Cloud, MuAPI, MartLLM/UberLLM, WorldRouter) when the operator supplies the matching API key. Those products keep their own terms and costs. If a required key, network path or provider is unavailable, stop before the external call and do not invent a generated image."
+        "value": "Gemini, Atlas Cloud, MuAPI, MartLLM and WorldRouter use separately authorized accounts, provider terms and billing. Check connectivity and credentials. Stop before any unavailable call."
       },
       {
         "kind": "permission",
-        "value": "Selected skills write local design files and may send prompts or brand materials to an external image API. Confirm the target project, files and outbound data before running those steps."
+        "value": "Confirm project write access and permission to send prompts or brand assets to a provider. A local install grants neither permission nor service access."
       }
     ],
     "requiredClientVersion": "10.0.220"
@@ -147,11 +151,11 @@
             "i18n": {
               "en-US": {
                 "name": "brand",
-                "summary": "Brand voice, visual identity, messaging frameworks, asset management and brand consistency for branded content and style guides."
+                "summary": "Define a brand voice and visual identity. Asset and color scripts need Node.js. Select design-system for token generation."
               },
               "zh-CN": {
                 "name": "brand",
-                "summary": "处理品牌语气、视觉识别、信息框架、物料管理和品牌一致性，适用于品牌内容与风格指南。"
+                "summary": "品牌语言、视觉识别、资产核验与配色提取。运行脚本需 Node.js，生成设计令牌时请同时选择 design-system。"
               }
             },
             "tags": []
@@ -172,11 +176,11 @@
             "i18n": {
               "en-US": {
                 "name": "design",
-                "summary": "Unified design skill for brand identity, tokens, UI styling, logos, CIP mockups, slides, banners, icons and social photos. Logo and image generation can call Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter; those APIs, keys and costs are separate."
+                "summary": "Design logos, banners, brand assets and slides. Select the related skills for delegated steps. Image generation needs Python, separate provider credentials and billing."
               },
               "zh-CN": {
                 "name": "design",
-                "summary": "统一设计技能，覆盖品牌识别、设计令牌、界面样式、标志、企业形象样机、幻灯片、横幅、图标与社交图片。标志和图像生成可调用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter；这些 API、密钥和费用需自行承担。"
+                "summary": "设计品牌、标志、横幅和幻灯片。按任务选择相关子技能。生成图像需另配 Python、提供商密钥和计费权限。"
               }
             },
             "tags": []
@@ -197,11 +201,11 @@
             "i18n": {
               "en-US": {
                 "name": "design-system",
-                "summary": "Token architecture, component specifications and slide generation with primitive, semantic and component tokens, CSS variables, and spacing or typography scales."
+                "summary": "Generate CSS from tokens, check components and prepare slides. Select brand and ui-styling too. Token scripts need Node.js."
               },
               "zh-CN": {
                 "name": "design-system",
-                "summary": "设计令牌架构、组件规格与幻灯片生成，包含原始/语义/组件三层令牌、CSS 变量以及间距和字体阶梯。"
+                "summary": "从设计令牌生成 CSS、检查组件规范并制作幻灯片。需同时选择 brand 和 ui-styling，令牌脚本需 Node.js。"
               }
             },
             "tags": []
@@ -247,11 +251,11 @@
             "i18n": {
               "en-US": {
                 "name": "ui-styling",
-                "summary": "Build accessible interfaces with shadcn/ui, Radix UI, Tailwind CSS and canvas-based visuals. Optional shadcn CLI use needs Node.js/npx; bundled canvas fonts keep their own OFL notices."
+                "summary": "Build interfaces with shadcn/ui, Radix UI and Tailwind CSS. The CLI needs Node.js and npx. Canvas fonts use the OFL. Some credits are embedded in the font files."
               },
               "zh-CN": {
                 "name": "ui-styling",
-                "summary": "用 shadcn/ui、Radix UI、Tailwind CSS 和画布视觉做无障碍界面。可选 shadcn CLI 需本机 Node.js/npx；随附画布字体保留各自的 OFL 通知。"
+                "summary": "用 shadcn/ui、Radix UI 和 Tailwind CSS 构建界面。CLI 需 Node.js 与 npx。画布字体采用 OFL，部分版权信息嵌在字体文件中。"
               }
             },
             "tags": []
