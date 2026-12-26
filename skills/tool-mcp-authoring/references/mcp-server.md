@@ -14,7 +14,7 @@ Identify the Agent Service host that accesses the device. A remote server's COM/
 
 The current McpConnectionRequest/Schema defines the accepted request. If the local API is available and authorized, you can first test the connection with `POST /api/mcp/test-connection` and the body `{connection: <connection request>}`.
 
-A stdio server may download dependencies on first launch, so the test can take about two minutes. The default 30-second wait may expire before you receive failure details and stderr. For this test, pass `timeoutMs: 150000` as a top-level `HttpRequest` argument. Keep it out of the request body. If the tool declares only the legacy name `timeout`, use that key with the same millisecond value. Pass just one declared timeout argument. If the declaration is unclear, do not send requests to probe for support.
+A stdio server may download dependencies on first launch, so the test can take about two minutes. The default 30-second wait may expire before you receive failure details and stderr. Check the actual `HttpRequest` declaration for this session. Proceed only if it declares exactly one of `timeoutMs` and `timeout` and accepts 150000 milliseconds. Use the declared key as a top-level argument, for example `timeoutMs: 150000`. If only the legacy name `timeout` is declared, use that key with the same value. Keep the timeout out of the request body. Pause if the declaration is missing or unclear, declares both keys or neither, or does not accept this value. Do not send a request or load an undeclared tool to find out which key to use.
 
 Register the service with `POST /api/agents/<own-id>/mcp-servers` using a request body like the following.
 
