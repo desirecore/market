@@ -10,11 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Matt Pocock Skills",
-        "summary": "Matt Pocock's collection of small, composable engineering skills for real application development across any model. Some workflows require host subagents, Git and a separately authorized issue tracker."
+        "summary": "39 skills for design, implementation, testing and review. Some require Git, host subagents and a separately authorized tracker. Invoke ea manually.",
+        "description": "Before invoking ea, agree on the delegation scope and a writable private wiki. Check retro for retrospectives and to-spec, to-tickets and implement-spec for staged delivery. Verify Git, host subagents and the selected issue tracker as needed. Third-party terms and fees apply. Stop if tools, connectivity or permissions are missing. Obtain separate approval for publishing issues, editing the environment or scheduling work."
       },
       "zh-CN": {
         "name": "Matt Pocock Skills",
-        "summary": "Matt Pocock 的真实工程 AI Skill 合集，小巧、易改、可组合，适配任意模型做实际开发而非 vibe coding。部分流程需要宿主支持子 Agent、Git 和另行授权的任务跟踪工具。"
+        "summary": "39 个工程技能，覆盖设计、实现、测试和复核。部分需 Git、宿主子代理及另行授权的任务跟踪工具。执行助理 ea 仅手动调用。",
+        "description": "使用 ea 前确认委派范围和私有 Wiki 的写入权限。复盘和分阶段交付还需安装相应的 retro、to-spec、to-tickets 和 implement-spec。按需核对 Git、宿主子代理及任务跟踪工具的连接、账户和授权。第三方服务适用各自条款，可能收费。缺少条件时停止相关步骤。发布任务、修改环境或创建定时任务须单独确认。"
       }
     },
     "category": "development",
@@ -30,7 +32,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-25T02:28:00Z",
+      "value": "2026-12-26T00:39:58Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +40,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-25",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-14T01:36:37Z",
+      "value": "2026-12-26T00:39:58Z",
       "precision": "second"
     }
   },
@@ -71,7 +73,7 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "reviewedRef": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-      "reviewedAt": "2026-12-25",
+      "reviewedAt": "2026-12-26",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -83,13 +85,18 @@
     "requirements": [
       {
         "kind": "runtime",
-        "value": "The implement-spec workflow requires host support for subagents and Git worktrees/branches; code-review and the in-progress, manual-only chief-of-staff workflow also delegate to host subagents. Other workflows use the issue tracker selected by the operator (GitHub, GitLab, Linear or local files). No tracker account or host capability is provided by this listing."
+        "value": "EA and code-review require host subagents. For EA retrospectives and project execution, verify the selected sibling skills (retro, to-spec, to-tickets and implement-spec). Check Git, worktree support and target paths before implementation. Stop any step with missing tools or siblings."
+      },
+      {
+        "kind": "connection",
+        "value": "Configure your chosen tracker separately (GitHub, GitLab, Linear or local files). Check repository access, service terms and any fees before use. Stop before a call if unavailable."
       },
       {
         "kind": "permission",
-        "value": "The operator authorizes wiki, Git and chosen issue-tracker access and writes separately; issues are filed only into the user's own repository. Upstream manual-only skills require explicit invocation. Chief-of-staff uses an agreed wiki location; environment changes and recurring schedules require user acceptance and host support. Software-factory is a design guide, not permission to deploy, create triggers or merge. Stop and explain when a required host capability is unavailable."
+        "value": "Invoke ea explicitly. Agree on a private wiki and authorize writes, delegation, issue publication, environment changes and recurring work separately. Keep credentials out of the wiki and public issues. No tools, accounts or permissions are bundled."
       }
-    ]
+    ],
+    "requiredClientVersion": "10.0.220"
   },
   "spec": {
     "kind": "skill",
@@ -634,11 +641,11 @@
             "i18n": {
               "en-US": {
                 "name": "ea",
-                "summary": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
+                "summary": "Invoke manually to delegate tasks and keep an approved wiki. Requires host subagents and separate authorization before filing issues."
               },
               "zh-CN": {
                 "name": "ea",
-                "summary": "你的执行助理（EA）：把任务交由独立后台子代理执行，并在跨会话的 Wiki 中持续沉淀所获记忆，无需手动管理上下文。决策权始终保留在用户手中。"
+                "summary": "手动调用执行助理，委派子任务并将要点记入用户授权的 Wiki。需宿主支持子代理，发布任务前另需授权。"
               }
             },
             "tags": []

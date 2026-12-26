@@ -1,0 +1,72 @@
+{
+  "banner-design": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Design banners for social media, ads, website heroes, creative assets and print, with optional generated or supplied visuals."
+      },
+      "zh-CN": {
+        "shortDesc": "为社交媒体、广告、网站主视觉、创意物料和印刷设计横幅，可选用生成图或自备素材。"
+      }
+    }
+  },
+  "brand": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Define a brand voice and visual identity. Asset and color scripts need Node.js. Select design-system for token generation."
+      },
+      "zh-CN": {
+        "shortDesc": "品牌语言、视觉识别、资产核验与配色提取。运行脚本需 Node.js，生成设计令牌时请同时选择 design-system。"
+      }
+    }
+  },
+  "design": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Design logos, banners, brand assets and slides. Select the related skills for delegated steps. Image generation needs Python, separate provider credentials and billing."
+      },
+      "zh-CN": {
+        "shortDesc": "设计品牌、标志、横幅和幻灯片。按任务选择相关子技能。生成图像需另配 Python、提供商密钥和计费权限。"
+      }
+    }
+  },
+  "design-system": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Generate CSS from tokens, check components and prepare slides. Select brand and ui-styling too. Token scripts need Node.js."
+      },
+      "zh-CN": {
+        "shortDesc": "从设计令牌生成 CSS、检查组件规范并制作幻灯片。需同时选择 brand 和 ui-styling，令牌脚本需 Node.js。"
+      }
+    }
+  },
+  "slides": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas and contextual slide strategies."
+      },
+      "zh-CN": {
+        "shortDesc": "用 Chart.js、设计令牌、响应式布局、文案公式和情境化幻灯片策略制作 HTML 演示文稿。"
+      }
+    }
+  },
+  "ui-styling": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "Build interfaces with shadcn/ui, Radix UI and Tailwind CSS. The CLI needs Node.js and npx. Canvas fonts use the OFL. Some credits are embedded in the font files."
+      },
+      "zh-CN": {
+        "shortDesc": "用 shadcn/ui、Radix UI 和 Tailwind CSS 构建界面。CLI 需 Node.js 与 npx。画布字体采用 OFL，部分版权信息嵌在字体文件中。"
+      }
+    }
+  },
+  "ui-ux-pro-max": {
+    "i18n": {
+      "en-US": {
+        "shortDesc": "UI/UX design intelligence for web, mobile and desktop, with local searchable styles, palettes, font pairings, UX guidelines, charts and stack guidance. Requires Python 3.x and no extra packages."
+      },
+      "zh-CN": {
+        "shortDesc": "面向网页、移动端和桌面的 UI/UX 设计智能，提供可检索的风格、配色、字体搭配、UX 指南、图表和栈指南。需本机 Python 3.x，无额外软件包依赖。"
+      }
+    }
+  }
+}

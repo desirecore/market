@@ -88,8 +88,18 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
         scopes = [safe_path(entry['source'].get('path', ''))]
     declared_scopes = set(scopes)
     discovered_children = GENERATOR.discover_children(repo, new) if entry.get('children') else []
+    # Keep retired paths in the change report. A new installation, however,
+    # cannot receive a notice in a removed directory. Only switch the notice
+    # scope after an exact review of the complete new inventory.
+    notice_scopes = scopes
     if discovered_children:
-        scopes = sorted(set(scopes) | {safe_path(c['path']) for c in discovered_children})
+        discovered_paths = {safe_path(c['path']) for c in discovered_children}
+        scopes = sorted(declared_scopes | discovered_paths)
+        accepted = review.get('acceptedCollectionPaths')
+        if isinstance(accepted, list) and sorted(accepted) == sorted(discovered_paths):
+            notice_scopes = sorted(discovered_paths)
+        else:
+            notice_scopes = scopes
     gov = metadata.get('governance', {})
     license_info = gov.get('license', {})
     evidence_path = safe_path(license_info.get('evidencePath') or gov.get('compliance', {}).get('licenseEvidencePath') or '')
@@ -127,7 +137,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     if review.get('acceptedClientAttachedNotices'):
         try:
             attached_scopes = accept_client_attached_notices(
-                review, repo, new, scopes, grants[new], license_value, is_collection=bool(entry.get('children')), old=old)
+                review, repo, new, notice_scopes, grants[new], license_value, is_collection=bool(entry.get('children')), old=old)
         except AuditBlocked as error:
             add('.', 'client-attached-notice', 'blocked', 'introduced',
                 '专项复核的客户端附加通知证据无效或未绑定当前 pin。 / Client-attached notice special review is invalid or not bound to this pin.',
@@ -143,7 +153,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                 '专项复核的简介与双语证据无效或未绑定当前 pin。 / Description-and-locales special review is invalid or not bound to this pin.',
                 '按当前旧/新 pin、变化路径、新 frontmatter 哈希和已更新并匹配上游新简介的条目/catalog 简介补全证据；不要把未更新文案或旧回执延伸到新 pin。 / Complete evidence bound to the current pins, changed paths, the new frontmatter hash, and updated entry/catalog summaries that match the new upstream description; do not extend stale copy or an old receipt to a new pin.',
                 {'detail': str(error)})
-    for scope in scopes:
+    for scope in notice_scopes:
         def delivered(ref):
             grant = grants[ref]
             if not grant:
@@ -218,7 +228,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     if declared_notice:
         notice_paths.add(safe_path(declared_notice))
     for notice in sorted(notice_paths):
-        for scope in scopes:
+        for scope in notice_scopes:
             def notice_delivered(ref):
                 required = read(ref, notice)
                 if not required:

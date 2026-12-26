@@ -11,11 +11,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Matt Pocock Skills",
-      "shortDesc": "Matt Pocock 的真实工程 AI Skill 合集，小巧、易改、可组合，适配任意模型做实际开发而非 vibe coding。部分流程需要宿主支持子 Agent、Git 和另行授权的任务跟踪工具。"
+      "shortDesc": "39 个工程技能，覆盖设计、实现、测试和复核。部分需 Git、宿主子代理及另行授权的任务跟踪工具。执行助理 ea 仅手动调用。"
     },
     "en-US": {
       "name": "Matt Pocock Skills",
-      "shortDesc": "Matt Pocock's collection of small, composable engineering skills for real application development across any model. Some workflows require host subagents, Git and a separately authorized issue tracker."
+      "shortDesc": "39 skills for design, implementation, testing and review. Some require Git, host subagents and a separately authorized tracker. Invoke ea manually."
     }
   },
   "maintainer": {
@@ -291,10 +291,10 @@
       "path": "skills/in-progress/ea",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "你的执行助理（EA）：把任务交由独立后台子代理执行，并在跨会话的 Wiki 中持续沉淀所获记忆，无需手动管理上下文。决策权始终保留在用户手中。"
+          "shortDesc": "手动调用执行助理，委派子任务并将要点记入用户授权的 Wiki。需宿主支持子代理，发布任务前另需授权。"
         },
         "en-US": {
-          "shortDesc": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
+          "shortDesc": "Invoke manually to delegate tasks and keep an approved wiki. Requires host subagents and separate authorization before filing issues."
         }
       }
     },
@@ -502,5 +502,6 @@
         }
       }
     }
-  ]
+  ],
+  "requiredClientVersion": "10.0.220"
 }
