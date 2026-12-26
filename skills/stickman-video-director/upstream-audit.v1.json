@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-26T00:39:07Z",
+  "reviewedAt": "2026-12-26T02:26:17Z",
   "source": {
     "url": "https://github.com/kaomei/stickman-video-director.git",
-    "previousRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
-    "ref": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
+    "previousRef": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
+    "ref": "cfe229e4ef6dd36febd540c9af40808a14124ed4",
     "paths": [
       "skills/directing-stickman-videos"
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3"
   },
   "observedVersions": {},
-  "contentManifestSha256": "399eefd7214cace4c65b5a107483e92d532ed73321273df831caf88ee7fe70dd",
-  "fileCount": 2820,
+  "contentManifestSha256": "d7440d5a617d4c64c2f43e47e3a94b7d89c186cec576eafa392acf803059b97a",
+  "fileCount": 2822,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -31,14 +31,35 @@
     "静态媒体/字体素材已通过不可变 Git 目录树校验普通非可执行文件模式（100644）与对象哈希（免除大体积静态素材缓存下载）；条目维持 listing-only，仅在用户实际使用时从固定上游快照按需获取。"
   ],
   "specialReview": {
-    "reviewedBy": "codex:static-review",
+    "reviewedBy": "mashagua",
     "reviewedAt": "2026-12-26",
     "excludePaths": [],
     "budgetExemptPaths": [
       "skills/directing-stickman-videos/assets/b-audio-library/catalog.json"
     ],
     "nativeLibraries": {
-      "before": {},
+      "before": {
+        "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so": {
+          "mode": "100755",
+          "bytes": 1070504,
+          "sha256": "8bfc425f6e14ded1d2546b5edc33a594e1c61b77b5a159b641d3942f07b1a430"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/macos-arm64.dylib": {
+          "mode": "100755",
+          "bytes": 991504,
+          "sha256": "ee619ab0e6e43c5050317b8fa8266f361a3008ddcfd8bab3948e3e22b96c0141"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/stage.lib": {
+          "mode": "100644",
+          "bytes": 6134,
+          "sha256": "909c9348e3ac885f120d133ca249014bb00c92a5d0e52619a23375b47ccae5d0"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll": {
+          "mode": "100755",
+          "bytes": 1084416,
+          "sha256": "4d94865a9efd86c3b70c7074a0ed336e51063201b14b101573efcabea7ae97ce"
+        }
+      },
       "after": {
         "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so": {
           "mode": "100755",
