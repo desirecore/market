@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "codex:static-review",
+  "reviewedAt": "2026-12-26",
+  "notes": "Verified the obsidian-cli Markdown subtree move. File inventory and root MIT license match. Re-read the installed copy and attached LICENSE in an isolated directory using v10.0.220 stageMarketSkillDirectory with requiredRootNotice and commitStagedSkillDirectory. No live vault, user lock, external service or upstream program was used. Applies only to the recorded revision.",
+  "acceptedMarkdownMove": {
+    "fromRef": "3ccff5338ea700537839b21900aa5358a0402c98",
+    "toRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "fromPath": "skills/obsidian-cli",
+    "toPath": "plugins/obsidian/skills/obsidian-cli"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-26T00:34:48Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567",
+    "scopes": [
+      {
+        "path": "plugins/obsidian/skills/obsidian-cli",
+        "contentDigest": "c842ab7c5dea718c66e520b46f257db499c7d271f380047ac20665adfde39afe",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567"
+          }
+        ]
+      }
+    ]
+  }
+}

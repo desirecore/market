@@ -689,12 +689,12 @@ def _has_locale_copy(entry: dict, scope: str) -> bool:
                for value in (entry.get('i18n') or {}).values())
 
 
-def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: str, install_scopes: list[str]) -> dict[str, tuple[dict, dict]]:
+def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: str, install_scopes: list[str], previous_path: str | None = None) -> dict[str, tuple[dict, dict]]:
     changed: dict[str, tuple[dict, dict]] = {}
     for scope in install_scopes:
         marker = f'{scope}/SKILL.md' if scope else 'SKILL.md'
         try:
-            before = GENERATOR.skill_frontmatter(repo, marker, old)
+            before = GENERATOR.skill_frontmatter(repo, f'{previous_path}/SKILL.md' if previous_path else marker, old)
         except RuntimeError:
             # Newly added collection member did not exist at old pin; handled by collection-members / frontmatter review.
             continue
@@ -731,7 +731,8 @@ def accept_description_and_locales(review: dict, entry: dict, sidecar: dict, rep
         return set()
     if from_ref != old or to_ref != new:
         raise AuditBlocked('简介与双语专项复核未绑定当前固定快照')
-    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes)
+    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes,
+                                                 _previous_markdown_path(review, old, new))
     files = accepted.get('files')
     if not isinstance(files, list) or not files:
         raise AuditBlocked('简介与双语专项复核缺少受影响路径')
@@ -890,6 +891,75 @@ def dependency_identity(repo: Path, ref: str, path: str, record):
     return record[:2]
 
 
+def _previous_markdown_path(review: dict, old: str, new: str) -> str | None:
+    move = review.get('acceptedMarkdownMove')
+    if move is None:
+        return None
+    if not isinstance(move, dict):
+        raise AuditBlocked('Invalid Markdown move')
+    if _is_historical_completed_review(move.get('fromRef'), move.get('toRef'), old):
+        return None
+    if move.get('fromRef') != old or move.get('toRef') != new:
+        raise AuditBlocked('Markdown move must match both commits')
+    for key in ('fromPath', 'toPath'):
+        path = move.get(key)
+        if (not isinstance(path, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*', path)
+                or safe_path(path) != path):
+            raise AuditBlocked('Invalid Markdown move path')
+    return move['fromPath']
+
+
+def _prepare_markdown_move(repo, entry, sidecar, result, review):
+    """Opt-in migration of a single documentation-only skill. Never infer a rename."""
+    old, new = result['ref'], result['head']
+    before = _previous_markdown_path(review, old, new)
+    if not before:
+        return entry, sidecar
+    after = review['acceptedMarkdownMove']['toPath']
+    if (entry.get('children') or before == after or entry['source'].get('path') != before
+            or sidecar['provenance']['content'].get('path') != before
+            or not all(review.get(k) for k in ('reviewedBy', 'reviewedAt', 'notes'))
+            or not isinstance(review.get('acceptedClientAttachedNotices'), dict)
+            or review['acceptedClientAttachedNotices'].get('sourceRef') != new
+            or any(review.get(k) for k in ('excludePaths', 'budgetExemptPaths', 'allowDeferredStaticMediaAudit'))):
+        raise AuditBlocked('Markdown move requires the registered source and exact install readback')
+    readback = review['acceptedClientAttachedNotices']
+    release = CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(readback.get('clientCommit'))
+    scopes = readback.get('scopes')
+    if (not release or readback.get('clientReleaseTag') != release[1]
+            or entry.get('requiredClientVersion') != release[1][1:]
+            or sidecar.get('compatibility', {}).get('requiredClientVersion') != release[1][1:]
+            or not isinstance(scopes, list) or len(scopes) != 1 or not isinstance(scopes[0], dict)
+            or not _sha256_hex(scopes[0].get('contentDigest'))):
+        raise AuditBlocked('Markdown move needs a verified client release, matching floors and content digest')
+    if git(repo, 'ls-tree', old, '--', after) or git(repo, 'ls-tree', new, '--', before):
+        raise AuditBlocked('Markdown move requires a removed path and a new destination')
+
+    def read_docs(ref, path):
+        files = tree(repo, ref, path)
+        if (f'{path}/SKILL.md' not in files or any(mode != '100644' or not name.endswith('.md')
+                or protected_audit_path(name) or is_root_notice_filename(PurePosixPath(name).name)
+                for name, (mode, _, _) in files.items())):
+            raise AuditBlocked('Markdown move requires regular documentation files only')
+        fm = GENERATOR.skill_frontmatter(repo, f'{path}/SKILL.md', ref)
+        if not isinstance(fm, dict) or fm.get('name') != entry['id']:
+            raise AuditBlocked('Markdown move must preserve skill identity')
+        return {p[len(path)+1:] for p in files}, fm
+
+    old_paths, old_fm = read_docs(old, before)
+    new_paths, new_fm = read_docs(new, after)
+    if old_paths != new_paths or ({k: v for k, v in old_fm.items() if k != 'description'}
+                                  != {k: v for k, v in new_fm.items() if k != 'description'}):
+        raise AuditBlocked('Markdown move changed its inventory or structured prerequisites')
+    if old_fm.get('description') != new_fm.get('description'):
+        accepted = accept_description_and_locales(review, entry, sidecar, repo, old, new, [after])
+        if accepted != {after}:
+            raise AuditBlocked('Markdown move with new description requires locale review')
+    entry, sidecar = copy.deepcopy(entry), copy.deepcopy(sidecar)
+    entry['source']['path'] = sidecar['provenance']['content']['path'] = after
+    return entry, sidecar
+
+
 def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
                     observed_at: str | None = None, special_review: dict | None = None, *, prefetch=None) -> tuple[dict, dict, dict]:
     old, new = result['ref'], result['head']
@@ -966,9 +1036,10 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
         names = set(native['before']) | set(native['after'])
         if not names or not names.issubset(behavior['reviewedPaths']):
             raise AuditBlocked('原生库必须逐一纳入行为专项复核')
+    previous_path = _previous_markdown_path(review, old, new)
     old_files, new_files = {}, {}
     for path in paths:
-        old_files.update(tree(repo, old, path, exclude_paths, budget_exempt_paths,
+        old_files.update(tree(repo, old, previous_path or path, exclude_paths, budget_exempt_paths,
                               allow_deferred_static_media=allow_deferred_static_media,
                               deferred_static_asset_paths=deferred_static_asset_paths,
                               native_inventory=native.get('before'), prefetch=prefetch))
@@ -1164,7 +1235,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             if not isinstance(accepted_fm, dict) or accepted_fm.get(path) != frontmatter_identity(new_fm):
                 raise AuditBlocked('名称、简介、依赖、兼容性或其他结构化声明有变化，需同步审核元数据和翻译')
         else:
-            old_fm = GENERATOR.skill_frontmatter(repo, marker, old)
+            old_fm = GENERATOR.skill_frontmatter(repo, f'{previous_path}/SKILL.md' if previous_path else marker, old)
             if not isinstance(old_fm, dict):
                 raise AuditBlocked('技能 frontmatter 必须是对象')
             if stable_frontmatter(old_fm) != stable_frontmatter(new_fm):
@@ -1250,6 +1321,9 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
               'fileCount': len(new_files),
               'limitations': ['自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。',
                               '未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。']}
+    if previous_path:
+        report['source']['previousPath'] = previous_path
+        report['limitations'].append('Documentation-only path migration verified against the old and new subtrees. No runtime execution.')
     if review:
         report['specialReview'] = {
             'reviewedBy': review.get('reviewedBy'),
@@ -1293,6 +1367,8 @@ def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
     from update_diagnostics import inspect_snapshots, candidate_consistency
     if not all(isinstance(result.get(k), str) and re.fullmatch('[0-9a-f]{40}', result[k]) for k in ('ref', 'head')):
         return _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review)
+    if special_review and 'acceptedMarkdownMove' in special_review:
+        entry, sidecar = _prepare_markdown_move(repo, entry, sidecar, result, load_special_review(special_review))
     findings = []
     try:
         findings = inspect_snapshots(repo, entry, sidecar, result, special_review)

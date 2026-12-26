@@ -48,6 +48,63 @@ class AuditTests(unittest.TestCase):
         new = self.commit()
         return audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new}, '2026-10-31T01:02:03Z')
 
+    def test_bound_standalone_markdown_move(self):
+        old_path, new_path = 'skills/sample', 'plugins/skills/sample'
+        self.run_git('rm', '-r', old_path + '/scripts', old_path + '/LICENSE')
+        self.old = self.commit()
+        self.entry['source']['ref'] = self.old
+        self.metadata['provenance']['content']['ref'] = self.old
+        self.metadata['governance']['compliance']['reviewedRef'] = self.old
+        marker = (self.repo / old_path / 'SKILL.md').read_text()
+        self.run_git('rm', '-r', old_path)
+        self.write(new_path + '/SKILL.md', marker + 'New instructions.\n')
+        new = self.commit()
+        evidence = self._client_attach_review(new, [new_path], hashlib.sha256(self.mit.encode()).hexdigest())
+        attach = evidence['acceptedClientAttachedNotices']
+        attach.update(clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+                      clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990', clientReleaseTag='v10.0.220')
+        attach['scopes'][0]['contentDigest'] = 'a' * 64
+        self.entry['requiredClientVersion'] = '10.0.220'
+        self.metadata['compatibility'] = {'requiredClientVersion': '10.0.220'}
+        evidence['acceptedMarkdownMove'] = dict(fromPath=old_path, toPath=new_path, fromRef=self.old, toRef=new)
+
+        def verify(review, head=new):
+            return audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': head},
+                                   special_review=review)
+
+        entry, metadata, receipt = verify(evidence)
+        self.assertEqual(self.entry['source']['path'], old_path)
+        self.assertEqual(entry['source']['path'], new_path)
+        self.assertEqual(metadata['provenance']['content']['path'], new_path)
+        self.assertEqual(receipt['source']['previousPath'], old_path)
+        self.assertEqual(receipt['source']['paths'], [new_path])
+        for key, value in [('fromPath', 'not/registered'), ('toPath', '../unsafe'), ('toRef', 'f' * 40)]:
+            invalid = copy.deepcopy(evidence)
+            invalid['acceptedMarkdownMove'][key] = value
+            with self.assertRaises(AuditBlocked):
+                verify(invalid)
+        with self.assertRaises(AuditBlocked):
+            verify({k: v for k, v in evidence.items() if k != 'acceptedClientAttachedNotices'})
+        incomplete = copy.deepcopy(evidence)
+        del incomplete['acceptedClientAttachedNotices']['scopes'][0]['contentDigest']
+        with self.assertRaises(AuditBlocked):
+            verify(incomplete)
+        with self.assertRaises(AuditBlocked):
+            self.entry['requiredClientVersion'] = '10.0.219'
+            verify(evidence)
+        self.entry['requiredClientVersion'] = '10.0.220'
+        for path, body in [('SKILL.md', marker.replace('Fixture', 'Changed')),
+                           ('SKILL.md', marker.replace('name: sample', 'name: other')),
+                           ('script.py', 'example')]:
+            self.run_git('reset', '--hard', new)
+            self.write(new_path + '/' + path, body)
+            changed = self.commit()
+            invalid = copy.deepcopy(evidence)
+            invalid['acceptedClientAttachedNotices']['sourceRef'] = changed
+            invalid['acceptedMarkdownMove']['toRef'] = changed
+            with self.assertRaises(AuditBlocked):
+                verify(invalid, changed)
+
     def test_same_version_scripts_change_has_truthful_new_receipt(self):
         self.write('skills/sample/scripts/tool.py', 'print("new fixture")\n')
         before = copy.deepcopy(self.metadata)

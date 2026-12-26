@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Obsidian CLI",
-      "shortDesc": "用 obsidian CLI 操作笔记并调试插件。需启用命令行的 Obsidian 并保持应用运行。"
+      "shortDesc": "管理笔记和调试插件。需自行安装并运行 Obsidian 桌面版、启用其 CLI，先用 obsidian help 检查连接。"
     },
     "en-US": {
       "name": "Obsidian CLI Plugin Dev",
-      "shortDesc": "Operate notes and debug plugins with the obsidian CLI. Requires Obsidian with the CLI enabled and the app kept running."
+      "shortDesc": "Manage notes and debug plugins. Supply a running Obsidian desktop app with its CLI enabled. Check the connection with obsidian help first."
     }
   },
   "maintainer": {
@@ -32,7 +32,8 @@
     "kind": "git",
     "repoUrl": "https://github.com/kepano/obsidian-skills.git",
     "repoBranch": "main",
-    "ref": "3ccff5338ea700537839b21900aa5358a0402c98",
-    "path": "skills/obsidian-cli"
-  }
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "path": "plugins/obsidian/skills/obsidian-cli"
+  },
+  "requiredClientVersion": "10.0.220"
 }

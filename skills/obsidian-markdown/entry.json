@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Obsidian 语法",
-      "shortDesc": "写出符合 Obsidian 规范的 Markdown 笔记"
+      "shortDesc": "编写含双链、嵌入和属性的 Markdown。可离线编辑，在阅读视图中验证需另装 Obsidian。"
     },
     "en-US": {
       "name": "Obsidian Markdown",
-      "shortDesc": "Write Markdown notes that follow Obsidian conventions"
+      "shortDesc": "Write Markdown with wikilinks, embeds and properties. Edit offline. Reading-view verification requires a separate Obsidian installation."
     }
   },
   "maintainer": {
@@ -32,7 +32,8 @@
     "kind": "git",
     "repoUrl": "https://github.com/kepano/obsidian-skills.git",
     "repoBranch": "main",
-    "ref": "3ccff5338ea700537839b21900aa5358a0402c98",
-    "path": "skills/obsidian-markdown"
-  }
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "path": "plugins/obsidian/skills/obsidian-markdown"
+  },
+  "requiredClientVersion": "10.0.220"
 }

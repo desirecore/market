@@ -10,11 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Obsidian Markdown",
-        "summary": "Write Markdown notes that follow Obsidian conventions"
+        "summary": "Write Markdown with wikilinks, embeds and properties. Edit offline. Reading-view verification requires a separate Obsidian installation.",
+        "description": "Write Markdown with wikilinks, embeds and properties. Edit offline. Reading-view verification requires a separate Obsidian installation. Check permissions and the target first. Tools and services are supplied separately under their own terms and may incur fees. Stop the affected step if unavailable and report what was not verified."
       },
       "zh-CN": {
         "name": "Obsidian 语法",
-        "summary": "写出符合 Obsidian 规范的 Markdown 笔记"
+        "summary": "编写含双链、嵌入和属性的 Markdown。可离线编辑，在阅读视图中验证需另装 Obsidian。",
+        "description": "编写含双链、嵌入和属性的 Markdown。可离线编辑，在阅读视图中验证需另装 Obsidian。 请先确认目标与读写权限。第三方应用和工具需按各自条款另行获取，相关费用自理。缺少运行环境或授权时停止对应操作，说明未验证的部分。"
       }
     },
     "category": "productivity",
@@ -31,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-05T08:00:00Z",
+      "value": "2026-12-26T00:47:38Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-10-05",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-09-15T14:43:57Z",
+      "value": "2026-12-26T00:47:38Z",
       "precision": "second"
     }
   },
@@ -52,8 +54,8 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/kepano/obsidian-skills.git",
-      "path": "skills/obsidian-markdown",
-      "ref": "3ccff5338ea700537839b21900aa5358a0402c98"
+      "path": "plugins/obsidian/skills/obsidian-markdown",
+      "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5"
     }
   },
   "governance": {
@@ -72,16 +74,27 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "3ccff5338ea700537839b21900aa5358a0402c98",
-      "reviewedAt": "2026-10-05",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
   "compatibility": {
     "platforms": {
       "state": "unknown"
-    }
+    },
+    "requiredClientVersion": "10.0.220",
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "Confirm access to the selected vault. Check the reading view in Obsidian before reporting a rendering result. Skip verification if unavailable."
+      },
+      {
+        "kind": "permission",
+        "value": "Confirm the target and access rights before reading, editing or debugging. Supply third-party software under its own terms and pay any applicable fees separately. Installation of this skill grants no access."
+      }
+    ]
   },
   "spec": {
     "kind": "skill"

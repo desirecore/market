@@ -12,11 +12,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Canvas 白板",
-      "shortDesc": "创建和编辑 .canvas 白板与思维导图文件"
+      "shortDesc": "编辑 JSON Canvas 白板和思维导图文件。可本地校验 JSON，预览需另备兼容查看器。"
     },
     "en-US": {
       "name": "JSON Canvas",
-      "shortDesc": "Create and edit .canvas whiteboard and mind-map files"
+      "shortDesc": "Edit JSON Canvas whiteboards and mind maps. Validate JSON locally. Previewing requires a separate compatible viewer."
     }
   },
   "maintainer": {
@@ -32,7 +32,8 @@
     "kind": "git",
     "repoUrl": "https://github.com/kepano/obsidian-skills.git",
     "repoBranch": "main",
-    "ref": "3ccff5338ea700537839b21900aa5358a0402c98",
-    "path": "skills/json-canvas"
-  }
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "path": "plugins/obsidian/skills/json-canvas"
+  },
+  "requiredClientVersion": "10.0.220"
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "automated:source-license-metadata-v1",
+  "reviewedAt": "2026-12-26T00:47:41Z",
+  "source": {
+    "url": "https://github.com/kepano/obsidian-skills.git",
+    "previousRef": "3ccff5338ea700537839b21900aa5358a0402c98",
+    "ref": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "paths": [
+      "plugins/obsidian/skills/defuddle"
+    ],
+    "previousPath": "skills/defuddle"
+  },
+  "checks": {
+    "immutableSnapshots": true,
+    "installedScopeBoundedFiles": true,
+    "licenseAndNoticeUnchanged": true,
+    "structuredPrerequisitesUnchanged": true,
+    "presentationMetadataUnchanged": true
+  },
+  "licenseEvidenceSha256": {
+    "LICENSE": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567"
+  },
+  "observedVersions": {},
+  "contentManifestSha256": "2fc90e3ddc0f02870d58f0e0fe68f6ffe50dbb9286c2377634c668e4404e5d42",
+  "fileCount": 1,
+  "limitations": [
+    "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
+    "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
+    "Documentation-only path migration verified against the old and new subtrees. No runtime execution.",
+    "依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。",
+    "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
+  ],
+  "specialReview": {
+    "reviewedBy": "codex:static-review",
+    "reviewedAt": "2026-12-26",
+    "excludePaths": [],
+    "budgetExemptPaths": []
+  }
+}

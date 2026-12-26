@@ -88,6 +88,18 @@
       },
       "uniqueItems": true
     },
+    "acceptedMarkdownMove": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Exact move of a standalone Markdown-only skill with an unchanged file inventory and a fresh installation readback.",
+      "required": ["fromRef", "toRef", "fromPath", "toPath"],
+      "properties": {
+        "fromRef": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "toRef": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "fromPath": { "type": "string", "minLength": 1 },
+        "toPath": { "type": "string", "minLength": 1 }
+      }
+    },
     "acceptedCollectionPaths": {
       "type": "array",
       "description": "Exact set of new collection membership install paths when discovered children differ from the old entry. Must equal the discovered path set. Newly added members also require acceptedFrontmatterSha256 for that path.",

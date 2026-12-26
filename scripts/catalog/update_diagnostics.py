@@ -37,7 +37,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
         accept_client_attached_notices, accept_data_only_license_exception,
         CLIENT_STANDALONE_DUAL_NOTICE_RELEASES, is_root_notice_filename,
         accept_description_and_locales, accept_behavioral_security_review,
-        _has_locale_copy, AuditBlocked,
+        _has_locale_copy, _previous_markdown_path, AuditBlocked,
     )
     old, new = result['ref'], result['head']
     review = special_review or {}
@@ -52,6 +52,9 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     # budget without adding evidence. Whole-tree and collection installs still
     # list the complete tree because their scopes or discovery span it.
     walk_scope = '' if entry.get('children') else safe_path(entry['source'].get('path', ''))
+    previous_path = _previous_markdown_path(review, old, new)
+    if previous_path and (not walk_scope or review['acceptedMarkdownMove']['toPath'] != walk_scope):
+        raise AuditBlocked('Markdown move does not match the candidate path')
     walk_gov = metadata.get('governance', {})
     walk_extras = sorted({safe_path(p) for p in (
         (walk_gov.get('license') or {}).get('evidencePath'),
@@ -69,7 +72,8 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                         found[path.decode()] = (mode, kind, oid)
         if walk_scope:
             collect(ref, skip_trees=True)
-            collect('-r', ref, '--', walk_scope, *walk_extras)
+            subtree = previous_path if previous_path and ref == old else walk_scope
+            collect('-r', ref, '--', subtree, *walk_extras)
         else:
             collect('-r', ref)
         if len(found) > 20000:
@@ -155,6 +159,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                 {'detail': str(error)})
     for scope in notice_scopes:
         def delivered(ref):
+            delivery_scope = previous_path if previous_path and ref == old else scope
             grant = grants[ref]
             if not grant:
                 return False, []
@@ -165,7 +170,7 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                 parent = str(PurePosixPath(path).parent)
                 parent = '' if parent == '.' else parent
                 name = PurePosixPath(path).name.upper()
-                if parent == scope and (name.startswith(('LICENSE', 'COPYING', 'README', 'NOTICE')) or name == 'SKILL.MD'):
+                if parent == delivery_scope and (name.startswith(('LICENSE', 'COPYING', 'README', 'NOTICE')) or name == 'SKILL.MD'):
                     candidates.append(path)
             if len(candidates) > MAX_FILES:
                 raise ValueError('许可候选超预算 / notice candidates exceed budget')
@@ -230,17 +235,18 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     for notice in sorted(notice_paths):
         for scope in notice_scopes:
             def notice_delivered(ref):
+                delivery_scope = previous_path if previous_path and ref == old else scope
                 required = read(ref, notice)
                 if not required:
                     return False
                 # A notice file that itself lies inside the install scope is copied with it.
-                if not scope or notice.startswith(scope + '/'):
+                if not delivery_scope or notice.startswith(delivery_scope + '/'):
                     return True
                 for path in trees[ref]:
                     parent = str(PurePosixPath(path).parent)
                     parent = '' if parent == '.' else parent
                     name = PurePosixPath(path).name.upper()
-                    if parent == scope and (name.startswith(('LICENSE','COPYING','NOTICE','README')) or name == 'SKILL.MD'):
+                    if parent == delivery_scope and (name.startswith(('LICENSE','COPYING','NOTICE','README')) or name == 'SKILL.MD'):
                         if normalized(required) in normalized(read(ref, path)):
                             return True
                 return False
@@ -338,7 +344,8 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
     # English fallbacks are visible but not newly invented failures.
     for scope in scopes:
         marker = (scope + '/' if scope else '') + 'SKILL.md'
-        before, after = fm_at(old, marker), fm_at(new, marker)
+        old_marker = previous_path + '/SKILL.md' if previous_path else marker
+        before, after = fm_at(old, old_marker), fm_at(new, marker)
         if before and after and before.get('description') != after.get('description'):
             from audit_skill_update import frontmatter_identity
             accepted = review.get('acceptedFrontmatterSha256', {}).get(scope) == frontmatter_identity(after)
@@ -407,8 +414,9 @@ def inspect_snapshots(repo, entry, metadata, result, special_review=None):
                             {'versionSource':path,'oldVersion':before,'newVersion':after})
     # Complete Git-object manifests, not GitHub's capped comparison file list.
     def installed(ref):
+        selected = [previous_path] if previous_path and ref == old else scopes
         return {p: record for p, record in trees[ref].items()
-                if any(not scope or p == scope or p.startswith(scope + '/') for scope in scopes)}
+                if any(not scope or p == scope or p.startswith(scope + '/') for scope in selected)}
     old_installed, new_installed = installed(old), installed(new)
     changed_paths = sorted(p for p in old_installed.keys() | new_installed.keys()
                            if old_installed.get(p) != new_installed.get(p))
