@@ -4,6 +4,7 @@ Base validator with common validation logic for document files.
 
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 import defusedxml.minidom
 import lxml.etree
@@ -540,6 +541,12 @@ class BaseSchemaValidator:
 
             all_files = list(self.unpacked_dir.rglob("*"))
             all_files = [f for f in all_files if f.is_file()]
+            existing_parts = {f.relative_to(self.unpacked_dir).as_posix() for f in all_files}
+            for part in sorted(declared_parts - existing_parts):
+                if unquote(part) not in existing_parts:
+                    errors.append(
+                        f"  [Content_Types].xml: Override references missing part /{part}"
+                    )
 
             for xml_file in self.xml_files:
                 path_str = str(xml_file.relative_to(self.unpacked_dir)).replace(

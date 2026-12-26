@@ -23,3 +23,7 @@
 ## 已有 PowerPoint 文件
 
 仅提取、转换、修改已有 PPTX，或用户要求直接处理现有模板时，按需要阅读同目录的 [PowerPoint 文件处理指南](powerpoint-file-workflows.zh-CN.md)。用 Skill 回执中的技能目录定位附属文件。
+
+## 可选的可编辑流程图
+
+交付明确要求 PowerPoint 中的流程节点和连线可编辑、端点随节点移动时，使用[场景图工作流](references/scenario-design.zh-CN.md)。其中说明本地 Python 导出、包结构检查，以及可选的 LibreOffice 和 Poppler 渲染。端点随动属于交付要求时，需在目标 PowerPoint 客户端移动节点验证。
