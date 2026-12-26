@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Stickman Video Director",
-        "summary": "Listing only. Create stickman and whiteboard videos across 20 styles and design YouTube thumbnails. Local composition requires Node.js 20+, FFmpeg and FFprobe, with Python for some workflows. External models and voice services require separate access and may charge fees.",
-        "description": "Guides and thumbnail templates are under skills/directing-stickman-videos at the pinned commit. This listing does not prefetch large assets. Checks for deferred media and fonts cover Git object IDs and regular file modes only. Verify asset rights and get permission before uploading reference images or spending credits. Stop if access or tools are missing."
+        "summary": "Listing only. Create 20 styles of stickman and whiteboard videos and YouTube thumbnails. Requires Node.js 20+, FFmpeg and FFprobe. New B6 projects also need Python 3.12, WebGPU and independently verified upstream native libraries. External models and voice services require separate access and may charge fees.",
+        "description": "The pinned skills/directing-stickman-videos directory contains the guides and thumbnail templates. The market does not install or prefetch upstream programs or assets. Deferred media and fonts are checked by Git object ID and regular file mode only.\n\nNew B6 projects default to Studio 62. Existing projects can keep their legacy workflow. Check assets/b6/studio/requirements.txt, WebGPU support and the FFmpeg libx264 and AAC encoders. Set up dependencies separately under their own terms. Even the upstream doctor command loads native code. Hashes confirm file identity only. Reproducible builds and publisher signatures were not verified. Independently verify the binaries and permissions before use, then work in an isolated environment without credentials. Stop B6 and keep the original project if trust, dependencies or hardware checks fail.\n\nCheck asset rights and applicable provider terms and fees. Confirm connectivity and authorization, then obtain permission before uploads or spending. Stop external calls if access is unavailable."
       },
       "zh-CN": {
         "name": "火柴人视频导演",
-        "summary": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地合成需 Node.js 20+、FFmpeg 和 FFprobe，部分流程另需 Python。外部模型及配音服务需自行授权，可能收费。",
-        "description": "从固定快照的 skills/directing-stickman-videos 目录获取制作指南和缩略图模板。市场仅展示条目，不预取大型素材。静态媒体和字体只核对 Git 对象标识和普通文件模式。请自行确认素材使用权，在上传参考图或消耗额度前取得授权。缺少工具或授权时停止对应步骤。"
+        "summary": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地需 Node.js 20+、FFmpeg 和 FFprobe。新版 B6 另需 Python 3.12、WebGPU 和上游原生库，运行前需独立核验。外部模型与配音服务需另行授权，可能收费。",
+        "description": "从固定快照的 skills/directing-stickman-videos 目录查阅指南和缩略图模板。市场不安装或预取上游程序与素材。延迟获取的媒体与字体只核对 Git 对象标识和普通文件模式。\n\n新建 B6 项目默认使用 Studio 62，旧项目可继续使用原工作流。请先核对 assets/b6/studio/requirements.txt、WebGPU 设备、FFmpeg 的 libx264 与 AAC 支持，并按各软件条款另行配置。上游的 doctor 检查本身会加载原生库。市场中文件摘要只能确认内容一致，未验证可复现构建或发布者签名。使用前须独立核验二进制来源和权限，在不含凭据的隔离环境中操作。来源不可信、依赖缺失或设备不兼容时停止 B6，保留原工程。\n\n请核实素材使用权。外部服务适用各自条款与费率，先检查连接和授权，在上传参考图或消费额度前征得同意，连接或授权不足时停止请求。"
       }
     },
     "category": "media",
@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-22T06:46:07Z",
+      "value": "2026-12-26T00:39:07Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-22",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-22T06:46:07Z",
+      "value": "2026-12-26T00:39:07Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/kaomei/stickman-video-director.git",
-      "ref": "d0a258a6d01139b2671c23f39d218ad15f287da2",
+      "ref": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
       "path": "skills/directing-stickman-videos"
     }
   },
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
-      "reviewedAt": "2026-12-22",
+      "reviewedRef": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
+      "reviewedAt": "2026-12-26",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -92,6 +92,18 @@
       {
         "kind": "permission",
         "value": "外部图像、视频和配音服务按各自条款授权计费。上传和消费前分别确认，缺少授权或连接时停止。 / Image, video and voice providers have separate terms and fees. Confirm uploads and spending separately. Stop without access or connectivity."
+      },
+      {
+        "kind": "runtime",
+        "value": "B6 Studio 62 需另配 Python 3.12、wgpu 0.33.0、numpy 2.5.5、resvg-py 0.5.0、Pillow 13.0.0 及支持 libx264 和 AAC 的 FFmpeg，遵守各自条款。 / Set up Python 3.12, wgpu 0.33.0, numpy 2.5.5, resvg-py 0.5.0, Pillow 13.0.0 and FFmpeg with libx264 and AAC under their respective terms for B6 Studio 62."
+      },
+      {
+        "kind": "hardware",
+        "value": "B6 需 WebGPU。上游提供 macOS arm64、Windows x64 和 Linux x64 原生库，未做运行验收。 / B6 needs WebGPU. The upstream ships native libraries for macOS arm64, Windows x64 and Linux x64. Runtime compatibility is unverified."
+      },
+      {
+        "kind": "permission",
+        "value": "B6 的 doctor 会加载原生库，运行前须独立核验来源并隔离凭据。未通过则停止。 / The B6 doctor command loads native libraries. Verify provenance independently and isolate credentials first. Stop if these checks fail."
       }
     ]
   },

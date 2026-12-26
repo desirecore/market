@@ -37,9 +37,9 @@ class AuditBlocked(ValueError):
     """可解释的自动核验阻碍，不能因此补写成功回执。"""
 
 
-def git(repo: Path, *args: str) -> bytes:
+def git(repo: Path, *args: str, stdin: bytes | None = None) -> bytes:
     result = subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', *args], cwd=repo,
-                            capture_output=True, timeout=180)
+                            input=stdin, capture_output=True, timeout=180)
     if result.returncode:
         raise AuditBlocked('无法读取固定 Git 快照')
     return result.stdout
@@ -72,15 +72,20 @@ def _batch_blob_sizes(repo: Path, oids: list[str]) -> dict[str, int]:
     return sizes
 
 
+def native_library(path: str) -> bool:
+    return bool(re.search(r'\.(?:dll|dylib|lib|so(?:\.\d+)*)$', path, re.IGNORECASE))
+
+
 def is_deferred_static_asset(path: str, mode: str, deferred_static_asset_paths=()) -> bool:
-    if mode != '100644' or protected_audit_path(path):
+    if mode != '100644' or protected_audit_path(path) or native_library(path):
         return False
     suffix = PurePosixPath(path).suffix.lower()
     return suffix in DEFERRED_STATIC_MEDIA_EXTENSIONS or path_matches(path, deferred_static_asset_paths)
 
 
 def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_paths=(), *,
-         allow_deferred_static_media: bool = False, deferred_static_asset_paths=()) -> dict[str, tuple[str, str, int]]:
+         allow_deferred_static_media: bool = False, deferred_static_asset_paths=(),
+         native_inventory: dict | None = None, prefetch=None) -> dict[str, tuple[str, str, int]]:
     # Do not use ls-tree -l: in a partial clone it fetches every blob just to read
     # the size, including files we are about to exclude or defer (multi-megabyte demos/media).
     records = git(repo, 'ls-tree', '-rz', ref, '--', path or '.').split(b'\0')
@@ -93,6 +98,10 @@ def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_p
         meta, filename = record.split(b'\t', 1)
         mode, kind, oid = meta.decode().split()[:3]
         name = filename.decode('utf-8')
+        if allow_deferred_static_media and native_library(name) and (
+                protected_audit_path(name) or path_matches(name, exclude_paths)
+                or path_matches(name, deferred_static_asset_paths) or path_matches(name, budget_exempt_paths)):
+            raise AuditBlocked(f'原生库不得排除、延迟或按路径豁免：{name}')
         if path_matches(name, exclude_paths):
             if protected_audit_path(name):
                 raise AuditBlocked('排除列表不能用于许可、Notice 或依赖清单')
@@ -108,18 +117,28 @@ def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_p
             pending_sized.append((name, mode, oid))
     if len(pending_sized) > MAX_FILES:
         raise AuditBlocked('来源超过自动审核内容预算')
-    sizes = _batch_blob_sizes(repo, [oid for _, _, oid in pending_sized])
-    non_deferred_bytes = 0
+    oids = [oid for _, _, oid in pending_sized]
+    if prefetch and oids:
+        prefetch(oids)
+    sizes = _batch_blob_sizes(repo, oids)
+    non_deferred_bytes = sum(sizes[oid] for _, _, oid in pending_sized)
+    if non_deferred_bytes > MAX_CONTENT_BYTES:
+        raise AuditBlocked('来源超过自动审核内容预算')
     for name, mode, oid in pending_sized:
         size = sizes[oid]
         is_static_image = mode == '100644' and PurePosixPath(name).suffix.lower() in STATIC_IMAGE_EXTENSIONS
         limit = MAX_STATIC_IMAGE_BYTES if is_static_image else MAX_FILE_BYTES
-        if size > limit and not path_matches(name, budget_exempt_paths):
+        if allow_deferred_static_media and native_library(name):
+            # Read actual bytes for every library, including files below the usual size limit.
+            # Exact pin, inventory and reviewed paths are checked by _audit_snapshots.
+            expected = (native_inventory or {}).get(name)
+            if (not isinstance(expected, dict) or expected.get('mode') != mode
+                    or type(expected.get('bytes')) is not int or expected['bytes'] != size or size < 1
+                    or expected.get('sha256') != hashlib.sha256(git(repo, 'cat-file', 'blob', oid)).hexdigest()):
+                raise AuditBlocked(f'原生库缺少精确复核或模式、大小、摘要不匹配：{name}')
+        elif size > limit and not path_matches(name, budget_exempt_paths):
             raise AuditBlocked(f'单文件超过自动审核预算（{name}: {size} bytes > {limit} bytes）')
-        non_deferred_bytes += size
         result[name] = (mode, oid, size)
-    if non_deferred_bytes > MAX_CONTENT_BYTES:
-        raise AuditBlocked('来源超过自动审核内容预算')
     return result
 
 
@@ -241,13 +260,17 @@ def path_matches(name: str, patterns: list[str] | tuple[str, ...] | None) -> boo
 IMAGE_EXTENSIONS = STATIC_IMAGE_EXTENSIONS | {'.svg', '.gif', '.ico', '.bmp', '.avif'}
 
 
-def protected_audit_path(path: str) -> bool:
+def scoped_notice_file(path: str) -> bool:
     pure = PurePosixPath(path)
     # Icon or image assets named after a license (license.svg) are not license text.
     if pure.suffix.lower() in IMAGE_EXTENSIONS:
         return False
     name = pure.name.upper()
-    return name.startswith(('LICENSE', 'NOTICE', 'COPYING')) or dependency_file(path)
+    return name.startswith(LICENSE_NAME_PREFIXES)
+
+
+def protected_audit_path(path: str) -> bool:
+    return scoped_notice_file(path) or dependency_file(path)
 
 
 def frontmatter_identity(fm: dict) -> str:
@@ -868,7 +891,7 @@ def dependency_identity(repo: Path, ref: str, path: str, record):
 
 
 def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
-                    observed_at: str | None = None, special_review: dict | None = None) -> tuple[dict, dict, dict]:
+                    observed_at: str | None = None, special_review: dict | None = None, *, prefetch=None) -> tuple[dict, dict, dict]:
     old, new = result['ref'], result['head']
     if not all(re.fullmatch('[0-9a-f]{40}', ref) for ref in (old, new)):
         raise AuditBlocked('审核必须绑定完整 SHA')
@@ -932,14 +955,31 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             if accepted is None or len(accepted_paths) != len(accepted) or accepted != discovered:
                 raise AuditBlocked('合集成员集合变化，需核对新增/移除成员及翻译')
             paths = [safe_path(child['path']) for child in discovered_children]
+    behavior = review.get('acceptedBehavioralSecurityReview')
+    native = {}
+    if isinstance(behavior, dict) and 'nativeLibraries' in behavior:
+        native = behavior['nativeLibraries']
+        if (not allow_deferred_static_media or not accept_behavioral_security_review(review, old, new)
+                or not isinstance(native, dict) or set(native) != {'before', 'after'}
+                or not all(isinstance(files, dict) for files in native.values())):
+            raise AuditBlocked('原生库复核仅适用于绑定本次旧、新快照的 listing-only 静态审核')
+        names = set(native['before']) | set(native['after'])
+        if not names or not names.issubset(behavior['reviewedPaths']):
+            raise AuditBlocked('原生库必须逐一纳入行为专项复核')
     old_files, new_files = {}, {}
     for path in paths:
         old_files.update(tree(repo, old, path, exclude_paths, budget_exempt_paths,
                               allow_deferred_static_media=allow_deferred_static_media,
-                              deferred_static_asset_paths=deferred_static_asset_paths))
+                              deferred_static_asset_paths=deferred_static_asset_paths,
+                              native_inventory=native.get('before'), prefetch=prefetch))
         new_files.update(tree(repo, new, path, exclude_paths, budget_exempt_paths,
                               allow_deferred_static_media=allow_deferred_static_media,
-                              deferred_static_asset_paths=deferred_static_asset_paths))
+                              deferred_static_asset_paths=deferred_static_asset_paths,
+                              native_inventory=native.get('after'), prefetch=prefetch))
+    if native:
+        for label, files in (('before', old_files), ('after', new_files)):
+            if set(native[label]) != {name for name in files if native_library(name)}:
+                raise AuditBlocked('原生库复核记录与安装范围实际清单不一致')
     non_deferred_new = [item for item in new_files.values() if item[2] >= 0]
     deferred_new = [item for item in new_files.values() if item[2] < 0]
     if (not new_files or len(non_deferred_new) > MAX_FILES
@@ -1044,7 +1084,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
     # 安装范围内的嵌套许可同样影响再分发，不能只核对根许可证。
     def scoped_evidence(ref, files):
         return {path: hashlib.sha256(blob(repo, ref, path)).hexdigest()
-                for path in files if PurePosixPath(path).name.upper().startswith(('LICENSE', 'NOTICE', 'COPYING'))}
+                for path in files if scoped_notice_file(path)}
     scoped_licenses = scoped_evidence(old, old_files)
     new_scoped = scoped_evidence(new, new_files)
     if scoped_licenses != new_scoped:
@@ -1218,6 +1258,9 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             'budgetExemptPaths': list(budget_exempt_paths),
         }
         report['limitations'].append('依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。')
+        if native:
+            report['specialReview']['nativeLibraries'] = native
+            report['limitations'].append('仅收录。原生库按本次快照、路径、模式、字节数和 SHA-256 逐一复核，超限文件计入总预算。未执行、复现构建或认证发布者，换版必须重新复核。')
         if review.get('acceptedRootEvidenceSha256') or review.get('acceptedCollectionPaths'):
             report['limitations'].append('根许可证/Notice 或合集成员如有变化，已按专项复核记录中的接受哈希或路径集合核对，不代表与旧快照逐字节或成员集合相同。')
         if review.get('acceptedScopedNotice'):
@@ -1245,7 +1288,8 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
 
 
 def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
-                    observed_at: str | None = None, special_review: dict | None = None, candidate_view: dict | None = None):
+                    observed_at: str | None = None, special_review: dict | None = None, candidate_view: dict | None = None,
+                    *, prefetch=None):
     from update_diagnostics import inspect_snapshots, candidate_consistency
     if not all(isinstance(result.get(k), str) and re.fullmatch('[0-9a-f]{40}', result[k]) for k in ('ref', 'head')):
         return _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review)
@@ -1268,7 +1312,7 @@ def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
                          state='not_checked', origin='unknown', reason=str(error),
                          repair='静态诊断未完成，人工检查并重跑；不能假设通过。 / Complete diagnostics and rerun; never assume success.')]
     try:
-        output = _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review)
+        output = _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review, prefetch=prefetch)
     except AuditBlocked as error:
         pipeline = dict(id=entry.get('id', '?'), path='.', oldRef=result.get('ref', '?'),
                         newRef=result.get('head', '?'), gate='actual-pipeline-failure', state='blocked',
@@ -1299,4 +1343,16 @@ def audit_update(entry: dict, sidecar: dict, result: dict,
             fetch_args.append('--filter=blob:none')
         fetch_args.extend(['--no-tags', '--depth=1', url, result['ref'], result['head']])
         git(repo, *fetch_args)
-        return audit_snapshots(repo, entry, sidecar, result, special_review=special_review, candidate_view=candidate_view)
+        # cat-file --batch-check lazily fetches one object per request in a partial clone.
+        # Batch only the bounded non-deferred blobs selected by the existing tree walk.
+        fetched = set()
+        def prefetch(oids):
+            missing = set(oids) - fetched
+            if missing:
+                git(repo, 'fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--filter=blob:none',
+                    '--stdin', url, stdin=('\n'.join(sorted(missing)) + '\n').encode('ascii'))
+                fetched.update(missing)
+
+        return audit_snapshots(repo, entry, sidecar, result, special_review=special_review,
+                               candidate_view=candidate_view,
+                               prefetch=prefetch if '--filter=blob:none' in fetch_args else None)
