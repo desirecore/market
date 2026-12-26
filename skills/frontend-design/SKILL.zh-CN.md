@@ -2,6 +2,8 @@
 
 # frontend-design 技能
 
+> DesireCore 基于 Anthropic 的 frontend-design 修改，增加了项目规范与输出说明。来源和许可见 [NOTICE.md](NOTICE.md)。
+
 ## L0：一句话摘要
 
 创建有品味、避免 AI 烂大街审美的高质量前端界面与组件。

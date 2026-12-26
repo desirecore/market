@@ -1,4 +1,94 @@
 {
+  "wecomcli-calendar": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查看企业微信日程和忙闲时间，创建、修改或取消日程并预订会议室。在线会议请使用 wecomcli-meeting。"
+      },
+      "en-US": {
+        "shortDesc": "Check availability in WeCom, manage calendar events and reserve meeting rooms. Use wecomcli-meeting for online meetings."
+      }
+    }
+  },
+  "wecomcli-contact": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "按姓名、拼音、英文名或别名搜索企业微信通讯录，结合部门和职务区分同名联系人。"
+      },
+      "en-US": {
+        "shortDesc": "Search the WeCom directory by name, pinyin or alias and distinguish people with similar names by department and role."
+      }
+    }
+  },
+  "wecomcli-disk": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "浏览和搜索企业微信微盘，查看文件信息，上传、下载、重命名文件并创建文件夹。"
+      },
+      "en-US": {
+        "shortDesc": "Browse and search WeCom Disk, inspect file details, transfer or rename files and create folders."
+      }
+    }
+  },
+  "wecomcli-doc": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建、导入和读写企业微信在线文档。新建 DOCX 文件需另装 python-docx。"
+      },
+      "en-US": {
+        "shortDesc": "Create, import, read and update WeCom online documents. Generating a new DOCX file requires python-docx."
+      }
+    }
+  },
+  "wecomcli-doc-manage": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "搜索和重命名企业微信文档，管理成员权限以及加入文档的规则。"
+      },
+      "en-US": {
+        "shortDesc": "Find and rename WeCom documents and manage member permissions and rules for joining a document."
+      }
+    }
+  },
+  "wecomcli-email": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "查找、发送、回复和转发企业微信邮件，查看附件，按需通过邮件发送日程或会议邀请。"
+      },
+      "en-US": {
+        "shortDesc": "Search, send, reply to and forward WeCom email, inspect attachments and send event or meeting invitations by email."
+      }
+    }
+  },
+  "wecomcli-media": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "向企业微信上传文件以获取媒体标识，或凭媒体标识下载其他技能返回的文件。"
+      },
+      "en-US": {
+        "shortDesc": "Upload files to obtain WeCom media IDs or download files using media IDs returned by other skills."
+      }
+    }
+  },
+  "wecomcli-meeting": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建、查询、更新或取消企业微信在线会议，查看入会信息、会议纪要、转写和待办。"
+      },
+      "en-US": {
+        "shortDesc": "Schedule, find, change or cancel online WeCom meetings and retrieve joining details, minutes, transcripts and action items."
+      }
+    }
+  },
+  "wecomcli-message": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "核对可发送消息的企业微信会话，向选定的个人或群聊发送文字、Markdown、图片、文件和音视频。"
+      },
+      "en-US": {
+        "shortDesc": "Check which WeCom chats allow sending, then share text, Markdown, images, files, audio or video with the selected person or group."
+      }
+    }
+  },
   "wecomcli-pptx": {
     "i18n": {
       "zh-CN": {
@@ -6,6 +96,56 @@
       },
       "en-US": {
         "shortDesc": "WeCom online slides: generate and edit WeCom online presentations from a topic, outline or materials, or import local .ppt/.pptx files, delivering an online link only (no export); requires separately installed wecom-cli 1.2.1+ with WeCom account authorization, Python 3 for local scripts, python-pptx/python-docx/openpyxl to extract material images, and optionally LibreOffice with pypdfium2/Pillow for reference-deck previews."
+      }
+    }
+  },
+  "wecomcli-shared": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "执行企业微信业务操作前，检查 wecom-cli 1.2.1 或更高版本、账号授权以及用户或机器人身份。"
+      },
+      "en-US": {
+        "shortDesc": "Check for wecom-cli 1.2.1 or later and verify account authorization and user or bot identity before WeCom operations."
+      }
+    }
+  },
+  "wecomcli-sheet": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "导入 CSV 或 Excel，读写企业微信在线表格、追加数据并管理子表。从零创建 XLSX 需另装 openpyxl。"
+      },
+      "en-US": {
+        "shortDesc": "Import CSV or Excel, update WeCom spreadsheets, append rows and manage worksheets. Creating a new XLSX file requires openpyxl."
+      }
+    }
+  },
+  "wecomcli-smartpage": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建企业微信智能文档或导入 Markdown，编辑页面和子页面，添加附件、看板、图表与表单。"
+      },
+      "en-US": {
+        "shortDesc": "Create WeCom smart documents or import Markdown, edit pages and subpages and add attachments, boards, charts and forms."
+      }
+    }
+  },
+  "wecomcli-smartsheet": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "管理企业微信智能表格的字段、记录、视图、图表和样式。使用 Webhook 写入前须核实独立授权。"
+      },
+      "en-US": {
+        "shortDesc": "Manage fields, records, views, charts and formatting in WeCom smart sheets. Verify separate authorization before any webhook write."
+      }
+    }
+  },
+  "wecomcli-todo": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "创建、查询、筛选和完成企业微信待办，调整参与人和截止时间，退出或删除待办。"
+      },
+      "en-US": {
+        "shortDesc": "Create, find, filter and complete WeCom to-dos. Update participants and deadlines, leave a task or delete it."
       }
     }
   }

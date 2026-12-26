@@ -36,14 +36,16 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-10-14",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -68,12 +70,20 @@
     },
     "redistribution": "allowed",
     "listingMaintainer": {
-      "name": "Ronnie2025",
-      "verified": false
+      "name": "DesireCore Official (vendored)",
+      "verified": true
     },
     "upstreamMaintainer": {
       "name": "Ronnie2025",
       "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "NOTICE.md",
+      "reviewedRef": "3c8e6ffa5fa97d0c14c6af8fec4beb440802b9a0",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

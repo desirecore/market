@@ -42,13 +42,22 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/tool-mcp-authoring",
+      "ref": "6e7da730f7cfbf7e09d2a598157601bc2f931822"
+    }
+  },
   "governance": {
     "stewardship": "official",
     "availability": "installable",
@@ -61,6 +70,13 @@
     "listingMaintainer": {
       "name": "DesireCore Official",
       "verified": true
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "6e7da730f7cfbf7e09d2a598157601bc2f931822",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

@@ -55,6 +55,9 @@ market:
     fill-opacity="0.7"/><circle cx="21.5" cy="4" r="0.9" fill="#34C759"
     fill-opacity="0.7"/></svg>
   category: productivity
+  maintainer:
+    name: DesireCore Official
+    verified: true
   required_client_version: 10.0.203
 ---
 

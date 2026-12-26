@@ -34,31 +34,48 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-16T00:00:00Z",
-      "precision": "second"
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/manage-teams",
+      "ref": "9d053cace7e01a8895f75e035ee3ad5822e2ded2"
+    }
+  },
   "governance": {
     "stewardship": "official",
     "availability": "installable",
     "license": {
       "state": "known",
-      "value": "MIT"
+      "value": "MIT",
+      "evidencePath": "LICENSE"
     },
     "redistribution": "verify-package-terms",
     "listingMaintainer": {
       "name": "DesireCore Official",
-      "verified": false
+      "verified": true
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "9d053cace7e01a8895f75e035ee3ad5822e2ded2",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

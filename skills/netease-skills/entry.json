@@ -37,10 +37,10 @@
       "path": "ncm-cli-setup",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "安装和配置 ncm-cli（网易云音乐 CLI 工具）。当用户需要安装 ncm-cli、配置 API Key、安装 mpv 播放器，或排查安装问题时，使用此 skill。"
+          "shortDesc": "指导安装和排查网易云音乐 ncm-cli，私下配置开发者凭据，按需另装 mpv 播放器。"
         },
         "en-US": {
-          "shortDesc": "安装和配置 ncm-cli（网易云音乐 CLI 工具）。当用户需要安装 ncm-cli、配置 API Key、安装 mpv 播放器，或排查安装问题时，使用此 skill。"
+          "shortDesc": "Set up and troubleshoot ncm-cli for NetEase Cloud Music. Configure developer credentials privately and install mpv separately if needed."
         }
       }
     },
@@ -49,10 +49,10 @@
       "path": "netease-music-assistant",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "网易云音乐智能助手，以模型判断为核心，通过 ncm-cli 执行操作。"
+          "shortDesc": "通过已授权的 ncm-cli 分析收藏偏好、推荐音乐并管理歌单。定时推送另需配置 OpenClaw 和消息渠道。"
         },
         "en-US": {
-          "shortDesc": "网易云音乐智能助手，以模型判断为核心，通过 ncm-cli 执行操作。"
+          "shortDesc": "Use authorized ncm-cli access to analyze favorites, recommend music and manage playlists. Scheduled delivery requires OpenClaw and an authorized messaging channel."
         }
       }
     },
@@ -61,10 +61,10 @@
       "path": "netease-music-cli",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "使用 ncm-cli 操作网易云音乐。当用户想播放歌曲、搜索歌曲、控制播放（暂停、下一首、上一首、调音量）、管理播放队列、查看播放状态、播放歌单时，使用此 skill。"
+          "shortDesc": "使用 ncm-cli 搜索网易云音乐、控制播放与管理队列。搜索需私下配置开发者凭据，内置播放需 mpv。"
         },
         "en-US": {
-          "shortDesc": "使用 ncm-cli 操作网易云音乐。当用户想播放歌曲、搜索歌曲、控制播放（暂停、下一首、上一首、调音量）、管理播放队列、查看播放状态、播放歌单时，使用此 skill。"
+          "shortDesc": "Search NetEase Cloud Music and manage playback and queues with ncm-cli. Search needs private developer credentials. Built-in playback requires mpv."
         }
       }
     }

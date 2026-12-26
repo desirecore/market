@@ -35,26 +35,36 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-09",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "unknown"
     }
   },
-  "provenance": {},
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/desirecore/market.git",
+      "path": "skills/docx",
+      "ref": "5459748397c2b5c1efc3780fd1a84e227afaf0f6"
+    }
+  },
   "governance": {
     "stewardship": "community",
     "availability": "installable",
     "license": {
       "state": "known",
-      "value": "Anthropic Source Available License"
+      "value": "Anthropic Source Available License",
+      "evidencePath": "NOTICE.md"
     },
     "redistribution": "verify-package-terms",
     "listingMaintainer": {
@@ -63,7 +73,16 @@
     },
     "upstreamMaintainer": {
       "name": "anthropic",
-      "verified": false
+      "verified": false,
+      "url": "https://github.com/anthropics/skills"
+    },
+    "compliance": {
+      "licenseEvidencePath": "NOTICE.md",
+      "noticePath": "NOTICE.md",
+      "reviewedRef": "5459748397c2b5c1efc3780fd1a84e227afaf0f6",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {

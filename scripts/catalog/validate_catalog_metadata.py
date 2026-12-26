@@ -569,15 +569,29 @@ def _validate_governance_consistency(
     license_value = legacy.data.get("license")
     license_fact = governance.get("license")
     if license_value is not None and isinstance(license_fact, dict):
-        if license_fact.get("state") != "known":
+        # The Skill client requires a string even for an undeclared license.
+        # "not-declared" makes no license claim to verify. The installable
+        # waiver still emits its own mandatory, pin-bound warning below.
+        undeclared_pointer = (
+            legacy.kind == "skill" and legacy.source_type == "pointer" and license_value == "not-declared"
+        )
+        waiver_reported = (
+            undeclared_pointer
+            and governance.get("availability") == "installable"
+            and isinstance(governance.get("temporaryUnknownLicenseException"), dict)
+        )
+        if license_fact.get("state") == "known":
+            if undeclared_pointer:
+                report.add(rel, "legacy-consistency", "not-declared cannot represent a known license")
+            else:
+                _compare(report, rel, "governance.license.value", license_fact.get("value"), license_value)
+        elif not waiver_reported:
             report.add(
                 rel,
                 "legacy-license-unverified",
                 "legacy license text has no sidecar evidence and remains unknown",
                 severity="warning",
             )
-        else:
-            _compare(report, rel, "governance.license.value", license_fact.get("value"), license_value)
 
     legacy_maintainer = legacy_governance.get("maintainer")
     maintainer_field = "upstreamMaintainer" if legacy.source_type == "pointer" else "listingMaintainer"
@@ -642,12 +656,13 @@ def _validate_license_evidence(
                     "cannot be checked",
                     severity="warning",
                 )
-        elif not (item_dir / value).is_file():
-            report.add(
-                rel,
-                "license-evidence",
-                f"{field} {value!r} does not exist in the catalog item directory",
-            )
+        else:
+            evidence = item_dir / value
+            if not evidence.is_file():
+                report.add(rel, "license-evidence", f"{field} {value!r} does not exist in the catalog item directory")
+            elif (evidence.is_symlink() or not evidence.resolve().is_relative_to(item_dir.resolve())
+                  or not evidence.stat().st_size):
+                report.add(rel, "license-evidence", f"{field} {value!r} must be a nonempty local evidence file")
 
 
 def _validate_team_spec(report: Report, rel: str, sidecar: dict[str, Any], legacy: LegacyItem) -> None:
@@ -905,6 +920,9 @@ def validate_sidecar(
     provenance = sidecar.get("provenance")
     timestamps = sidecar.get("timestamps")
     if isinstance(governance, dict) and isinstance(governance.get("temporaryUnknownLicenseException"), dict):
+        if (legacy.source_type != "pointer" or legacy.kind not in {"agent", "skill"}
+                or governance.get("stewardship") != "pointer"):
+            report.add(rel, "installable-evidence", "temporary license waivers require a pointer Agent or Skill")
         license_fact_check = governance.get("license")
         if isinstance(license_fact_check, dict) and license_fact_check.get("state") == "known":
             report.add(
@@ -954,6 +972,15 @@ def validate_sidecar(
                     "installable builtin content has no ref-bound governance review",
                     severity="warning",
                 )
+            # The client tolerates an absent builtin review, but rejects a
+            # supplied review that does not match its source and timestamp.
+            if isinstance(compliance, dict):
+                if not _content_is_immutable(content):
+                    report.add(rel, "installable-evidence", "reviewed builtin must name an immutable content source")
+                elif compliance["reviewedRef"] not in (content.get("ref"), content.get("sha256")):
+                    report.add(rel, "installable-evidence", "builtin review does not match the content ref or digest")
+                if compliance["reviewedAt"] != _known_timestamp_value(reviewed_at):
+                    report.add(rel, "installable-evidence", "builtin review does not match timestamps.reviewedAt")
             if not isinstance(maintainer, dict) or maintainer.get("verified") is not True:
                 report.add(
                     rel,
@@ -1015,11 +1042,12 @@ def validate_sidecar(
                 f"installable under temporary unknown-license waiver ({unknown_waiver.get('reason')})",
                 severity="warning",
             )
-            return
-        if not isinstance(license_fact, dict) or license_fact.get("state") != "known":
+        elif not isinstance(license_fact, dict) or license_fact.get("state") != "known":
             report.add(rel, "installable-evidence", "installable content must have a known license")
+        # A waiver allows omission of compliance, never a stale review.
         if not isinstance(compliance, dict):
-            report.add(rel, "installable-evidence", "installable content must include compliance evidence")
+            if not using_unknown_waiver:
+                report.add(rel, "installable-evidence", "installable content must include compliance evidence")
         else:
             if content_ref is not None and compliance.get("reviewedRef") != content_ref:
                 report.add(rel, "installable-evidence", "compliance.reviewedRef must match the immutable content ref/digest")

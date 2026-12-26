@@ -1,0 +1,32 @@
+{
+  "ncm-cli-setup": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "指导安装和排查网易云音乐 ncm-cli，私下配置开发者凭据，按需另装 mpv 播放器。"
+      },
+      "en-US": {
+        "shortDesc": "Set up and troubleshoot ncm-cli for NetEase Cloud Music. Configure developer credentials privately and install mpv separately if needed."
+      }
+    }
+  },
+  "netease-music-assistant": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "通过已授权的 ncm-cli 分析收藏偏好、推荐音乐并管理歌单。定时推送另需配置 OpenClaw 和消息渠道。"
+      },
+      "en-US": {
+        "shortDesc": "Use authorized ncm-cli access to analyze favorites, recommend music and manage playlists. Scheduled delivery requires OpenClaw and an authorized messaging channel."
+      }
+    }
+  },
+  "netease-music-cli": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用 ncm-cli 搜索网易云音乐、控制播放与管理队列。搜索需私下配置开发者凭据，内置播放需 mpv。"
+      },
+      "en-US": {
+        "shortDesc": "Search NetEase Cloud Music and manage playback and queues with ncm-cli. Search needs private developer credentials. Built-in playback requires mpv."
+      }
+    }
+  }
+}

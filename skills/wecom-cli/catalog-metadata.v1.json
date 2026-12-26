@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "releasePublishedAt": {
@@ -109,11 +109,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-calendar",
-                "summary": "企业微信日程管理。当用户需要预约日程、预订会议室、查看/更新/取消日程或查忙闲时触发。本技能负责『日程』——即不含在线会议链接的安排（也涵盖纯线下面对面碰头）；若用户要的是『在线会议』（含会议号/入会链接、可远程或视频参会），改用 wecomcli-meeting 技能。用户仅说'开会/约个会/某会'等、未明确要创建的…"
+                "summary": "Check availability in WeCom, manage calendar events and reserve meeting rooms. Use wecomcli-meeting for online meetings."
               },
               "zh-CN": {
                 "name": "wecomcli-calendar",
-                "summary": "企业微信日程管理。当用户需要预约日程、预订会议室、查看/更新/取消日程或查忙闲时触发。本技能负责『日程』——即不含在线会议链接的安排（也涵盖纯线下面对面碰头）；若用户要的是『在线会议』（含会议号/入会链接、可远程或视频参会），改用 wecomcli-meeting 技能。用户仅说'开会/约个会/某会'等、未明确要创建的…"
+                "summary": "查看企业微信日程和忙闲时间，创建、修改或取消日程并预订会议室。在线会议请使用 wecomcli-meeting。"
               }
             },
             "tags": []
@@ -134,11 +134,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-contact",
-                "summary": "使用 wecom-cli 按姓名、拼音、英文名或别名搜索企业微信通讯录中的人员，并查询匹配人员的 userid、部门和职务。适用于查找联系人、区分同名人员、获取用户 userid，以及列出全部同名人员。"
+                "summary": "Search the WeCom directory by name, pinyin or alias and distinguish people with similar names by department and role."
               },
               "zh-CN": {
                 "name": "wecomcli-contact",
-                "summary": "使用 wecom-cli 按姓名、拼音、英文名或别名搜索企业微信通讯录中的人员，并查询匹配人员的 userid、部门和职务。适用于查找联系人、区分同名人员、获取用户 userid，以及列出全部同名人员。"
+                "summary": "按姓名、拼音、英文名或别名搜索企业微信通讯录，结合部门和职务区分同名联系人。"
               }
             },
             "tags": []
@@ -159,11 +159,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-disk",
-                "summary": "企业微信微盘（Disk / 网盘）文件操作技能。承接\"微盘 / 网盘\"里的文件列出、搜索、读取元信息、上传、下载、重命名、新建文件夹操作。用户明确提到\"微盘\"/\"网盘\"/\"共享空间\"时必须先读取本技能获取完整指引，不得凭记忆处理。用户说\"上传到微盘\"、\"帮我在微盘里搜一下 xxx\"、\"微盘那个 PPT 在哪\"、\"下载微…"
+                "summary": "Browse and search WeCom Disk, inspect file details, transfer or rename files and create folders."
               },
               "zh-CN": {
                 "name": "wecomcli-disk",
-                "summary": "企业微信微盘（Disk / 网盘）文件操作技能。承接\"微盘 / 网盘\"里的文件列出、搜索、读取元信息、上传、下载、重命名、新建文件夹操作。用户明确提到\"微盘\"/\"网盘\"/\"共享空间\"时必须先读取本技能获取完整指引，不得凭记忆处理。用户说\"上传到微盘\"、\"帮我在微盘里搜一下 xxx\"、\"微盘那个 PPT 在哪\"、\"下载微…"
+                "summary": "浏览和搜索企业微信微盘，查看文件信息，上传、下载、重命名文件并创建文件夹。"
               }
             },
             "tags": []
@@ -186,11 +186,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-doc",
-                "summary": "企业微信在线 doc 文档技能。能够新建 doc、导入本地 .doc/.docx/.txt 为 doc、读取 doc 内容、向 doc 追加或覆盖写入。仅当用户明确出现「doc」「docx」「word」「在线文档」「office 文档」等强类型词，或提供 https://doc.weixin.qq.com/doc/xx…"
+                "summary": "Create, import, read and update WeCom online documents. Generating a new DOCX file requires python-docx."
               },
               "zh-CN": {
                 "name": "wecomcli-doc",
-                "summary": "企业微信在线 doc 文档技能。能够新建 doc、导入本地 .doc/.docx/.txt 为 doc、读取 doc 内容、向 doc 追加或覆盖写入。仅当用户明确出现「doc」「docx」「word」「在线文档」「office 文档」等强类型词，或提供 https://doc.weixin.qq.com/doc/xx…"
+                "summary": "创建、导入和读写企业微信在线文档。新建 DOCX 文件需另装 python-docx。"
               }
             },
             "tags": []
@@ -211,11 +211,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-doc-manage",
-                "summary": "企业微信文档公共管理：搜索文档（最近浏览/创建）、文档改名、添加文档成员权限、设置文档加入规则。适用于所有文档类型（doc文档 / 在线表格 / 智能表格 / 智能文档）。新建或导入doc文档请使用 wecomcli-doc；新建或导入在线表格请使用 wecomcli-sheet；智能表格内容 CRUD 请使用 wec…"
+                "summary": "Find and rename WeCom documents and manage member permissions and rules for joining a document."
               },
               "zh-CN": {
                 "name": "wecomcli-doc-manage",
-                "summary": "企业微信文档公共管理：搜索文档（最近浏览/创建）、文档改名、添加文档成员权限、设置文档加入规则。适用于所有文档类型（doc文档 / 在线表格 / 智能表格 / 智能文档）。新建或导入doc文档请使用 wecomcli-doc；新建或导入在线表格请使用 wecomcli-sheet；智能表格内容 CRUD 请使用 wec…"
+                "summary": "搜索和重命名企业微信文档，管理成员权限以及加入文档的规则。"
               }
             },
             "tags": []
@@ -236,11 +236,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-email",
-                "summary": "企业微信邮件：发送/回复/转发邮件、搜索邮件列表、获取邮件详情（正文、附件、内嵌图片解析），支持通过邮件发送日程邀约和会议预定。当用户涉及内部邮件收发、邮件查询、邮件管理等需求时使用。注意：日程和会议有单独的技能，仅当用户明确提到\"邮箱\"或\"邮件\"时（如\"通过邮箱发送会议邀请\"、\"发封会议邮件\"），才使用本技能处理会议…"
+                "summary": "Search, send, reply to and forward WeCom email, inspect attachments and send event or meeting invitations by email."
               },
               "zh-CN": {
                 "name": "wecomcli-email",
-                "summary": "企业微信邮件：发送/回复/转发邮件、搜索邮件列表、获取邮件详情（正文、附件、内嵌图片解析），支持通过邮件发送日程邀约和会议预定。当用户涉及内部邮件收发、邮件查询、邮件管理等需求时使用。注意：日程和会议有单独的技能，仅当用户明确提到\"邮箱\"或\"邮件\"时（如\"通过邮箱发送会议邀请\"、\"发封会议邮件\"），才使用本技能处理会议…"
+                "summary": "查找、发送、回复和转发企业微信邮件，查看附件，按需通过邮件发送日程或会议邀请。"
               }
             },
             "tags": []
@@ -263,11 +263,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-media",
-                "summary": "企业微信媒体文件上传/下载技能。承接基于 media_id 下载媒体文件到本地，以及上传本地文件获取 media_id 两类操作。当其他技能（微盘、邮件等）返回了 media_id 需要落地为本地文件，或已有本地文件需要转换为 media_id 供其他技能使用时，必须先读取本技能获取完整指引，不得凭记忆处理。本技能不解…"
+                "summary": "Upload files to obtain WeCom media IDs or download files using media IDs returned by other skills."
               },
               "zh-CN": {
                 "name": "wecomcli-media",
-                "summary": "企业微信媒体文件上传/下载技能。承接基于 media_id 下载媒体文件到本地，以及上传本地文件获取 media_id 两类操作。当其他技能（微盘、邮件等）返回了 media_id 需要落地为本地文件，或已有本地文件需要转换为 media_id 供其他技能使用时，必须先读取本技能获取完整指引，不得凭记忆处理。本技能不解…"
+                "summary": "向企业微信上传文件以获取媒体标识，或凭媒体标识下载其他技能返回的文件。"
               }
             },
             "tags": []
@@ -290,11 +290,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-meeting",
-                "summary": "企业微信会议管理。本技能负责『在线会议』——即含在线会议链接（含会议号/入会链接、可远程或视频参会）的会议的创建、查询、搜索、获取详情（含会议信息、纪要、待办）、查询会议转写原文（逐字发言记录）、更新、取消等全部操作；若用户要的是不含在线会议链接的『日程』（也涵盖纯线下面对面碰头），改用 wecomcli-calend…"
+                "summary": "Schedule, find, change or cancel online WeCom meetings and retrieve joining details, minutes, transcripts and action items."
               },
               "zh-CN": {
                 "name": "wecomcli-meeting",
-                "summary": "企业微信会议管理。本技能负责『在线会议』——即含在线会议链接（含会议号/入会链接、可远程或视频参会）的会议的创建、查询、搜索、获取详情（含会议信息、纪要、待办）、查询会议转写原文（逐字发言记录）、更新、取消等全部操作；若用户要的是不含在线会议链接的『日程』（也涵盖纯线下面对面碰头），改用 wecomcli-calend…"
+                "summary": "创建、查询、更新或取消企业微信在线会议，查看入会信息、会议纪要、转写和待办。"
               }
             },
             "tags": []
@@ -315,11 +315,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-message",
-                "summary": "查询当前可以发送消息的聊天会话范围，并向会话列表中的单聊或群聊发送文本、Markdown、图片、文件、语音、视频消息。用户要求“给某人发消息”“在某个群里通知”“给最近会话发消息”或“把图片/文件/语音/视频发到企业微信”时使用。"
+                "summary": "Check which WeCom chats allow sending, then share text, Markdown, images, files, audio or video with the selected person or group."
               },
               "zh-CN": {
                 "name": "wecomcli-message",
-                "summary": "查询当前可以发送消息的聊天会话范围，并向会话列表中的单聊或群聊发送文本、Markdown、图片、文件、语音、视频消息。用户要求“给某人发消息”“在某个群里通知”“给最近会话发消息”或“把图片/文件/语音/视频发到企业微信”时使用。"
+                "summary": "核对可发送消息的企业微信会话，向选定的个人或群聊发送文字、Markdown、图片、文件和音视频。"
               }
             },
             "tags": []
@@ -365,11 +365,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-shared",
-                "summary": "wecom-cli 业务技能的公共前置检查、获取机器人及授权真人身份，以及通用输出约束。任何 wecomcli-* 技能首次准备执行 wecom-cli 命令前，都必须同时读取本技能，检查 CLI 是否安装、版本是否不低于 1.2.1，以及企业微信凭证是否已授权；仅在缺失、版本过低或未授权时执行安装或初始化。本技能还定…"
+                "summary": "Check for wecom-cli 1.2.1 or later and verify account authorization and user or bot identity before WeCom operations."
               },
               "zh-CN": {
                 "name": "wecomcli-shared",
-                "summary": "wecom-cli 业务技能的公共前置检查、获取机器人及授权真人身份，以及通用输出约束。任何 wecomcli-* 技能首次准备执行 wecom-cli 命令前，都必须同时读取本技能，检查 CLI 是否安装、版本是否不低于 1.2.1，以及企业微信凭证是否已授权；仅在缺失、版本过低或未授权时执行安装或初始化。本技能还定…"
+                "summary": "执行企业微信业务操作前，检查 wecom-cli 1.2.1 或更高版本、账号授权以及用户或机器人身份。"
               }
             },
             "tags": []
@@ -390,11 +390,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-sheet",
-                "summary": "企业微信在线表格文档管理：新建在线表格、导入 CSV/Excel 为在线表格、读取表格信息与数据、修改表格内容、追加行数据、子表管理。当用户提到'表格'、'在线表格'、'excel表格'这些关键词触发，或链接形如 https://doc.weixin.qq.com/sheet/xxx 时触发。文档公共操作请使用 wec…"
+                "summary": "Import CSV or Excel, update WeCom spreadsheets, append rows and manage worksheets. Creating a new XLSX file requires openpyxl."
               },
               "zh-CN": {
                 "name": "wecomcli-sheet",
-                "summary": "企业微信在线表格文档管理：新建在线表格、导入 CSV/Excel 为在线表格、读取表格信息与数据、修改表格内容、追加行数据、子表管理。当用户提到'表格'、'在线表格'、'excel表格'这些关键词触发，或链接形如 https://doc.weixin.qq.com/sheet/xxx 时触发。文档公共操作请使用 wec…"
+                "summary": "导入 CSV 或 Excel，读写企业微信在线表格、追加数据并管理子表。从零创建 XLSX 需另装 openpyxl。"
               }
             },
             "tags": []
@@ -415,11 +415,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-smartpage",
-                "summary": "企业微信智能文档（smartpage）操作技能。能够新建文档、导入 .md 为文档、读取文档内容、修改文档内容（整页重写、局部编辑、增删子页面）、上传附件到文档，以及搭建带看板/图表的数据系统页面和信息收集表单页面。当用户提及文档，智能文档，智能主页、提供 https://doc.weixin.qq.com/smart…"
+                "summary": "Create WeCom smart documents or import Markdown, edit pages and subpages and add attachments, boards, charts and forms."
               },
               "zh-CN": {
                 "name": "wecomcli-smartpage",
-                "summary": "企业微信智能文档（smartpage）操作技能。能够新建文档、导入 .md 为文档、读取文档内容、修改文档内容（整页重写、局部编辑、增删子页面）、上传附件到文档，以及搭建带看板/图表的数据系统页面和信息收集表单页面。当用户提及文档，智能文档，智能主页、提供 https://doc.weixin.qq.com/smart…"
+                "summary": "创建企业微信智能文档或导入 Markdown，编辑页面和子页面，添加附件、看板、图表与表单。"
               }
             },
             "tags": []
@@ -440,11 +440,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-smartsheet",
-                "summary": "企业微信智能表格内容操作技能——专注于智能表格（smartsheet）的数据、结构与样式管理：读取表结构与记录、管理子表/字段/记录/视图/图表，以及修改行列样式（填色/高亮）；记录新增或更新遇到 851003 / no authority 时通过 Webhook 兜底写入。触发条件：用户提到智能表格、企微表格、sma…"
+                "summary": "Manage fields, records, views, charts and formatting in WeCom smart sheets. Verify separate authorization before any webhook write."
               },
               "zh-CN": {
                 "name": "wecomcli-smartsheet",
-                "summary": "企业微信智能表格内容操作技能——专注于智能表格（smartsheet）的数据、结构与样式管理：读取表结构与记录、管理子表/字段/记录/视图/图表，以及修改行列样式（填色/高亮）；记录新增或更新遇到 851003 / no authority 时通过 Webhook 兜底写入。触发条件：用户提到智能表格、企微表格、sma…"
+                "summary": "管理企业微信智能表格的字段、记录、视图、图表和样式。使用 Webhook 写入前须核实独立授权。"
               }
             },
             "tags": []
@@ -465,11 +465,11 @@
             "i18n": {
               "en-US": {
                 "name": "wecomcli-todo",
-                "summary": "管理企业微信待办，支持创建、删除或退出、完成、查询和筛选，以及修改标题、描述、参与人名单和截止时间。"
+                "summary": "Create, find, filter and complete WeCom to-dos. Update participants and deadlines, leave a task or delete it."
               },
               "zh-CN": {
                 "name": "wecomcli-todo",
-                "summary": "管理企业微信待办，支持创建、删除或退出、完成、查询和筛选，以及修改标题、描述、参与人名单和截止时间。"
+                "summary": "创建、查询、筛选和完成企业微信待办，调整参与人和截止时间，退出或删除待办。"
               }
             },
             "tags": []
