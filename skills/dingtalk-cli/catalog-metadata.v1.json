@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-25T02:05:00Z",
+      "value": "2026-12-26T01:27:31Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-25",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-25T02:05:00Z",
+      "value": "2026-12-26T01:27:31Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-      "ref": "778ab6a6844c30f8f9117aefb3ade15084aae932"
+      "ref": "799331862169127ecb621feb6aeba869c58d684b"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "778ab6a6844c30f8f9117aefb3ade15084aae932",
-      "reviewedAt": "2026-12-25",
+      "reviewedRef": "799331862169127ecb621feb6aeba869c58d684b",
+      "reviewedAt": "2026-12-26",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
