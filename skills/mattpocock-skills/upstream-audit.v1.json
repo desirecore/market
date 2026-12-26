@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-14T01:36:37Z",
+  "reviewedAt": "2026-12-26T00:39:58Z",
   "source": {
     "url": "https://github.com/mattpocock/skills.git",
-    "previousRef": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-    "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+    "previousRef": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+    "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "paths": [
       "skills/engineering/ask-matt",
       "skills/engineering/code-review",
@@ -27,8 +27,8 @@
       "skills/engineering/triage",
       "skills/engineering/wayfinder",
       "skills/engineering/wizard",
-      "skills/in-progress/chief-of-staff",
       "skills/in-progress/claude-handoff",
+      "skills/in-progress/ea",
       "skills/in-progress/loop-me",
       "skills/in-progress/perfect-docs",
       "skills/in-progress/setup-ts-deep-modules",
@@ -39,7 +39,6 @@
       "skills/misc/git-guardrails-claude-code",
       "skills/misc/migrate-to-shoehorn",
       "skills/misc/scaffold-exercises",
-      "skills/misc/setup-pre-commit",
       "skills/productivity/grill-me",
       "skills/productivity/grilling",
       "skills/productivity/handoff",
@@ -60,8 +59,8 @@
     "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
   },
   "observedVersions": {},
-  "contentManifestSha256": "8f2c3bffcbc8f67358b59f0548f4dab637a74630e16069bef39d32b7abde2e18",
-  "fileCount": 118,
+  "contentManifestSha256": "5b60b7ca5d5fb8605d7d3b856bf96a470c7235aa880e841ed9edf159f4cf0eb7",
+  "fileCount": 116,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -70,8 +69,8 @@
     "所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。"
   ],
   "specialReview": {
-    "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-06",
+    "reviewedBy": "codex:static-review",
+    "reviewedAt": "2026-12-26",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
