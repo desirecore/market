@@ -1,0 +1,125 @@
+{
+  "id": "ui-ux-pro-max",
+  "name": "UI/UX Pro Max",
+  "category": "design",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><path d=\"M3.5 8.5h17\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><circle cx=\"6.2\" cy=\"6.5\" r=\"0.7\" fill=\"#2563EB\"/><circle cx=\"8.4\" cy=\"6.5\" r=\"0.7\" fill=\"#2563EB\"/><path d=\"M7 12.2h4.2M7 15.2h7.5M14.2 12.2H17\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>",
+  "tags": [
+    "design",
+    "ui",
+    "ux",
+    "design-system",
+    "skill-collection"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "UI/UX Pro Max",
+      "shortDesc": "7 个可选设计技能，涵盖界面、品牌、设计系统和幻灯片。脚本按需另备 Python 3 或 Node.js，图像 API 需自备密钥并可能收费。"
+    },
+    "en-US": {
+      "name": "UI/UX Pro Max",
+      "shortDesc": "Seven selectable skills for UI, branding, design systems and slides. Scripts may require Python 3 or Node.js. External image APIs require your own keys and may incur charges."
+    }
+  },
+  "maintainer": {
+    "name": "NextLevelBuilder",
+    "verified": false,
+    "account": "nextlevelbuilder",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "stewardship": "community",
+  "license": "MIT",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+    "repoBranch": "main",
+    "ref": "ff766afaf358fc23462bc1c59a0a94839bfcdee4"
+  },
+  "children": [
+    {
+      "id": "banner-design",
+      "path": ".claude/skills/banner-design",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Design banners for social media, ads, website heroes, creative assets and print, with optional generated or supplied visuals."
+        },
+        "zh-CN": {
+          "shortDesc": "为社交媒体、广告、网站主视觉、创意物料和印刷设计横幅，可选用生成图或自备素材。"
+        }
+      }
+    },
+    {
+      "id": "brand",
+      "path": ".claude/skills/brand",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Define a brand voice and visual identity. Asset and color scripts need Node.js. Select design-system for token generation."
+        },
+        "zh-CN": {
+          "shortDesc": "品牌语言、视觉识别、资产核验与配色提取。运行脚本需 Node.js，生成设计令牌时请同时选择 design-system。"
+        }
+      }
+    },
+    {
+      "id": "design",
+      "path": ".claude/skills/design",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Design logos, banners, brand assets and slides. Select the related skills for delegated steps. Image generation needs Python, separate provider credentials and billing."
+        },
+        "zh-CN": {
+          "shortDesc": "设计品牌、标志、横幅和幻灯片。按任务选择相关子技能。生成图像需另配 Python、提供商密钥和计费权限。"
+        }
+      }
+    },
+    {
+      "id": "design-system",
+      "path": ".claude/skills/design-system",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Generate CSS from tokens, check components and prepare slides. Select brand and ui-styling too. Token scripts need Node.js."
+        },
+        "zh-CN": {
+          "shortDesc": "从设计令牌生成 CSS、检查组件规范并制作幻灯片。需同时选择 brand 和 ui-styling，令牌脚本需 Node.js。"
+        }
+      }
+    },
+    {
+      "id": "slides",
+      "path": ".claude/skills/slides",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas and contextual slide strategies."
+        },
+        "zh-CN": {
+          "shortDesc": "用 Chart.js、设计令牌、响应式布局、文案公式和情境化幻灯片策略制作 HTML 演示文稿。"
+        }
+      }
+    },
+    {
+      "id": "ui-styling",
+      "path": ".claude/skills/ui-styling",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "Build interfaces with shadcn/ui, Radix UI and Tailwind CSS. The CLI needs Node.js and npx. Canvas fonts use the OFL. Some credits are embedded in the font files."
+        },
+        "zh-CN": {
+          "shortDesc": "用 shadcn/ui、Radix UI 和 Tailwind CSS 构建界面。CLI 需 Node.js 与 npx。画布字体采用 OFL，部分版权信息嵌在字体文件中。"
+        }
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "i18n": {
+        "en-US": {
+          "shortDesc": "UI/UX design intelligence for web, mobile and desktop, with local searchable styles, palettes, font pairings, UX guidelines, charts and stack guidance. Requires Python 3.x and no extra packages."
+        },
+        "zh-CN": {
+          "shortDesc": "面向网页、移动端和桌面的 UI/UX 设计智能，提供可检索的风格、配色、字体搭配、UX 指南、图表和栈指南。需本机 Python 3.x，无额外软件包依赖。"
+        }
+      }
+    }
+  ],
+  "requiredClientVersion": "10.0.220"
+}

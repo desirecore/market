@@ -10,13 +10,13 @@
     "i18n": {
       "en-US": {
         "name": "Agent Toolkit for AWS Skills",
-        "summary": "118 skills from the AWS-maintained toolkit for development, deployment, data, security and operations. Instructions only: separately configure each skill’s CLI/SDK, MCP, runtime, account and IAM access. Cloud resources and external services may incur charges; stop when prerequisites are missing.",
-        "description": "Lists the 118 skills in the canonical `skills/` directory of the AWS-maintained Agent Toolkit for AWS at commit `e8c630949189f03b3dd77388c86b06a7f2f911a9`. Duplicate copies under `plugins/` are excluded. Select skills as needed. Upstream IDs and paths are preserved. Chinese catalog names and summaries do not translate the predominantly English skill bodies or reference materials.\n\nThis listing provides pointers to skill instructions only. Installing it does not install AWS CLI, SDKs, Node.js/npm, Python, Swift, CDK/SAM, Docker, database clients or AWS Transform (ATX) CLI. It does not register AWS MCP / WorkSpaces Agent Access MCP, install host plugins, sign in to AWS, create accounts, grant IAM access or pay for services. Follow the selected skill’s pinned tooling and version requirements: for example, `aws login` requires AWS CLI >= 2.32.0, and AWS Transform requires WSL or another supported environment rather than native Windows.\n\nMany skills work through the local AWS CLI/SDK; AWS MCP is not a universal hard dependency. MCP workflows require separately configured compatible tool mappings, uv/uvx and proxy runtime, endpoints and authorization; specialized workflows such as remote desktop access may require their own MCP service. Select workflows from the actual tools available. Installing instructions does not establish a service connection. Public documentation access does not establish access to account resources.\n\nBefore execution, read the selected skill and associated resources; verify tool versions, platform, connection readiness, target account/Region and least-privilege access. If a dependency, credential, permission or service is missing, explain the blocker and stop before that external call. Never fabricate execution, deployment or test results. Obtain explicit user authorization before installing/updating external software, signing in, uploading data, changing IAM, creating/deleting resources, sending messages, shifting traffic or running fault injection. Confirm scope, costs and recovery first. Never paste credentials into chat or public files.\n\nThe snapshot’s source is Apache-2.0 licensed, with root LICENSE and NOTICE evidence. This does not license AWS, database, model, messaging, payment or other external services. AWS resources, APIs, quantum devices, model inference, messaging and third-party providers may incur separate charges and remain subject to their own terms, subscriptions, quotas and regional availability.\n\nThis is an independent community listing with unverified maintainer identity; it does not imply AWS endorsement of DesireCore or this listing. Review covers the pinned source, inventory, metadata, licensing and prerequisite disclosure only, not software safety certification. An isolated macOS DesireCore 10.0.187 instance verified the 118-item inventory and Chinese summaries, and installed three representative children through the market GUI: aws-cloudformation, aws-compute and aws-sdk-python-usage. Installation locks were written and all 31 files matched the pinned snapshot. Supporting scripts, AWS account operations and all 118 business workflows were not exercised; Windows/Linux were not tested."
+        "summary": "Choose from 139 AWS development, data, deployment and operations skills. Some include scripts. Supply the required CLI, SDK, MCP services, accounts and permissions separately. Usage may incur charges. Stop if prerequisites are missing.",
+        "description": "Select individual skills from the skills/ directory of the AWS-maintained Agent Toolkit for AWS. Copies in plugins/ are excluded. DesireCore 10.0.220 or later installs the selected directories, which may contain instructions, scripts, templates and examples. Catalog summaries are bilingual. Upstream materials retain their original language, primarily English.\n\nRead the selected SKILL.md and supporting files first. Verify platform support, tool versions, endpoints and access. Supply the required AWS CLI, SDKs, Node.js, Python, Docker, database clients or other tools separately. Many workflows use a local CLI or SDK. Spark diagnostics and WorkSpaces desktop access need their own configured and reachable MCP services. Installation does not deploy these tools, register services, sign in, grant IAM permissions or cover charges.\n\nCheck the target account, Region, least-privilege access, data scope and costs. If any required dependency, credential or connection is unavailable, describe the blocker and stop before making that call. Never claim success without evidence. Obtain explicit authorization and confirm recovery options before software installation, signup, sign-in, uploads, permission changes, resource creation or deletion, traffic shifts, notifications or billing changes. Keep credentials out of chat, logs and public files.\n\nThe source is licensed under Apache-2.0 with LICENSE and NOTICE at the repository root. AWS and third-party products have separate terms. Cloud resources, model inference, messaging, payments, quantum hardware and commercial software may incur charges and are subject to subscriptions, quotas and regional availability. This independent community listing does not imply AWS endorsement. Catalog checks do not certify script safety or verify cloud operations."
       },
       "zh-CN": {
         "name": "AWS Agent 工具包技能合集",
-        "summary": "AWS 官方工具包中的 118 个技能，涵盖开发、部署、数据、安全与运维。仅安装技能指引；CLI/SDK、MCP、运行环境、账户与 IAM 权限需按所选技能另行配置，云资源及第三方服务可能收费；缺依赖时停止执行。",
-        "description": "收录 AWS 官方维护的 Agent Toolkit for AWS 在固定快照 `e8c630949189f03b3dd77388c86b06a7f2f911a9` 的 118 个技能。仅枚举规范 `skills/` 目录，排除 `plugins/` 中的重复副本；可按需选择技能。技能 ID 与原始路径保持不变，中文仅用于市场名称和摘要，上游技能正文及参考资料以英文为主，未翻译。\n\n本条目只提供技能指引的来源入口。安装它不会自动安装 AWS CLI、SDK、Node.js/npm、Python、Swift、CDK/SAM、Docker、数据库客户端或 AWS Transform（ATX）CLI，也不会注册 AWS MCP / WorkSpaces Agent Access MCP、安装宿主插件、登录 AWS、创建账户、授予 IAM 权限或支付费用。具体工具和版本要求以所选技能的固定快照为准；例如 `aws login` 要求 AWS CLI >= 2.32.0，AWS Transform 不支持原生 Windows，需 WSL 或其他受支持环境。\n\n许多技能可以通过本地 AWS CLI/SDK 使用，AWS MCP 不是所有技能的统一硬依赖。选择 MCP 流程时需另行配置兼容的工具映射、uv/uvx 与代理运行环境、服务端点和授权；远程桌面等专用技能可能需要独立 MCP 服务。应按实际工具列表选择流程，不把仅安装技能当作已接通服务。公开文档查询不等于已具备访问账户资源的权限。\n\n执行前先阅读所选技能与相关资源，核对工具版本、平台、连接状态、目标账户/区域及最小权限。缺少依赖、凭据、授权或服务时，说明阻碍并在相应外部调用前停止；不能编造执行、部署或测试结果。需用户明确授权后才安装或更新外部软件、登录、上传数据、修改 IAM、创建/删除资源、发送消息、切换流量或执行故障注入实验；先确认范围、成本和恢复方案。不要在对话或公共文件中粘贴凭据。\n\nApache-2.0 适用于本快照的工具包源码，根目录 LICENSE 与 NOTICE 提供许可依据；它不授予 AWS、数据库、模型、通信、支付或其他外部服务的使用权。AWS 资源、API、量子设备、模型推理、消息发送及第三方提供方可能另收费，并受各自条款、订阅、配额和区域可用性约束。\n\n这是独立的 community 市场登记，未验证维护者身份，不代表 AWS 对 DesireCore 或此登记的背书。审核仅覆盖固定来源、技能清单、元数据、许可和依赖披露，不是软件安全认证；已在 macOS DesireCore 10.0.187 的独立实例核对 118 项清单与中文摘要，并通过市场界面安装 aws-cloudformation、aws-compute、aws-sdk-python-usage 三个代表子技能；安装锁已写入，31 个文件与固定快照逐项匹配。未执行这些技能的配套脚本或 AWS 账户业务，未验收全部 118 项业务流程，Windows/Linux 未实测。"
+        "summary": "按需选择 AWS 开发、数据、部署与运维技能，共 139 项。部分含脚本。请另备所需 CLI、SDK、MCP 服务、账户与授权。云资源和第三方服务可能收费，依赖缺失时停止调用。",
+        "description": "从 AWS 维护的 Agent Toolkit for AWS 的 skills/ 目录选择子技能。plugins/ 中的副本不重复收录。DesireCore 10.0.220 或更高版本可安装选定的技能目录，其中可能含英文指引、脚本、模板和示例。市场摘要提供中英文版本，技能正文保留上游语言。\n\n请先阅读选中技能的 SKILL.md 和配套文件，检查平台、工具版本、服务端点和授权。按需另备 AWS CLI、SDK、Node.js、Python、Docker、数据库客户端或其他工具。许多流程可使用本地 CLI 或 SDK。Spark 诊断和 WorkSpaces 桌面访问等流程需另外配置专用 MCP 服务并检查连接。安装不会部署这些工具、注册服务、登录账户、授予 IAM 权限或支付费用。\n\n调用前确认账户、区域、最小权限、数据范围和费用。缺少依赖、凭据或连接时，说明原因并在相应外部调用前停止，不得声称操作成功。安装软件、注册或登录、上传数据、修改权限、开通或删除资源、切换流量、发送通知及启用计费前，须取得用户明确授权并确认恢复方案。不要在对话、日志或公开文件中粘贴凭据。\n\n工具包源码采用 Apache-2.0，根目录提供 LICENSE 和 NOTICE。AWS 和第三方产品适用各自条款。云资源、模型推理、消息、支付、量子设备和商业软件可能另收费，受订阅、配额和区域限制。本条目由社区独立登记，未获 AWS 背书。目录核对不代表上游脚本通过安全认证或云端业务已验收。"
       }
     },
     "category": "development",
@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-25T02:28:00Z",
+      "value": "2026-12-26T00:37:58Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,13 +42,13 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-25",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-10-25",
-      "precision": "day"
+      "value": "2026-12-26T00:37:58Z",
+      "precision": "second"
     }
   },
   "provenance": {
@@ -85,43 +85,48 @@
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
       "reviewedRef": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
-      "reviewedAt": "2026-12-25",
-      "reviewedBy": "mashagua",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "codex:static-review",
       "upstreamEndorsed": false
     }
   },
   "compatibility": {
+    "requiredClientVersion": "10.0.220",
     "platforms": {
       "state": "unknown"
     },
     "requirements": [
       {
         "kind": "runtime",
-        "value": "仅技能指引；按所选技能另备 AWS CLI/SDK、Node.js/npm、Python、Swift、CDK/SAM、Docker、数据库客户端或 ATX。Instructions only; separately supply the selected skill’s CLI/SDK, language runtime, build/deployment tools or database client. Installation here does not install these tools."
+        "value": "安装选定目录，可能含脚本、模板和示例。按需另备 CLI、SDK、语言运行时、CDK/SAM、Docker、ATX 或数据库客户端。Selected directories can include scripts, templates and examples. Supply CLI tools, SDKs, runtimes, CDK/SAM, Docker, ATX or database clients separately as required."
       },
       {
         "kind": "runtime",
-        "value": "以各技能的固定快照核对版本；aws login 要求 AWS CLI >= 2.32.0；AWS Transform 原生 Windows 不支持，需 WSL。Check versions and OS per pinned skill: aws login needs AWS CLI >= 2.32.0; AWS Transform needs WSL rather than native Windows. No blanket platform claim or cross-platform test."
+        "value": "按固定版本的 SKILL.md 检查工具和平台。aws login 需 AWS CLI 2.32.0+，注册需检查 signup 支持。AWS Emulator 在 macOS 或 Windows 上需 Docker，AWS Transform 在 Windows 上需 WSL。Check the pinned instructions. aws login needs AWS CLI 2.32.0+ and signup needs a supporting CLI. AWS Emulator needs Docker on macOS or Windows. Use WSL for AWS Transform on Windows."
+      },
+      {
+        "kind": "runtime",
+        "value": "成本估算脚本需 Python 3 和 boto3 1.44.7+。评估器迁移需 Python 3.12+、Node.js 20+、uv 和指定软件包。分别核对依赖版本。Cost estimation scripts need Python 3 and boto3 1.44.7+. Evaluator migration needs Python 3.12+, Node.js 20+, uv and the specified packages. Check each environment separately."
       },
       {
         "kind": "connection",
-        "value": "CLI/SDK 可用于许多技能；选 MCP 时另配兼容工具映射、uv/uvx、代理环境、端点及授权。WorkSpaces Agent Access 等有独立 MCP 要求。Many skills support CLI/SDK; selected MCP flows need compatible tools, uv/uvx, proxy runtime, endpoints and authorization. Specialized MCP services are not registered here."
+        "value": "多数流程可用本地 AWS CLI 或 SDK。按需另配 MCP 服务、客户端、工具映射、端点与授权。Spark 诊断需 Spark Troubleshooting MCP，WorkSpaces 桌面访问需 Agent Access MCP。Many workflows support a local AWS CLI or SDK. Configure MCP servers, clients, tool mappings, endpoints and access separately when needed. Spark diagnosis requires Spark Troubleshooting MCP. WorkSpaces desktop access requires Agent Access MCP."
       },
       {
         "kind": "permission",
-        "value": "访问账户资源需另有 AWS 账户、有效凭据、目标区域和最小 IAM 权限；文档查询不证明这些权限。Account operations require separately configured credentials, account, Region and least-privilege IAM permissions. Do not expose credentials; public documentation access is not account access."
+        "value": "核实账户、区域、有效凭据和最小 IAM 权限。公开文档可访问不代表账户已连接。不得泄露凭据。Check the target account, Region, valid credentials and least-privilege IAM access. Public documentation access does not confirm account access. Protect credentials."
       },
       {
         "kind": "permission",
-        "value": "仅在用户明确授权后安装/升级软件、登录、上传数据、改 IAM、创建/删除资源、发消息、切流或注入故障；先确认范围、费用与恢复方案。Obtain explicit user authorization before software installation/updates, sign-in, data uploads, IAM changes, resource mutation, messaging, traffic shifts or fault injection; confirm scope, costs and recovery."
+        "value": "安装或升级软件、注册或登录、上传、改权限、创建或删除资源、发消息、切流、注入故障或启用计费前须获明确授权，确认范围、费用和恢复方案。Get explicit approval for installation, updates, signup, sign-in, uploads, permission changes, resource creation or deletion, messaging, traffic changes, fault injection and billing. Confirm scope, costs and recovery first."
       },
       {
         "kind": "connection",
-        "value": "执行前核对工具版本、平台、网络、连接与授权；不可用时说明阻碍，在对应外部调用前停止，不编造结果。Before execution verify versions, platform, network, connection and authorization. Stop before the external call if unavailable and report the blocker; never fabricate successful results."
+        "value": "操作前核实依赖版本、平台、连接和授权。不可用时说明阻碍，在对应外部调用前停止，不编造结果。Verify versions, platform, connectivity and authorization before execution. Stop before the affected call if unavailable, report the blocker and never fabricate results."
       },
       {
         "kind": "permission",
-        "value": "Apache-2.0 不包含外部服务使用权。AWS 资源/API、模型、量子设备、消息及第三方服务可能另收费，并受提供方条款、订阅、配额和区域限制。Apache-2.0 does not license external services. AWS resources/APIs, models, quantum devices, messaging and third-party services may charge separately and have their own terms, subscriptions, quotas and regional limits."
+        "value": "Apache-2.0 适用于工具包源码。AWS 资源、API、模型、量子设备、数据库、消息、支付与第三方服务受独立条款、订阅、配额与区域限制，可能另收费。Apache-2.0 applies to toolkit source. AWS resources, APIs, models, quantum hardware, databases, messaging, payments and third-party products have separate terms, subscriptions, quotas and regional limits and may incur charges."
       }
     ]
   },
@@ -144,11 +149,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-bedrock",
-                "summary": "Build generative AI applications on Amazon Bedrock, including model invocation, RAG, Knowledge Bases, Agents and AgentCore."
+                "summary": "Build Amazon Bedrock applications with model calls, retrieval from Knowledge Bases, Agents, Guardrails and AgentCore Harness."
               },
               "zh-CN": {
                 "name": "amazon-bedrock",
-                "summary": "在 Amazon Bedrock 上构建生成式 AI 应用，涵盖模型调用、RAG、知识库、Agents 与 AgentCore。"
+                "summary": "用 Amazon Bedrock 调用模型、搭建知识库检索和智能体应用，涵盖 Guardrails 与 AgentCore Harness。"
               }
             },
             "tags": []
@@ -169,11 +174,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-ai-ml",
-                "summary": "Select, train, customize, evaluate and deploy AI models on Amazon SageMaker; diagnose inference endpoints."
+                "summary": "Prepare and validate datasets, customize, evaluate and deploy models, and diagnose inference endpoints on Amazon SageMaker."
               },
               "zh-CN": {
                 "name": "aws-ai-ml",
-                "summary": "使用 Amazon SageMaker 选择、训练、定制、评估和部署 AI 模型，排查推理端点问题。"
+                "summary": "为 Amazon SageMaker 准备与验证数据集，选择、定制、评估和部署模型，排查推理端点问题。"
               }
             },
             "tags": []
@@ -194,11 +199,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-amplify",
-                "summary": "Build and deploy full-stack web and mobile apps with Amplify Gen2, including auth, data, storage, functions and AI."
+                "summary": "Deploy web apps with AWS Amplify Gen 3 or Gen 2. Gen 3 needs a local AWS CLI and some tasks need Docker. Confirm production changes first."
               },
               "zh-CN": {
                 "name": "aws-amplify",
-                "summary": "使用 Amplify Gen2 构建和部署全栈 Web 与移动应用，包括身份验证、数据、存储、函数和 AI。"
+                "summary": "用 AWS Amplify Gen 3 或 Gen 2 部署网站与应用。Gen 3 需本地 AWS CLI，部分流程需 Docker。上线前须获确认。"
               }
             },
             "tags": []
@@ -219,11 +224,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-app-monetization",
-                "summary": "Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization."
+                "summary": "Plan pricing and metering with AWS App Monetization. Requires Python 3.9+ and a compatible AWS CLI v2. Get approval before activating charges."
               },
               "zh-CN": {
                 "name": "aws-app-monetization",
-                "summary": "使用 AWS App Monetization 为面向付费终端用户的应用配置定价与计费。"
+                "summary": "使用 AWS App Monetization 设计定价与用量计费。需 Python 3.9+ 和支持该服务的 AWS CLI v2，启用收费前须获授权。"
               }
             },
             "tags": []
@@ -319,11 +324,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-cdk-blocks",
-                "summary": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK."
+                "summary": "Build and test applications locally with AWS CDK Blocks and npm. Deployments require AWS CLI and an authorized account."
               },
               "zh-CN": {
                 "name": "aws-cdk-blocks",
-                "summary": "使用 AWS CDK Blocks（原 AWS Blocks）构建或扩展基础设施应用。"
+                "summary": "用 AWS CDK Blocks 构建并本地测试应用。需 npm，部署时另需 AWS CLI 和有权限的账户。"
               }
             },
             "tags": []
@@ -469,11 +474,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-emulator",
-                "summary": "Installs, starts and troubleshoots AWS Emulator, the local emulator of AWS service APIs, and checks whether a project or a single operation works on the install…"
+                "summary": "Set up and troubleshoot AWS Emulator locally. Use a native Linux package or supply Docker on macOS and Windows."
               },
               "zh-CN": {
                 "name": "aws-emulator",
-                "summary": "安装、启动并排查 AWS Emulator 本地 AWS 服务 API 模拟器。"
+                "summary": "配置并排查本地 AWS Emulator。Linux 可用原生包，macOS 和 Windows 需另备 Docker。"
               }
             },
             "tags": []
@@ -519,11 +524,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-investigation",
-                "summary": "Investigates what is happening in an AWS account from evidence already recorded there."
+                "summary": "Investigate AWS incidents using existing deployment records and events in an authorized account, without capturing new runtime data."
               },
               "zh-CN": {
                 "name": "aws-investigation",
-                "summary": "基于 AWS 账户内已有记录与证据排查当前发生的问题。"
+                "summary": "在已获授权的 AWS 账户内，依据现有部署记录和事件排查问题，不采集新的运行数据。"
               }
             },
             "tags": []
@@ -594,11 +599,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-observability",
-                "summary": "Build, configure and troubleshoot AWS observability, distinguishing CloudWatch Omni from classic workflows."
+                "summary": "Trace issues with CloudWatch Omni context graphs and observations. Configure or troubleshoot Omni and classic CloudWatch monitoring."
               },
               "zh-CN": {
                 "name": "aws-observability",
-                "summary": "构建、配置和排查 AWS 可观测性方案，区分 CloudWatch Omni 与经典工作流。"
+                "summary": "通过 CloudWatch Omni 上下文图和观测数据排查问题，配置并诊断 Omni 或传统 CloudWatch 监控。"
               }
             },
             "tags": []
@@ -619,11 +624,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-sdk-usage",
-                "summary": "Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or…"
+                "summary": "Write or review code with the AWS SDK for Java 2.x, Python (Boto3), JavaScript v3 or Swift. Supply the relevant SDK separately."
               },
               "zh-CN": {
                 "name": "aws-sdk-usage",
-                "summary": "编写与审阅调用 AWS 服务的各语言 AWS SDK 应用代码。"
+                "summary": "编写和审阅使用 AWS SDK 的代码，涵盖 Java 2.x、Python Boto3、JavaScript v3 与 Swift。需另备相应 SDK。"
               }
             },
             "tags": []
@@ -669,11 +674,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-serverless",
-                "summary": "Select a serverless compute form factor and route the request to its owning skill."
+                "summary": "Select services and related skills for serverless compute, orchestration and event integration."
               },
               "zh-CN": {
                 "name": "aws-serverless",
-                "summary": "根据需求选择无服务器计算形态，并分派到负责该形态的技能。"
+                "summary": "根据无服务器应用的计算、编排和事件集成需求，选择服务与对应技能。"
               }
             },
             "tags": []
@@ -719,11 +724,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-well-architected-review",
-                "summary": "Review AWS workloads across Well-Architected pillars using questions discovered from live framework documentation."
+                "summary": "Review code, infrastructure definitions and configuration against each AWS Well-Architected pillar using live framework documentation."
               },
               "zh-CN": {
                 "name": "aws-well-architected-review",
-                "summary": "依据在线框架文档，跨支柱检查 AWS 工作负载的 Well-Architected 问题。"
+                "summary": "依据最新 AWS Well-Architected 文档审核代码、基础设施定义与配置，按各支柱问题列出依据。需文档访问权。"
               }
             },
             "tags": []
@@ -769,11 +774,11 @@
             "i18n": {
               "en-US": {
                 "name": "signing-in-to-aws",
-                "summary": "Obtain CLI/SDK credentials through aws login; this login flow requires AWS CLI 2.32.0 or later."
+                "summary": "With confirmation, sign in locally via aws login on AWS CLI 2.32.0+. For new accounts, verify aws signup support and confirm account creation."
               },
               "zh-CN": {
                 "name": "signing-in-to-aws",
-                "summary": "通过 aws login 获取 CLI/SDK 凭据；该登录流程要求 AWS CLI 2.32.0 或更高版本。"
+                "summary": "经确认后在本地用 aws login 登录，需 AWS CLI 2.32.0+。新用户注册前另查 aws signup 支持并确认开户。"
               }
             },
             "tags": []
@@ -794,11 +799,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-opensearch-memory",
-                "summary": "Integrates an AI agent with Amazon OpenSearch Memory (OpenSearch Memory, CLI `aws opensearchmemory`, IAM prefix `osm:`), a managed service that stores conversat…"
+                "summary": "Manage conversation events, retrieval and retention with an OpenSearch Memory compatible AWS CLI or Boto3. Confirm authorization before writing data."
               },
               "zh-CN": {
                 "name": "amazon-opensearch-memory",
-                "summary": "将 AI Agent 与 Amazon OpenSearch Memory 记忆服务集成。"
+                "summary": "使用支持 OpenSearch Memory 的 AWS CLI 或 Boto3，管理对话事件、记忆检索与保留策略。写入前确认数据授权。"
               }
             },
             "tags": []
@@ -948,11 +953,11 @@
             "i18n": {
               "en-US": {
                 "name": "developing-applications-on-managed-service-for-apache-flink",
-                "summary": "Guide application development with Flink and Amazon Managed Service for Apache Flink."
+                "summary": "Develop and troubleshoot Apache Flink applications with the version and platform constraints of Amazon Managed Service for Apache Flink."
               },
               "zh-CN": {
                 "name": "developing-applications-on-managed-service-for-apache-flink",
-                "summary": "指导 Flink 与 Amazon Managed Service for Apache Flink 应用开发。"
+                "summary": "根据服务限制和版本要求，开发并排查运行于 Amazon Managed Service for Apache Flink 的应用。"
               }
             },
             "tags": []
@@ -973,11 +978,11 @@
             "i18n": {
               "en-US": {
                 "name": "exploring-data-catalog",
-                "summary": "Inventory and audit AWS Glue Data Catalog assets across S3 Tables, Redshift-federated and remote Iceberg catalogs."
+                "summary": "Inventory Glue Data Catalog databases and tables, including S3 Tables, federated Redshift catalogs and remote Iceberg catalogs."
               },
               "zh-CN": {
                 "name": "exploring-data-catalog",
-                "summary": "盘点和审计 AWS Glue Data Catalog 中的 S3 Tables、Redshift 联合目录及远程 Iceberg 资产。"
+                "summary": "盘点和审核 Glue Data Catalog 的目录、数据库与表，涵盖 S3 Tables、Redshift 联合目录和远程 Iceberg。"
               }
             },
             "tags": []
@@ -998,11 +1003,11 @@
             "i18n": {
               "en-US": {
                 "name": "finding-data-lake-assets",
-                "summary": "Locate data lake and lakehouse assets across Glue Data Catalog, S3, S3 Tables and Redshift."
+                "summary": "Locate tables, SageMaker models and feature groups in Glue Data Catalog and inspect their metadata."
               },
               "zh-CN": {
                 "name": "finding-data-lake-assets",
-                "summary": "在 Glue Data Catalog、S3、S3 Tables 与 Redshift 中定位数据湖和湖仓资产。"
+                "summary": "在 Glue Data Catalog 中查找表、SageMaker 模型或特征组，核实具体资产的元数据。"
               }
             },
             "tags": []
@@ -1048,11 +1053,11 @@
             "i18n": {
               "en-US": {
                 "name": "managing-amazon-kinesis-data-streams",
-                "summary": "Operate Amazon Kinesis Data Streams and check stream mode, destinations, Region and IAM prerequisites."
+                "summary": "Manage Kinesis Data Streams delivery to S3 or Iceberg tables and queue-based consumption. Check destinations and access before changes."
               },
               "zh-CN": {
                 "name": "managing-amazon-kinesis-data-streams",
-                "summary": "运维 Amazon Kinesis Data Streams，核对流模式、目标、区域与 IAM 前置条件。"
+                "summary": "管理 Kinesis Data Streams 向 S3 或 Iceberg 表的交付及队列消费。操作前核实目标与权限。"
               }
             },
             "tags": []
@@ -1075,11 +1080,11 @@
             "i18n": {
               "en-US": {
                 "name": "managing-amazon-msk",
-                "summary": "Operate Amazon MSK Provisioned clusters with Standard or Express brokers."
+                "summary": "Manage provisioned Amazon MSK clusters with Standard or Express brokers and diagnose consumer lag, storage and throughput issues."
               },
               "zh-CN": {
                 "name": "managing-amazon-msk",
-                "summary": "运维 Amazon MSK Provisioned 集群，包括 Standard 与 Express broker。"
+                "summary": "管理使用 Standard 或 Express 代理的 Amazon MSK 预置集群，排查消费延迟、存储与吞吐问题。"
               }
             },
             "tags": []
@@ -1125,11 +1130,11 @@
             "i18n": {
               "en-US": {
                 "name": "managing-data-catalog",
-                "summary": "Write and curate business metadata in SageMaker Catalog (DataZone) or Glue Data Catalog."
+                "summary": "Identify the active SageMaker Catalog (DataZone) or Glue Data Catalog and curate business metadata with permission."
               },
               "zh-CN": {
                 "name": "managing-data-catalog",
-                "summary": "维护 SageMaker Catalog（DataZone）或 Glue Data Catalog 中的业务元数据。"
+                "summary": "识别账户使用的 SageMaker Catalog（DataZone）或 Glue Data Catalog，获授权后整理与写入业务元数据。"
               }
             },
             "tags": []
@@ -1150,11 +1155,11 @@
             "i18n": {
               "en-US": {
                 "name": "managing-glue-jobs",
-                "summary": "Guides AWS Glue customers through automatic version upgrades (auto upgrade, GlueVersion = auto) for Spark ETL jobs, step by step as the AWS Glue user guide desc…"
+                "summary": "Assess Glue Spark ETL jobs and monitor approved upgrades with an AWS CLI v2 release that supports auto upgrade."
               },
               "zh-CN": {
                 "name": "managing-glue-jobs",
-                "summary": "指导 AWS Glue 作业进行版本自动升级与管理。"
+                "summary": "用支持自动升级的 AWS CLI v2 评估 Glue Spark ETL 作业，审核升级资格并监控获批的升级。"
               }
             },
             "tags": []
@@ -1175,11 +1180,11 @@
             "i18n": {
               "en-US": {
                 "name": "migrate-to-amazon-mq-rabbitmq",
-                "summary": "Plans and runs a migration from ActiveMQ (self-managed or Amazon MQ for ActiveMQ) with JMS client applications, or from a self-managed RabbitMQ cluster, to Amaz…"
+                "summary": "Assess moving ActiveMQ or self-managed RabbitMQ to Amazon MQ for RabbitMQ. Use Python for checks and get approval before creating a broker."
               },
               "zh-CN": {
                 "name": "migrate-to-amazon-mq-rabbitmq",
-                "summary": "规划并执行从 ActiveMQ 到 Amazon MQ for RabbitMQ 的迁移。"
+                "summary": "评估从 ActiveMQ 或自管 RabbitMQ 到 Amazon MQ for RabbitMQ 的迁移。使用 Python 辅助校验，创建代理前须获批准。"
               }
             },
             "tags": []
@@ -1227,11 +1232,11 @@
             "i18n": {
               "en-US": {
                 "name": "migrating-hive-tables-to-s3-tables",
-                "summary": "Migrates a Glue Data Catalog Hive table (Parquet) into Amazon S3 Tables as managed Iceberg using the native S3 Tables migration API (StartTableMigration, SyncTa…"
+                "summary": "Use the S3 Tables migration API to move Glue Hive Parquet tables to managed Iceberg in the same account and Region."
               },
               "zh-CN": {
                 "name": "migrating-hive-tables-to-s3-tables",
-                "summary": "将 Glue Data Catalog 中的 Hive（Parquet）表迁移到 Amazon S3 Tables（Iceberg）。"
+                "summary": "使用 S3 Tables 迁移 API，把同账户、同区域 Glue 目录中的 Hive Parquet 表迁至托管 Iceberg 表。"
               }
             },
             "tags": []
@@ -1254,11 +1259,11 @@
             "i18n": {
               "en-US": {
                 "name": "migrating-to-amazon-redshift",
-                "summary": "Guide data warehouse migration to Redshift: discovery, SQL/schema conversion, data migration, validation and tuning."
+                "summary": "Plan a migration to Amazon Redshift, convert schemas and SQL, validate data, compare performance and report results."
               },
               "zh-CN": {
                 "name": "migrating-to-amazon-redshift",
-                "summary": "指导数据仓库迁移到 Redshift，涵盖发现、SQL/模式转换、数据迁移、验证与性能调优。"
+                "summary": "规划迁入 Amazon Redshift，转换结构与 SQL，验证数据、对比性能并汇总结果。"
               }
             },
             "tags": []
@@ -1306,11 +1311,11 @@
             "i18n": {
               "en-US": {
                 "name": "redshift-guide",
-                "summary": "Guide Redshift SQL, metadata, connectivity, authentication, storage, performance and operations without assuming PostgreSQL behavior."
+                "summary": "Resolve SQL, metadata, connectivity, authentication, storage and performance issues on provisioned Redshift and Redshift Serverless."
               },
               "zh-CN": {
                 "name": "redshift-guide",
-                "summary": "指导 Redshift SQL、元数据、连接认证、存储、性能与运维，避免套用 PostgreSQL 假设。"
+                "summary": "针对 Redshift 预置集群和 Serverless，处理 SQL、元数据、连接认证、存储和性能问题。"
               }
             },
             "tags": []
@@ -1356,11 +1361,11 @@
             "i18n": {
               "en-US": {
                 "name": "troubleshoot-spark-job",
-                "summary": "Diagnoses and fixes failed or slow Apache Spark workloads on AWS Glue, EMR on EC2, EMR Serverless, and EMR on EKS with the analyze_spark_workload MCP tool, whic…"
+                "summary": "Diagnose Spark failures and slow jobs on AWS Glue or EMR with a separately configured SageMaker Unified Studio Spark Troubleshooting MCP server."
               },
               "zh-CN": {
                 "name": "troubleshoot-spark-job",
-                "summary": "诊断并修复 AWS Glue、EMR on EC2 或 EMR Serverless 上失败或缓慢的 Spark 作业。"
+                "summary": "通过另配的 SageMaker Unified Studio Spark Troubleshooting MCP，诊断 AWS Glue 和 EMR 上的 Spark 作业故障与性能问题。"
               }
             },
             "tags": []
@@ -1381,11 +1386,11 @@
             "i18n": {
               "en-US": {
                 "name": "upgrading-mwaa-environments",
-                "summary": "Upgrade MWAA Airflow environments within a release series or across the 2.x-to-3.x boundary."
+                "summary": "Plan Airflow 2.x and 3.x upgrades on MWAA, checking intermediate releases and Python compatibility for major upgrades."
               },
               "zh-CN": {
                 "name": "upgrading-mwaa-environments",
-                "summary": "升级 MWAA 的 Airflow 版本，涵盖同系列升级及从 2.x 到 3.x 的迁移。"
+                "summary": "规划 MWAA 的 Airflow 2.x 或 3.x 升级路径，核实跨版本所需的中间版本与 Python 兼容性。"
               }
             },
             "tags": []
@@ -1406,11 +1411,11 @@
             "i18n": {
               "en-US": {
                 "name": "estimating-aws-workload-costs",
-                "summary": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings tha…"
+                "summary": "Estimate monthly workload costs with AWS Pricing Calculator. Requires pricing API access, Python 3 and boto3 1.44.7+."
               },
               "zh-CN": {
                 "name": "estimating-aws-workload-costs",
-                "summary": "根据架构设计估算计划中 AWS 工作负载的月度成本。"
+                "summary": "用 AWS Pricing Calculator 估算拟建架构的月费区间。需定价 API 权限、Python 3 和 boto3 1.44.7+。"
               }
             },
             "tags": []
@@ -1433,11 +1438,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-marketplace-agentic-commerce",
-                "summary": "Onboards an x402 seller endpoint to AWS Marketplace Agentic Commerce fiat payments with the Fiat Extension for x402 SDKs - Python `fiat-extension-for-x402` (Fas…"
+                "summary": "Integrate x402 fiat payments for an existing AWS Marketplace Agentic Commerce listing. Supply the SDK, signing key and seller access separately."
               },
               "zh-CN": {
                 "name": "aws-marketplace-agentic-commerce",
-                "summary": "将 x402 卖方端点接入 AWS Marketplace Agentic Commerce 法币支付。"
+                "summary": "为已有 AWS Marketplace Agentic Commerce 登记的卖方端点接入 x402 法币支付。需单独配置 SDK、签名密钥与卖方权限。"
               }
             },
             "tags": []
@@ -1487,11 +1492,11 @@
             "i18n": {
               "en-US": {
                 "name": "finding-aws-customer-stories",
-                "summary": "Helps users work backwards from a business challenge by finding and verifying public AWS customer success stories: case studies, customer pages, AWS blog posts…"
+                "summary": "Find and verify public AWS case studies by industry and need. Requires AWS documentation tools or web search and retrieval."
               },
               "zh-CN": {
                 "name": "finding-aws-customer-stories",
-                "summary": "针对业务挑战检索并核验公开的 AWS 客户案例。"
+                "summary": "按行业和需求查找并核验 AWS 公开案例。需可用的 AWS 文档工具或网页检索工具。"
               }
             },
             "tags": []
@@ -1514,11 +1519,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-ses",
-                "summary": "Guide onboarding for domain-based email sending with Amazon SES."
+                "summary": "Configure sending domains and DNS authentication for Amazon SES. Confirm before sending test emails or requesting production access."
               },
               "zh-CN": {
                 "name": "amazon-ses",
-                "summary": "指导 Amazon SES 域名邮件发送的接入流程。"
+                "summary": "配置 Amazon SES 发信域名与 DNS 身份验证，排查投递问题。测试发送及申请生产访问前须获授权。"
               }
             },
             "tags": []
@@ -1703,11 +1708,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-elasticache",
-                "summary": "Identify caching needs and configure ElastiCache for application latency, database bottlenecks and cost pressure."
+                "summary": "Evaluate caching for API latency, database read pressure or inference costs and configure Amazon ElastiCache."
               },
               "zh-CN": {
                 "name": "amazon-elasticache",
-                "summary": "识别缓存需求，评估和配置 ElastiCache，以处理应用延迟、数据库瓶颈与成本压力。"
+                "summary": "针对 API 延迟、数据库读取压力或推理成本评估缓存需求，配置 Amazon ElastiCache。"
               }
             },
             "tags": []
@@ -1784,11 +1789,11 @@
             "i18n": {
               "en-US": {
                 "name": "aurora-dsql",
-                "summary": "Provision and connect to Aurora DSQL, manage schemas, run queries, migrate MySQL and diagnose query plans."
+                "summary": "Connect to Aurora DSQL with psql or DSQL Connectors, manage schemas, diagnose performance and assess MySQL or PostgreSQL migrations."
               },
               "zh-CN": {
                 "name": "aurora-dsql",
-                "summary": "配置和连接 Aurora DSQL，管理模式、执行查询、迁移 MySQL 并诊断执行计划。"
+                "summary": "通过 psql 或 DSQL Connectors 连接 Aurora DSQL，管理结构和查询，评估 MySQL 或 PostgreSQL 迁移及性能。"
               }
             },
             "tags": []
@@ -1838,11 +1843,11 @@
             "i18n": {
               "en-US": {
                 "name": "distributed-kv-caching",
-                "summary": "Sets up a shared L2 KV cache for self-hosted LLM inference on Amazon ElastiCache for Valkey, so GPU servers load prefill KV state over EFA RDMA instead of recom…"
+                "summary": "Configure shared KV caching for self-hosted models with ElastiCache for Valkey and LMCache. Requires compatible GPU serving and networking."
               },
               "zh-CN": {
                 "name": "distributed-kv-caching",
-                "summary": "在 Amazon ElastiCache for Valkey 上为自托管 LLM 推理配置共享 L2 KV 缓存。"
+                "summary": "用 ElastiCache for Valkey 和 LMCache 为自托管大模型配置共享 KV 缓存。需兼容的 GPU 推理环境与网络。"
               }
             },
             "tags": []
@@ -1892,11 +1897,11 @@
             "i18n": {
               "en-US": {
                 "name": "odb-aws",
-                "summary": "Oracle Database@AWS (ODB@AWS) toolkit for Exadata Database Service and Autonomous Database running on OCI-managed Exadata inside AWS."
+                "summary": "Troubleshoot Oracle Database@AWS connectivity for Exadata and Autonomous Database. Supply database services, clients and access separately."
               },
               "zh-CN": {
                 "name": "odb-aws",
-                "summary": "Oracle Database@AWS（Exadata 与 Autonomous Database）工具集。"
+                "summary": "排查 Oracle Database@AWS 上的 Exadata 和 Autonomous Database 连接问题。需单独配置数据库服务、客户端与授权。"
               }
             },
             "tags": []
@@ -2027,11 +2032,11 @@
             "i18n": {
               "en-US": {
                 "name": "timestream-influxdb",
-                "summary": "Retrieve engine-specific usage and operational guidance for Amazon Timestream for InfluxDB."
+                "summary": "Check licensing, provisioning, access and operating requirements for each Amazon Timestream for InfluxDB engine."
               },
               "zh-CN": {
                 "name": "timestream-influxdb",
-                "summary": "按引擎版本核对 Amazon Timestream for InfluxDB 的使用与运维指引。"
+                "summary": "查询 Amazon Timestream for InfluxDB 各引擎的许可、部署、访问控制与运维要求。"
               }
             },
             "tags": []
@@ -2054,11 +2059,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-ec2-image-builder",
-                "summary": "Automate Linux, Windows and macOS AMI builds and ECR container images with EC2 Image Builder."
+                "summary": "Manage Linux, Windows and macOS AMI builds and ECR container images with EC2 Image Builder. Confirm resource removal first."
               },
               "zh-CN": {
                 "name": "amazon-ec2-image-builder",
-                "summary": "使用 EC2 Image Builder 自动构建 Linux、Windows、macOS AMI 及 ECR 容器镜像。"
+                "summary": "用 EC2 Image Builder 管理 Linux、Windows 和 macOS AMI 构建及 ECR 容器镜像。清理资源前须获确认。"
               }
             },
             "tags": []
@@ -2135,11 +2140,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-workspaces-agent-access",
-                "summary": "Connect AI agents to remote Windows apps in WorkSpaces Applications through a separately configured Agent Access MCP server."
+                "summary": "Use a separately configured Agent Access MCP server to access WorkSpaces Applications Windows desktops and image builders with approval."
               },
               "zh-CN": {
                 "name": "amazon-workspaces-agent-access",
-                "summary": "通过另行配置的 Agent Access MCP，将 AI Agent 接入 WorkSpaces Applications 的远程 Windows 应用。"
+                "summary": "通过另配的 Agent Access MCP 服务连接 WorkSpaces Applications 的 Windows 桌面或镜像生成器。操作前确认访问范围。"
               }
             },
             "tags": []
@@ -2162,11 +2167,11 @@
             "i18n": {
               "en-US": {
                 "name": "setting-up-workspaces-applications",
-                "summary": "Provisions Amazon WorkSpaces Applications (AppStream 2.0) environments, from images and image builders to fleets and stacks, through a guided flow, for an AI ag…"
+                "summary": "Configure WorkSpaces Applications images, fleets and stacks for people or agents. Check OS licensing and resource costs first."
               },
               "zh-CN": {
                 "name": "setting-up-workspaces-applications",
-                "summary": "配置 Amazon WorkSpaces Applications（AppStream 2.0）环境。"
+                "summary": "为用户或智能体配置 WorkSpaces Applications 镜像、实例集与堆栈。先核实操作系统许可与资源费用。"
               }
             },
             "tags": []
@@ -2189,11 +2194,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-media-services",
-                "summary": "Designs, deploys, reviews, evaluates, audits, and troubleshoots video streaming workflows across AWS media services (MediaConnect, MediaLive, MediaConvert, Medi…"
+                "summary": "Plan and troubleshoot live streaming, video on demand and delivery with AWS media services and the CLI. Check costs and access before changes."
               },
               "zh-CN": {
                 "name": "aws-media-services",
-                "summary": "设计、部署、审查与排查 AWS 视频流媒体服务工作流。"
+                "summary": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、点播与分发流程。开通或更改资源前核实费用和权限。"
               }
             },
             "tags": []
@@ -2216,11 +2221,11 @@
             "i18n": {
               "en-US": {
                 "name": "migrating-evaluators-to-agentcore",
-                "summary": "Moves an existing offline agent-evaluation suite — DeepEval, RAGAS, Phoenix, Strands Evals, or a judge script already scoring an agent locally — onto AWS AgentC…"
+                "summary": "Move offline evaluations to managed AgentCore evaluation. Requires Python 3.12+, Node.js 20+, uv, specified dependencies and deployment access."
               },
               "zh-CN": {
                 "name": "migrating-evaluators-to-agentcore",
-                "summary": "将 DeepEval、RAGAS、Phoenix、Strands Evals 等离线评估套件迁移至 AgentCore。"
+                "summary": "将离线评估套件迁移到 AgentCore 托管评估。需 Python 3.12+、Node.js 20+、uv、指定依赖和部署权限。"
               }
             },
             "tags": []
@@ -2295,11 +2300,11 @@
             "i18n": {
               "en-US": {
                 "name": "cloudfront",
-                "summary": "Configure CloudFront content delivery, caching, origins, edge compute and related security integrations."
+                "summary": "Configure CloudFront distributions, caches and origins and assess edge computing, Route 53 and AWS WAF integrations."
               },
               "zh-CN": {
                 "name": "cloudfront",
-                "summary": "配置 CloudFront 内容分发，处理缓存、源站、边缘计算与相关安全服务集成。"
+                "summary": "配置 CloudFront 分发、缓存与源站，评估边缘计算、Route 53 和 AWS WAF 集成。"
               }
             },
             "tags": []
@@ -2457,11 +2462,11 @@
             "i18n": {
               "en-US": {
                 "name": "route53",
-                "summary": "Configure Route 53 DNS, routing policies, health checks, DNS Firewall, Profiles and VPC Resolver."
+                "summary": "Manage Route 53 public and private DNS, traffic routing, health checks, DNS Firewall, Profiles and VPC Resolver."
               },
               "zh-CN": {
                 "name": "route53",
-                "summary": "配置 Route 53 DNS、路由策略、健康检查、DNS Firewall、Profiles 与 VPC Resolver。"
+                "summary": "管理 Route 53 公私有 DNS、流量路由、健康检查、DNS Firewall、Profiles 与 VPC Resolver。"
               }
             },
             "tags": []
@@ -2592,11 +2597,11 @@
             "i18n": {
               "en-US": {
                 "name": "ocr-document-processing-skill",
-                "summary": "Amazon Textract document processing without an MCP server."
+                "summary": "Extract text, tables and forms with Amazon Textract, the AWS CLI and a Python parser. Verify document upload approval and service costs first."
               },
               "zh-CN": {
                 "name": "ocr-document-processing-skill",
-                "summary": "无需 MCP 服务器直接使用 Amazon Textract 进行文档 OCR 处理。"
+                "summary": "通过 AWS CLI 调用 Amazon Textract 并用 Python 解析文字、表格和表单。先确认文档上传权限和服务费用。"
               }
             },
             "tags": []
@@ -2619,11 +2624,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-network-monitoring",
-                "summary": "Install, configure and troubleshoot Network Flow Monitor agents on EC2 to monitor network path health."
+                "summary": "Use Network Flow Monitor to distinguish AWS network latency from workload issues, assess monitoring coverage and configure agents."
               },
               "zh-CN": {
                 "name": "aws-network-monitoring",
-                "summary": "安装、配置和排查 EC2 上的 Network Flow Monitor Agent，监测网络路径健康状况。"
+                "summary": "结合 Network Flow Monitor 指标区分 AWS 网络与工作负载延迟，核查监控覆盖并配置代理。"
               }
             },
             "tags": []
@@ -2646,11 +2651,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-systems-manager",
-                "summary": "Operates AWS Systems Manager (SSM) managed nodes and runs detailed Patch Manager workflows."
+                "summary": "Manage AWS Systems Manager nodes and patches. Verify SSM Agent, Region and IAM access, then obtain approval before applying changes."
               },
               "zh-CN": {
                 "name": "aws-systems-manager",
-                "summary": "运维 AWS Systems Manager（SSM）托管节点并执行 Patch Manager 补丁工作流。"
+                "summary": "管理 AWS Systems Manager 托管节点和补丁。核实 SSM Agent、目标区域与 IAM 权限，执行变更前须获批准。"
               }
             },
             "tags": []
@@ -2673,11 +2678,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-user-notifications",
-                "summary": "Manages AWS User Notifications (CLI, CloudFormation), including deletes."
+                "summary": "Review AWS User Notifications rules and contacts via AWS CLI or CloudFormation. Get approval before changing or deleting configurations."
               },
               "zh-CN": {
                 "name": "aws-user-notifications",
-                "summary": "管理 AWS User Notifications 通知规则与删除操作（CLI/CloudFormation）。"
+                "summary": "使用 AWS CLI 或 CloudFormation 查看和管理 AWS User Notifications 规则与联系人。更改或删除配置前须获授权。"
               }
             },
             "tags": []
@@ -2754,11 +2759,11 @@
             "i18n": {
               "en-US": {
                 "name": "setting-up-cloudwatch-observability",
-                "summary": "Set up CloudWatch Omni application observability or classic CloudWatch for the first time."
+                "summary": "Set up CloudWatch Omni spaces, domains and access controls or configure classic CloudWatch monitoring."
               },
               "zh-CN": {
                 "name": "setting-up-cloudwatch-observability",
-                "summary": "首次设置 CloudWatch Omni 应用可观测性或经典 CloudWatch 方案。"
+                "summary": "初次配置 CloudWatch Omni 的空间、域与访问权限，或搭建传统 CloudWatch 监控。"
               }
             },
             "tags": []
@@ -2808,11 +2813,11 @@
             "i18n": {
               "en-US": {
                 "name": "amazon-braket",
-                "summary": "Discover quantum devices and simulators and build and run quantum computing workflows with Amazon Braket."
+                "summary": "Select Amazon Braket devices or simulators and plan tasks and hybrid jobs. Verify device pricing and budgets before submission."
               },
               "zh-CN": {
                 "name": "amazon-braket",
-                "summary": "通过 Amazon Braket 发现量子设备与模拟器，构建并运行量子计算工作流。"
+                "summary": "通过 Amazon Braket 选择量子设备或模拟器，规划任务和混合作业。提交前核实设备价格与预算。"
               }
             },
             "tags": []
@@ -3103,11 +3108,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-lambda-durable-functions",
-                "summary": "Build long-running, multi-step apps with Lambda durable functions, state persistence, retries, replay and callbacks."
+                "summary": "Orchestrate long-running workflows with Lambda durable functions, including state persistence, retries, replay and callbacks."
               },
               "zh-CN": {
                 "name": "aws-lambda-durable-functions",
-                "summary": "使用 Lambda durable functions 构建长时多步骤应用，处理状态持久化、重试、回放与回调。"
+                "summary": "用 Lambda 持久函数编排长时多步任务，处理状态保存、重试、重放与回调。"
               }
             },
             "tags": []
@@ -3130,11 +3135,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-lambda-managed-instances",
-                "summary": "Evaluate, configure and migrate to Lambda Managed Instances running Lambda on EC2 in the user's account."
+                "summary": "Assess migration to Lambda Managed Instances for running Lambda Event Functions on EC2 in your own account."
               },
               "zh-CN": {
                 "name": "aws-lambda-managed-instances",
-                "summary": "评估、配置并迁移到 Lambda Managed Instances，在用户账户的 EC2 上运行 Lambda。"
+                "summary": "评估并迁移至 Lambda Managed Instances，在自有账户的 EC2 上运行 Lambda 事件函数。"
               }
             },
             "tags": []
@@ -3531,11 +3536,11 @@
             "i18n": {
               "en-US": {
                 "name": "querying-aws-athena",
-                "summary": "Runs SQL queries on Amazon Athena query history exported as an Apache Iceberg table in S3 Tables."
+                "summary": "Analyze Athena query history exported to S3 Tables with SQL. Requires Glue catalog and table access. Queries may incur charges."
               },
               "zh-CN": {
                 "name": "querying-aws-athena",
-                "summary": "对导出至 S3 Tables 的 Amazon Athena 查询历史 Iceberg 表执行 SQL 查询。"
+                "summary": "用 SQL 分析导出至 S3 Tables 的 Athena 查询历史。需相应 Glue 目录和表访问权，查询可能收费。"
               }
             },
             "tags": []
@@ -3558,11 +3563,11 @@
             "i18n": {
               "en-US": {
                 "name": "querying-aws-catalog",
-                "summary": "Runs SQL over Glue Data Catalog system tables exported to the aws-catalog S3 Tables bucket: catalog assets (Glue, Redshift, DynamoDB, SageMaker AI), lineage and…"
+                "summary": "Query Glue catalog assets, lineage and quality data exported to S3 Tables. Requires table access and approval for export changes."
               },
               "zh-CN": {
                 "name": "querying-aws-catalog",
-                "summary": "对 aws-catalog S3 Tables 桶中的 Glue Data Catalog 系统表执行 SQL 查询。"
+                "summary": "查询导出至 S3 Tables 的 Glue 目录资产、血缘和质量记录。须有表访问权，调整导出配置前需授权。"
               }
             },
             "tags": []
@@ -3693,11 +3698,11 @@
             "i18n": {
               "en-US": {
                 "name": "querying-aws-sagemaker-unified-studio-system-tables",
-                "summary": "Runs SQL on the Amazon SageMaker Unified Studio system tables, Apache Iceberg tables in the AWS-managed aws-sagemaker-unified-studio S3 table bucket, with Athen…"
+                "summary": "Query SageMaker Unified Studio system tables with Athena or use the DataZone API as a fallback. Requires appropriate access."
               },
               "zh-CN": {
                 "name": "querying-aws-sagemaker-unified-studio-system-tables",
-                "summary": "对 Amazon SageMaker Unified Studio 系统表执行 SQL 查询。"
+                "summary": "通过 Athena 查询 SageMaker Unified Studio 系统表，按需改用 DataZone API。需对应授权。"
               }
             },
             "tags": []
@@ -3745,11 +3750,11 @@
             "i18n": {
               "en-US": {
                 "name": "troubleshooting-aws-device-farm-runs",
-                "summary": "Diagnoses failed, errored, or skipped AWS Device Farm mobile app test runs on Android and iOS devices (runs, jobs, suites, tests, and their uploads) from their…"
+                "summary": "Diagnose failed, errored or skipped Android and iOS tests in AWS Device Farm. Check permissions before downloading logs and video."
               },
               "zh-CN": {
                 "name": "troubleshooting-aws-device-farm-runs",
-                "summary": "诊断 Android 与 iOS 上失败、出错或跳过的 AWS Device Farm 测试运行。"
+                "summary": "分析 AWS Device Farm 中 Android 和 iOS 测试的失败、报错或跳过原因。下载日志与视频前核实访问权限。"
               }
             },
             "tags": []
@@ -3772,11 +3777,11 @@
             "i18n": {
               "en-US": {
                 "name": "writing-agentcore-policy",
-                "summary": "Authors, validates and submits Amazon Bedrock AgentCore Policy statements (Cedar and Dogwood) for an AgentCore Gateway."
+                "summary": "Draft and validate AgentCore Gateway policies with Python 3.10+ and the required packages. Submit only after approval of the exact changes."
               },
               "zh-CN": {
                 "name": "writing-agentcore-policy",
-                "summary": "编写、校验并提交 Amazon Bedrock AgentCore Policy（Cedar/Dogwood）策略。"
+                "summary": "用 Python 3.10+ 和配套依赖为 AgentCore Gateway 编写并校验策略。仅在用户批准具体内容后提交。"
               }
             },
             "tags": []

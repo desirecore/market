@@ -1,0 +1,2241 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "codex:static-review",
+  "reviewedAt": "2026-12-26",
+  "notes": "Isolated staging and installed-copy readback of all 139 selected children at 554ab0a7d67c5f12181c09873c1cf19afa3b270a. Ran the v10.0.220 tagged stageMarketSkillDirectory and commitStagedSkillDirectory with root notice attachment. Verified every installed file digest and root notice against disk. The recorded collection implementation is an ancestor of the tested release. No user lock changes, upstream code execution, runtime certification or carry-forward. Both LICENSE and NOTICE were attached to all 139 children. This is a scoped static review, not an automated audit receipt.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-26T00:35:03Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "scopes": [
+      {
+        "path": "skills/core-skills/amazon-bedrock",
+        "contentDigest": "3e745dc93ca34e5c445a73cc2763f4f2b3a49f09f772ea8912d1fa71a575f5a1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-ai-ml",
+        "contentDigest": "4a8bf8c2e32264447065009a4dea6451d3730bd04febd742355a82af9a104689",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-amplify",
+        "contentDigest": "6a03d9f873e2825fb8514015a6056770cc8a4929b19626f28eb6e65f8cd04a7c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-app-monetization",
+        "contentDigest": "40d7f4d07b6127d2ca7987ae880bd79acf9c39fc78bf9e46540b5658f1776848",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-auth",
+        "contentDigest": "0b262ac4f6322a35307e347e30e08081fedbac4e05247a8964dfc5193f342b44",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-billing-and-cost-management",
+        "contentDigest": "6e30849a46577da0af3b851ec44d301bca3875870806a48af421d34342b46d7e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-cdk",
+        "contentDigest": "22446604edfe6b1d8b983e2f5c6b1b11516e0d914fdef1187d588488695e9720",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-cdk-blocks",
+        "contentDigest": "aa49001491963af2230b3014f72a642050399bd713d5de379daf21a7e577ea53",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-cloudformation",
+        "contentDigest": "0ecde6e0c5d885b22a4aad0f38e25a80ca5160b4c82a6509356f05ef21e35e68",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-compute",
+        "contentDigest": "0574886e75a3a515a531a5366678b0890027b2925fab6e5a9d734b74213550f8",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-containers",
+        "contentDigest": "b8176567016430425ebcc28b6684064ab4b872a83de47f5a2ab56ec81a6e6fff",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-database",
+        "contentDigest": "fc30a5ce81b8bbf98a566dabca08a33edb452dcb4ff4b7c8306970be7ab7e02a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-deployment",
+        "contentDigest": "6bb9ab4f454a96ad30f59e24111c60f9b935c491f9eeb739b90f53fe757f0515",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-emulator",
+        "contentDigest": "753c429b4059bd125cc545e1e4757c3acf62c901742fd79e33655fb357a0f47d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-iam",
+        "contentDigest": "cdee83011d6ab3730a958c1586326f6098b073d883746a85e5fc1a15035ae852",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-investigation",
+        "contentDigest": "63304533fe075ccf8660d85e9ec72f188188641450322b8f0309219238111845",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-messaging-and-streaming",
+        "contentDigest": "626cfa56bdcbba26c572425d95ef108a5d45cc8615c9c171b33d96f1928b3867",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-networking",
+        "contentDigest": "e4da1428db5b4b399818b8d1654a8818a94a6c95eb42bdacb4213ad89945b11e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-observability",
+        "contentDigest": "a87de95386b02145c2023e4073b50f04290986013e6c123ad413d7c87311532a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-sdk-usage",
+        "contentDigest": "0d1e861249dd5f3d3e23d041027a504519e5ffe08afbea989b59c670ad670552",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-security",
+        "contentDigest": "05641650c20d86e2420d490a1f0d94b679a7720de13e28ad30c7414d732093af",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-serverless",
+        "contentDigest": "8403cb5eaef57ec20bcf4d5c23c0116151abb69cbf9add0ad0e9f7718ecd13b0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-storage",
+        "contentDigest": "03e038a3b06913fe997e1327500eda167b2fdeff4ae48f1238573d00cf04eaab",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/aws-well-architected-review",
+        "contentDigest": "71dc62ffe8292574fbe6c0415e0f22e4a3b91f095c26cf9e8a6888125d22aeac",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/launch-with-aws",
+        "contentDigest": "85a5959f99a4093d395acf7d6fa1ec4d1e16ec898ed5ce898910ef921d143eaf",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/core-skills/signing-in-to-aws",
+        "contentDigest": "d2d29d8eec0ae054f834adc382ca019206ce87b8b32fde35a985bbab6f2da488",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/amazon-opensearch-memory",
+        "contentDigest": "8ddb11ef30303f1006236ba306eeebd0dbf5e07cdce7bcacd9c619e288df1324",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/amazon-opensearch-service",
+        "contentDigest": "5b871531cce11014118d53c2b40498604b4a6c9b82f5120ab1642ff5791f6975",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/authoring-mwaa-workflow",
+        "contentDigest": "bd54b437b903a7319b2f21241cceb8f1a147b1a406373780e96b6388f7e2825a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/aws-cleanrooms",
+        "contentDigest": "e5e896752624df526309f31ff7e44e10a2436ea3b0d6d2892c2dde498198a9ac",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/connecting-to-data-source",
+        "contentDigest": "8a2c86a5e9a8304ff3a6e690f3ddee9cf76c6b075aea5061a19432c32da9a621",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/debugging-mwaa-workflow",
+        "contentDigest": "07fbc18d3611065dc96943fa3f71bcb0cc536d1b939541f24c29024c441cf7c3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink",
+        "contentDigest": "865ee8d5cdcfa75a04d913b507510ae9c35ceab8a6e7fe5df6022b639cabd1ce",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/exploring-data-catalog",
+        "contentDigest": "ae9519fa0d431b6431170796f3e24e851876ca8093209aaf12259e55a36cfe87",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/finding-data-lake-assets",
+        "contentDigest": "ac7b1b01d10a7767cb23fa8a809c980eba00514de59c55087caa9aebbb6e224d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/ingesting-into-data-lake",
+        "contentDigest": "3d24c40c5039a1d18cfccf434e804013c633f7fa605b75307a05cce0a9321956",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams",
+        "contentDigest": "957ded1bf210a4c28d0935aaa26466f9fa50b1c0cdd9ac834bd4d3678f040db1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/managing-amazon-msk",
+        "contentDigest": "8947f8d9daab81cbc242d7a81cd90593535facef6f8fe2a670823039c1878350",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/managing-data-asset-access",
+        "contentDigest": "e612c0958a797c6f90690545762252a24903dd9e15a95ae2580bdafac0050819",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/managing-data-catalog",
+        "contentDigest": "74abdfaafeffe42dcac214475aada7cb150c10224be6bb4dc8a1f8584716f0ea",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/managing-glue-jobs",
+        "contentDigest": "8825980fefe1e96ba0c31e276f11550487eb4eabcd1f21f9f543099312b6bf34",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq",
+        "contentDigest": "842bcdffeaa09c5eb05713d059a7c24fc277cfe2c69e30d545d99f7ea6043f1a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/migrate-to-msk",
+        "contentDigest": "0b9627191c0b25fc9c641552da8e02f036adaa91966e67016c7acf79754707f7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables",
+        "contentDigest": "4d66019ccebe4547071f20da17d74a67e44f4cfced00d648d2a7abe894b672c9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift",
+        "contentDigest": "27a13c1bd17d08cadff3c7d6c44a2633e29a4bd10880b32b8fc21f7f1fdd5e07",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/querying-data-lake",
+        "contentDigest": "641cc3f41d164418dc326ee342a4f558900081be2a31df33ddf2047b0af0e91c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/redshift-guide",
+        "contentDigest": "446b6230c0a22b75d8e1b278f2f2908e827c9841d53a581813728c633b7edb14",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/testing-mwaa-workflow",
+        "contentDigest": "f7c012011bb9ca459d59f2df9b2732b2e66dbf3d8fb7d4b4d3d49062f87b1abe",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/troubleshoot-spark-job",
+        "contentDigest": "1eaac1775018fc2f9365af332e107303321df23892499f53f02b3e4074197b33",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/analytics-skills/upgrading-mwaa-environments",
+        "contentDigest": "50e03dd1bbc534cca3cac58337b0cd6f0c1cc59d54a33b789ea306f631a4a7aa",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs",
+        "contentDigest": "209663b1907ae8b1d40bb197671f50bdd27b0593ffef3c73a3d8b2884da809ec",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce",
+        "contentDigest": "09d35b74340ed0059da82342b0ead27d1f6b39bf8e4ad99ca502a663b9dec867",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/aws-marketplace-skills/aws-marketplace-metering",
+        "contentDigest": "a748a865063117dbeb107bf3103ed2ac8857e753fb01db7ceec7c6211c288c2f",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/business-research-skills/finding-aws-customer-stories",
+        "contentDigest": "bf5f061793b055037cdddbb809d2c8292b21084900273270f5516dd87dd80a5e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/customer-communications-skills/amazon-ses",
+        "contentDigest": "f86f0546df186dfc586c0f1e2011785e5e1ff370a9aaf0e2b2d02ebc954fdcb7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/customer-communications-skills/aws-sms-voice",
+        "contentDigest": "3fec613d971db2a391fc89f71050dfb200e974946c1448b92efb694e1fb9c137",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/customer-communications-skills/aws-social-messaging",
+        "contentDigest": "cf89398f761130ff2a3bc0516b32cdc106d6c5444ed46471007c7ac8d47a7f31",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-aurora-mysql",
+        "contentDigest": "1fa532397e7ca68bf79862661695846d958fb3495ab21a0c077616e940c056bd",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-aurora-postgresql",
+        "contentDigest": "eab4d01f7f41968b5ae764689a6eefbbafd3d2c60d6bb789d151ce5e7c05fd6f",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-documentdb",
+        "contentDigest": "9d9693ae972864157805e82e9793ee6bd9c07fa41690e6008a4c51b7268820b5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-dynamodb",
+        "contentDigest": "4f0d85a7712bff4bce99678895ea0723c11f3a1d5ce4ec3406065c6e0f7affd5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-elasticache",
+        "contentDigest": "d4a127daa81c0e9cc86b3a67e8c71a42497f91907f1098285f4ee1bd477d48ac",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-keyspaces",
+        "contentDigest": "9415275091e8a0085c6fcdb702091020845029d685ec0f31703ab33bf821fabf",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/amazon-neptune",
+        "contentDigest": "3c2317bc5115a2a58b7bc57e9bd41427c746c1f0eb904ea8fa91c27ed40a1fbd",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/aurora-dsql",
+        "contentDigest": "52bc29bff480847309b6bdbbf8c2631ac0bd89f5dd0651a8bde4a7068a256bc6",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/creating-amazon-aurora-db-cluster-with-instances",
+        "contentDigest": "009cdc01ca482ddc5aba6efba4fe031698e5b996f7518cbc8b02c629cb5d205c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/distributed-kv-caching",
+        "contentDigest": "1cec0a003100741f38eebb3a2bdea07365bd82ae4e2ebe6f8d6074594405f62c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/exporting-rds-to-s3",
+        "contentDigest": "943c3841edfa3d9933ef4083686e6b33d48b19d87e8bc1bd380b45d50d5679e5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/odb-aws",
+        "contentDigest": "25dd0343090b32d69ec01bde0db3d420a4290b590bdfcff146cbf0c9e36cdc00",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/rds-db2",
+        "contentDigest": "f1c72c1d017aecd254856f97913152bbfd8a8d504fc6e39240a4d8cc1c7cb2dd",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/rds-oracle",
+        "contentDigest": "ae27eef77efad97c49b8b0a34f2d41d0cf68e656246f9b7c18f54ff6672ae4e1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/rds-oss",
+        "contentDigest": "071e352bdd93e608f97ab090f58bc46324edb64d29fd8df29bc9d5d1c92d5d08",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/rds-sqlserver",
+        "contentDigest": "5fe0b0d32d8767d4a26beac35a697d4f60e543c5f436136b6dde16d09ad8fb49",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/database-skills/timestream-influxdb",
+        "contentDigest": "0b6742ac60b8794c949854b5176f5d40d5d3e644f6b765ddbdfb62ecac7df72d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/ec2-skills/amazon-ec2-image-builder",
+        "contentDigest": "ca10a229f9232db2c61af8e61aaaacedefa3c9440c2978bca8f5a1ff4861983d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/ec2-skills/launching-ec2-instance-with-best-practices",
+        "contentDigest": "66e9792903fcc1a9bb52aea164d9b12c75b13cc93791bbdaac434d4d65b1d71e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles",
+        "contentDigest": "025ee4b39da6b6c1c9e4aac7721920791fc23f0ac92e7c943d04aaf2f2206268",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/end-user-computing-skills/amazon-workspaces-agent-access",
+        "contentDigest": "4e301ad1ca61037b093d60a29ab3334995d8f3ffaef5d061f492c1525b012b7d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/end-user-computing-skills/setting-up-workspaces-applications",
+        "contentDigest": "5a2827125dbfe4bc1688fcd25357e0eca9cc5ef682ffcbe70c41fd69c19888d7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/media-services-skills/aws-media-services",
+        "contentDigest": "12659323c3aa5f3f4350557d3bd538c2d9dc8e5b3b4abbae0ba7212c88363145",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/migrating-evaluators-to-agentcore",
+        "contentDigest": "459ce07e8e8bf81f1786f4c3e8f991d101761e8f56a45cb0a08ca676000ec14e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/migration-and-modernization-skills/aws-transform",
+        "contentDigest": "1de5b881bb04939ef0c29da4b09d7e7dba2af387ecfc53b575165188d83422c0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/migration-and-modernization-skills/dms-schema-conversion",
+        "contentDigest": "956f8b1fb8891e7aa2e20ab5d26256fdbc7d2e227f8a751b73607c40fcbdb527",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront",
+        "contentDigest": "7774f2331cd85ec824c9e7398b8443033e7f6ba5120d2609e47df91eb99faf4a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/configuring-vpc-endpoints-for-private-aws-service-access",
+        "contentDigest": "ae8b339d817514c13da7bba6cf70f6f31f69b9821e3a5d62aa4a4fe8c89a19f8",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/connecting-vpcs-with-peering",
+        "contentDigest": "58815ccf653ffc824887c819c3ea4dc2850ecaefdc174ffae523521dc7a2153c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/creating-production-vpc-multi-az",
+        "contentDigest": "e4696f7dd462c0b711b41ec4f1554a10beff94c76794650a902dc02a8a3aa18f",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/directconnect",
+        "contentDigest": "bf2d6a10778af648486d398d1258984cdee2ece09ca616a8b9099a6700d08adc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/enabling-lambda-vpc-internet-access",
+        "contentDigest": "52a507af136ba3a2f2c83d4742db149d8f27a30ab06495d4e717b5e389e17c85",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/route53",
+        "contentDigest": "7c375f6bc14ee6f4014ff8576857ededa879285acc6f6434c917f00168211ab7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/shieldadvanced",
+        "contentDigest": "fd5927b8bf59c0678df809e9802a81b2b50630fbfe99fbad2cf79eaae65607e3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/sitetositevpn",
+        "contentDigest": "404ba71f0ca3afb03356eb0e2db95309d486ebb1a7e5991f0ba589a071f9c102",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/transitgateway",
+        "contentDigest": "8c5cb961b593996327fe891c44c97311816b141ae50d4c74051790548b0fef07",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/networking-and-content-delivery-skills/waf",
+        "contentDigest": "d673a4f252d330cbba87a1a8912d5378d1ba178f3f6e70adec072806024317d2",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/ocr-document-processing-skill",
+        "contentDigest": "b20ff9609fda9b19e221a3ac847b993f35e5b4ea61d4759f514b580fac81f1c9",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/aws-network-monitoring",
+        "contentDigest": "2f7c25b99837aad75a1b95460fe7f5e5cd36f7beef1541afb3c8c95002cf65ae",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/aws-systems-manager",
+        "contentDigest": "9ae36f32b81147b27faf49666345bfb4af693e1592c8ec79ba93922649289372",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/aws-user-notifications",
+        "contentDigest": "e4bb591d14cb8717cbbcad619039c623500389a2c8677dc364248839a504495a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/setting-up-cloudtrail-multi-region",
+        "contentDigest": "3bf768a73dd4a4618bc7a47087c47a813cf6a1f46bf1eb31c72edcbba10b7adc",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/setting-up-cloudwatch-alarm-notifications",
+        "contentDigest": "4f4528220e229a34c8a51008c6d7e3d8fafcbde7add010c8728e8506ea58ee1f",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/setting-up-cloudwatch-observability",
+        "contentDigest": "cdbc6e37e7e976608fb2e322d98d6ecdd9172429feef53709f3043d00ecc470e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/operations-skills/troubleshooting-application-failures",
+        "contentDigest": "7ee072595d6508b0e2347f4f6101949f364ad6cd9b3e28e239c557fcdcc71cd0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/quantum-computing-skills/amazon-braket",
+        "contentDigest": "6264a936c81fde02dec5c9254cc6ec22f33e740675c63a8434fe418d86ba7d1d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/arc-region-switch",
+        "contentDigest": "6170e6b68789fc6c30259cc07f68941461f4f7e6a38ab91457a73e7f97e46ee3",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/aws-fault-injection-service",
+        "contentDigest": "dfb4a12784c8709ce97c1e6e0dfa4d8db7c3f48a9dc6cc64f4852552b55c1677",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/aws-resilience-lifecycle",
+        "contentDigest": "8c22da0c3bf68f498f8d5710531d0ce94115c489be0efd6a54b3e6ac425d2f21",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/recovery-controller-setup",
+        "contentDigest": "a9b6b2b485bb2d3124af65a4e41c4e70c3d21bfcade84d48b2d5262d80291380",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/resilience-hub-failure-mode-assessment",
+        "contentDigest": "b275696cb67cf11c6f3573bb7d8ecd33e30b84546b254e5ddad3f145b257d7f1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/resilience-hub-getting-started",
+        "contentDigest": "9c4024e24a0d8ab1aa411fbc1c33f02ee04150190ef7e08fc9a9d8d3663f5a9e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/resilience-hub-multi-account",
+        "contentDigest": "49fa891cb65e6177a63c10decfdfb2484f8f42b52f03d0fb5d9d218689fff956",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/resilience-skills/resilience-program-design",
+        "contentDigest": "4bd89e712a99e79a89e2346e75c193f08804b76406d4fb1e6d895b7925de8411",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/security-and-identity-skills/creating-secrets-using-best-practices",
+        "contentDigest": "cec0a41e4ef5d4659179d203992bf22c16938b26a58bb4abed8b831bc927d8d5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/amazon-eventbridge-event-bus",
+        "contentDigest": "5034e639c8767436bc40e119ce7adaff91963b623f2dfa3a3c1036a27b3141a0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/aws-lambda-durable-functions",
+        "contentDigest": "471d721ff2576dd9c8e74a08e0386535f4d5544d480f1e8e5a381f3bd0172e80",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances",
+        "contentDigest": "27b526dffd8e40ade8f8bc5679fdb5bf80b8735346453dd41286ff9f0e105b53",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms",
+        "contentDigest": "2a1b318e6a94e97408d33dd5eb0135bc9c3e17781ed5a997a8542cc7a8455986",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/aws-lambda-web-functions",
+        "contentDigest": "0de7a407cb3baea5c9c89fdbb17161272b857c24b36e29e50fbbd1f571e3c24e",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/aws-step-functions",
+        "contentDigest": "9d8edc1ebf97288744d28096f0c9c3e2aa6a0b967898391bcd206765072a0a7a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/connecting-lambda-to-api-gateway",
+        "contentDigest": "f8a37592df04ac5442b15f1451fce9954101c456ba79625bfc60a1cde324ceb0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/connecting-lambda-to-dynamodb",
+        "contentDigest": "3391edc638795372f4e43fdb74776a020a5f5152fd0efea3c497db8ce03c0b0a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/creating-api-gateway-stage",
+        "contentDigest": "f632fbac31cbbe70e8baf7a73c79e594eed619e0b7b0890bef5045bb857f1645",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/debugging-lambda-timeouts",
+        "contentDigest": "dfc8fb8d2bc96b214c91c2dd0ae69c471ca1e673eae1e3b097b17603a959a485",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/deploying-custom-domain-rest-api",
+        "contentDigest": "83359604d732b41fc6d5f8ef054f91e1189a882c8ebf5e169f8abb0099fdcdf0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/serverless-skills/processing-s3-uploads-with-step-functions",
+        "contentDigest": "c6a4a945b86e63f361fb9ffb6e7eb67787ceafcd82f10d2220f87d1c5c02711b",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/storage-skills/creating-data-lake-table",
+        "contentDigest": "bd16d2db5cfc0222f2e620ea2015b5d761bc14054b02ca37ad7efe6ef9d7d7ee",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/storage-skills/securing-s3-buckets",
+        "contentDigest": "58383ff9036e08e5ac4ea2c814580748ba09304dbb1e7f3198ae8771e8c671e5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/storage-skills/storing-and-querying-vectors",
+        "contentDigest": "5503179648c3d7d6c9b548e0a597d9f774e134832e9543e890c5b945c2092e45",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/storage-skills/troubleshooting-efs",
+        "contentDigest": "a87abbff01ed01d186827e1bdd89a0e4d95e12cb4f58557371c4ec142259d9a7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/storage-skills/troubleshooting-s3-files",
+        "contentDigest": "500b800d4d418f000fc82ae08c97999903f853ca5e36e0d21d50c3927508bece",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-athena",
+        "contentDigest": "dc7d95dd301af5523e9a601a128084ebed709138e20a948fd17f4b5caa0b3919",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-catalog",
+        "contentDigest": "c998c405a57955a4f34e870a31410832c864d09131f04a77db4017aa9bc7c9d6",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-cloudwatch",
+        "contentDigest": "6f783e0d47d68d283ce63e7e5352112cfdbf8611690b759a449c41d1061d521a",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-redshift",
+        "contentDigest": "22987fe47ec71f4aef2ddb6371b0bd80bc372ae09f19e7e7f1aade95e1da1837",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-s3",
+        "contentDigest": "5c8f4edfa4037bd4ad57471e6dc879d613412b6662c1ebb69c2a7aab22829fcd",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-sagemaker-catalog",
+        "contentDigest": "f4d8b91ef15cfd0b4b7426a82395ca0b6f49850db715746567cf408c73947490",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/system-table-skills/querying-aws-sagemaker-unified-studio-system-tables",
+        "contentDigest": "fb3492fb4f1392f6b5f17837dbee58a2372e8992c3e36b11460b76a34fcd7385",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail",
+        "contentDigest": "4a1cf6c6ff4fb6ddc5830563a378a95d1ae297d8a3e056b870270cecc4d2f0c1",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/web-and-mobile-development/troubleshooting-aws-device-farm-runs",
+        "contentDigest": "5582aa8d13959d52a972800c25834ed5633cf28d2f77d846582f35fedbb5f556",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      },
+      {
+        "path": "skills/specialized-skills/writing-agentcore-policy",
+        "contentDigest": "b37a9b7fba8e34a843c8e1eb37d7ef76265b089a9075997fc83b59017b335b32",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "name": "NOTICE",
+            "sourceName": "NOTICE",
+            "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+          }
+        ]
+      }
+    ]
+  }
+}

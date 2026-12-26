@@ -578,12 +578,80 @@ def publish_batch(repository, actor, branch, ready):
             run('git', 'worktree', 'remove', '--force', str(checkout))
 
 
+def propose_collection_drafts(results, rows, id_filter, open_heads, repository, actor, publish, budget):
+    """Share the ordinary proposer's reviewer, ordering, draft budget and failure handling."""
+    from sync_collection_drift import is_drift, prepare_draft, read_collection
+
+    for result in results:
+        if budget <= 0:
+            break
+        name = result.get("id")
+        if (not is_drift(result) or name not in rows or (id_filter is not None and name not in id_filter)
+                or rows[name]["status"] != "manual-review-required"):
+            continue
+        branch = f"collection-sync/{name}-{result['head'][:12]}"
+        phase = "snapshot"
+        try:
+            if not read_collection(ROOT / "skills" / name, result):
+                continue
+            if publish:
+                phase = "existing-pr"
+                if any(name in members(head) or (
+                    head.startswith(("updates/", "collection-sync/")) and single_id(head) == name
+                ) for head in open_heads):
+                    rows[name].update(status="already-open", reason="已有更新草稿或 PR，保留原提交")
+                    continue
+                if prior_pr(repository, branch) or prior_pr(repository, f"updates/{name}-{result['head'][:12]}"):
+                    rows[name].update(status="already-proposed", reason="同一快照已有 PR 记录")
+                    continue
+                if remote_branch_tip(branch, ROOT) is not None:
+                    raise ValueError("existing branch without matching PR")
+            phase = "generate-and-validate"
+            with tempfile.TemporaryDirectory(prefix="market-collection-") as tmp:
+                checkout = Path(tmp) / "checkout"
+                run("git", "worktree", "add", "--detach", str(checkout), "HEAD")
+                try:
+                    paths, body = prepare_draft(checkout, result)
+                    if publish:
+                        phase = "base-check"
+                        if (os.environ.get("GITHUB_REF") != "refs/heads/main"
+                                or run("git", "rev-parse", "HEAD", cwd=checkout) != remote_branch_tip("main", ROOT)):
+                            raise ValueError("publish requires current trusted main")
+                        phase = "commit"
+                        title = f"chore(market): 同步 {name} 上游合集子技能清单（草稿）"
+                        body_path = Path(tmp) / "body.md"
+                        body_path.write_text(body, encoding="utf-8")
+                        run("git", "add", "--", *paths, cwd=checkout)
+                        run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
+                            "commit", "-m", title, cwd=checkout)
+                        phase = "push"
+                        push_new_branch(branch, checkout)
+                        phase = "create-pr"
+                        run("gh", "pr", "create", "--repo", repository, "--base", "main", "--head", branch,
+                            "--draft", "--title", title, "--body-file", str(body_path), cwd=checkout)
+                        open_heads.add(branch)
+                    budget -= 1
+                    outcome = "已创建草稿" if publish else "只读预演，未创建草稿"
+                    rows[name].update(reason=f"upstream-path-change · {outcome} · {branch} · 保留旧审核，须人工复核")
+                    print(name, rows[name]["reason"])
+                finally:
+                    run("git", "worktree", "remove", "--force", str(checkout))
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+            # Never forward arbitrary upstream filenames or subprocess output into the public report.
+            status = "publish-failed" if publish else "not-checked"
+            rows[name].update(status=status, reason=f"合集草稿处理失败 / {phase} ({type(error).__name__})")
+            print(name, rows[name]["reason"])
+            return False
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--publish", action="store_true", help="显式创建 PR；默认只做来源核验并输出结果")
     parser.add_argument("--limit", type=int, default=0, help="本轮最多新开正式 PR 数；0 表示不限")
     parser.add_argument("--draft-limit", type=int, default=-1, help="本轮最多新开草稿 PR 数；0 表示不限，-1 表示与 --limit 一致")
+    parser.add_argument("--sync-collections", action="store_true", help="剩余草稿额度内最多生成五个合集路径迁移草稿")
     parser.add_argument("--only-ready", action="store_true", help="仅发布静态核验通过的正式 PR，不新开阻断草稿 PR")
     parser.add_argument("--ids", default="", help="可选：逗号分隔的技能 ID 筛选列表（留空表示全部）")
     parser.add_argument("--order", choices=("oldest-updated", "alphabetical"), default="oldest-updated",
@@ -906,6 +974,13 @@ def main() -> None:
                     publish_incomplete = True
                 finally:
                     run("git", "worktree", "remove", "--force", str(checkout))
+        if args.sync_collections and not args.only_ready and not publish_incomplete:
+            remaining = 5 if draft_cap is None else min(5, draft_cap - draft_count)
+            if not separate_draft_quota and ready_cap is not None:
+                remaining = min(remaining, ready_cap - ready_count - draft_count)
+            publish_incomplete = not propose_collection_drafts(
+                results, by_id, id_filter, open_heads, repository, actor, args.publish, remaining,
+            )
     finally:
         write_coverage(rows, args.coverage_file)
     if publish_incomplete:
