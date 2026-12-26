@@ -1,38 +1,64 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "automated:static-diff-review",
-  "reviewedAt": "2026-12-22",
-  "notes": "PR #641, ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a -> d0a258a6d01139b2671c23f39d218ad15f287da2. The upstream description adds YouTube thumbnails, with 20 video styles retained. The listing stays listing-only. Of 2,624 scoped files, 1,606 deferred assets were checked by Git object identity and mode only. Other files total 11,477,421 bytes. No new dependency manifest or static-media exemption. Asset rights and external services require separate verification. Root MIT LICENSE unchanged (SHA-256 39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3). Static review only. No upstream execution, independent approval or runtime certification.",
+  "reviewedBy": "codex:static-review",
+  "reviewedAt": "2026-12-26",
+  "notes": "Listing-only B6 Studio 62 update. Read the four native artifacts, checked their Git modes and byte counts, and matched SHA-256 values against the upstream manifest. Checked the new Python requirements, local subprocess and library loading paths, review flow and the authoring test flagged by diagnostics. No upstream execution, reproducible-build verification, independent sign-off or runtime approval. Keep the previous audio index size exception only.",
   "allowDeferredStaticMediaAudit": true,
   "allowOutOfScopeRootDependencyCarryForward": true,
   "budgetExemptPaths": [
     "skills/directing-stickman-videos/assets/b-audio-library/catalog.json"
   ],
-  "acceptedFrontmatterSha256": {
-    "skills/directing-stickman-videos": "11f3ffdb12343d9074e20c13b67fd5e992fa86c69ea3c086e56dda3b0a8ef6d4"
+  "acceptedDependencyIdentities": {
+    "skills/directing-stickman-videos/assets/b6/studio/requirements.txt": "9d5a5aa51eb9b11fdab71a794fe9e019249d50b9"
   },
-  "acceptedDescriptionAndLocales": {
-    "fromRef": "ce5dc9791ab2d139cf0c1084d76a65dd8c6ddd4a",
-    "toRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
-    "files": [
-      {
-        "path": "skills/directing-stickman-videos",
-        "oldDescription": "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Use for 火柴人视频, 白板动画, installation & setup.",
-        "newDescription": "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Use for 火柴人视频, 白板动画, stickman YouTube thumbnails / 缩略图, installation & setup.",
-        "newFrontmatterSha256": "11f3ffdb12343d9074e20c13b67fd5e992fa86c69ea3c086e56dda3b0a8ef6d4",
-        "locales": {
-          "zh-CN": {
-            "previousShortDesc": "支持 20 种风格（含火柴人、VideoScribe 白板动画及 FFmpeg 零 API 纯代码风格）的视频生成技能，保留完整参考音视频素材。维持仅收录（不预拉取大体积静态素材缓存，用户使用时按需从固定上游快照获取）。",
-            "shortDesc": "仅收录。制作 20 种风格的火柴人、白板动画及 YouTube 缩略图。本地合成需 Node.js 20+、FFmpeg 和 FFprobe，部分流程另需 Python。外部模型及配音服务需自行授权，可能收费。",
-            "sha256": "2c96f48698066a89d7e86e272353d61f6181397c44775b0e171d27809ca45aab"
-          },
-          "en-US": {
-            "previousShortDesc": "2D stickman and whiteboard video skill across 20 styles (including VideoScribe whiteboard and zero-API FFmpeg pure-code styles), retaining complete reference assets. Kept listing-only so static media caches are not prefetched and are downloaded on demand when used.",
-            "shortDesc": "Listing only. Create stickman and whiteboard videos across 20 styles and design YouTube thumbnails. Local composition requires Node.js 20+, FFmpeg and FFprobe, with Python for some workflows. External models and voice services require separate access and may charge fees.",
-            "sha256": "ca92d66b31c66c5a48d6e78de9cb1c662cdb4e78bfc307f3e6716cece12ebf67"
-          }
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
+    "toRef": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
+    "reviewDoc": "docs/reviews/stickman-video-director-fe587eb7ffb7.md",
+    "reviewedPaths": [
+      "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so",
+      "skills/directing-stickman-videos/assets/b6/studio/bin/macos-arm64.dylib",
+      "skills/directing-stickman-videos/assets/b6/studio/bin/stage.lib",
+      "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll",
+      "skills/directing-stickman-videos/assets/b6/studio/build.py",
+      "skills/directing-stickman-videos/assets/b6/studio/director.py",
+      "skills/directing-stickman-videos/assets/b6/studio/engine.json",
+      "skills/directing-stickman-videos/assets/b6/studio/requirements.txt",
+      "skills/directing-stickman-videos/assets/b6/studio/src/b6.h",
+      "skills/directing-stickman-videos/assets/b6/studio/src/stage.cpp",
+      "skills/directing-stickman-videos/assets/b6/studio/studio.py",
+      "skills/directing-stickman-videos/assets/b6/studio/verify.py",
+      "skills/directing-stickman-videos/scripts/autopilot.mjs",
+      "skills/directing-stickman-videos/scripts/b6-studio.mjs",
+      "skills/directing-stickman-videos/scripts/b6_author/kit.py",
+      "skills/directing-stickman-videos/scripts/b6_author/sound.py",
+      "skills/directing-stickman-videos/scripts/b6_author/stage.py",
+      "skills/directing-stickman-videos/tests/b6_studio_author_test.py"
+    ],
+    "nativeLibraries": {
+      "before": {},
+      "after": {
+        "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so": {
+          "mode": "100755",
+          "bytes": 1070504,
+          "sha256": "8bfc425f6e14ded1d2546b5edc33a594e1c61b77b5a159b641d3942f07b1a430"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/macos-arm64.dylib": {
+          "mode": "100755",
+          "bytes": 991504,
+          "sha256": "ee619ab0e6e43c5050317b8fa8266f361a3008ddcfd8bab3948e3e22b96c0141"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/stage.lib": {
+          "mode": "100644",
+          "bytes": 6134,
+          "sha256": "909c9348e3ac885f120d133ca249014bb00c92a5d0e52619a23375b47ccae5d0"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll": {
+          "mode": "100755",
+          "bytes": 1084416,
+          "sha256": "4d94865a9efd86c3b70c7074a0ed336e51063201b14b101573efcabea7ae97ce"
         }
       }
-    ]
+    }
   }
 }

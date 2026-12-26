@@ -37,9 +37,9 @@ class AuditBlocked(ValueError):
     """可解释的自动核验阻碍，不能因此补写成功回执。"""
 
 
-def git(repo: Path, *args: str) -> bytes:
+def git(repo: Path, *args: str, stdin: bytes | None = None) -> bytes:
     result = subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', *args], cwd=repo,
-                            capture_output=True, timeout=180)
+                            input=stdin, capture_output=True, timeout=180)
     if result.returncode:
         raise AuditBlocked('无法读取固定 Git 快照')
     return result.stdout
@@ -72,15 +72,20 @@ def _batch_blob_sizes(repo: Path, oids: list[str]) -> dict[str, int]:
     return sizes
 
 
+def native_library(path: str) -> bool:
+    return bool(re.search(r'\.(?:dll|dylib|lib|so(?:\.\d+)*)$', path, re.IGNORECASE))
+
+
 def is_deferred_static_asset(path: str, mode: str, deferred_static_asset_paths=()) -> bool:
-    if mode != '100644' or protected_audit_path(path):
+    if mode != '100644' or protected_audit_path(path) or native_library(path):
         return False
     suffix = PurePosixPath(path).suffix.lower()
     return suffix in DEFERRED_STATIC_MEDIA_EXTENSIONS or path_matches(path, deferred_static_asset_paths)
 
 
 def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_paths=(), *,
-         allow_deferred_static_media: bool = False, deferred_static_asset_paths=()) -> dict[str, tuple[str, str, int]]:
+         allow_deferred_static_media: bool = False, deferred_static_asset_paths=(),
+         native_inventory: dict | None = None, prefetch=None) -> dict[str, tuple[str, str, int]]:
     # Do not use ls-tree -l: in a partial clone it fetches every blob just to read
     # the size, including files we are about to exclude or defer (multi-megabyte demos/media).
     records = git(repo, 'ls-tree', '-rz', ref, '--', path or '.').split(b'\0')
@@ -93,6 +98,10 @@ def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_p
         meta, filename = record.split(b'\t', 1)
         mode, kind, oid = meta.decode().split()[:3]
         name = filename.decode('utf-8')
+        if allow_deferred_static_media and native_library(name) and (
+                protected_audit_path(name) or path_matches(name, exclude_paths)
+                or path_matches(name, deferred_static_asset_paths) or path_matches(name, budget_exempt_paths)):
+            raise AuditBlocked(f'原生库不得排除、延迟或按路径豁免：{name}')
         if path_matches(name, exclude_paths):
             if protected_audit_path(name):
                 raise AuditBlocked('排除列表不能用于许可、Notice 或依赖清单')
@@ -108,18 +117,28 @@ def tree(repo: Path, ref: str, path: str = '', exclude_paths=(), budget_exempt_p
             pending_sized.append((name, mode, oid))
     if len(pending_sized) > MAX_FILES:
         raise AuditBlocked('来源超过自动审核内容预算')
-    sizes = _batch_blob_sizes(repo, [oid for _, _, oid in pending_sized])
-    non_deferred_bytes = 0
+    oids = [oid for _, _, oid in pending_sized]
+    if prefetch and oids:
+        prefetch(oids)
+    sizes = _batch_blob_sizes(repo, oids)
+    non_deferred_bytes = sum(sizes[oid] for _, _, oid in pending_sized)
+    if non_deferred_bytes > MAX_CONTENT_BYTES:
+        raise AuditBlocked('来源超过自动审核内容预算')
     for name, mode, oid in pending_sized:
         size = sizes[oid]
         is_static_image = mode == '100644' and PurePosixPath(name).suffix.lower() in STATIC_IMAGE_EXTENSIONS
         limit = MAX_STATIC_IMAGE_BYTES if is_static_image else MAX_FILE_BYTES
-        if size > limit and not path_matches(name, budget_exempt_paths):
+        if allow_deferred_static_media and native_library(name):
+            # Read actual bytes for every library, including files below the usual size limit.
+            # Exact pin, inventory and reviewed paths are checked by _audit_snapshots.
+            expected = (native_inventory or {}).get(name)
+            if (not isinstance(expected, dict) or expected.get('mode') != mode
+                    or type(expected.get('bytes')) is not int or expected['bytes'] != size or size < 1
+                    or expected.get('sha256') != hashlib.sha256(git(repo, 'cat-file', 'blob', oid)).hexdigest()):
+                raise AuditBlocked(f'原生库缺少精确复核或模式、大小、摘要不匹配：{name}')
+        elif size > limit and not path_matches(name, budget_exempt_paths):
             raise AuditBlocked(f'单文件超过自动审核预算（{name}: {size} bytes > {limit} bytes）')
-        non_deferred_bytes += size
         result[name] = (mode, oid, size)
-    if non_deferred_bytes > MAX_CONTENT_BYTES:
-        raise AuditBlocked('来源超过自动审核内容预算')
     return result
 
 
@@ -241,13 +260,17 @@ def path_matches(name: str, patterns: list[str] | tuple[str, ...] | None) -> boo
 IMAGE_EXTENSIONS = STATIC_IMAGE_EXTENSIONS | {'.svg', '.gif', '.ico', '.bmp', '.avif'}
 
 
-def protected_audit_path(path: str) -> bool:
+def scoped_notice_file(path: str) -> bool:
     pure = PurePosixPath(path)
     # Icon or image assets named after a license (license.svg) are not license text.
     if pure.suffix.lower() in IMAGE_EXTENSIONS:
         return False
     name = pure.name.upper()
-    return name.startswith(('LICENSE', 'NOTICE', 'COPYING')) or dependency_file(path)
+    return name.startswith(LICENSE_NAME_PREFIXES)
+
+
+def protected_audit_path(path: str) -> bool:
+    return scoped_notice_file(path) or dependency_file(path)
 
 
 def frontmatter_identity(fm: dict) -> str:
@@ -666,12 +689,12 @@ def _has_locale_copy(entry: dict, scope: str) -> bool:
                for value in (entry.get('i18n') or {}).values())
 
 
-def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: str, install_scopes: list[str]) -> dict[str, tuple[dict, dict]]:
+def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: str, install_scopes: list[str], previous_path: str | None = None) -> dict[str, tuple[dict, dict]]:
     changed: dict[str, tuple[dict, dict]] = {}
     for scope in install_scopes:
         marker = f'{scope}/SKILL.md' if scope else 'SKILL.md'
         try:
-            before = GENERATOR.skill_frontmatter(repo, marker, old)
+            before = GENERATOR.skill_frontmatter(repo, f'{previous_path}/SKILL.md' if previous_path else marker, old)
         except RuntimeError:
             # Newly added collection member did not exist at old pin; handled by collection-members / frontmatter review.
             continue
@@ -708,7 +731,8 @@ def accept_description_and_locales(review: dict, entry: dict, sidecar: dict, rep
         return set()
     if from_ref != old or to_ref != new:
         raise AuditBlocked('简介与双语专项复核未绑定当前固定快照')
-    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes)
+    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes,
+                                                 _previous_markdown_path(review, old, new))
     files = accepted.get('files')
     if not isinstance(files, list) or not files:
         raise AuditBlocked('简介与双语专项复核缺少受影响路径')
@@ -867,8 +891,77 @@ def dependency_identity(repo: Path, ref: str, path: str, record):
     return record[:2]
 
 
+def _previous_markdown_path(review: dict, old: str, new: str) -> str | None:
+    move = review.get('acceptedMarkdownMove')
+    if move is None:
+        return None
+    if not isinstance(move, dict):
+        raise AuditBlocked('Invalid Markdown move')
+    if _is_historical_completed_review(move.get('fromRef'), move.get('toRef'), old):
+        return None
+    if move.get('fromRef') != old or move.get('toRef') != new:
+        raise AuditBlocked('Markdown move must match both commits')
+    for key in ('fromPath', 'toPath'):
+        path = move.get(key)
+        if (not isinstance(path, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*', path)
+                or safe_path(path) != path):
+            raise AuditBlocked('Invalid Markdown move path')
+    return move['fromPath']
+
+
+def _prepare_markdown_move(repo, entry, sidecar, result, review):
+    """Opt-in migration of a single documentation-only skill. Never infer a rename."""
+    old, new = result['ref'], result['head']
+    before = _previous_markdown_path(review, old, new)
+    if not before:
+        return entry, sidecar
+    after = review['acceptedMarkdownMove']['toPath']
+    if (entry.get('children') or before == after or entry['source'].get('path') != before
+            or sidecar['provenance']['content'].get('path') != before
+            or not all(review.get(k) for k in ('reviewedBy', 'reviewedAt', 'notes'))
+            or not isinstance(review.get('acceptedClientAttachedNotices'), dict)
+            or review['acceptedClientAttachedNotices'].get('sourceRef') != new
+            or any(review.get(k) for k in ('excludePaths', 'budgetExemptPaths', 'allowDeferredStaticMediaAudit'))):
+        raise AuditBlocked('Markdown move requires the registered source and exact install readback')
+    readback = review['acceptedClientAttachedNotices']
+    release = CLIENT_STANDALONE_DUAL_NOTICE_RELEASES.get(readback.get('clientCommit'))
+    scopes = readback.get('scopes')
+    if (not release or readback.get('clientReleaseTag') != release[1]
+            or entry.get('requiredClientVersion') != release[1][1:]
+            or sidecar.get('compatibility', {}).get('requiredClientVersion') != release[1][1:]
+            or not isinstance(scopes, list) or len(scopes) != 1 or not isinstance(scopes[0], dict)
+            or not _sha256_hex(scopes[0].get('contentDigest'))):
+        raise AuditBlocked('Markdown move needs a verified client release, matching floors and content digest')
+    if git(repo, 'ls-tree', old, '--', after) or git(repo, 'ls-tree', new, '--', before):
+        raise AuditBlocked('Markdown move requires a removed path and a new destination')
+
+    def read_docs(ref, path):
+        files = tree(repo, ref, path)
+        if (f'{path}/SKILL.md' not in files or any(mode != '100644' or not name.endswith('.md')
+                or protected_audit_path(name) or is_root_notice_filename(PurePosixPath(name).name)
+                for name, (mode, _, _) in files.items())):
+            raise AuditBlocked('Markdown move requires regular documentation files only')
+        fm = GENERATOR.skill_frontmatter(repo, f'{path}/SKILL.md', ref)
+        if not isinstance(fm, dict) or fm.get('name') != entry['id']:
+            raise AuditBlocked('Markdown move must preserve skill identity')
+        return {p[len(path)+1:] for p in files}, fm
+
+    old_paths, old_fm = read_docs(old, before)
+    new_paths, new_fm = read_docs(new, after)
+    if old_paths != new_paths or ({k: v for k, v in old_fm.items() if k != 'description'}
+                                  != {k: v for k, v in new_fm.items() if k != 'description'}):
+        raise AuditBlocked('Markdown move changed its inventory or structured prerequisites')
+    if old_fm.get('description') != new_fm.get('description'):
+        accepted = accept_description_and_locales(review, entry, sidecar, repo, old, new, [after])
+        if accepted != {after}:
+            raise AuditBlocked('Markdown move with new description requires locale review')
+    entry, sidecar = copy.deepcopy(entry), copy.deepcopy(sidecar)
+    entry['source']['path'] = sidecar['provenance']['content']['path'] = after
+    return entry, sidecar
+
+
 def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
-                    observed_at: str | None = None, special_review: dict | None = None) -> tuple[dict, dict, dict]:
+                    observed_at: str | None = None, special_review: dict | None = None, *, prefetch=None) -> tuple[dict, dict, dict]:
     old, new = result['ref'], result['head']
     if not all(re.fullmatch('[0-9a-f]{40}', ref) for ref in (old, new)):
         raise AuditBlocked('审核必须绑定完整 SHA')
@@ -932,14 +1025,32 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             if accepted is None or len(accepted_paths) != len(accepted) or accepted != discovered:
                 raise AuditBlocked('合集成员集合变化，需核对新增/移除成员及翻译')
             paths = [safe_path(child['path']) for child in discovered_children]
+    behavior = review.get('acceptedBehavioralSecurityReview')
+    native = {}
+    if isinstance(behavior, dict) and 'nativeLibraries' in behavior:
+        native = behavior['nativeLibraries']
+        if (not allow_deferred_static_media or not accept_behavioral_security_review(review, old, new)
+                or not isinstance(native, dict) or set(native) != {'before', 'after'}
+                or not all(isinstance(files, dict) for files in native.values())):
+            raise AuditBlocked('原生库复核仅适用于绑定本次旧、新快照的 listing-only 静态审核')
+        names = set(native['before']) | set(native['after'])
+        if not names or not names.issubset(behavior['reviewedPaths']):
+            raise AuditBlocked('原生库必须逐一纳入行为专项复核')
+    previous_path = _previous_markdown_path(review, old, new)
     old_files, new_files = {}, {}
     for path in paths:
-        old_files.update(tree(repo, old, path, exclude_paths, budget_exempt_paths,
+        old_files.update(tree(repo, old, previous_path or path, exclude_paths, budget_exempt_paths,
                               allow_deferred_static_media=allow_deferred_static_media,
-                              deferred_static_asset_paths=deferred_static_asset_paths))
+                              deferred_static_asset_paths=deferred_static_asset_paths,
+                              native_inventory=native.get('before'), prefetch=prefetch))
         new_files.update(tree(repo, new, path, exclude_paths, budget_exempt_paths,
                               allow_deferred_static_media=allow_deferred_static_media,
-                              deferred_static_asset_paths=deferred_static_asset_paths))
+                              deferred_static_asset_paths=deferred_static_asset_paths,
+                              native_inventory=native.get('after'), prefetch=prefetch))
+    if native:
+        for label, files in (('before', old_files), ('after', new_files)):
+            if set(native[label]) != {name for name in files if native_library(name)}:
+                raise AuditBlocked('原生库复核记录与安装范围实际清单不一致')
     non_deferred_new = [item for item in new_files.values() if item[2] >= 0]
     deferred_new = [item for item in new_files.values() if item[2] < 0]
     if (not new_files or len(non_deferred_new) > MAX_FILES
@@ -1044,7 +1155,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
     # 安装范围内的嵌套许可同样影响再分发，不能只核对根许可证。
     def scoped_evidence(ref, files):
         return {path: hashlib.sha256(blob(repo, ref, path)).hexdigest()
-                for path in files if PurePosixPath(path).name.upper().startswith(('LICENSE', 'NOTICE', 'COPYING'))}
+                for path in files if scoped_notice_file(path)}
     scoped_licenses = scoped_evidence(old, old_files)
     new_scoped = scoped_evidence(new, new_files)
     if scoped_licenses != new_scoped:
@@ -1124,7 +1235,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             if not isinstance(accepted_fm, dict) or accepted_fm.get(path) != frontmatter_identity(new_fm):
                 raise AuditBlocked('名称、简介、依赖、兼容性或其他结构化声明有变化，需同步审核元数据和翻译')
         else:
-            old_fm = GENERATOR.skill_frontmatter(repo, marker, old)
+            old_fm = GENERATOR.skill_frontmatter(repo, f'{previous_path}/SKILL.md' if previous_path else marker, old)
             if not isinstance(old_fm, dict):
                 raise AuditBlocked('技能 frontmatter 必须是对象')
             if stable_frontmatter(old_fm) != stable_frontmatter(new_fm):
@@ -1210,6 +1321,9 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
               'fileCount': len(new_files),
               'limitations': ['自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。',
                               '未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。']}
+    if previous_path:
+        report['source']['previousPath'] = previous_path
+        report['limitations'].append('Documentation-only path migration verified against the old and new subtrees. No runtime execution.')
     if review:
         report['specialReview'] = {
             'reviewedBy': review.get('reviewedBy'),
@@ -1218,6 +1332,9 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             'budgetExemptPaths': list(budget_exempt_paths),
         }
         report['limitations'].append('依赖清单或结构化简介如有变化，已按专项复核记录中的接受哈希核对，不代表这些字段与旧快照逐字节相同。')
+        if native:
+            report['specialReview']['nativeLibraries'] = native
+            report['limitations'].append('仅收录。原生库按本次快照、路径、模式、字节数和 SHA-256 逐一复核，超限文件计入总预算。未执行、复现构建或认证发布者，换版必须重新复核。')
         if review.get('acceptedRootEvidenceSha256') or review.get('acceptedCollectionPaths'):
             report['limitations'].append('根许可证/Notice 或合集成员如有变化，已按专项复核记录中的接受哈希或路径集合核对，不代表与旧快照逐字节或成员集合相同。')
         if review.get('acceptedScopedNotice'):
@@ -1245,10 +1362,13 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
 
 
 def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
-                    observed_at: str | None = None, special_review: dict | None = None, candidate_view: dict | None = None):
+                    observed_at: str | None = None, special_review: dict | None = None, candidate_view: dict | None = None,
+                    *, prefetch=None):
     from update_diagnostics import inspect_snapshots, candidate_consistency
     if not all(isinstance(result.get(k), str) and re.fullmatch('[0-9a-f]{40}', result[k]) for k in ('ref', 'head')):
         return _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review)
+    if special_review and 'acceptedMarkdownMove' in special_review:
+        entry, sidecar = _prepare_markdown_move(repo, entry, sidecar, result, load_special_review(special_review))
     findings = []
     try:
         findings = inspect_snapshots(repo, entry, sidecar, result, special_review)
@@ -1268,7 +1388,7 @@ def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
                          state='not_checked', origin='unknown', reason=str(error),
                          repair='静态诊断未完成，人工检查并重跑；不能假设通过。 / Complete diagnostics and rerun; never assume success.')]
     try:
-        output = _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review)
+        output = _audit_snapshots(repo, entry, sidecar, result, observed_at, special_review, prefetch=prefetch)
     except AuditBlocked as error:
         pipeline = dict(id=entry.get('id', '?'), path='.', oldRef=result.get('ref', '?'),
                         newRef=result.get('head', '?'), gate='actual-pipeline-failure', state='blocked',
@@ -1299,4 +1419,16 @@ def audit_update(entry: dict, sidecar: dict, result: dict,
             fetch_args.append('--filter=blob:none')
         fetch_args.extend(['--no-tags', '--depth=1', url, result['ref'], result['head']])
         git(repo, *fetch_args)
-        return audit_snapshots(repo, entry, sidecar, result, special_review=special_review, candidate_view=candidate_view)
+        # cat-file --batch-check lazily fetches one object per request in a partial clone.
+        # Batch only the bounded non-deferred blobs selected by the existing tree walk.
+        fetched = set()
+        def prefetch(oids):
+            missing = set(oids) - fetched
+            if missing:
+                git(repo, 'fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--filter=blob:none',
+                    '--stdin', url, stdin=('\n'.join(sorted(missing)) + '\n').encode('ascii'))
+                fetched.update(missing)
+
+        return audit_snapshots(repo, entry, sidecar, result, special_review=special_review,
+                               candidate_view=candidate_view,
+                               prefetch=prefetch if '--filter=blob:none' in fetch_args else None)

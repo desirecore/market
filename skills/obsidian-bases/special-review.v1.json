@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "codex:static-review",
+  "reviewedAt": "2026-12-26",
+  "notes": "Verified the obsidian-bases Markdown subtree move. File inventory and root MIT license match. Re-read the installed copy and attached LICENSE in an isolated directory using v10.0.220 stageMarketSkillDirectory with requiredRootNotice and commitStagedSkillDirectory. No live vault, user lock, external service or upstream program was used. Applies only to the recorded revision.",
+  "acceptedMarkdownMove": {
+    "fromRef": "3ccff5338ea700537839b21900aa5358a0402c98",
+    "toRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "fromPath": "skills/obsidian-bases",
+    "toPath": "plugins/obsidian/skills/obsidian-bases"
+  },
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-26T00:34:48Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567",
+    "scopes": [
+      {
+        "path": "plugins/obsidian/skills/obsidian-bases",
+        "contentDigest": "37e2f60858435971b5dd5c612b70e71e172e119bfff0031c3df5c26d92e8f247",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptedFrontmatterSha256": {
+    "plugins/obsidian/skills/obsidian-bases": "d3d6a6515cba0a263413d32fee6c7a7231fde37cb7d5b08057368953648e5a2c"
+  },
+  "acceptedDescriptionAndLocales": {
+    "fromRef": "3ccff5338ea700537839b21900aa5358a0402c98",
+    "toRef": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+    "files": [
+      {
+        "path": "plugins/obsidian/skills/obsidian-bases",
+        "oldDescription": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, filters, or formulas in Obsidian.",
+        "newDescription": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+        "newFrontmatterSha256": "d3d6a6515cba0a263413d32fee6c7a7231fde37cb7d5b08057368953648e5a2c",
+        "locales": {
+          "zh-CN": {
+            "previousShortDesc": "创建和编辑 Obsidian 数据库式视图文件。需支持 Bases 的 Obsidian 版本。",
+            "shortDesc": "创建和编辑 Obsidian Bases 表格、卡片、筛选与公式。查看需启用 Bases，看板需 Obsidian 1.14 或以上。",
+            "sha256": "50e14aa6194d0bec201aa59c96aa9f05cb89e42bcb283ddf1e5895b2a4115fe6"
+          },
+          "en-US": {
+            "previousShortDesc": "Create and edit Obsidian database-style view files. Needs a version of Obsidian that supports Bases.",
+            "shortDesc": "Create and edit Obsidian Bases tables, cards, filters and formulas. Enable Bases for viewing. Kanban boards require Obsidian 1.14 or later.",
+            "sha256": "5892f7262474a34a4cebf670a977ee67d990564674a81532f24056588d8520d4"
+          }
+        }
+      }
+    ]
+  }
+}

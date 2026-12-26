@@ -11,11 +11,11 @@
   "i18n": {
     "zh-CN": {
       "name": "Matt Pocock Skills",
-      "shortDesc": "Matt Pocock 的真实工程 AI Skill 合集，小巧、易改、可组合，适配任意模型做实际开发而非 vibe coding。部分流程需要宿主支持子 Agent、Git 和另行授权的任务跟踪工具。"
+      "shortDesc": "39 个工程技能，覆盖设计、实现、测试和复核。部分需 Git、宿主子代理及另行授权的任务跟踪工具。执行助理 ea 仅手动调用。"
     },
     "en-US": {
       "name": "Matt Pocock Skills",
-      "shortDesc": "Matt Pocock's collection of small, composable engineering skills for real application development across any model. Some workflows require host subagents, Git and a separately authorized issue tracker."
+      "shortDesc": "39 skills for design, implementation, testing and review. Some require Git, host subagents and a separately authorized tracker. Invoke ea manually."
     }
   },
   "maintainer": {
@@ -31,7 +31,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/mattpocock/skills.git",
     "repoBranch": "main",
-    "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"
+    "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194"
   },
   "children": [
     {
@@ -275,18 +275,6 @@
       }
     },
     {
-      "id": "chief-of-staff",
-      "path": "skills/in-progress/chief-of-staff",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "上游 in-progress（测试中）、仅显式手动调用的统筹技能：将工作委派给新上下文后台子 Agent，主会话保留问答，并把有日期与提交依据的知识写入约定的 wiki，供后续会话续接；任务遇到阻力时先提议环境改进，用户接受后再执行。重复任务可在宿主支持时提议定期运行，仍需用户授权；需要子 Agent 能力及另行授权的 wiki、Git 和任务跟踪工具访问。"
-        },
-        "en-US": {
-          "shortDesc": "Upstream in-progress, explicitly user-invoked coordination skill: delegates work to fresh-context background subagents, keeps the conversation in the main session, and records dated, commit-cited knowledge in an agreed wiki for later sessions. After friction, offers environment changes before acting on acceptance. May propose recurring work where the host supports it; wiki, Git, tracker writes and schedules still require user authorization."
-        }
-      }
-    },
-    {
       "id": "claude-handoff",
       "path": "skills/in-progress/claude-handoff",
       "i18n": {
@@ -295,6 +283,18 @@
         },
         "en-US": {
           "shortDesc": "Hand the current conversation off to a fresh background agent that picks up the work immediately."
+        }
+      }
+    },
+    {
+      "id": "ea",
+      "path": "skills/in-progress/ea",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "手动调用执行助理，委派子任务并将要点记入用户授权的 Wiki。需宿主支持子代理，发布任务前另需授权。"
+        },
+        "en-US": {
+          "shortDesc": "Invoke manually to delegate tasks and keep an approved wiki. Requires host subagents and separate authorization before filing issues."
         }
       }
     },
@@ -419,18 +419,6 @@
       }
     },
     {
-      "id": "setup-pre-commit",
-      "path": "skills/misc/setup-pre-commit",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "在当前仓库配置 Husky pre-commit hooks，执行 lint-staged（Prettier）、类型检查与测试。"
-        },
-        "en-US": {
-          "shortDesc": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
-        }
-      }
-    },
-    {
       "id": "grill-me",
       "path": "skills/productivity/grill-me",
       "i18n": {
@@ -514,5 +502,6 @@
         }
       }
     }
-  ]
+  ],
+  "requiredClientVersion": "10.0.220"
 }

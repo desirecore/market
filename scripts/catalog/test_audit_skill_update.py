@@ -48,6 +48,63 @@ class AuditTests(unittest.TestCase):
         new = self.commit()
         return audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new}, '2026-10-31T01:02:03Z')
 
+    def test_bound_standalone_markdown_move(self):
+        old_path, new_path = 'skills/sample', 'plugins/skills/sample'
+        self.run_git('rm', '-r', old_path + '/scripts', old_path + '/LICENSE')
+        self.old = self.commit()
+        self.entry['source']['ref'] = self.old
+        self.metadata['provenance']['content']['ref'] = self.old
+        self.metadata['governance']['compliance']['reviewedRef'] = self.old
+        marker = (self.repo / old_path / 'SKILL.md').read_text()
+        self.run_git('rm', '-r', old_path)
+        self.write(new_path + '/SKILL.md', marker + 'New instructions.\n')
+        new = self.commit()
+        evidence = self._client_attach_review(new, [new_path], hashlib.sha256(self.mit.encode()).hexdigest())
+        attach = evidence['acceptedClientAttachedNotices']
+        attach.update(clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+                      clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990', clientReleaseTag='v10.0.220')
+        attach['scopes'][0]['contentDigest'] = 'a' * 64
+        self.entry['requiredClientVersion'] = '10.0.220'
+        self.metadata['compatibility'] = {'requiredClientVersion': '10.0.220'}
+        evidence['acceptedMarkdownMove'] = dict(fromPath=old_path, toPath=new_path, fromRef=self.old, toRef=new)
+
+        def verify(review, head=new):
+            return audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': head},
+                                   special_review=review)
+
+        entry, metadata, receipt = verify(evidence)
+        self.assertEqual(self.entry['source']['path'], old_path)
+        self.assertEqual(entry['source']['path'], new_path)
+        self.assertEqual(metadata['provenance']['content']['path'], new_path)
+        self.assertEqual(receipt['source']['previousPath'], old_path)
+        self.assertEqual(receipt['source']['paths'], [new_path])
+        for key, value in [('fromPath', 'not/registered'), ('toPath', '../unsafe'), ('toRef', 'f' * 40)]:
+            invalid = copy.deepcopy(evidence)
+            invalid['acceptedMarkdownMove'][key] = value
+            with self.assertRaises(AuditBlocked):
+                verify(invalid)
+        with self.assertRaises(AuditBlocked):
+            verify({k: v for k, v in evidence.items() if k != 'acceptedClientAttachedNotices'})
+        incomplete = copy.deepcopy(evidence)
+        del incomplete['acceptedClientAttachedNotices']['scopes'][0]['contentDigest']
+        with self.assertRaises(AuditBlocked):
+            verify(incomplete)
+        with self.assertRaises(AuditBlocked):
+            self.entry['requiredClientVersion'] = '10.0.219'
+            verify(evidence)
+        self.entry['requiredClientVersion'] = '10.0.220'
+        for path, body in [('SKILL.md', marker.replace('Fixture', 'Changed')),
+                           ('SKILL.md', marker.replace('name: sample', 'name: other')),
+                           ('script.py', 'example')]:
+            self.run_git('reset', '--hard', new)
+            self.write(new_path + '/' + path, body)
+            changed = self.commit()
+            invalid = copy.deepcopy(evidence)
+            invalid['acceptedClientAttachedNotices']['sourceRef'] = changed
+            invalid['acceptedMarkdownMove']['toRef'] = changed
+            with self.assertRaises(AuditBlocked):
+                verify(invalid, changed)
+
     def test_same_version_scripts_change_has_truthful_new_receipt(self):
         self.write('skills/sample/scripts/tool.py', 'print("new fixture")\n')
         before = copy.deepcopy(self.metadata)
@@ -214,6 +271,9 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(protected_audit_path('skills/sample/LICENSE.md'))
         self.assertTrue(protected_audit_path('NOTICE.txt'))
         self.assertTrue(protected_audit_path('skills/sample/package.json'))
+        self.write('skills/sample/icons/notice.svg', '<svg/>')
+        _, _, report = self.audit()
+        self.assertNotIn('skills/sample/icons/notice.svg', report['licenseEvidenceSha256'])
         self.write('skills/sample/icons/license.svg', '<svg/>')
         self.write('skills/sample/icons/star.svg', '<svg/>')
         self._rebind_old(self.commit())
@@ -1316,6 +1376,74 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(entry['source']['ref'], new_doc)
         self.assertTrue(any('安装子目录外的仓库根依赖清单' in item for item in report['limitations']))
 
+    def test_listing_native_libraries_are_exact_pin_and_fully_hashed(self):
+        from jsonschema import Draft7Validator
+        from unittest.mock import patch
+
+        schema = Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json'
+        self.metadata['governance']['availability'] = 'listing-only'
+        large, small = 'skills/sample/bin/renderer.so', 'skills/sample/bin/helper.lib'
+        files = {}
+        for name, data in [(large, b'L' * (1024 * 1024 + 1)), (small, b'data')]:
+            self.write(name, data.decode())
+            files[name] = {'mode': '100644', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        new = self.commit()
+        review = {
+            'schemaVersion': 1, 'reviewedBy': 'test', 'reviewedAt': '2026-12-20',
+            'notes': 'Synthetic bytes for offline verification.', 'allowDeferredStaticMediaAudit': True,
+            'acceptedBehavioralSecurityReview': {
+                'fromRef': self.old, 'toRef': new, 'reviewDoc': 'docs/reviews/example.md',
+                'reviewedPaths': list(files), 'nativeLibraries': {'before': {}, 'after': files},
+            },
+        }
+        Draft7Validator(json.loads(schema.read_text())).validate(review)
+
+        def check(record, target=new):
+            return audit_snapshots(self.repo, self.entry, self.metadata, {'ref': self.old, 'head': target},
+                                   special_review=record)
+
+        _, metadata, report = check(review)
+        self.assertEqual(metadata['governance']['availability'], 'listing-only')
+        self.assertEqual(report['specialReview']['nativeLibraries']['after'], files)
+        self.assertEqual(report['specialReview']['budgetExemptPaths'], [])
+        for key, value in [('sha256', '0' * 64), ('bytes', 42), ('mode', '100755')]:
+            wrong = copy.deepcopy(review)
+            wrong['acceptedBehavioralSecurityReview']['nativeLibraries']['after'][small][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(AuditBlocked, '原生库'):
+                check(wrong)
+        for key in ('excludePaths', 'budgetExemptPaths', 'deferredStaticAssetPaths'):
+            with self.subTest(key=key), self.assertRaisesRegex(AuditBlocked, '原生库'):
+                check({**review, key: ['skills/sample/bin']})
+        for key in ('before', 'after'):
+            wrong = copy.deepcopy(review)
+            inventory = wrong['acceptedBehavioralSecurityReview']['nativeLibraries'][key]
+            if key == 'before':
+                inventory[small] = files[small]
+            else:
+                del inventory[small]
+            with self.subTest(key=key), self.assertRaisesRegex(AuditBlocked, '原生库'):
+                check(wrong)
+        with patch('audit_skill_update.MAX_CONTENT_BYTES', 1024 * 1024), self.assertRaisesRegex(AuditBlocked, '内容预算'):
+            check(review)
+        with self.assertRaisesRegex(AuditBlocked, '原生库'):
+            check({k: v for k, v in review.items() if k != 'acceptedBehavioralSecurityReview'})
+        self.write(small, 'edit')  # same length, still below the normal per-file limit
+        changed = self.commit()
+        self._rebind_old(new)
+        with self.assertRaisesRegex(AuditBlocked, '原生库'):
+            check(review, changed)
+        rebound = copy.deepcopy(review)
+        evidence = rebound['acceptedBehavioralSecurityReview']
+        evidence.update(fromRef=new, toRef=changed)
+        evidence['nativeLibraries']['before'] = files
+        with self.assertRaisesRegex(AuditBlocked, '原生库'):
+            check(rebound, changed)
+        evidence['nativeLibraries']['after'][small]['sha256'] = hashlib.sha256(b'edit').hexdigest()
+        check(rebound, changed)
+        self.metadata['governance']['availability'] = 'installable'
+        with self.assertRaisesRegex(AuditBlocked, 'listing-only'):
+            check(rebound, changed)
+
     def test_deferred_static_media_audit_for_listing_only_entry(self):
         from jsonschema import Draft7Validator
         schema = json.loads((Path(__file__).resolve().parents[2] / 'schemas' / 'special-review.v1.schema.json').read_text())
@@ -1355,9 +1483,13 @@ class AuditTests(unittest.TestCase):
                             '2026-12-19T01:02:03Z', special_review=review)
 
         # Passes for listing-only and preserves availability == 'listing-only'
+        fetched = set()
         updated_entry, updated_meta, report = audit_snapshots(
             self.repo, self.entry, self.metadata, {'ref': self.old, 'head': new_media},
-            '2026-12-19T01:02:03Z', special_review=review)
+            '2026-12-19T01:02:03Z', special_review=review, prefetch=fetched.update)
+        self.assertIn(self.run_git('rev-parse', f'{new_media}:skills/sample/scripts/tool.py'), fetched)
+        for asset in (big_video, sample_zip):
+            self.assertNotIn(self.run_git('rev-parse', f'{new_media}:{asset.relative_to(self.repo)}'), fetched)
         self.assertEqual(updated_entry['source']['ref'], new_media)
         self.assertEqual(updated_meta['governance']['availability'], 'listing-only')
         self.assertEqual(updated_meta['governance']['compliance']['reviewedRef'], new_media)

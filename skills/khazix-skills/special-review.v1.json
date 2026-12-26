@@ -131,6 +131,7 @@
           }
         ]
       }
-    ]
+    ],
+    "allowCarryForwardWhenUnchanged": true
   }
 }

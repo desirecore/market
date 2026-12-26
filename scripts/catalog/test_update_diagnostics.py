@@ -877,3 +877,28 @@ def test_standalone_single_license_v10_0_220_carry_forward_passes(case):
                                     '2026-12-12T00:00:00Z', special_review=review)
     assert receipt['source']['ref'] == new
     assert receipt['licenseEvidenceSha256']['LICENSE'] == license_sha
+
+
+def test_reviewed_collection_removal_checks_delivery_only_to_new_inventory(case):
+    new, review, notice_sha = _collection_notice_case(case)
+    case.entry['children'].append({'id': 'retired', 'path': 'skills/retired'})
+    case.run_git('checkout', '--quiet', case.old)
+    case.write('skills/retired/SKILL.md', '---\nname: retired\ndescription: old\n---\n')
+    baseline(case)
+    review['acceptedClientAttachedNotices']['scopes'][0]['attached'].append(
+        {'name': 'NOTICE', 'sourceName': 'NOTICE', 'sha256': notice_sha})
+    refs = {'ref': case.old, 'head': new}
+
+    def blocked():
+        rows = inspect_snapshots(case.repo, case.entry, case.metadata, refs, review)
+        return {r['gate'] for r in rows if r['state'] == 'blocked'}
+
+    assert 'collection-members' in blocked()
+    assert 'client-attached-notice' in blocked()
+    review['acceptedCollectionPaths'] = ['skills/sample']
+    assert not blocked()
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, refs, review)
+    delta = next(r for r in rows if r['gate'] == 'installed-content-delta')
+    assert 'skills/retired/SKILL.md' in delta['evidence']['physicalRemoved']
+    review['acceptedClientAttachedNotices']['scopes'][0]['attached'].pop()
+    assert 'installed-notice-delivery' in blocked()
