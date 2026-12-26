@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-23T01:25:27Z",
+  "reviewedAt": "2026-12-26T01:26:52Z",
   "source": {
     "url": "https://github.com/pbakaus/impeccable.git",
-    "previousRef": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
-    "ref": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7",
+    "previousRef": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7",
+    "ref": "baf94cc174f06237455ae511b7c0fff5ee38390f",
     "paths": [
       "plugin/skills/impeccable"
     ]
@@ -22,9 +22,9 @@
     "NOTICE.md": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308"
   },
   "observedVersions": {
-    "plugin/skills/impeccable": "4.13.20"
+    "plugin/skills/impeccable": "4.13.21"
   },
-  "contentManifestSha256": "90105d6826299110753fe192e3a01661350296d3622fd6302535def2b75f84ca",
+  "contentManifestSha256": "c7f3f16108923e8be4ebfc481c05b79980a81a4bdc83a69aaaefbf8ceac73bfa",
   "fileCount": 65,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

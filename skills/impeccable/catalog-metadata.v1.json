@@ -27,13 +27,13 @@
   },
   "release": {
     "state": "known",
-    "version": "4.13.20",
+    "version": "4.13.21",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-23T01:25:27Z",
+      "value": "2026-12-26T01:26:52Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-23",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-23T01:25:27Z",
+      "value": "2026-12-26T01:26:52Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/pbakaus/impeccable.git",
       "path": "plugin/skills/impeccable",
-      "ref": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7"
+      "ref": "baf94cc174f06237455ae511b7c0fff5ee38390f"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7",
-      "reviewedAt": "2026-12-23",
+      "reviewedRef": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+      "reviewedAt": "2026-12-26",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false,
       "noticePath": "NOTICE.md"
