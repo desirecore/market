@@ -96,7 +96,7 @@ jobs:
           key: aas-inventory-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
   check:
-    if: github.repository == 'desirecore/market'
+    if: github.repository == 'desirecore/market' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -155,7 +155,7 @@ jobs:
           if [ -n "${PROPOSE_SKILL_IDS:-}" ]; then
             common_args+=(--ids "${PROPOSE_SKILL_IDS}")
           fi
-          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" "${common_args[@]}" --coverage-file coverage.json; then
+          if uv run --quiet scripts/catalog/propose_upstream_updates.py results.json "${publish[@]}" "${common_args[@]}" --sync-collections --coverage-file coverage.json; then
             uv run --quiet scripts/catalog/publish_tracked_updates.py "${publish[@]}" "${common_args[@]}" --report-file tracked-results.json
           else
             proposal_status=$?
@@ -163,23 +163,6 @@ jobs:
             uv run --quiet scripts/catalog/publish_tracked_updates.py "${common_args[@]}" --report-file tracked-results.json || true
             exit "$proposal_status"
           fi
-
-      - name: Sync drifting collection inventories as Draft PRs
-        if: always() && steps.check.outcome == 'success'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.MARKET_MAINTAINER_TOKEN || github.token }}
-          MAINTAINER_TOKEN_AVAILABLE: ${{ secrets.MARKET_MAINTAINER_TOKEN != '' }}
-          MARKET_MAINTAINER_LOGIN: mashagua
-          GIT_CONFIG_COUNT: '1'
-          GIT_CONFIG_KEY_0: credential.helper
-          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
-        run: |
-          publish=()
-          if [ "$MAINTAINER_TOKEN_AVAILABLE" = true ]; then
-            publish=(--publish)
-          fi
-          uv run --quiet scripts/catalog/sync_collection_drift.py results.json "${publish[@]}" --limit 5 >> "$GITHUB_STEP_SUMMARY"
 
       - name: 展示所有技能的覆盖与阻碍
         if: always()

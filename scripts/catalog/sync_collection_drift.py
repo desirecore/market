@@ -1,104 +1,148 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["pyyaml>=6.0"]
-# ///
-"""Generate Draft sync PRs when a collection's upstream paths or members drift.
+"""Prepare blocked collection drafts for propose_upstream_updates.py --sync-collections.
 
-Reads `results.json` produced by `scripts/catalog/check_upstream_health.py` and
-finds git collection entries (`entry.json` with non-empty `children`) whose
-issues include `upstream-path-change` (or `new-skill` paired with `outdated`).
-
-For each drifting collection it discovers the upstream child inventory via
-`scripts/gen-collection-children.py`, computes the exact added / removed / moved
-diff, and (only with `--publish`) opens a Draft PR containing the synced
-inventory and comparison table. It never auto-merges and never modifies the
-default branch directly.
+Only paths missing at the checked branch head are handled here. Ordinary
+outdated/new-skill findings stay with the existing bounded audit. Never copy
+upstream prose into the marketplace or advance a review receipt.
 """
 
 from __future__ import annotations
 
-import argparse
 import copy
 import importlib.util
+import io
 import json
 import os
 import re
 import subprocess
-import sys
 import tempfile
+from contextlib import redirect_stderr
 from pathlib import Path
 from typing import Any
 
+from audit_skill_update import MAX_CONTENT_BYTES, MAX_FILE_BYTES, MAX_FILES
+from check_upstream_health import SHA
+from tracked_updates import SLUG, safe_path
 
-ROOT = Path(__file__).resolve().parents[2]
-SKILLS_DIR = ROOT / "skills"
-GENERATOR_PATH = ROOT / "scripts" / "gen-collection-children.py"
-SHA = re.compile(r"^[0-9a-f]{40}$")
-SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-MAINTAINER_EMAIL = "993498039@qq.com"
-
-
-def _load_generator():
-    spec = importlib.util.spec_from_file_location("market_collection_generator", GENERATOR_PATH)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"cannot load {GENERATOR_PATH}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
-    return mod
+SIDECAR = "catalog-metadata.v1.json"
+OVERRIDES = "collection-child-overrides.json"
+PATH_CHANGE = "upstream-path-change"
+ALLOWED_ISSUES = {PATH_CHANGE, "outdated", "new-skill"}
 
 
-def run(*args: str, cwd: Path | None = None) -> str:
-    return subprocess.run(
-        args,
-        cwd=cwd,
-        check=True,
-        text=True,
-        capture_output=True,
-    ).stdout.strip()
+def is_drift(result: dict) -> bool:
+    statuses = {issue.get("status") for issue in result.get("issues", [])}
+    return bool(
+        result.get("kind") == "skill" and SLUG.fullmatch(result.get("id", ""))
+        and PATH_CHANGE in statuses and statuses <= ALLOWED_ISSUES
+        and SHA.fullmatch(result.get("ref") or "") and SHA.fullmatch(result.get("head") or "")
+        and result["ref"] != result["head"]
+    )
 
 
-def find_collection_drift_targets(
-    results: list[dict[str, Any]],
-    skills_dir: Path = SKILLS_DIR,
-) -> list[dict[str, Any]]:
-    """Select git collections with `upstream-path-change` (not held or broken)."""
-    targets: list[dict[str, Any]] = []
-    for result in results:
-        if result.get("kind") != "skill":
-            continue
-        item_id = result.get("id", "")
-        if not SLUG.fullmatch(item_id):
-            continue
-        statuses = {issue.get("status") for issue in result.get("issues", [])}
-        if "upstream-path-change" not in statuses:
-            continue
-        if statuses & {"bad-repo", "bad-branch", "bad-ref", "bad-path", "unreachable", "stale-hold"}:
-            continue
-        ref = result.get("ref") or ""
-        head = result.get("head") or ""
-        if not (SHA.fullmatch(ref) and SHA.fullmatch(head)) or ref == head:
-            continue
-        entry_path = skills_dir / item_id / "entry.json"
-        if not entry_path.is_file():
-            continue
-        entry = json.loads(entry_path.read_text(encoding="utf-8"))
-        source = entry.get("source") or {}
-        if source.get("kind") != "git" or source.get("repoUrl") != result.get("url"):
-            continue
-        if source.get("ref") != ref:
-            continue
-        if not entry.get("children"):
-            continue
-        targets.append({
-            "id": item_id,
-            "url": source["repoUrl"],
-            "ref": ref,
-            "head": head,
-            "statuses": sorted(s for s in statuses if isinstance(s, str)),
-        })
-    return targets
+def read_collection(folder: Path, result: dict) -> tuple[dict, dict] | None:
+    """Bind the checked snapshot to both records in the trusted base."""
+    if not is_drift(result) or folder.name != result["id"] or (folder / "upstream-health-hold.json").exists():
+        return None
+    entry = json.loads((folder / "entry.json").read_text(encoding="utf-8"))
+    if not entry.get("children"):
+        return None  # single-skill path changes require a different review
+    metadata = json.loads((folder / SIDECAR).read_text(encoding="utf-8"))
+    source = entry["source"]
+    content = metadata["provenance"]["content"]
+    governance = metadata["governance"]
+    if governance["availability"] != "installable":
+        return None
+    if (entry["id"] != folder.name or metadata["identity"] != {"kind": "skill", "id": folder.name}
+            or source.get("kind") != "git" or source.get("path") or content.get("path")
+            or content.get("kind") != "git"
+            or source.get("repoUrl") != result["url"] or content.get("url") != result["url"]
+            or source.get("ref") != result["ref"] or content.get("ref") != result["ref"]
+            or governance.get("compliance", {}).get("reviewedRef") != result["ref"]):
+        raise ValueError("collection does not match the reviewed snapshot")
+    return entry, metadata
+
+
+def fetch_snapshot(repo: Path, source: dict, head: str) -> None:
+    """Read only a public GitHub branch, without checkout or maintainer credentials."""
+    url, branch = source["repoUrl"], source.get("repoBranch") or "main"
+    if (not re.fullmatch(r"https://github\.com/[\w-]+/[\w.-]+", url, re.ASCII)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", branch) or not SHA.fullmatch(head)):
+        raise ValueError("unsupported collection source")
+    env = {"PATH": os.environ["PATH"], "GIT_TERMINAL_PROMPT": "0",
+           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": "https"}
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-c", "core.hooksPath=/dev/null", *args], cwd=repo, env=env,
+                              text=True, check=True, capture_output=True, timeout=180).stdout.strip()
+
+    git("init", "--quiet")
+    git("fetch", "--quiet", "--depth=1", "--no-tags", url, f"refs/heads/{branch}")
+    if git("rev-parse", "FETCH_HEAD^{commit}") != head:
+        raise ValueError("upstream branch advanced after health check")
+
+
+def discover_inventory(repo: Path, head: str, generator) -> list[dict]:
+    # Reject ambiguous inventories instead of proposing deletions after a skipped
+    # duplicate or invalid path. Keep upstream filenames out of workflow logs.
+    paths = generator.skill_paths(repo, head)
+    if not paths or len(paths) > MAX_FILES:
+        raise ValueError("empty or excessive upstream inventory")
+    sizes = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectsize)"],
+        cwd=repo, input="".join(f"{head}:{safe_path(p)}\n" for p in paths),
+        check=True, capture_output=True, text=True, timeout=180,
+    )
+    lengths = [int(size) for size in sizes.stdout.splitlines()]
+    if len(lengths) != len(paths) or max(lengths) > MAX_FILE_BYTES or sum(lengths) > MAX_CONTENT_BYTES:
+        raise ValueError("upstream inventory exceeds review budget")
+    with redirect_stderr(io.StringIO()) as warnings:
+        children = generator.discover_children(repo, head)
+    if not children or warnings.getvalue():
+        raise ValueError("incomplete upstream inventory")
+    return children
+
+
+def apply_collection_sync(entry: dict, metadata: dict, discovered: list[dict], new_ref: str) -> tuple[dict, dict]:
+    """Synchronize source facts while retaining old evidence and reviewed copy."""
+    previous = {c["id"]: c for c in entry["children"]}
+    updated_entry, updated_meta = copy.deepcopy(entry), copy.deepcopy(metadata)
+    collection = updated_meta["spec"]["collection"]
+    old_meta = {c["identity"]["id"]: c for c in collection["children"]}
+    updated_entry["source"]["ref"] = updated_meta["provenance"]["content"]["ref"] = new_ref
+    updated_entry["children"], collection["children"] = [], []
+    for raw in discovered:
+        cid, path = raw["id"], safe_path(raw["path"])
+        if (not SLUG.fullmatch(cid) or len(cid) > 64 or path.split("/")[-1] != cid
+                or not re.fullmatch(r"[A-Za-z0-9_./-]{1,256}", path)):
+            raise ValueError("unsupported inventory path")
+        child = {"id": cid, "path": path}
+        if "name" in raw:
+            # The generator's display_name cannot be overridden by an i18n override.
+            if raw["name"] != previous.get(cid, {}).get("name"):
+                raise ValueError("new upstream display name needs manual review")
+            child["name"] = raw["name"]
+        if "version" in raw:
+            if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", raw["version"]):
+                raise ValueError("unsupported release")
+            child["version"] = raw["version"]
+        child["i18n"] = copy.deepcopy(previous.get(cid, {}).get("i18n")) or {
+            "en-US": {"shortDesc": f"Review and translation pending for {cid}."},
+            "zh-CN": {"shortDesc": f"子技能 {cid} 待审核和翻译。"},
+        }
+        updated_entry["children"].append(child)
+        side = old_meta.get(cid) or {
+            "identity": {"kind": "skill", "id": cid, "parentId": entry["id"]},
+            "presentation": {"defaultLocale": "en-US", "i18n": {}, "tags": []},
+        }
+        side["path"] = path
+        side["release"] = ({"state": "known", "version": child["version"], "versionScheme": "semver"}
+                           if "version" in child else {"state": "unknown"})
+        for locale, payload in child["i18n"].items():
+            display = side["presentation"]["i18n"].setdefault(locale, {"name": child.get("name", cid)})
+            display["summary"] = payload["shortDesc"]
+        collection["children"].append(side)
+    collection["childCount"] = len(discovered)
+    return updated_entry, updated_meta
 
 
 def compute_child_diff(
@@ -128,78 +172,6 @@ def compute_child_diff(
     }
 
 
-def apply_collection_sync(
-    entry: dict[str, Any],
-    metadata: dict[str, Any],
-    discovered: list[dict[str, Any]],
-    new_ref: str,
-) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Return updated (entry, metadata) preserving existing i18n and release fields."""
-    updated_entry = copy.deepcopy(entry)
-    updated_meta = copy.deepcopy(metadata)
-    item_id = updated_entry["id"]
-
-    old_i18n = {c["id"]: c.get("i18n") for c in entry.get("children", []) if c.get("i18n")}
-    synced_children: list[dict[str, Any]] = []
-    for child in discovered:
-        item = copy.deepcopy(child)
-        cid = item["id"]
-        if cid in old_i18n:
-            item["i18n"] = copy.deepcopy(old_i18n[cid])
-        synced_children.append(item)
-
-    updated_entry["source"]["ref"] = new_ref
-    updated_entry["children"] = synced_children
-
-    updated_meta["provenance"]["content"]["ref"] = new_ref
-
-    old_meta_children = {
-        c["identity"]["id"]: c
-        for c in metadata.get("spec", {}).get("collection", {}).get("children", [])
-    }
-    new_meta_children: list[dict[str, Any]] = []
-    for child in synced_children:
-        cid = child["id"]
-        version = child.get("version")
-        if version is not None:
-            release = {"state": "known", "version": version, "versionScheme": "semver"}
-        else:
-            release = {"state": "unknown"}
-
-        if cid in old_meta_children:
-            mc = copy.deepcopy(old_meta_children[cid])
-            mc["path"] = child["path"]
-            mc["release"] = release
-            if "i18n" in child:
-                en = child["i18n"].get("en-US", {}).get("shortDesc")
-                zh = child["i18n"].get("zh-CN", {}).get("shortDesc")
-                if en:
-                    mc["presentation"]["i18n"]["en-US"]["summary"] = en
-                if zh:
-                    mc["presentation"]["i18n"]["zh-CN"]["summary"] = zh
-            new_meta_children.append(mc)
-        else:
-            en = (child.get("i18n") or {}).get("en-US", {}).get("shortDesc", f"Upstream skill {cid}.")
-            zh = (child.get("i18n") or {}).get("zh-CN", {}).get("shortDesc", f"上游新增子技能：{cid}（待人工翻译与复核）。")
-            new_meta_children.append({
-                "identity": {"kind": "skill", "id": cid, "parentId": item_id},
-                "path": child["path"],
-                "presentation": {
-                    "defaultLocale": "en-US",
-                    "i18n": {
-                        "en-US": {"name": cid, "summary": en},
-                        "zh-CN": {"name": cid, "summary": zh},
-                    },
-                    "tags": [],
-                },
-                "release": release,
-            })
-
-    updated_meta["spec"]["collection"]["children"] = new_meta_children
-    updated_meta["spec"]["collection"]["childCount"] = len(new_meta_children)
-    return updated_entry, updated_meta
-
-
 def render_pr_body(
     target: dict[str, Any],
     diff: dict[str, Any],
@@ -217,7 +189,7 @@ def render_pr_body(
         "",
         "## 修改后 / After",
         f"- 候选 pin：`{target['head']}`（草稿，需人工复核新增/移除子技能及翻译后再转正）",
-        f"- 变动统计：新增 **{len(diff['added'])}** / 移除 **{len(diff['removed'])}** / 迁移 **{len(diff['moved'])}** / 未变 **{diff['unchanged']}**",
+        f"- 变动统计：新增 **{len(diff['added'])}** / 移除 **{len(diff['removed'])}** / 迁移 **{len(diff['moved'])}** / 路径不变 **{diff['unchanged']}**",
     ]
     if diff["moved"]:
         lines += ["", "### 迁移路径 / Moved", "| 子技能 ID | 旧路径 | 新路径 |", "|---|---|---|"]
@@ -234,111 +206,85 @@ def render_pr_body(
     lines += [
         "",
         "## 影响了什么 / Impact",
-        f"- 仅影响草稿分支的 `skills/{item_id}/entry.json` 与 `skills/{item_id}/catalog-metadata.v1.json`，不自动合并。",
+        f"- 仅同步草稿分支的 `skills/{item_id}/` 下条目、sidecar 与必要的双语覆盖文件。保留旧审核，不自动合并。",
         "",
         "## 怎么验证 / Verification",
-        "- 已由 `scripts/gen-collection-children.py` 自动生成清单。",
-        "- 转正前请人工复核新增子技能指令/代码安全性、补齐双语摘要并确认 CI（`validate` / `translate`）全绿。",
+        "- 按固定提交生成并回读子技能清单，已检查翻译新鲜度。未执行上游代码或客户端安装。",
+        "- 严格目录和 i18n 校验均受阻。旧 `compliance.reviewedRef` 和已有机器回执只适用于旧快照。",
+        "- 请复核全部候选内容、许可、依赖、集合数量及双语描述，替换新增项占位文案并同步 overrides。",
+        "- 完成真实审核并更新相应证据后，重跑目录、翻译和合集校验。所有必需检查通过后方可转正。",
     ]
-    return "\n".join(lines) + "\n"
+    body = "\n".join(lines) + "\n"
+    if len(body) > 60000:
+        raise ValueError("inventory diff exceeds PR size budget")
+    return body
 
 
-def has_open_pr(repository: str, branch: str, item_id: str) -> bool:
-    prs = json.loads(run(
-        "gh", "pr", "list", "--repo", repository, "--state", "open", "--limit", "500",
-        "--json", "headRefName",
-    ))
-    for pr in prs:
-        head = pr.get("headRefName", "")
-        if head == branch or head.startswith(f"updates/{item_id}-") or head.startswith(f"collection-sync/{item_id}-"):
-            return True
-    return False
+# These checks must genuinely block admission. Never edit or simulate a successful receipt.
+OLD_REF_ERROR = ("installable-evidence", "compliance.reviewedRef must match the immutable content ref/digest")
+OLD_RECEIPT_ERRORS = {
+    ("automated-review-evidence", "回执来源必须与当前 provenance 完全一致"),
+    ("automated-review-evidence", "回执必须绑定当前 Skill 或合集成员的内容路径"),
+}
 
 
-def publish_drift_pr(
-    target: dict[str, Any],
-    repository: str,
-    actor: str,
-    generator: Any,
-) -> str:
-    """Create a Draft PR with synced collection children. Returns outcome string."""
-    item_id = target["id"]
-    branch = f"collection-sync/{item_id}-{target['head'][:12]}"
-    if has_open_pr(repository, branch, item_id):
-        return f"skipped {item_id}: open PR already exists"
-
-    with tempfile.TemporaryDirectory(prefix=f"col-sync-{item_id}-") as tmp:
-        upstream_dir = Path(tmp) / "upstream"
-        worktree_dir = Path(tmp) / "market"
-        generator.clone_pinned(target["url"], target["head"], upstream_dir)
-        discovered = generator.discover_children(upstream_dir, target["head"])
-
-        entry_path = ROOT / "skills" / item_id / "entry.json"
-        meta_path = ROOT / "skills" / item_id / "catalog-metadata.v1.json"
-        old_entry = json.loads(entry_path.read_text(encoding="utf-8"))
-        old_meta = json.loads(meta_path.read_text(encoding="utf-8"))
-
-        diff = compute_child_diff(old_entry.get("children", []), discovered)
-        if not (diff["added"] or diff["removed"] or diff["moved"]):
-            return f"skipped {item_id}: no child inventory diff at {target['head'][:12]}"
-
-        updated_entry, updated_meta = apply_collection_sync(old_entry, old_meta, discovered, target["head"])
-        run("git", "worktree", "add", "-B", branch, str(worktree_dir), "HEAD", cwd=ROOT)
-        try:
-            wt_entry = worktree_dir / "skills" / item_id / "entry.json"
-            wt_meta = worktree_dir / "skills" / item_id / "catalog-metadata.v1.json"
-            wt_entry.write_text(json.dumps(updated_entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            wt_meta.write_text(json.dumps(updated_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            run("git", "add", "--", f"skills/{item_id}/entry.json", f"skills/{item_id}/catalog-metadata.v1.json", cwd=worktree_dir)
-            run(
-                "git", "-c", f"user.name={actor}", "-c", f"user.email={MAINTAINER_EMAIL}",
-                "commit", "-m", f"chore(market): 同步 {item_id} 上游合集子技能清单（草稿）",
-                cwd=worktree_dir,
-            )
-            run("git", "push", "--force-with-lease", "-u", "origin", branch, cwd=worktree_dir)
-            body_path = Path(tmp) / "pr-body.md"
-            body_path.write_text(render_pr_body(target, diff), encoding="utf-8")
-            pr_url = run(
-                "gh", "pr", "create", "--repo", repository, "--draft",
-                "--base", "main", "--head", branch,
-                "--title", f"chore(market): 同步 {item_id} 上游合集子技能清单（草稿）",
-                "--body-file", str(body_path),
-            )
-            return f"opened draft PR for {item_id}: {pr_url}"
-        finally:
-            subprocess.run(["git", "worktree", "remove", "--force", str(worktree_dir)], cwd=ROOT, capture_output=True)
+def validate_draft(checkout: Path, item_id: str) -> None:
+    for cmd in (["scripts/catalog/validate_catalog_metadata.py", "--require-complete"],
+                ["scripts/i18n/validate-i18n.py"]):
+        result = subprocess.run(["uv", "run", "--quiet", *cmd, "--json"], cwd=checkout,
+                                text=True, capture_output=True, timeout=300)
+        if result.returncode != 1:
+            raise ValueError(f"{cmd[0]} did not report a blocked candidate")
+        report = json.loads(result.stdout)
+        issues = report["issues"] if isinstance(report, dict) else report
+        errors = {(issue["path"], issue["rule"], issue["message"]) for issue in issues
+                  if issue["severity"] != "warning"}
+        rel = f"skills/{item_id}/{SIDECAR}"
+        allowed = {(rel, *error) for error in OLD_RECEIPT_ERRORS | {OLD_REF_ERROR}}
+        if (rel, *OLD_REF_ERROR) not in errors or errors - allowed:
+            raise ValueError(f"{cmd[0]} reported unexpected errors")
+    subprocess.run(["uv", "run", "--quiet", "scripts/i18n/translate.py", "--check"], cwd=checkout,
+                   capture_output=True, check=True, timeout=300)
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("results", type=Path, help="Path to results.json from check_upstream_health.py")
-    parser.add_argument("--publish", action="store_true", help="Open Draft PRs for drifting collections")
-    parser.add_argument("--limit", type=int, default=5, help="Max Draft PRs to open per run (0 = unlimited)")
-    args = parser.parse_args(argv)
+def prepare_draft(checkout: Path, result: dict) -> tuple[list[str], str]:
+    """Generate and validate only in the proposer's detached trusted worktree."""
+    folder = checkout / "skills" / result["id"]
+    snapshot = read_collection(folder, result)
+    if not snapshot:
+        raise ValueError("base collection no longer matches report")
+    entry, metadata = snapshot
+    # Load the trusted base's generator so it resolves overrides in this checkout.
+    spec = importlib.util.spec_from_file_location("collection_generator", checkout / "scripts/gen-collection-children.py")
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    with tempfile.TemporaryDirectory(prefix="collection-inventory-") as tmp:
+        repo = Path(tmp)
+        fetch_snapshot(repo, entry["source"], result["head"])
+        discovered = discover_inventory(repo, result["head"], generator)
+    candidate, sidecar = apply_collection_sync(entry, metadata, discovered, result["head"])
+    children = candidate["children"]
+    diff = compute_child_diff(entry["children"], children)
+    if not (diff["removed"] or diff["moved"]):
+        raise ValueError("reported path change not reproduced")
 
-    repository = os.environ.get("GITHUB_REPOSITORY", "desirecore/market")
-    actor = os.environ.get("MARKET_MAINTAINER_LOGIN", "mashagua")
-    results = json.loads(args.results.read_text(encoding="utf-8"))
-    targets = find_collection_drift_targets(results)
-    if not targets:
-        print("No collection upstream-path-change drift targets found.")
-        return 0
-
-    print(f"Found {len(targets)} drifting collection(s): {', '.join(t['id'] for t in targets)}")
-    if not args.publish:
-        for t in targets:
-            print(f"  [dry-run] {t['id']}: {t['ref'][:12]} -> {t['head'][:12]} ({', '.join(t['statuses'])})")
-        return 0
-
-    generator = _load_generator()
-    selected = targets if args.limit == 0 else targets[: args.limit]
-    for target in selected:
-        try:
-            print(" ", publish_drift_pr(target, repository, actor, generator))
-        except Exception as exc:  # keep one failing collection from aborting the others
-            print(f"  [error] {target['id']}: {exc}", file=sys.stderr)
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    override_path = folder / OVERRIDES
+    previous = json.loads(override_path.read_text(encoding="utf-8")) if override_path.exists() else {}
+    overrides = {
+        child["id"]: {"i18n": child["i18n"]} for raw, child in zip(discovered, children)
+        if child["id"] in previous or child["i18n"] != raw.get("i18n")
+    }
+    changes = {"entry.json": candidate, SIDECAR: sidecar}
+    if overrides != previous:
+        changes[OVERRIDES] = overrides
+    paths = []
+    for filename, data in changes.items():
+        path = folder / filename
+        if path.is_symlink() or path.resolve().parent != checkout.resolve() / "skills" / result["id"]:
+            raise ValueError("unexpected catalog destination")
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        paths.append(path.relative_to(checkout).as_posix())
+    if generator.apply_presentation_overrides(result["id"], discovered) != children:
+        raise ValueError("inventory is not reproducible from pinned source and overrides")
+    validate_draft(checkout, result["id"])
+    return paths, render_pr_body(result, diff)

@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "ui-ux-pro-max"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "en-US": {
+        "name": "UI/UX Pro Max",
+        "summary": "Seven selectable skills for UI, branding, design systems and slides. Scripts may require Python 3 or Node.js. External image APIs require your own keys and may incur charges.",
+        "description": "Select brand and ui-styling alongside design-system. For design, select brand, design-system, ui-styling or ui-ux-pro-max for the corresponding brand, token, styling or banner palette step. Verify sibling directories and scripts first. Skip a missing integration and continue with manual design where possible. Brand and token scripts need Node.js. Search and some design scripts require Python 3. Gemini workflows also need google-genai and some image operations need Pillow.\n\nImage generation can use Gemini, Atlas Cloud, MuAPI, MartLLM or WorldRouter. You supply the tools and services under their own terms and pay any fees. Check connectivity, credentials, billing and permission to send the selected material before calling a provider. Stop if unavailable and never claim that an image was generated.\n\nEach installed child receives the root MIT license. The ui-styling directory also includes Apache-2.0 text and 27 OFL 1.1 texts. IBM Plex Serif and Instrument Serif have embedded credits and license identifiers without separate family-named notices. Preserve the fonts, metadata and included terms."
+      },
+      "zh-CN": {
+        "name": "UI/UX Pro Max",
+        "summary": "7 个可选设计技能，涵盖界面、品牌、设计系统和幻灯片。脚本按需另备 Python 3 或 Node.js，图像 API 需自备密钥并可能收费。",
+        "description": "按需勾选。运行 design-system 前请同时安装 brand 和 ui-styling。design 的品牌、令牌、样式和横幅配色步骤分别需要 brand、design-system、ui-styling 和 ui-ux-pro-max。检查同级目录与脚本路径。缺少依赖时停止相关步骤，可继续手工设计。品牌和令牌脚本需 Node.js，检索和部分设计脚本需 Python 3。Gemini 流程还需 google-genai，部分图像处理需 Pillow。\n\n生成图像可使用 Gemini、Atlas Cloud、MuAPI、MartLLM 或 WorldRouter。服务和工具由用户另行配置，适用各自条款，可能另收费。使用前确认网络、凭据、计费和外发素材授权，缺少条件时不要调用或宣称生成成功。\n\n客户端随每个子项附上根 MIT 许可。ui-styling 另含 Apache-2.0 文本和 27 份 OFL 1.1 文本。IBM Plex Serif 与 Instrument Serif 的版权和许可标识嵌在字体中，没有同名字体通知文件。保留字体、元数据和随附条款。"
+      }
+    },
+    "category": "design",
+    "tags": [
+      "design",
+      "ui",
+      "ux",
+      "design-system",
+      "skill-collection"
+    ]
+  },
+  "release": {
+    "state": "unknown"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-26T00:37:00Z",
+      "precision": "second"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-25",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-25T05:04:59Z",
+      "precision": "second"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "ref": "ff766afaf358fc23462bc1c59a0a94839bfcdee4"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "allowed",
+    "upstreamMaintainer": {
+      "name": "NextLevelBuilder",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "ff766afaf358fc23462bc1c59a0a94839bfcdee4",
+      "reviewedAt": "2026-12-25",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
+    },
+    "listingMaintainer": {
+      "name": "mashagua",
+      "verified": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "Check Node.js for brand and design-system scripts and Node.js/npx for shadcn. Python 3 runs local searches and selected design scripts. Gemini requires google-genai and some image operations require Pillow. Supply these separately."
+      },
+      {
+        "kind": "runtime",
+        "value": "design-system requires brand and ui-styling. Check sibling SKILL.md files and the selected scripts before use. For design, check the sibling for the delegated task, including ui-ux-pro-max for banner colors. Stop affected steps if unavailable."
+      },
+      {
+        "kind": "connection",
+        "value": "Gemini, Atlas Cloud, MuAPI, MartLLM and WorldRouter use separately authorized accounts, provider terms and billing. Check connectivity and credentials. Stop before any unavailable call."
+      },
+      {
+        "kind": "permission",
+        "value": "Confirm project write access and permission to send prompts or brand assets to a provider. A local install grants neither permission nor service access."
+      }
+    ],
+    "requiredClientVersion": "10.0.220"
+  },
+  "spec": {
+    "kind": "skill",
+    "collection": {
+      "role": "parent",
+      "childCount": 7,
+      "children": [
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "banner-design",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/banner-design",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "banner-design",
+                "summary": "Design banners for social media, ads, website heroes, creative assets and print, with optional generated or supplied visuals."
+              },
+              "zh-CN": {
+                "name": "banner-design",
+                "summary": "为社交媒体、广告、网站主视觉、创意物料和印刷设计横幅，可选用生成图或自备素材。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "brand",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/brand",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "brand",
+                "summary": "Define a brand voice and visual identity. Asset and color scripts need Node.js. Select design-system for token generation."
+              },
+              "zh-CN": {
+                "name": "brand",
+                "summary": "品牌语言、视觉识别、资产核验与配色提取。运行脚本需 Node.js，生成设计令牌时请同时选择 design-system。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "design",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/design",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "design",
+                "summary": "Design logos, banners, brand assets and slides. Select the related skills for delegated steps. Image generation needs Python, separate provider credentials and billing."
+              },
+              "zh-CN": {
+                "name": "design",
+                "summary": "设计品牌、标志、横幅和幻灯片。按任务选择相关子技能。生成图像需另配 Python、提供商密钥和计费权限。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "design-system",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/design-system",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "design-system",
+                "summary": "Generate CSS from tokens, check components and prepare slides. Select brand and ui-styling too. Token scripts need Node.js."
+              },
+              "zh-CN": {
+                "name": "design-system",
+                "summary": "从设计令牌生成 CSS、检查组件规范并制作幻灯片。需同时选择 brand 和 ui-styling，令牌脚本需 Node.js。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "slides",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/slides",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "slides",
+                "summary": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas and contextual slide strategies."
+              },
+              "zh-CN": {
+                "name": "slides",
+                "summary": "用 Chart.js、设计令牌、响应式布局、文案公式和情境化幻灯片策略制作 HTML 演示文稿。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "ui-styling",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/ui-styling",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "ui-styling",
+                "summary": "Build interfaces with shadcn/ui, Radix UI and Tailwind CSS. The CLI needs Node.js and npx. Canvas fonts use the OFL. Some credits are embedded in the font files."
+              },
+              "zh-CN": {
+                "name": "ui-styling",
+                "summary": "用 shadcn/ui、Radix UI 和 Tailwind CSS 构建界面。CLI 需 Node.js 与 npx。画布字体采用 OFL，部分版权信息嵌在字体文件中。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "ui-ux-pro-max",
+            "parentId": "ui-ux-pro-max"
+          },
+          "path": ".claude/skills/ui-ux-pro-max",
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "ui-ux-pro-max",
+                "summary": "UI/UX design intelligence for web, mobile and desktop, with local searchable styles, palettes, font pairings, UX guidelines, charts and stack guidance. Requires Python 3.x and no extra packages."
+              },
+              "zh-CN": {
+                "name": "ui-ux-pro-max",
+                "summary": "面向网页、移动端和桌面的 UI/UX 设计智能，提供可检索的风格、配色、字体搭配、UX 指南、图表和栈指南。需本机 Python 3.x，无额外软件包依赖。"
+              }
+            },
+            "tags": []
+          },
+          "release": {
+            "state": "unknown"
+          }
+        }
+      ]
+    }
+  }
+}
