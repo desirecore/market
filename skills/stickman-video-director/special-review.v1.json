@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "codex:static-review",
+  "reviewedBy": "mashagua",
   "reviewedAt": "2026-12-26",
-  "notes": "Listing-only B6 Studio 62 update. Read the four native artifacts, checked their Git modes and byte counts, and matched SHA-256 values against the upstream manifest. Checked the new Python requirements, local subprocess and library loading paths, review flow and the authoring test flagged by diagnostics. No upstream execution, reproducible-build verification, independent sign-off or runtime approval. Keep the previous audio index size exception only.",
+  "notes": "Listing-only caption UTF-8, optional Whisper doctor probe, and Gemini WAV handling update. Read the eight changed install-scope paths, confirmed LICENSE and dependency manifests were unchanged, and rehashed the four native libraries at both pins. No upstream execution, test run, security certification or runtime approval.",
   "allowDeferredStaticMediaAudit": true,
   "allowOutOfScopeRootDependencyCarryForward": true,
   "budgetExemptPaths": [
@@ -12,31 +12,46 @@
     "skills/directing-stickman-videos/assets/b6/studio/requirements.txt": "9d5a5aa51eb9b11fdab71a794fe9e019249d50b9"
   },
   "acceptedBehavioralSecurityReview": {
-    "fromRef": "d0a258a6d01139b2671c23f39d218ad15f287da2",
-    "toRef": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
-    "reviewDoc": "docs/reviews/stickman-video-director-fe587eb7ffb7.md",
+    "fromRef": "fe587eb7ffb79d36af65e1d264fb1878eefe3f0a",
+    "toRef": "cfe229e4ef6dd36febd540c9af40808a14124ed4",
+    "reviewDoc": "docs/reviews/stickman-video-director-cfe229e4ef6d.md",
     "reviewedPaths": [
       "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so",
       "skills/directing-stickman-videos/assets/b6/studio/bin/macos-arm64.dylib",
       "skills/directing-stickman-videos/assets/b6/studio/bin/stage.lib",
       "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll",
-      "skills/directing-stickman-videos/assets/b6/studio/build.py",
-      "skills/directing-stickman-videos/assets/b6/studio/director.py",
-      "skills/directing-stickman-videos/assets/b6/studio/engine.json",
-      "skills/directing-stickman-videos/assets/b6/studio/requirements.txt",
-      "skills/directing-stickman-videos/assets/b6/studio/src/b6.h",
-      "skills/directing-stickman-videos/assets/b6/studio/src/stage.cpp",
-      "skills/directing-stickman-videos/assets/b6/studio/studio.py",
-      "skills/directing-stickman-videos/assets/b6/studio/verify.py",
+      "skills/directing-stickman-videos/references/autopilot-runtime.md",
+      "skills/directing-stickman-videos/scripts/align_captions.py",
       "skills/directing-stickman-videos/scripts/autopilot.mjs",
-      "skills/directing-stickman-videos/scripts/b6-studio.mjs",
-      "skills/directing-stickman-videos/scripts/b6_author/kit.py",
-      "skills/directing-stickman-videos/scripts/b6_author/sound.py",
-      "skills/directing-stickman-videos/scripts/b6_author/stage.py",
-      "skills/directing-stickman-videos/tests/b6_studio_author_test.py"
+      "skills/directing-stickman-videos/scripts/b6_production.py",
+      "skills/directing-stickman-videos/scripts/b8_workflow.py",
+      "skills/directing-stickman-videos/scripts/gemini-media.mjs",
+      "skills/directing-stickman-videos/tests/caption-tools.test.mjs",
+      "skills/directing-stickman-videos/tests/gemini-speech.test.mjs"
     ],
     "nativeLibraries": {
-      "before": {},
+      "before": {
+        "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so": {
+          "mode": "100755",
+          "bytes": 1070504,
+          "sha256": "8bfc425f6e14ded1d2546b5edc33a594e1c61b77b5a159b641d3942f07b1a430"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/macos-arm64.dylib": {
+          "mode": "100755",
+          "bytes": 991504,
+          "sha256": "ee619ab0e6e43c5050317b8fa8266f361a3008ddcfd8bab3948e3e22b96c0141"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/stage.lib": {
+          "mode": "100644",
+          "bytes": 6134,
+          "sha256": "909c9348e3ac885f120d133ca249014bb00c92a5d0e52619a23375b47ccae5d0"
+        },
+        "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll": {
+          "mode": "100755",
+          "bytes": 1084416,
+          "sha256": "4d94865a9efd86c3b70c7074a0ed336e51063201b14b101573efcabea7ae97ce"
+        }
+      },
       "after": {
         "skills/directing-stickman-videos/assets/b6/studio/bin/linux-x64.so": {
           "mode": "100755",
