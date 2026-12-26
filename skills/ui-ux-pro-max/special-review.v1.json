@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-25",
+  "notes": "mashagua explicitly authorized converting skills/ui-ux-pro-max from listing-only to installable on 2026-12-25. Exact-pin collection review of nextlevelbuilder/ui-ux-pro-max-skill at ff766afaf358fc23462bc1c59a0a94839bfcdee4. Root MIT LICENSE is complete (SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014, Copyright (c) 2024 Next Level Builder). The seven selected .claude/skills child directories still lack that complete notice in the upstream tree. Official DesireCore 10.0.220 collection install readback at 2026-12-25T05:06:27Z attached the root LICENSE into every selected child copy; ui-styling kept its own LICENSE.txt and received LICENSE with no rename. ui-styling LICENSE.txt remains Apache-2.0 with an unfilled copyright placeholder; canvas fonts include OFL texts for 27 of 29 families, and IBMPlexSerif plus InstrumentSerif have no matching OFL file. This is not a license exception, security certification, or extension to a later pin. See docs/reviews/ui-ux-pro-max-ff766afaf358.md.",
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "ff766afaf358fc23462bc1c59a0a94839bfcdee4",
+    "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
+    "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2026-12-25T05:06:27Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+    "scopes": [
+      {
+        "path": ".claude/skills/banner-design",
+        "contentDigest": "9f9b2457504d8a07d5f4455c25c6278f3f48c716a62f8b0ac7842ce0e107b0f5",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/brand",
+        "contentDigest": "fca24237b7cbc7c3e7d8cc94eef55efdccc9fd0a8510f223a2e8869f5855ce1d",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/design",
+        "contentDigest": "019b7613d427c0fa3c3073e840db0f8c6d1f15c1cc4a931cf3fed1219734015c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/design-system",
+        "contentDigest": "27219806abd3905380f7e8e1732696140572b706ee069ef487d8297ec47f8d25",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/slides",
+        "contentDigest": "6671265a3b8a9ea2e86dca5be4396817b8466fa4ca210b93b936822f36a9e42c",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/ui-styling",
+        "contentDigest": "f8007fbe79445dea9705f33cd04cacdf2bc766be62693833f4370a2c723765a0",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/ui-ux-pro-max",
+        "contentDigest": "be5f48543ecf421caee55fa5dca18bce3fad59ed8aac10fc4f48e315b4a147cb",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+          }
+        ]
+      }
+    ]
+  }
+}
