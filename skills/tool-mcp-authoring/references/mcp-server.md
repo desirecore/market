@@ -12,7 +12,11 @@ Identify the Agent Service host that accesses the device. A remote server's COM/
 
 ## Attach to your own Agent
 
-The current McpConnectionRequest/Schema defines the accepted request. Through the current permitted local API path, optionally `POST /api/mcp/test-connection` with `{connection: <connection request>}` (on first launch a stdio server may download dependencies, so the connection test can take about two minutes to return; when calling through `HttpRequest`, pass `timeout: 150000`, because the 30-second default ends before the test and returns no failure details or stderr), then `POST /api/agents/<own-id>/mcp-servers`, for example:
+The current McpConnectionRequest/Schema defines the accepted request. If the local API is available and authorized, you can first test the connection with `POST /api/mcp/test-connection` and the body `{connection: <connection request>}`.
+
+A stdio server may download dependencies on first launch, so the test can take about two minutes. The default 30-second wait may expire before you receive failure details and stderr. For this test, pass `timeoutMs: 150000` as a top-level `HttpRequest` argument. Keep it out of the request body. If the tool declares only the legacy name `timeout`, use that key with the same millisecond value. Pass just one declared timeout argument. If the declaration is unclear, do not send requests to probe for support.
+
+Register the service with `POST /api/agents/<own-id>/mcp-servers` using a request body like the following.
 
 ```json
 {

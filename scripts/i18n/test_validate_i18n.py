@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -280,6 +281,24 @@ class WorkforceClarificationDiscoveryTests(unittest.TestCase):
             framework = (directory / "references" / f"requirement-clarification-framework{locale}.md").read_text(encoding="utf-8")
             self.assertIn("needs_input", framework)
             self.assertIn("node.value", framework)
+
+
+class McpConnectionGuideTests(unittest.TestCase):
+    def test_http_request_timeout_in_both_connection_guides(self) -> None:
+        references = VALIDATOR.REPO_ROOT / "skills" / "tool-mcp-authoring" / "references"
+        for filename in ("mcp-server.md", "mcp-server.zh-CN.md"):
+            with self.subTest(filename=filename):
+                guide = (references / filename).read_text(encoding="utf-8")
+                _, _, after_endpoint = guide.partition("POST /api/mcp/test-connection")
+                test_request, register, _ = after_endpoint.partition("POST /api/agents/")
+                self.assertTrue(register)
+                self.assertIn("`HttpRequest`", test_request)
+                # 仅当前字段给出可直接使用的示例，旧名限于兼容说明。
+                self.assertEqual(
+                    re.findall(r"\b(timeoutMs|timeout)\s*:\s*(\d+)", test_request),
+                    [("timeoutMs", "150000")],
+                )
+                self.assertIn("`timeout`", test_request)
 
 
 if __name__ == "__main__":

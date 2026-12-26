@@ -12,7 +12,11 @@
 
 ## 接入自身 Agent
 
-实际连接请求由当前客户端的 McpConnectionRequest/Schema 决定。通过当前获准且可用的本机 API 路径，可以先 `POST /api/mcp/test-connection`，正文 `{connection: <连接请求>}`（stdio 服务端首次启动要下载依赖时，连接测试可能约两分钟才返回；经 `HttpRequest` 调用时传 `timeout: 150000`，缺省 30 秒会先于测试结束，拿不到失败说明与 stderr）；再 `POST /api/agents/<自身 id>/mcp-servers`，正文例如：
+实际连接请求由当前客户端的 McpConnectionRequest/Schema 决定。通过当前获准且可用的本机 API 路径，可以先用 `POST /api/mcp/test-connection` 测试连接，正文为 `{connection: <连接请求>}`。
+
+stdio 服务首次启动可能需要下载依赖，连接测试约两分钟才返回。默认等待 30 秒可能拿不到失败说明和 stderr。用 `HttpRequest` 测试时，在工具顶层传 `timeoutMs: 150000`，不要放进请求正文。如果当前工具只声明旧名 `timeout`，就改用该字段，毫秒数不变。每次只传一个已声明的等待参数。声明不明时不要发请求试探。
+
+用 `POST /api/agents/<自身 id>/mcp-servers` 注册服务。以下是示例请求正文。
 
 ```json
 {
