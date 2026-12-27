@@ -199,7 +199,15 @@ def read_existing_candidate(repository, item_id, pr):
             view[key] = json.loads(data)
             if not isinstance(view[key], dict):
                 raise ValueError('candidate metadata must be an object')
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as error:
+            err_text = f"{error.stdout or ''}\n{error.stderr or ''}"
+            if key == 'audit' and pr.get('isDraft') and (
+                'HTTP 404' in err_text or '"status": "404"' in err_text or 'Not Found' in err_text
+            ):
+                # Blocked Draft PRs for skills without a prior upstream-audit.v1.json on main
+                # legitimately have no receipt file yet; candidate_consistency handles audit=None.
+                view[key] = None
+                continue
             # A refused/failed read is unknown, never proof of a missing or stale receipt.
             raise
     checks = json.loads(run('gh','api',f'repos/{repository}/commits/{head}/check-runs?per_page=100'))

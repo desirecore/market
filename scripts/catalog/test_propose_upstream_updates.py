@@ -188,6 +188,25 @@ class CandidateTests(unittest.TestCase):
         self.assertTrue(any(row['gate']=='candidate-evidence-read' and row['state']=='not_checked' for row in result['coverage'][0]['findings']))
         self.assertNotIn('draft', result)
 
+    def test_read_existing_candidate_tolerates_missing_audit_on_draft_only(self):
+        pr = {'number': 699, 'headRefOid': self.new, 'isDraft': True}
+        def fake_run(*args, **kwargs):
+            target = args[-1]
+            if 'entry.json' in target:
+                return json.dumps(self.entry)
+            if 'catalog-metadata.v1.json' in target:
+                return json.dumps(self.sidecar)
+            if 'upstream-audit.v1.json' in target:
+                raise subprocess.CalledProcessError(1, args, stderr='gh: Not Found (HTTP 404)')
+            if 'check-runs' in target:
+                return json.dumps({'total_count': 0, 'check_runs': []})
+            raise AssertionError(f'unexpected call {args}')
+        with patch.object(proposer, 'run', side_effect=fake_run):
+            view = proposer.read_existing_candidate('desirecore/market', 'sample', pr)
+            self.assertIsNone(view['audit'])
+            with self.assertRaises(subprocess.CalledProcessError):
+                proposer.read_existing_candidate('desirecore/market', 'sample', {**pr, 'isDraft': False})
+
     def test_existing_pr_is_reaudited_without_republishing(self):
         result = self.exercise_publish(audited=False, existing_open=True)
         self.assertNotIn('draft', result)
