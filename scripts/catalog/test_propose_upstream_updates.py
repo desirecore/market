@@ -457,8 +457,8 @@ class CandidateTests(unittest.TestCase):
                     raise subprocess.CalledProcessError(1, args, output='catalog failure')
                 if 'merge' in args and '--no-edit' in args:
                     events.append(('git', 'merge', '--no-edit'))
-                elif args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'edit'), ('gh', 'pr', 'ready')):
-                    events.append(args[:3])
+                elif args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'ready')) or args[:4] == ('gh', 'api', '--method', 'PATCH'):
+                    events.append(args[:4] if args[:2] == ('gh', 'api') else args[:3])
                     if args[:3] == ('gh', 'pr', 'ready'):
                         events.append(('stale_removed', not (cwd / f'docs/update-reviews/sample-{self.new[:12]}.json').exists()))
                 return ''
@@ -476,7 +476,7 @@ class CandidateTests(unittest.TestCase):
         events, cov = self._exercise_promote()
         self.assertIn(('git', 'merge', '--no-edit'), events)
         self.assertIn(('git', 'push', 'origin'), events)
-        self.assertIn(('gh', 'pr', 'edit'), events)
+        self.assertIn(('gh', 'api', '--method', 'PATCH'), events)
         self.assertIn(('gh', 'pr', 'ready'), events)
         self.assertIn(('stale_removed', True), events)
         self.assertEqual(cov[0]['status'], 'audit-passed')
@@ -783,7 +783,11 @@ class CandidateTests(unittest.TestCase):
                     return json.dumps([{'number': 717, 'headRefOid': '1' * 40, 'isDraft': True, 'headRefName': branch}])
                 if args[:3] == ('gh', 'pr', 'view'):
                     return json.dumps({
-                        'commits': [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}],
+                        'commits': [
+                            {'messageHeadline': 'chore(market): 提议更新 sample 上游快照'},
+                            {'messageHeadline': f"Merge commit '{'9' * 40}' into HEAD"},
+                            {'messageHeadline': 'chore(market): 重审通过并更新 sample 上游快照'},
+                        ],
                         'files': [{'path': 'skills/sample/entry.json'}, {'path': 'skills/sample/catalog-metadata.v1.json'}],
                     })
                 if args[:2] == ('git', 'rev-parse'):
@@ -793,8 +797,8 @@ class CandidateTests(unittest.TestCase):
                     return ''
                 if args[:2] == ('git', 'status'):
                     return ' M skills/sample/catalog-metadata.v1.json'
-                if args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'edit'), ('gh', 'pr', 'ready')):
-                    events.append(args[:3])
+                if args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'ready')) or args[:4] == ('gh', 'api', '--method', 'PATCH'):
+                    events.append(args[:4] if args[:2] == ('gh', 'api') else args[:3])
                 return ''
 
             with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
@@ -805,6 +809,7 @@ class CandidateTests(unittest.TestCase):
                  patch('sys.argv', ['propose', str(results_path), '--publish', '--coverage-file', str(root / 'cov.json')]):
                 proposer.main()
             self.assertIn(('git', 'push', 'origin'), events)
+            self.assertIn(('gh', 'api', '--method', 'PATCH'), events)
             self.assertIn(('gh', 'pr', 'ready'), events)
             cov = json.loads((root / 'cov.json').read_text())
             self.assertEqual(cov[0]['status'], 'audit-passed')

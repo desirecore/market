@@ -309,6 +309,8 @@ def _is_automated_draft_only(item_id: str, pr_details: dict) -> bool:
             continue
         if headline.startswith(("Merge branch 'main'", "Merge remote-tracking branch")):
             continue
+        if re.fullmatch(r"Merge commit '[0-9a-f]{40}' into HEAD", headline):
+            continue
         return False
     allowed_files = {
         f"skills/{item_id}/entry.json",
@@ -364,6 +366,7 @@ def promote_verified_draft_pr(
         run("git", "fetch", "origin", branch)
         run("git", "worktree", "add", "--detach", str(checkout), "FETCH_HEAD")
         try:
+            branch_tip_before = run("git", "rev-parse", "HEAD", cwd=checkout)
             try:
                 run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                     "merge", "--no-edit", main_sha, cwd=checkout)
@@ -404,9 +407,12 @@ def promote_verified_draft_pr(
                 return False, f"重审后目录或本地化校验未通过，保持草稿 / Re-audit catalog/i18n validation failed; kept as draft: {detail}"
 
             run("git", "add", "-A", "--", *paths, cwd=checkout)
+            committed = False
             if run("git", "status", "--porcelain", cwd=checkout):
                 run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                     "commit", "-m", f"chore(market): 重审通过并更新 {item_id} 上游快照", cwd=checkout)
+                committed = True
+            if committed or run("git", "rev-parse", "HEAD", cwd=checkout) != branch_tip_before:
                 run("git", "push", "origin", f"HEAD:refs/heads/{branch}", cwd=checkout)
 
             body = Path(tmp) / "body.md"
@@ -414,7 +420,8 @@ def promote_verified_draft_pr(
                 _format_pr_body(item_id, result["ref"], result["head"], paths, audit, promoted=True),
                 encoding="utf-8",
             )
-            run("gh", "pr", "edit", str(pr_number), "--repo", repository, "--body-file", str(body), cwd=checkout)
+            run("gh", "api", "--method", "PATCH", f"repos/{repository}/pulls/{pr_number}",
+                "-F", f"body=@{body}", cwd=checkout)
             run("gh", "pr", "ready", str(pr_number), "--repo", repository, cwd=checkout)
             return True, "已有草稿 PR 按最新 main 规则重审通过，已同步主干并转为 Ready / Existing draft PR passed re-audit under latest main; synced with main and marked ready"
         finally:
