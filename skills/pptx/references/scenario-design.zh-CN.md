@@ -53,3 +53,31 @@ python3 "<skill-dir>/scripts/check_diagram_plan.py" "<workspace>/diagram-plan.js
   ]
 }
 ```
+
+## 可选可编辑 PPTX 导出
+
+当 `check_diagram_plan.py` 校验通过后，可仅凭 Python 3 标准库将图规格导出为原生可编辑的 PowerPoint 圆角矩形节点与绑定连接点的预设折线连接符（`cxnSp`）：
+
+```bash
+python3 "<skill-dir>/scripts/export_diagram_pptx.py" "<workspace>/diagram-plan.json" "<workspace>/diagram.pptx" --font "Arial"
+```
+
+- 输出路径必须是既有目录下的新 `.pptx` 文件名（拒绝覆盖已有文件）；单次输入上限为 1 MiB、最多 40 页图（单图最多 16 个节点、32 条边）。
+- 退出码 `0` 输出单行 JSON 回执（`status: "exported"`、`path`、`sha256`、`plan_sha256`、`page_count`、`pages`、`visual_review: "not_verified"`）；退出码 `2` 返回 `status: "failed"` 及具体错误码。
+
+## 包结构与可选渲染文本核验
+
+使用 `quality_check.py` 校验 OPC 包完整性、内部关系引用、Content-Type 覆盖项、符合 `MS-OI29500` 的预设连接符几何结构、显式字号下限，以及可选的渲染文本召回证据：
+
+```bash
+# 仅做包结构与显式字号静态检查（内存中读取 ZIP/XML，不解包文件、不调用外部程序）：
+python3 "<skill-dir>/scripts/quality_check.py" "<workspace>/diagram.pptx" --min-body-font-pt 12
+
+# 包结构检查 + 调用本地 LibreOffice 与 Poppler 生成页面预览并核验渲染文本召回：
+python3 "<skill-dir>/scripts/quality_check.py" "<workspace>/diagram.pptx" --render-dir "<workspace>/qa" --pages 1,2 --script han
+```
+
+- 退出码 `0`：包结构、连接符预设几何及所选语种（`han`、`lao`、`alphanumeric` 字符召回率 >= 90%）渲染文本核验均通过。
+- 退出码 `3`：包结构通过，但未指定 `--render-dir`、本机缺少 `soffice` / `pdftotext` / `pdftoppm`，或所选页面不含 `--script` 指定文字（渲染状态为 `not_verified`）。
+- 退出码 `2`：包结构、连接符几何或渲染文本核验失败，或检查期间源文件发生变化。
+- **来源可信边界与客户端实测边界**：不传 `--render-dir` 时，`quality_check.py` 仅在内存中解析 ZIP/XML，不释放归档文件也不启动外部进程；传入 `--render-dir` 会使用临时配置目录调用本机 LibreOffice（`soffice --headless`）与 Poppler（`pdftotext`、`pdftoppm`），仅应对本地生成或来源可信的 `.pptx` 启用渲染检查（对外来不可信 `.pptx` 应先维持纯结构检查，或在用户确认的隔离环境中运行）。此外，无头 PDF/PNG 渲染不会验证交互式连线重排；若交付要求移动节点时连线端点随动，仍须在目标 Microsoft PowerPoint 客户端中实际拖动节点确认。
