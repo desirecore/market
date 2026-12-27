@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from visual_assets import GENERATED_BACKENDS
 from style_presets import resolve_style
 
 try:
@@ -207,7 +208,7 @@ def parse_slide(block: str, index: int, count: int) -> dict[str, Any]:
         backend = visual.get("backend", "provided")
         row["visual_slot"] = {
             "backend": backend,
-            "source_type": "imagegen_asset" if backend == "image-2" else "provided_asset",
+            "source_type": "imagegen_asset" if backend in GENERATED_BACKENDS else "provided_asset",
             "status": visual.get("status", "generated"),
             "asset_path": visual["asset"],
             "prompt_record": visual.get("prompt"),

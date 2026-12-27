@@ -1,18 +1,18 @@
 # 原生可编辑 Deck 工作流
 
-从主题、文档或逐页计划新建可编辑 PPTX 时使用本规范。该路线类似 AIPPT 的组件化生成：文字、形状、流程、表格和 Office 图表保持原生可编辑；image-2 负责高价值视觉资产，不生成整页底图。
+从主题、文档或逐页计划新建可编辑 PPTX 时使用本规范。该路线类似 AIPPT 的组件化生成：文字、形状、流程、表格和 Office 图表保持原生可编辑。`GenerateImage` 仅生成独立视觉资产，不生成整页底图。
 
 ## 三档视觉资产策略
 
 在 request、`metadata.json` 和 `analysis/native_deck_spec.json` 中使用同一个 `visual_asset_policy`：
 
-| 策略 | 用途 | image-2 规则 |
+| 策略 | 用途 | 生图规则 |
 |---|---|---|
-| `native-only` | 财务、制度、密集数据、长期维护模板 | 不生成 image-2 资产；页面使用原生对象和用户提供素材 |
+| `native-only` | 财务、制度、密集数据、长期维护模板 | 无需生图，页面使用原生对象和用户提供素材 |
 | `native-image-assisted` | 默认；售前、技术方案、项目汇报 | 按页需要生成封面主视觉、插画、3D 元素或复杂装饰 |
-| `image-led-editable` | 强视觉发布、品牌故事、概念表达 | 至少包含一个 image-2 主视觉，但标题、正文、结构和数据仍必须原生可编辑 |
+| `image-led-editable` | 强视觉发布、品牌故事、概念表达 | 至少包含一个生成的主视觉，但标题、正文、结构和数据仍必须原生可编辑 |
 
-不要把 `native-image-assisted` 理解为每页强制生图。数据页、表格页和普通流程页默认不用 image-2；封面、章节、产品场景和概念页优先评估视觉资产槽。
+不要把 `native-image-assisted` 理解为每页强制生图。数据页、表格页和普通流程页默认无需生图；封面、章节、产品场景和概念页优先评估视觉资产槽。
 
 ## 内容与组件合同
 
@@ -45,7 +45,7 @@
       "title": "企业 AI 知识库解决方案",
       "subtitle": "让可信知识进入业务工作流",
       "visual_slot": {
-        "backend": "image-2",
+        "backend": "generated",
         "source_type": "imagegen_asset",
         "status": "generated",
         "asset_path": "../assets/generated/cover-hero.png",
@@ -56,16 +56,16 @@
 }
 ```
 
-## image-2 资产槽
+## 生成图片的资产槽
 
-需要视觉资产时，先把 `visual_slot` 写入 spec，再使用 Codex `imagegen` 技能生成。提示词和结果必须满足：
+需要视觉资产时，先把 `visual_slot` 写入 spec，再按技能中的生图前检查调用 `GenerateImage`。`backend` 表示素材来源，使用 `generated` 表示生成资产，`provided` 表示已有素材。该字段不指定模型或供应商。提示词和结果必须满足：
 
 - 只生成主视觉、插画、3D 元素、装饰或场景图片，不生成整页 PPT。
 - 不在图片中生成标题、正文、真实数字、表格、页码、Logo、二维码或认证标识。
 - 记录 prompt 文件、输出文件、来源类型和生成状态。
-- `backend=image-2` 时，`source_type` 必须是 `imagegen_asset`，状态必须达到 `generated` 或 `validated`。
+- `backend=generated` 时，`source_type` 必须是 `imagegen_asset`，状态必须达到 `generated` 或 `validated`。
 - 非封面页如果使用视觉资产，显式填写 `bbox_in`，避免覆盖原生内容。
-- 生成失败时标记 `blocked`；不要用程序绘图、原图裁片或占位图冒充 image-2 正式资产。
+- 生成失败时标记 `blocked`；不要用程序绘图、原图裁片或占位图冒充正式生成的资产。
 
 ## 构建与验证
 
@@ -102,11 +102,11 @@ python scripts/build_native_editable_deck.py \
 
 画布导出后不得重新解释布局。必须把画布提交的全部页面 scene 写回 session，再用同一 scene 构建 PPTX。禁止只读取 `cover` 字段、用临时脚本后处理封面，或让未在画布出现的模板布局覆盖画布对象。页数按用户要求建立；例如用户要求 10 页，画布必须先显示并可切换 10 页，然后才能批准导出 10 页 PPTX。
 
-`reports/native-editable-build.json` 必须记录原生形状、connector、表格、Office 图表、图片对象和 image-2 资产数量。`image-led-editable` 没有 image-2 资产时构建必须失败。
+`reports/native-editable-build.json` 必须记录原生形状、connector、表格、Office 图表、图片对象和生成资产数量。为兼容旧报告，`image2_assets` 统计所有生成资产。`image-led-editable` 没有生成资产时构建必须失败。
 
 ## 能力边界
 
 - v1 不生成 SmartArt、对象级动画、音频和讲者备注。
 - Python figure、复杂研究图和照片可以作为独立图片插入，但不能宣称其内部可编辑。
 - Office 图表的数据和图表对象可编辑；复杂视觉优先保证表达质量，不强制全部原生化。
-- image-2 是视觉资产后端，不是事实、数字、Logo 或中文正文后端。
+- 仅生成视觉资产。事实、数字、Logo 和中文正文使用可靠的原件或原生对象。

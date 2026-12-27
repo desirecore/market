@@ -46,7 +46,7 @@ def main() -> None:
     parser.add_argument("--session-id", help="Explicit session id. Default: timestamp-title slug.")
     style_ids = available_style_ids()
     parser.add_argument("--style-id", choices=style_ids or None, help="Built-in style id from styles/catalog.json.")
-    parser.add_argument("--visual-asset-policy", choices=("native-only", "native-image-assisted", "image-led-editable"), help="Image-2 usage policy for native editable decks.")
+    parser.add_argument("--visual-asset-policy", choices=("native-only", "native-image-assisted", "image-led-editable"), help="Visual asset policy for native editable decks.")
     parser.add_argument(
         "--editor-workflow-mode",
         choices=("direct-build", "canvas-first"),

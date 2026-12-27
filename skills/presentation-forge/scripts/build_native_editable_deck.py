@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an AIPPT-style native editable deck with optional image-2 visual assets."""
+"""Build an AIPPT-style native editable deck with optional generated visual assets."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 from build_semantic_deck import fit_contain, hex_to_rgb, patch_theme_east_asian_fonts, set_run_typefaces
+from visual_assets import GENERATED_BACKENDS
 from style_presets import merged_design_tokens, resolve_style
 from validate_design_quality import analyze_design
 
@@ -190,7 +191,7 @@ def add_visual(slide: Any, slot: dict[str, Any], base_dir: Path, default_box: tu
     picture = slide.shapes.add_picture(str(asset_path), Inches(fitted[0]), Inches(fitted[1]), width=Inches(fitted[2]), height=Inches(fitted[3]))
     set_object_name(picture, object_name)
     state["image_objects"] += 1
-    if slot.get("backend") == "image-2":
+    if slot.get("backend") in GENERATED_BACKENDS:
         state["image2_assets"] += 1
 
 
@@ -199,9 +200,9 @@ def validate_visual_slot(slot: dict[str, Any], base_dir: Path, policy: str, slid
     backend = str(slot.get("backend") or "provided")
     source_type = str(slot.get("source_type") or "provided_asset")
     status = str(slot.get("status") or "planned")
-    if policy == "native-only" and backend == "image-2":
+    if policy == "native-only" and backend in GENERATED_BACKENDS:
         errors.append(f"slide_{slide_number}:native_only_rejects_image2")
-    if backend == "image-2":
+    if backend in GENERATED_BACKENDS:
         if source_type != "imagegen_asset":
             errors.append(f"slide_{slide_number}:image2_source_type_must_be_imagegen_asset")
         if status not in {"generated", "validated"}:
@@ -514,7 +515,7 @@ def validate_spec(spec: dict[str, Any], base_dir: Path) -> list[str]:
     slides = spec.get("slides")
     if not isinstance(slides, list) or not slides:
         return [*errors, "slides_missing"]
-    image2_count = 0
+    generated_count = 0
     for expected_number, row in enumerate(slides, start=1):
         number = int(row.get("slide_number", 0))
         if number != expected_number:
@@ -531,8 +532,8 @@ def validate_spec(spec: dict[str, Any], base_dir: Path) -> list[str]:
         visual = row.get("visual_slot")
         if visual:
             errors.extend(validate_visual_slot(visual, base_dir, policy, number))
-            if visual.get("backend") == "image-2":
-                image2_count += 1
+            if visual.get("backend") in GENERATED_BACKENDS:
+                generated_count += 1
         if archetype == "content-structured" and not 2 <= len(row.get("cards", [])) <= 6:
             errors.append(f"slide_{number}:cards_must_be_2_to_6")
         if archetype == "process-flow" and not 3 <= len(row.get("steps", [])) <= 5:
@@ -541,7 +542,7 @@ def validate_spec(spec: dict[str, Any], base_dir: Path) -> list[str]:
             errors.append(f"slide_{number}:metrics_must_be_2_to_5")
         if archetype == "table" and (not row.get("headers") or not row.get("rows")):
             errors.append(f"slide_{number}:table_data_missing")
-    if policy == "image-led-editable" and image2_count == 0:
+    if policy == "image-led-editable" and generated_count == 0:
         errors.append("image_led_editable_requires_image2_asset")
     return errors
 

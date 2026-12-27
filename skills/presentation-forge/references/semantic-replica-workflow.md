@@ -27,7 +27,7 @@ reference
 -> asset_anchors
 -> layout_rules
 -> reference crops / residual redboxes
--> imagegen or API asset grid
+-> GenerateImage asset grid
 -> grid_cut and alpha cleanup
 -> asset_manifest
 -> semantic input preflight
@@ -94,11 +94,11 @@ Generated grids are extraction sheets only. Cut them into one transparent asset 
 
 ## Asset Generation Rules
 
-Every production image asset must be generated with Codex's `imagegen` skill. Use the full reference plus the relevant crop or residual crop as visual context when the tool supports references. Text-only generation is acceptable only for synthetic fixtures or generic demos, not for reference-matched production reconstruction.
+Use `GenerateImage` for production image assets. Supply `provider` and `model` only when explicitly selected by the user. Leave unspecified fields to the client. For reference-matched reconstruction, pass the full reference and the relevant crop or residual crop together. If the selected service cannot accept the required inputs, report the limitation and stop generation. Reserve text-only generation for synthetic fixtures or generic demos.
 
 Do not use LibreOffice, PowerPoint, SVG redraws, programmatic icon drawing, generic icon libraries, or browser screenshots as substitutes for image generation. LibreOffice / PowerPoint / soffice may be used only after the deck is built to render PPTX into PDF/PNG for QA. Label that step as render QA, not image generation.
 
-`api_generated_asset` remains in the schema for compatibility, but do not choose it unless the user explicitly asks for an external image API. `provided_asset` is valid only for user-supplied or licensed assets and synthetic tests; it is not a production replacement for Codex `imagegen`.
+`api_generated_asset` remains in the schema for compatibility, but do not choose it unless the user explicitly asks for an external image API. `provided_asset` is valid only for user-supplied or licensed assets and synthetic tests; it is not a production replacement for `GenerateImage`.
 
 Prompt each grid like this:
 
@@ -136,7 +136,7 @@ If the manifest contains only synthetic `provided_asset` entries, the run proves
 
 Asset grids are a convenience, not the default for every visual. Use grids only for small, similarly sized, low-risk icons where each object is unlikely to cross cell boundaries.
 
-Use standalone Codex `imagegen` calls for:
+Use standalone `GenerateImage` calls for:
 
 - central hero visuals and large 3D objects;
 - shields, devices, dashboards, platform bases, and decorated scenes;

@@ -31,7 +31,7 @@ slides_plan.md + prompts.json
 -> preflight_ppt_environment.py
 -> revision_session.py snapshot
 -> rebuild_slide.py prepare
--> imagegen 或 editable builder 生成目标页
+-> GenerateImage 或 editable builder 生成目标页
 -> rebuild_slide.py commit
 -> 重新封装整套 PPTX
 ```
@@ -46,7 +46,7 @@ slides_plan.md + prompts.json
 
 - `slide_id` 永久稳定，使用 `slide-001` 格式；改标题不能改 ID。
 - 每个 element ID 在页内唯一，bbox 使用像素坐标 `[x, y, width, height]`。
-- `semantic_visual` 是尚未绑定来源的语义视觉；进入可编辑正式构建前转换为 `imagegen_asset` 或有来源记录的 `provided_asset`。
+- `semantic_visual` 是尚未绑定来源的语义视觉；进入可编辑正式构建前转换为 `GenerateImage_asset` 或有来源记录的 `provided_asset`。
 - `scene_hash` 排除自身和构建状态后计算；它决定页面是否失效。
 - 普通版使用 `generation.prompt` 生成整页图；可编辑版读取 `elements` 生成原生文字、容器和独立资产。
 

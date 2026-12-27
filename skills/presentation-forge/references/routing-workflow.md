@@ -7,7 +7,7 @@
 | 路线 | 触发条件 | 必要输入 | 输出承诺 |
 |---|---|---|---|
 | `image-generation` | 图片型 PPTX、PDF、PNG，且不要求对象级编辑 | 内容简报 | 整页图片、图片型 PPTX/PDF |
-| `native-editable-deck` | 从主题或文档新建演示；默认先进入 Markdown 可编辑画布 | 内容简报 | `slides.md`、完整画布、原生文本/形状/表格/Office 图表与可选 image-2 视觉资产 |
+| `native-editable-deck` | 从主题或文档新建演示；默认先进入 Markdown 可编辑画布 | 内容简报 | `slides.md`、完整画布、原生文本/形状/表格/Office 图表与按需生成的视觉资产 |
 | `element-rebuild` | 把已有图片页或截图重建为可编辑对象 | 参考页图片 | 原生文本/形状与独立视觉资产组成的 PPTX |
 | `svg-redraw` | 明确要求 SVG | 参考页图片 | SVG 与预览，不承诺 PowerPoint 对象级编辑 |
 | `native-template-fill` | 原生 PPTX 模板加新内容，要求保留模板设计并填充 | 源 PPTX、新内容 | 直接修改 OOXML 的新 PPTX，不经过整页生图或 SVG |

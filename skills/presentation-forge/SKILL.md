@@ -1,7 +1,8 @@
 ---
 name: presentation-forge
-description: "创建中文商业汇报，从主题、文档或 slides.md 生成原生可编辑 PPTX，提供 Markdown-first 实时画布、样式切换和同版导出，使用 image-2 辅助生成独立视觉资产，把截图或图片型幻灯片重建为可编辑 PPTX/SVG，或用原生 PPTX 模板填充新内容。用户要求制作售前方案、项目汇报、产品介绍、行业分析、培训材料、像 Markdown 一样编辑并导出、AIPPT 式可编辑演示、套用 PowerPoint 模板、图片页转可编辑 PowerPoint、重建幻灯片或输出 SVG 时使用。"
-version: 0.1.1
+description: "创建中文商业汇报，从主题、文档或 slides.md 生成原生可编辑 PPTX，提供 Markdown-first 实时画布、样式切换和同版导出，按需生成独立视觉资产，把截图或图片型幻灯片重建为可编辑 PPTX/SVG，或用原生 PPTX 模板填充新内容。用户要求制作售前方案、项目汇报、产品介绍、行业分析、培训材料、像 Markdown 一样编辑并导出、AIPPT 式可编辑演示、套用 PowerPoint 模板、图片页转可编辑 PowerPoint、重建幻灯片或输出 SVG 时使用。生图需可用且已授权的图像服务，受服务条款和配额限制，可能单独计费。"
+compatibility: "Image generation requires DesireCore GenerateImage and an authorized image service with its own terms, quotas, and possible usage charges."
+version: 0.1.2
 type: procedural
 risk_level: low
 status: enabled
@@ -13,7 +14,7 @@ tags:
   - slides
 metadata:
   author: Ronnie2025
-  updated_at: '2026-10-14'
+  updated_at: '2026-12-28'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -25,7 +26,7 @@ metadata:
       short_desc: 中文 toB 商业汇报 PPT 工作流：整页生图、图片页重建为可编辑 PPTX/SVG、原生模板填充，适配 Codex/Claude Code
       description: >-
         面向中文 toB 商业汇报的 PPT 工作流，支持整页生图、把截图或图片型幻灯片重建为可编辑 PPTX/SVG，或用原生 PPTX
-        模板直接填充新内容。制作售前方案、项目汇报、产品介绍、行业分析、培训材料，或图片页转可编辑 PowerPoint 时使用。
+        模板直接填充新内容。制作售前方案、项目汇报、产品介绍、行业分析、培训材料，或图片页转可编辑 PowerPoint 时使用。生图需可用且已授权的图像服务，受服务条款和配额限制，可能单独计费。
       body: ./SKILL.zh-CN.md
       translated_by: human
     en-US:
@@ -38,9 +39,9 @@ metadata:
         intros, industry analysis, training material, or image-to-editable
         PowerPoint. The skill body is authored in Chinese, so the en-US locale
         intentionally falls back to the shared body and is locked as
-        human-maintained.
+        human-maintained. Generating images requires an authorized image service and is subject to its terms, quotas, and possible additional charges.
       translated_by: human
-      source_hash: 'sha256:49a6a6b6867b2d1b'
+      source_hash: 'sha256:931b506f8bbdaa4d'
       body: ./SKILL.md
 market:
   icon: >-
@@ -73,6 +74,12 @@ market:
 7. **用户明确要求直接导出、不要画布或跳过预览**：走原生可编辑 Deck 的 `direct-build`；默认使用 `native-image-assisted`，文字、结构、表格和图表保持原生。
 
 路径可以串联：先用整页生图 PPT 形成视觉页；如果后续需要编辑或复用，再把单页 PNG 交给元素重组或 SVG 拆解继续处理。从零新做演示时默认进入 Markdown-first Canvas；已有图片页要求可编辑时走元素重组。SVG 拆解不是默认的 PPT 可编辑路线。
+
+## 生图前检查
+
+- 整页生图、参考图重建和独立视觉资产生成统一调用 `GenerateImage`。`provider` 和 `model` 仅在用户明确指定对应项时传入。未指定的项省略，由客户端按用户设置的默认算力和当前可用服务选择。`visual_slot.backend` 只记录素材来源。
+- 调用前确认工具可用、服务已授权，并按当前模型目录核对所需能力。生图受服务条款和配额限制，可能单独计费。需要传入参考图时，确认素材已获授权且所选模型支持所需的图片输入。
+- 工具或服务未就绪、能力不匹配或额度不足时，暂停生图并说明原因和解决办法。不要擅自更换用户指定的服务、模型或丢弃参考图。仅使用原生对象和已有素材的流程可独立执行。
 
 ## 路由判断
 
@@ -212,8 +219,8 @@ canvas-first 必须展示用户要求的完整页数并逐页可切换：用户�
 3. 根据 `outline_review_mode` 处理计划：`continuous` 直接继续；`explicit` 将 `slides_plan.md` 交给用户并等待确认。需要修改文案时只修改 Markdown；任何 JSON 都是派生产物，不作为人工编辑源。
 4. 按 [references/prompt-patterns.md](references/prompt-patterns.md) 将计划编译为结构化 `prompts.json`。每页记录 `slide_number`、`page_type`、`style_id`、`layout_id`、`layout_intent`、完整 `prompt`、参考图和生成状态；禁止只保存无法映射回页码的散装 prompt 文本。
 5. 先生成 1 页视觉冒烟：默认封面；如果封面信息简单而其他页面风险更高，选择架构页、数据页或信息最密集的代表页。向用户展示样张并等待确认后再生成全量。只有用户明确要求跳过、或整套只有 1 页时，才可跳过确认。
-6. 用户确认冒烟页后，调用 imagegen 生成其余 16:9 整页图。中文少而大，避免密集表格和小字号脚注；已通过的页面不要因局部问题一起重生。
-7. 可以使用用户提供或明确授权的真实公司 Logo。用透明 PNG 或 SVG 原文件在后处理阶段叠加，不交给 imagegen 生成或仿造；未提供 Logo 时只预留位置。
+6. 用户确认冒烟页后，调用 `GenerateImage` 生成其余 16:9 整页图。中文少而大，避免密集表格和小字号脚注；已通过的页面不要因局部问题一起重生。
+7. 可以使用用户提供或明确授权的真实公司 Logo。用透明 PNG 或 SVG 原文件在后处理阶段叠加，不交给 `GenerateImage` 生成或仿造；未提供 Logo 时只预留位置。
 8. 用 `scripts/package_image_deck.py` 或 `make pack` 封装 PPTX；PDF 由最终页 PNG 直接合并，可选输出每页 PNG 和 contact sheet。
 9. 检查页数、尺寸、文字可读性、Logo 位置、伪 Logo、敏感信息和明显错字，并把结果写入 session 的 `reports/` 与 `metadata.json`。
 
@@ -235,35 +242,35 @@ canvas-first 必须展示用户要求的完整页数并逐页可切换：用户�
 核心判断：
 
 - 文本、标题、卡片、容器、分隔线、普通结构箭头：优先做 PPT 原生对象。
-- 图标、徽章、3D 装饰、复杂箭头、插画、设备图、UI 装饰：必须用 Codex 的 `imagegen` 技能生成独立透明资产。
+- 图标、徽章、3D 装饰、复杂箭头、插画、设备图、UI 装饰：必须用 `GenerateImage` 生成独立透明资产。
 - 原图、截图、硬裁 crop 只能作为参考和中间素材，不能作为最终整页背景或带残边的最终对象。
 - 生产级元素重组默认只接受 `imagegen_asset`。`api_generated_asset` 仅在用户明确指定外部图像 API 时使用；`provided_asset` 只用于用户已提供素材、合规素材库或明确标注的 synthetic/demo 试跑。
 - 只有在资产有合规来源记录，并且一语义单元一透明 PNG 插入 PPT 后，才算元素重组资产；不能把程序化近似图标、通用图标库、原图 crop 或提示词占位图当成正式元素重组资产。
 
 完整跑触发规则：
 
-- 用户说“完整跑”“正式跑”“完整 imagegen 元素重组”“不要试跑版”“不要 provided_asset”“高保真元素拆解”等表达时，必须进入完整元素重组模式。
-- 完整元素重组模式下，所有语义视觉资产必须通过 Codex `imagegen` 基于整页参考图 + 局部 crop/residual crop 生成，并在 `asset_manifest.json` 中标记为 `imagegen_asset`。
-- 完整元素重组模式下，禁止静默降级为 `provided_asset`、程序画图、SVG 重画、图标库拼装或原图 crop。若 imagegen 调用失败、资产不合格、切图失败或无法继续，直接报告阻塞点、已完成文件和下一步，不要把降级版说成完整完成。
-- 如果用户只是说“试试”“验证链路”“跑通工具链”“先看结构”，可以交付明确标注的结构预览或 synthetic demo；报告里必须写清它不是完整 imagegen 元素重组。
+- 用户说“完整跑”“正式跑”“完整元素重组”“不要试跑版”“不要 provided_asset”“高保真元素拆解”等表达时，必须进入完整元素重组模式。
+- 完整元素重组模式下，所有语义视觉资产必须通过 `GenerateImage` 基于整页参考图 + 局部 crop/residual crop 生成，并在 `asset_manifest.json` 中标记为 `imagegen_asset`。
+- 完整元素重组模式下，禁止静默降级为 `provided_asset`、程序画图、SVG 重画、图标库拼装或原图 crop。若 `GenerateImage` 调用失败、资产不合格、切图失败或无法继续，直接报告阻塞点、已完成文件和下一步，不要把降级版说成完整完成。
+- 如果用户只是说“试试”“验证链路”“跑通工具链”“先看结构”，可以交付明确标注的结构预览或 synthetic demo；报告里必须写清它不是完整元素重组。
 
 图片生成硬规则：
 
-- 所有涉及图片生成、视觉资产生成、透明资产生成的步骤，默认且优先使用 Codex 的 `imagegen` 技能；不要用 LibreOffice、SVG 重画、程序画图、图标库拼装或其他渲染工具冒充生图。
+- 生成图片、视觉资产和透明资产均使用 `GenerateImage`。不要用 LibreOffice、SVG 重画、程序画图、图标库拼装或其他渲染工具冒充生图。
 - `api_generated_asset` 只保留为兼容字段，除非用户明确要求指定外部 API，否则不要主动选择。
 - `provided_asset` 只适合用户已提供的合规素材、明确授权素材库或 synthetic demo；不能把程序化图标、通用图标库或原图硬裁片当作生产级视觉复刻资产。
 - LibreOffice / PowerPoint / soffice 这类工具只能用于把已生成的 PPTX 渲染成 PDF/PNG 做验收预览，不能用于生成图片资产。使用时要明确标记为“渲染 QA”，不是“图片生成”。
-- 大尺寸中心视觉、跨格 3D 元素、复杂箭头、装饰性底座和高风险关键资产必须单独调用 `imagegen` 生成；不要塞进一个大 asset grid 再等分切。
+- 大尺寸中心视觉、跨格 3D 元素、复杂箭头、装饰性底座和高风险关键资产必须单独调用 `GenerateImage` 生成；不要塞进一个大 asset grid 再等分切。
 
-能力预检：开始完整元素重组前，确认 imagegen 可用、所有参考图可读取、目标目录可写、Pillow 与 python-pptx 可导入，并确认存在 PPTX 渲染工具。任一生产级依赖缺失时，先报告缺口和可执行的修复方式，不要静默改成交付标准更低的路线。
+能力预检：开始完整元素重组前，确认 `GenerateImage` 可用、所有参考图可读取、目标目录可写、Pillow 与 python-pptx 可导入，并确认存在 PPTX 渲染工具。任一生产级依赖缺失时，先报告缺口和可执行的修复方式，不要静默改成交付标准更低的路线。
 
 执行步骤采用 v4/v5 验证过的生产链路：
 
 1. 建立项目目录，保存参考图为 `reference_page_*.png`。
 2. 建立 `visual_inventory.json`，按文本、容器、图标、箭头、装饰、3D 元素等对象做页面清单。
 3. 建立 `asset_anchors.json` 和 `layout_rules.json`，记录每个待生成资产的 bbox、含义、目标尺寸、层级、字体策略、禁用媒体和 diff 阈值。
-4. 为资产写 `prompts/assets_cycle_*.jsonl` 或 prompt pack。每条 prompt 必须绑定整页 reference 和相关 crop/residual crop，明确对象顺序、grid 行列、纯色背景、无文字、无数字、无标签、无水印、无卡片框、无周边页面碎片；完整元素重组时必须实际调用 Codex `imagegen` 生成独立资产或 isolated asset grid。小图标可以成组生成；中心大视觉和复杂元素必须单独生成。
-5. 用 `scripts/grid_cut.py` 或 `make cut` 从合格 generated grid 切成一个元素一个透明 PNG，并生成 `asset_manifest.json`。如果切出的资产贴边、被截断、带绿边、含相邻元素，必须废弃并重新用 `imagegen` 单独生成。
+4. 为资产写 `prompts/assets_cycle_*.jsonl` 或 prompt pack。每条 prompt 必须绑定整页 reference 和相关 crop/residual crop，明确对象顺序、grid 行列、纯色背景、无文字、无数字、无标签、无水印、无卡片框、无周边页面碎片；完整元素重组时必须实际调用 `GenerateImage` 生成独立资产或 isolated asset grid。小图标可以成组生成；中心大视觉和复杂元素必须单独生成。
+5. 用 `scripts/grid_cut.py` 或 `make cut` 从合格 generated grid 切成一个元素一个透明 PNG，并生成 `asset_manifest.json`。如果切出的资产贴边、被截断、带绿边、含相邻元素，必须废弃并重新用 `GenerateImage` 单独生成。
 6. 必要时用 `scripts/clean_assets.py` 清理透明边缘、小碎片和残留底色。不能把带残字、残框、硬边的 crop 直接插入 PPT。
 7. 用 `scripts/validate_semantic_inputs.py` 或 `make semantic-preflight` 做 build 前校验，确认 inventory、manifest、anchors 和资产文件对齐。
 8. 用 `scripts/build_semantic_deck.py` 从 `visual_inventory.json` 和 `asset_manifest.json` 构建 PPTX：文本、卡片、容器和结构走 PPT 原生对象；图标、箭头和装饰元素走独立透明资产。构建时必须输出 `build_report.json`，其中包含每个文本框的原始字号、自动适配后字号、估算溢出比例、bbox、父容器、z-index 和图片 fit 结果。
@@ -278,7 +285,7 @@ canvas-first 必须展示用户要求的完整页数并逐页可切换：用户�
 - 重要图标、箭头、装饰元素可单独选中、移动、替换。
 - 没有整页参考图作为最终媒体。
 - 没有带残字、残框、硬边的原图裁片。
-- 没有用非 Codex imagegen 的方式生成生产级图片资产；LibreOffice 等仅可作为渲染验收工具。
+- 生产级图片资产均由 `GenerateImage` 生成。LibreOffice 等仅可作为渲染验收工具。
 - 输出 manifest、渲染预览、对比图和验证报告。
 - `visual_inventory.json` 与 `asset_manifest.json` 对齐：每个语义视觉资产都有合规来源、真实文件和 PPT 插入对象。
 - 完整元素重组模式下，`asset_manifest.json` 中的语义视觉资产应为 `imagegen_asset`；除用户显式提供素材外，出现 `provided_asset` 必须降级标注为结构预览或 demo。
@@ -326,11 +333,11 @@ v1 不支持重复克隆同一源页、替换图片、编辑图表/SmartArt、�
 
 1. 建立 session，确认 `visual_asset_policy`：默认 `native-image-assisted`，可选 `native-only` 或 `image-led-editable`。
 2. 按 `outline_review_mode` 处理 `slides_plan.md`；连续模式直接建立 `analysis/native_deck_spec.json`，显式审阅模式等待确认后再建立。每页选择一个 v1 原型并登记原生组件和可选 `visual_slot`。
-3. 需要视觉资产时，调用 Codex `imagegen` 技能使用 image-2 生成独立图片；禁止让 image-2 生成整页、正文、真实数字、表格、Logo 或页码。
+3. 需要视觉资产时，调用 `GenerateImage` 生成独立图片。禁止生成整页、正文、真实数字、表格、Logo 或页码。
 4. 先通过 Anti-AI-slop 设计门，再用 `scripts/build_native_editable_deck.py` 生成原生文本、形状、流程、表格、Office 图表和独立图片对象。首次构建后运行 `scripts/sync_canvas_scene.py`，把原生对象同步为 scene element v2。
 5. 依次完成字体、排版、可编辑性、渲染预览和人工视觉检查，再进入统一质量门。
 
-`native-image-assisted` 不等于每页强制生图：封面、章节和概念页优先使用 image-2；流程、表格和数据页默认优先原生对象。`image-led-editable` 必须至少包含一个有 prompt 记录的 image-2 资产，但仍不得用整页图片冒充可编辑页面。
+`native-image-assisted` 不等于每页强制生图：封面、章节和概念页优先考虑生成独立视觉资产；流程、表格和数据页默认优先原生对象。`image-led-editable` 必须至少包含一个有 prompt 记录的生成资产，但仍不得用整页图片冒充可编辑页面。
 
 ## 可视化编辑器接入
 
@@ -359,7 +366,7 @@ python scripts/compile_slides_markdown.py --session <session> --build-preview --
 - 新做 PPT 必须以 `slides_plan.md` 作为内容源、以 `prompts.json` 作为逐页生成记录，并在独立 session 内工作。
 - Markdown-first Canvas 例外：`slides.md` 是人工内容源，`slides_plan.md` 与 `prompts.json` 由编译器派生，禁止同时手工维护三份内容。
 - 大纲默认连续执行；只有用户明确要求审阅或等待确认时才展示并暂停。必须在 metadata 记录 `outline_review_mode` 与 `outline_approval`，不得把没有要求确认的用户默认拦在大纲阶段。
-- 新做可编辑 PPTX 必须记录 `visual_asset_policy`；image-2 资产必须登记为独立 `visual_slot` 并保留 prompt 记录。
+- 新做可编辑 PPTX 必须记录 `visual_asset_policy`。生成的图片资产必须登记为独立 `visual_slot` 并保留 prompt 记录。
 - 可编辑 PPTX 默认记录 `gui_validation_mode: final-only`；中间只输出 PNG 预览和静态报告，最终 artifact 完成后才允许一次 PowerPoint 真实渲染。用户明确要求逐轮渲染时才使用 `eager`；`never` 必须在交付中说明未做真实 PowerPoint 验收。
 - 全量生图前必须完成单页视觉冒烟并获得确认，除非用户明确要求跳过或整套只有 1 页。
 - 每次交付都说明最终文件、可编辑范围、已知限制和 QA 结果。
@@ -377,6 +384,6 @@ python scripts/audit_public_skill.py --root .
 - 不编造数字、来源、标准、客户名或证据。
 - 不把图片型 PPT 说成可编辑 PPT。
 - 不把 SVG 嵌入说成 PowerPoint 对象级可编辑。
-- 不让 imagegen 生成真实 Logo、二维码、证书、印章或品牌标识。
-- 原生可编辑模式下，不让 image-2 生成整页 PPT、中文正文、表格和可追责数据；image-2 只作为独立视觉资产后端。
+- 不让 `GenerateImage` 生成真实 Logo、二维码、证书、印章或品牌标识。
+- 原生可编辑模式下，仅生成独立视觉资产，禁止生成整页 PPT、中文正文、表格和可追责数据。
 - 元素重组模式下，原图 crop 只能是中间参考，不是最终资产。

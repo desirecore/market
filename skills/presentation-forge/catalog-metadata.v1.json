@@ -11,12 +11,12 @@
       "zh-CN": {
         "name": "Presentation Forge",
         "summary": "中文 toB 商业汇报 PPT 工作流：整页生图、图片页重建为可编辑 PPTX/SVG、原生模板填充，适配 Codex/Claude Code",
-        "description": "面向中文 toB 商业汇报的 PPT 工作流，支持整页生图、把截图或图片型幻灯片重建为可编辑 PPTX/SVG，或用原生 PPTX 模板直接填充新内容。制作售前方案、项目汇报、产品介绍、行业分析、培训材料，或图片页转可编辑 PowerPoint 时使用。"
+        "description": "面向中文 toB 商业汇报的 PPT 工作流，支持整页生图、把截图或图片型幻灯片重建为可编辑 PPTX/SVG，或用原生 PPTX 模板直接填充新内容。制作售前方案、项目汇报、产品介绍、行业分析、培训材料，或图片页转可编辑 PowerPoint 时使用。生图需可用且已授权的图像服务，受服务条款和配额限制，可能单独计费。"
       },
       "en-US": {
         "name": "Presentation Forge",
         "summary": "Chinese toB business-presentation workflow — image decks, rebuild slides into editable PPTX/SVG, native template filling",
-        "description": "Chinese toB business-presentation workflow: full-page image decks, rebuilding image/screenshot slides into editable PPTX/SVG, and native PPTX template filling. Use for pre-sales decks, project reports, product intros, industry analysis, training material, or image-to-editable PowerPoint. The skill body is authored in Chinese, so the en-US locale intentionally falls back to the shared body and is locked as human-maintained."
+        "description": "Chinese toB business-presentation workflow: full-page image decks, rebuilding image/screenshot slides into editable PPTX/SVG, and native PPTX template filling. Use for pre-sales decks, project reports, product intros, industry analysis, training material, or image-to-editable PowerPoint. The skill body is authored in Chinese, so the en-US locale intentionally falls back to the shared body and is locked as human-maintained. Generating images requires an authorized image service and is subject to its terms, quotas, and possible additional charges."
       }
     },
     "category": "creative",
@@ -30,13 +30,13 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-28",
       "precision": "day"
     },
     "releasePublishedAt": {
