@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-27",
+  "notes": "Isolated DesireCore v10.0.220 staging and commit readback of skills/apple-notes at 6ddf5a6106c18c4cf803a601b3a099e497d943fb using stageMarketSkillDirectory with requiredRootNotice and commitStagedSkillDirectory (commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990). Verified installed contentDigest and root MIT LICENSE (SHA-256 9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4) on disk with allowCarryForwardWhenUnchanged=true, and enabled allowOutOfScopeRootDependencyCarryForward=true because skills/apple-notes is a standalone Markdown guide subdirectory that does not use openclaw's root package.json.",
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "6ddf5a6106c18c4cf803a601b3a099e497d943fb",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-27T02:10:53Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+    "scopes": [
+      {
+        "path": "skills/apple-notes",
+        "contentDigest": "c8acf85cec1bd13a5135cf388334a4451a17d6b26777f88e82ed59d11c8ab707",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4"
+          }
+        ]
+      }
+    ]
+  }
+}
