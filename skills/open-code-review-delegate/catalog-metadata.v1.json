@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "open-code-review-delegate"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "en-US": {
+        "name": "Open Code Review (Delegate)",
+        "summary": "Review workspace changes, commits, branch comparisons, or PR ranges using the host agent's own model without separate OCR LLM credentials: local ocr CLI selects files and resolves rules while the host reviews defects and behavior changes. Requires local @alibaba-group/open-code-review (ocr CLI, Git >= 2.41)."
+      },
+      "zh-CN": {
+        "name": "Open Code Review（宿主委托模式）",
+        "summary": "无需为 OCR 单独配置模型密钥：由本地 ocr CLI 负责筛选变更文件与匹配多语言规则集，直接委托当前宿主 Agent 模型执行缺陷、安全与行为变更审查（默认只读，经确认后修复）。需本地安装 @alibaba-group/open-code-review（ocr CLI，Git >= 2.41）。"
+      }
+    },
+    "category": "development",
+    "tags": [
+      "code-review",
+      "delegate",
+      "static-analysis",
+      "alibaba"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.0.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-27T08:59:09Z",
+      "precision": "second"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-27",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-27T08:59:09Z",
+      "precision": "second"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/alibaba/open-code-review.git",
+      "path": "skills/open-code-review-delegate",
+      "ref": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "Apache-2.0",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "allowed",
+    "upstreamMaintainer": {
+      "name": "alibaba",
+      "url": "https://github.com/alibaba/open-code-review",
+      "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e",
+      "reviewedAt": "2026-12-27",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "Requires Git >= 2.41 and the ocr CLI installed separately by the user (npm install -g @alibaba-group/open-code-review or official GitHub release binary). Does not require a separate OCR LLM endpoint; uses the host agent's existing model session and quota, plus authenticated GitHub CLI (gh) only when fetching remote GitHub PR commit ranges."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}
