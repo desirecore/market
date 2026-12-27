@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-11",
-  "notes": "Exact-pin read-only review of khazix-skills 76fc0f8e8245 -> d7d6b2b20e63 (replacing draft #513). Root MIT LICENSE (sha256 b7f53d07ea4ae2eef26a4f8b28cb7d4df95586e2aa713df408f1ffde9f5a0fea) and aihot/LICENSE (sha256 0fa36ff9f01aaa76bce32e5ebe7aa131efb315d1505822e7c11010855f218658) are byte-identical. Collection grows from 6 to 7 members with new child agent-cast (pure Python stdlib cast.py invoking user-consented local AI CLIs via subprocess list args; no direct network/HTTP client, no shell=True, no secrets stored in config; bilingual override added in collection-child-overrides.json). The neat-freak/evals/ tree (including the 5 previously excluded AGENTS.md symlinks and the 4 auth/.env fixture paths flagged by authorization-config-network-review) moved out of install scope into tests/evals/neat-freak/. aihot/SKILL.md adds --compressed to curl; all 6 existing children keep unchanged frontmatter. Collection install-copy readback at 2026-12-11T02:56:13Z ran official DesireCore v10.0.220 in a clean isolated DESIRECORE_HOME across all 7 children: 6 received LICENSE and aihot received LICENSE.collection-root (sourceName LICENSE, preserving aihot/LICENSE). No carry-forward enabled. No upstream code was executed. See docs/reviews/khazix-skills-d7d6b2b20e63.md.",
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2026-12-27",
+  "notes": "Static frontmatter sync for d7d6b2b20e6372e9be012d57897b7113d49b4f96 -> ccc441b85914c02d72455ab00bbe0e79b755dcb3. Accepted frontmatter hashes were rebound to the new pin. This is automated static-diff evidence, not a human review, license decision, security certification, or runtime acceptance, and it does not extend to later pins.",
   "excludePaths": [
     "neat-freak/evals/fixtures/eval-1-routine-dev-sync/workspace/taskflow/AGENTS.md",
     "neat-freak/evals/fixtures/eval-2-memory-conflict/workspace/notesapp/AGENTS.md",
@@ -32,7 +32,7 @@
     "hv-analysis": "eb985380ccc9985f41a92f14c36bf010b4370825da99a360145b1d1c722fc948",
     "khazix-writer": "36eeffc66bddf33e2c8d50cbad6d5f90b641d16d0a8618994f55d0bfdda27241",
     "leader": "04b94e017b015c370abf1e8f5298ba8146a3bcec451d2497c51c252dc0e357f8",
-    "neat-freak": "6b815c7ddca78ee0b8be6c99158c6fbfe417ed24fde179b4a200e430ed7ea3dd"
+    "neat-freak": "ab97928a7b786b5ad5e80fac8faa40d459cae347815307a48bfabc908dd88c36"
   },
   "acceptedBehavioralSecurityReview": {
     "fromRef": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",

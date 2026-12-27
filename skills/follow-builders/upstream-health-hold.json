@@ -1,0 +1,9 @@
+{
+  "statuses": [
+    "outdated"
+  ],
+  "ref": "da72705e80b815d08538e3d19afc0e3accf36971",
+  "head": "c0e1d9d58984ed733ef1c6cb47d6ae9a68fe2e88",
+  "reviewedAt": "2026-12-27",
+  "reason": "Independent rights and install-scope review of pinned commit da72705e80b815d08538e3d19afc0e3accf36971 (desirecore/market#712; docs/reviews/follow-builders-da72705-20261227.md) confirmed that the whole-repository Git install scope bundles root third-party feed snapshots (including a ~119,084-character third-party podcast transcript field in feed-podcasts.json and posts in feed-x.json), while upstream still has no standalone LICENSE file and upstream feed-license inquiry zarazhangrui/follow-builders#97 remains unanswered. acceptedDataOnlyLicenseException has been retired and governance set to listing-only / verify-package-terms until upstream provides an explicit standalone license plus a code-only skill subdirectory (or client-side install path filtering is verified and desirecore/desirecore#9822 is resolved)."
+}

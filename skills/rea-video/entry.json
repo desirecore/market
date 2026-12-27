@@ -34,7 +34,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/JuneYaooo/rea-video.git",
     "repoBranch": "main",
-    "ref": "f5226aeb83968d03dc2f6a557e119accb34c44e9",
+    "ref": "45b788fa480f45681f06043e887c795c120e3b2b",
     "path": "skills/rea-video"
   },
   "requiredClientVersion": "10.0.220"
