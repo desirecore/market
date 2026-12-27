@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-26",
-  "notes": "Exact-pin collection review of nextlevelbuilder/ui-ux-pro-max-skill from ff766afaf358fc23462bc1c59a0a94839bfcdee4 to 90e9891cddb678badb49465bb1ebf26bdb868f07. Root MIT LICENSE remains complete and byte-identical (1075 bytes, SHA-256 738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014). The seven selected .claude/skills child directories are unchanged as a membership set and still lack that complete notice in the upstream tree. Isolated DesireCore v10.0.220 staging readback at 2026-12-26T02:27:36Z attached the root LICENSE into every selected child copy; ui-styling kept its own LICENSE.txt (SHA-256 58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd) and received LICENSE with no rename. Because ui-styling still carries LICENSE.txt, this readback does not enable allowCarryForwardWhenUnchanged and is bound only to the current pin. Installed-scope content changes are limited to design HTML escaping and ui-ux-pro-max search matching plus tests. This is not a license exception, security certification, or extension to a later pin. See docs/reviews/ui-ux-pro-max-90e9891cddb6.md.",
+  "reviewedAt": "2026-12-27",
+  "notes": "Exact-pin collection review of nextlevelbuilder/ui-ux-pro-max-skill from ff766afaf358fc23462bc1c59a0a94839bfcdee4 to 90e9891cddb678badb49465bb1ebf26bdb868f07, with conditional root-LICENSE carry-forward enabled (ui-styling/LICENSE.txt is non-colliding and verified byte-identical across hops) and read-only static behavioral review of tailwind_config_gen.py @config stdout hint for 90e9891cddb6 -> 6ee57c6a2942 (see docs/reviews/ui-ux-pro-max-90e9891cddb6.md and docs/reviews/ui-ux-pro-max-6ee57c6a2942.md).",
   "acceptedClientAttachedNotices": {
     "sourceRef": "90e9891cddb678badb49465bb1ebf26bdb868f07",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
     "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
     "observedAt": "2026-12-26T02:27:36Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
@@ -89,6 +90,15 @@
           }
         ]
       }
+    ]
+  },
+  "acceptedBehavioralSecurityReview": {
+    "fromRef": "90e9891cddb678badb49465bb1ebf26bdb868f07",
+    "toRef": "6ee57c6a2942d0ab868b022229f5a20c306e9f9a",
+    "reviewDoc": "docs/reviews/ui-ux-pro-max-6ee57c6a2942.md",
+    "reviewedPaths": [
+      ".claude/skills/ui-styling/scripts/tailwind_config_gen.py",
+      ".claude/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py"
     ]
   }
 }
