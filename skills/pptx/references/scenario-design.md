@@ -51,3 +51,31 @@ Example with a real return after correction:
   ]
 }
 ```
+
+## Optional editable PPTX export
+
+Once `check_diagram_plan.py` passes, export the plan as native editable PowerPoint rounded-rectangle nodes and endpoint-bound preset elbow connectors (`cxnSp`) using Python 3 standard library only:
+
+```bash
+python3 "<skill-dir>/scripts/export_diagram_pptx.py" "<workspace>/diagram-plan.json" "<workspace>/diagram.pptx" --font "Arial"
+```
+
+- Output path must be a new `.pptx` filename inside an existing directory (existing files are never overwritten). Plans are capped at 1 MiB and 40 diagrams (up to 16 nodes and 32 edges per diagram).
+- Exit `0` prints a single-line JSON receipt (`status: "exported"`, `path`, `sha256`, `plan_sha256`, `page_count`, `pages`, `visual_review: "not_verified"`). Exit `2` reports `status: "failed"` with an error `code` and details.
+
+## Package and optional rendered-text check
+
+Run `quality_check.py` to verify OPC package integrity, internal relationships, content-type overrides, ECMA-376 preset connector geometry (`MS-OI29500`), explicit font sizes, and optional rendered-text recall:
+
+```bash
+# Structural and explicit-typography check only (in-memory ZIP/XML, no external tools):
+python3 "<skill-dir>/scripts/quality_check.py" "<workspace>/diagram.pptx" --min-body-font-pt 12
+
+# Structural check plus headless LibreOffice + Poppler rendered-text and PNG preview evidence:
+python3 "<skill-dir>/scripts/quality_check.py" "<workspace>/diagram.pptx" --render-dir "<workspace>/qa" --pages 1,2 --script han
+```
+
+- Exit `0`: package checks and requested rendered-text evidence (`han`, `lao`, `alphanumeric` character recall >= 90%) passed.
+- Exit `3`: package structure passed, while rendering was not requested (`--render-dir` omitted), `soffice` / `pdftotext` / `pdftoppm` was unavailable, or a requested `--script` was absent from native slide text.
+- Exit `2`: package, connector-geometry, or rendered-text verification failed, or the `.pptx` file changed during inspection.
+- **Trust and client verification boundary**: Without `--render-dir`, `quality_check.py` inspects ZIP entries in memory without extracting files or launching subprocesses. Passing `--render-dir` runs local LibreOffice (`soffice --headless`) and Poppler (`pdftotext`, `pdftoppm`) in a temporary user profile; only use `--render-dir` on locally generated or trusted `.pptx` files (or inside an explicitly isolated environment after user review for untrusted external files). Headless rendering leaves `visual_review` unverified and does not test interactive connector reflow—when moving nodes with attached connectors is a delivery requirement, drag nodes directly in the target Microsoft PowerPoint client to confirm.

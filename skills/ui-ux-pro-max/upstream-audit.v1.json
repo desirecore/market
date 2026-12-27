@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-26T02:27:59Z",
+  "reviewedAt": "2026-12-27T03:19:11Z",
   "source": {
     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-    "previousRef": "ff766afaf358fc23462bc1c59a0a94839bfcdee4",
-    "ref": "90e9891cddb678badb49465bb1ebf26bdb868f07",
+    "previousRef": "90e9891cddb678badb49465bb1ebf26bdb868f07",
+    "ref": "6ee57c6a2942d0ab868b022229f5a20c306e9f9a",
     "paths": [
       ".claude/skills/banner-design",
       ".claude/skills/brand",
@@ -28,8 +28,8 @@
     ".claude/skills/ui-styling/LICENSE.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
   },
   "observedVersions": {},
-  "contentManifestSha256": "d46ae0925ad572c168f1a1379984d2bb9c4403440b403511f04ebe34cf247310",
-  "fileCount": 296,
+  "contentManifestSha256": "6526b85f4615adc3c79a593ab5bdbd31c56f1eafe3109ecdf70aacafb29a2264",
+  "fileCount": 295,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
@@ -38,7 +38,7 @@
   ],
   "specialReview": {
     "reviewedBy": "mashagua",
-    "reviewedAt": "2026-12-26",
+    "reviewedAt": "2026-12-27",
     "excludePaths": [],
     "budgetExemptPaths": []
   }
