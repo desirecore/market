@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-26T01:27:10Z",
+  "reviewedAt": "2026-12-27T03:09:57Z",
   "source": {
     "url": "https://github.com/deusyu/translate-book.git",
-    "previousRef": "2a1137c500c5ff27a770164d3e77845347cb8d2e",
-    "ref": "ac6b3dcccdf4e58b45f702808fc953daaa7a4c2d",
+    "previousRef": "ac6b3dcccdf4e58b45f702808fc953daaa7a4c2d",
+    "ref": "de760238255c52c9a23c6d9c88e2b1fe3c3b276c",
     "paths": [
       ""
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "efb91b35750f098c75d64379fb383ce19eb35d81ebe84998b6e497b3e33adde6"
   },
   "observedVersions": {},
-  "contentManifestSha256": "b5006b820bcae36e4c175a267caedf7027c796c7fbd2a089001a856bfc4746b6",
-  "fileCount": 112,
+  "contentManifestSha256": "4dd29236ac75128ad441f6e94919c178d77eea24f1888e447fa7f1587c4676c6",
+  "fileCount": 125,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",

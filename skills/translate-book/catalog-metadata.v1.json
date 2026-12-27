@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26T01:27:10Z",
+      "value": "2026-12-27T03:09:57Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-27",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-26T01:27:10Z",
+      "value": "2026-12-27T03:09:57Z",
       "precision": "second"
     }
   },
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "ac6b3dcccdf4e58b45f702808fc953daaa7a4c2d",
-      "reviewedAt": "2026-12-26",
+      "reviewedRef": "de760238255c52c9a23c6d9c88e2b1fe3c3b276c",
+      "reviewedAt": "2026-12-27",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
