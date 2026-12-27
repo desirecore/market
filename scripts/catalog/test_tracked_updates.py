@@ -133,7 +133,8 @@ def test_listing_only_not_promoted():
 
 def check(name,state='success',status='completed'):
     return {'id':1,'name':name,'status':status,'conclusion':state,
-            'app':{'slug':'github-advanced-security' if name=='CodeQL' else 'github-actions'}}
+            'app':{'slug':'github-advanced-security' if name=='CodeQL' else 'github-actions',
+                   'id':57789 if name=='CodeQL' else 15368}}
 
 
 def test_merge_requires_all_exact_head_checks_and_trusted_apps():
@@ -147,6 +148,12 @@ def test_merge_requires_all_exact_head_checks_and_trusted_apps():
     bad=copy.deepcopy(good);bad[0]['app']['slug']='another-app'
     assert not m.checks_pass(bad,[],required)
 
+    foreign_failure = {**check('validate','failure'), 'id':2, 'app':{'slug':'another-app','id':55}}
+    # A same-name successful result from the expected app cannot erase failure.
+    assert not m.checks_pass([foreign_failure]+good,[],required)
+    assert not m.checks_pass(good+[foreign_failure],[],required)
+    wrong_id=copy.deepcopy(good);wrong_id[0]['app']['id']=55
+    assert not m.checks_pass(wrong_id,[],required)
 
 def test_labels_do_not_authorize_merge():
     fake={'state':'open','draft':False,'labels':[{'name':'automerge'}],
@@ -353,34 +360,303 @@ def test_git_merge_gate_tracks_default_head_when_branch_not_declared(tmp_path,br
 
 
 def review_fixture():
-    pr={'user':{'login':'mashagua'},'head':{'sha':'b'*40}}
-    review={'user':{'login':'maintainer','type':'User'},'state':'APPROVED','commit_id':'b'*40,
-            'body':'Inspected installed delta; no licensing, permission, dependency or scope expansion.\nmarket-reviewed-no-expansion: '+'b'*40}
+    head, base = 'b'*40, 'a'*40
+    pr={'user':{'login':'mashagua','id':1,'type':'User'},'head':{'sha':head},'base':{'sha':base}}
+    review={'id':2,'user':{'login':'maintainer','id':2,'type':'User'},'state':'APPROVED','commit_id':head,
+            'submitted_at':'2026-12-27T01:00:00Z',
+            'body':'Inspected installed delta; no licensing, permission, dependency or scope expansion.\n'
+                   + 'market-reviewed-update: '+head+' '+base+'\nmarket-reviewed-no-expansion: '+head}
     return pr,review
 
 
-def test_changed_payload_requires_real_exact_head_maintainer_attestation():
+def copilot_fixture(pr):
+    # Structured approval is synthetic. Actual COMMENTED quota/positive prose
+    # cannot provide this API state.
+    return {'id':100,'user':{'login':m.COPILOT_LOGIN,'id':m.COPILOT_ID,'type':'Bot'},
+            'state':'APPROVED','commit_id':pr['head']['sha'],'submitted_at':'2026-12-27T01:00:00Z'}
+
+
+def test_changed_payload_requires_real_exact_head_base_maintainer_attestation():
     pr,review=review_fixture()
-    with patch.object(m,'api',return_value={'permission':'write'}):assert m.reviewed_no_expansion(pr,[review])
-    with patch.object(m,'api',return_value={'permission':'read'}):assert not m.reviewed_no_expansion(pr,[review])
+    base=pr['base']['sha']
+    with patch.object(m,'api',return_value={'permission':'write','user':review['user']}):
+        assert m.reviewed_no_expansion(pr,[review],base)
+        assert m.require_review_evidence(pr,base,[review,copilot_fixture(pr)])
+    with patch.object(m,'api',return_value={'permission':'read','user':review['user']}):
+        assert not m.reviewed_no_expansion(pr,[review],base)
+    with patch.object(m,'api',return_value={'permission':'write','user':review['user']}):
+        review['body']='market-reviewed-update: '+pr['head']['sha']+' '+base
+        assert m.human_clearance(pr,base,[review]) == (True,False)
+        assert m.require_review_evidence(pr,base,[review,copilot_fixture(pr)]) is False
 
 
 @pytest.mark.parametrize('field,value',[
     ('commit_id','a'*40),('body','market-reviewed-no-expansion: '+'a'*40),
-    ('state','COMMENTED'),('user',{'login':'mashagua','type':'User'}),
-    ('user',{'login':'maintainer','type':'Bot'}),
+    ('state','COMMENTED'),('state','PENDING'),('submitted_at',None),
+    ('user',{'login':'mashagua','id':1,'type':'User'}),
+    ('user',{'login':'maintainer','id':2,'type':'Bot'}),
 ])
 def test_stale_fake_bot_or_self_review_cannot_authorize(field,value):
     pr,review=review_fixture();review[field]=value
     with patch.object(m,'api') as api:
-        assert not m.reviewed_no_expansion(pr,[review]);api.assert_not_called()
+        assert not m.reviewed_no_expansion(pr,[review],pr['base']['sha']);api.assert_not_called()
 
 
-def test_dismissed_or_requested_changes_invalidate_clearance():
+def test_base_movement_and_newer_dismissal_or_requested_changes_invalidate_clearance():
     pr,review=review_fixture()
-    for state in ('DISMISSED','CHANGES_REQUESTED'):
+    base=pr['base']['sha']
+    with patch.object(m,'api') as api:
+        pr['base']['sha']='c'*40
+        assert not m.reviewed_no_expansion(pr,[review],pr['base']['sha']);api.assert_not_called()
+    pr['base']['sha']=base
+    for state in ('DISMISSED','CHANGES_REQUESTED','PENDING'):
         with patch.object(m,'api') as api:
-            assert not m.reviewed_no_expansion(pr,[review,{**review,'state':state}]);api.assert_not_called()
+            assert not m.reviewed_no_expansion(pr,[{**review,'id':3,'state':state},review],base);api.assert_not_called()
+
+
+@pytest.mark.parametrize('state,body',[
+    ('COMMENTED','Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota.'),
+    ('COMMENTED','### Approval recommended\n**No open issues**'),
+    ('CHANGES_REQUESTED','No expansion'),('PENDING',''),('DISMISSED',''),
+])
+def test_copilot_reply_text_state_or_unavailable_is_not_structured_approval(state,body):
+    pr,review=review_fixture()
+    bad={**copilot_fixture(pr),'state':state,'body':body}
+    with patch.object(m,'api',return_value={'permission':'write','user':review['user']}) as api:
+        with pytest.raises(t.AuditBlocked,match='Copilot approval unavailable'):
+            m.require_review_evidence(pr,pr['base']['sha'],[review,bad])
+        api.assert_not_called()
+
+
+def test_human_permission_must_belong_to_same_positive_numeric_reviewer_identity():
+    pr,review=review_fixture()
+    base=pr['base']['sha']
+    for permission_user in (None,{'login':'maintainer','id':99,'type':'User'},
+                            {'login':'different-login','id':2,'type':'User'},
+                            {'login':'maintainer','id':2,'type':'Bot'},
+                            {'login':'maintainer','id':True,'type':'User'}):
+        payload={'permission':'write'}
+        if permission_user is not None:payload['user']=permission_user
+        with patch.object(m,'api',return_value=payload):
+            assert m.human_clearance(pr,base,[review]) == (False,False)
+    with patch.object(m,'api',return_value={'permission':'maintain','user':review['user']}):
+        assert m.human_clearance(pr,base,[review]) == (True,True)
+
+
+def test_latest_review_groups_numeric_identity_and_ambiguous_login_cannot_restore_old_approval():
+    pr,review=review_fixture();base=pr['base']['sha']
+    for state in ('DISMISSED','PENDING','CHANGES_REQUESTED'):
+        for login in ('maintainer','renamed-maintainer'):
+            newer={**review,'id':20,'state':state,'user':{**review['user'],'login':login}}
+            with patch.object(m,'api') as api:
+                assert m.human_clearance(pr,base,[newer,review]) == (False,False)
+                api.assert_not_called()
+    for ambiguous in ({**review,'id':20,'user':{**review['user'],'id':99}},
+                      {**review,'id':20,'user':{**review['user'],'type':'Bot'}}):
+        with patch.object(m,'api') as api:
+            assert m.human_clearance(pr,base,[review,ambiguous]) == (False,False)
+            api.assert_not_called()
+    newer={**review,'id':20,'user':{**review['user'],'login':'Maintainer'}}
+    with patch.object(m,'api',return_value={'permission':'write','user':review['user']}):
+        assert m.human_clearance(pr,base,[newer,review]) == (True,True)
+
+
+def test_missing_stale_forged_or_withdrawn_copilot_blocks_even_with_human_review():
+    pr,review=review_fixture();good=copilot_fixture(pr)
+    for data in ([review],[review,{**good,'commit_id':'a'*40}],[review,{**good,'user':{**good['user'],'id':1}}],
+                 [review,{**good,'submitted_at':None}],
+                 [review,good,{**good,'id':101,'state':'COMMENTED'}]):
+        with patch.object(m,'api') as api:
+            with pytest.raises(t.AuditBlocked,match='Copilot approval unavailable'):
+                m.require_review_evidence(pr,pr['base']['sha'],data)
+            api.assert_not_called()
+    with patch.object(m,'api') as api:
+        with pytest.raises(t.AuditBlocked,match='human exact-head/base approval'):
+            m.require_review_evidence(pr,pr['base']['sha'],[good])
+        api.assert_not_called()
+
+
+def test_special_tracked_exceptions_remain_manual_even_with_human_marker(tmp_path):
+    folder=tmp_path/'skills'/'sample';folder.mkdir(parents=True)
+    (folder/'special-review.v1.json').write_text(json.dumps({'acceptedExactPinLicenseException':{'fromRef':'a'*40,'toRef':'b'*40}}))
+    pr={'state':'open','draft':False,'user':{'login':'mashagua'},'number':1,
+        'base':{'ref':'main','repo':{'full_name':m.REPO}},
+        'head':{'ref':'tracked-updates/sample-123','sha':'a'*40,'repo':{'full_name':m.REPO}}}
+    with patch.object(m,'discover_target') as discover:
+        with pytest.raises(t.AuditBlocked,match='special exceptions require human review'):
+            m.assess(tmp_path,pr,{'tracking':{'sample':{}}},reviewed=True)
+        discover.assert_not_called()
+
+def workflow_metadata(path):
+    for spec in (m.REQUEST_WORKFLOW,m.CODEQL_WORKFLOW):
+        if path.endswith('/'+str(spec[0])):
+            return {'id':spec[0],'path':spec[1],'state':'active'}
+    raise AssertionError(path)
+
+
+def workflow_evidence_fixture(head,languages=('actions','python','javascript-typescript')):
+    def run(spec,run_id,suite):
+        return {'workflow_id':spec[0],'path':spec[1],'event':spec[2],'id':run_id,'run_attempt':1,
+                'check_suite_id':suite,'status':'completed','conclusion':'success','head_sha':head,
+                'repository':{'full_name':m.REPO},'head_repository':{'full_name':m.REPO}}
+    request,codeql=run(m.REQUEST_WORKFLOW,201,301),run(m.CODEQL_WORKFLOW,202,302)
+    def c(name,id_,app,suite,details=''):
+        return {'name':name,'id':id_,'status':'completed','conclusion':'success','head_sha':head,
+                'app':{'slug':app[0],'id':app[1]},'check_suite':{'id':suite},'details_url':details}
+    checks=[c('request',401,m.ACTIONS_APP,301,f'https://github.com/{m.REPO}/actions/runs/201/job/401'),
+            c('CodeQL',402,m.CODEQL_APP,303)]
+    jobs=[]
+    for index,language in enumerate(languages):
+        id_=410+index
+        name=f'Analyze ({language})'
+        jobs.append({'id':id_,'name':name,'run_id':202,'run_attempt':1,'head_sha':head,
+                     'status':'completed','conclusion':'success','check_run_url':f'https://api.github.com/repos/{m.REPO}/check-runs/{id_}'})
+        checks.append(c(name,id_,m.ACTIONS_APP,302))
+    request_jobs=[{'id':401,'name':'request','run_id':201,'run_attempt':1,'head_sha':head,
+                  'status':'completed','conclusion':'success','check_run_url':f'https://api.github.com/repos/{m.REPO}/check-runs/401'}]
+    return checks,[request,codeql],request_jobs,jobs
+
+
+def job_page_fixture(request_pages,codeql_pages):
+    def get(*args):
+        path=args[-1]
+        if '/runs/201/attempts/' in path:
+            return json.dumps(request_pages)
+        if '/runs/202/attempts/' in path:
+            return json.dumps(codeql_pages)
+        raise AssertionError(path)
+    return get
+
+
+def test_expected_official_request_codeql_and_actually_selected_languages_required():
+    head='b'*40
+    checks,runs,request_jobs,jobs=workflow_evidence_fixture(head,('actions',))
+    # Positive: the provider's complete successful dynamic run selected only
+    # Actions. Python/JS are absent from the official job inventory; their
+    # check names are not hard-required or inferred from a partial check list.
+    pages=[{'total_count':1,'jobs':jobs}]
+    request_pages=[{'total_count':1,'jobs':request_jobs}]
+    with patch.object(m,'api',side_effect=workflow_metadata),patch.object(m,'gh',side_effect=job_page_fixture(request_pages,pages)):
+        m.require_expected_workflows(checks,runs,head)
+    cases=[
+        (checks,runs[1:],pages), (checks,runs[:1],pages),
+        (checks[1:],runs,pages), ([check for check in checks if check['name']!='CodeQL'],runs,pages),
+        ([{**checks[0],'check_suite':{'id':999}},*checks[1:]],runs,pages),
+        ([checks[0],{**checks[1],'app':{'slug':'github-actions','id':15368}},*checks[2:]],runs,pages),
+        ([checks[0],{**checks[1],'head_sha':'a'*40},*checks[2:]],runs,pages),
+        (checks,[{**runs[0],'path':'.github/workflows/forged.yml'},runs[1]],pages),
+        (checks[:2],runs,pages),
+        (checks,runs,[{'total_count':2,'jobs':jobs}]),
+        (checks,runs,[{'total_count':0,'jobs':[]}]),
+        (checks,runs,[{'total_count':1,'jobs':[{**jobs[0],'conclusion':'failure'}]}]),
+    ]
+    for candidate_checks,candidate_runs,candidate_pages in cases:
+        with patch.object(m,'api',side_effect=workflow_metadata),patch.object(m,'gh',side_effect=job_page_fixture(request_pages,candidate_pages)):
+            with pytest.raises(t.AuditBlocked):
+                m.require_expected_workflows(candidate_checks,candidate_runs,head)
+
+
+def test_request_success_check_must_belong_to_actual_current_attempt_job():
+    head='b'*40
+    checks,runs,old_jobs,codeql_jobs=workflow_evidence_fixture(head,('actions',))
+    runs[0]['run_attempt']=2  # The run ID and check suite did not change.
+    new_check={**checks[0],'id':403,'details_url':f'https://github.com/{m.REPO}/actions/runs/201/job/403'}
+    new_checks=[new_check,*checks[1:]]
+    fresh={**old_jobs[0],'id':403,'run_attempt':2,'check_run_url':f'https://api.github.com/repos/{m.REPO}/check-runs/403'}
+    codeql_pages=[{'total_count':1,'jobs':codeql_jobs}]
+    def gate(candidate_checks,job_pages):
+        # Exercise the real API argument and complete pagination parser.
+        getter=job_page_fixture(job_pages,codeql_pages)
+        def gh(*args):
+            if '/runs/201/' in args[-1]:
+                assert args[-1].endswith('/runs/201/attempts/2/jobs?per_page=100')
+            return getter(*args)
+        with patch.object(m,'api',side_effect=workflow_metadata),patch.object(m,'gh',side_effect=gh):
+            m.require_expected_workflows(candidate_checks,runs,head)
+    gate(new_checks,[{'total_count':1,'jobs':[fresh]}])
+    cases=[
+        (checks,[{'total_count':1,'jobs':old_jobs}]),  # Both green but from the old attempt.
+        (checks,[{'total_count':1,'jobs':[fresh]}]),  # Fresh job, stale check.
+        (new_checks,[{'total_count':1,'jobs':old_jobs}]),  # Fresh check, stale job.
+        (new_checks,[{'total_count':0,'jobs':[]}]),
+        (new_checks,[{'total_count':2,'jobs':[fresh]}]),
+    ]
+    for field,value in [('run_id',999),('run_attempt',1),('head_sha','a'*40),
+                        ('name','wrong'),('check_run_url','https://api.github.com/other'),
+                        ('conclusion','failure'),('status','in_progress')]:
+        cases.append((new_checks,[{'total_count':1,'jobs':[{**fresh,field:value}]}]))
+    for candidate_checks,candidate_pages in cases:
+        with pytest.raises(t.AuditBlocked):
+            gate(candidate_checks,candidate_pages)
+
+
+@pytest.mark.parametrize('scenario,expected', [
+    ('exact','eligible'),('no_review','held'),('withdrawn','held'),('base_moved','held'),('failed_check','held'),
+    ('missing_request','held'),('missing_codeql','held'),
+])
+def test_verified_main_reports_exact_candidate_and_rechecks_review_base_and_ci(scenario,expected,capsys):
+    from types import SimpleNamespace
+    import sys
+    pr,human=review_fixture()
+    head,base=pr['head']['sha'],pr['base']['sha']
+    pr.update({'number':321,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','labels':[]})
+    pr['base'].update({'ref':'main','repo':{'full_name':m.REPO}})
+    pr['head'].update({'ref':'updates/demo-'+head[:12],'repo':{'full_name':m.REPO}})
+    human['user']['login']='independent-maintainer'
+    good=[human,copilot_fixture(pr)]
+    expected_checks,expected_runs,request_jobs,selected_jobs=workflow_evidence_fixture(head)
+    counters={'reviews':0,'pull':0,'checks':0}
+    def api(path):
+        if path.endswith('/branches/main'):
+            return {'commit':{'sha':base}}
+        if path.endswith('/pulls/321'):
+            counters['pull']+=1
+            result=copy.deepcopy(pr)
+            if scenario=='base_moved' and counters['pull']>=3:
+                result['base']['sha']='c'*40
+            return result
+        if '/compare/' in path:
+            return {'behind_by':0,'merge_base_commit':{'sha':base}}
+        if path.endswith('/collaborators/independent-maintainer/permission'):
+            return {'permission':'write','user':human['user']}
+        if '/actions/workflows/' in path:
+            return workflow_metadata(path)
+        if path.endswith('/rules/branches/main'):
+            return [{'type':'required_status_checks','parameters':{'strict_required_status_checks_policy':True,
+                'required_status_checks':[{'context':'validate'},{'context':'translate'}]}}]
+        raise AssertionError(path)
+    def pages(path,field=None):
+        if '/pulls?state=open' in path:return [pr]
+        if '/reviews?' in path:
+            counters['reviews']+=1
+            if scenario=='no_review':return []
+            if scenario=='withdrawn' and counters['reviews']>=2:return [human,{**good[1],'id':101,'state':'DISMISSED'}]
+            return good
+        if '/check-runs?' in path:
+            counters['checks']+=1
+            checks=[check(name) for name in ('validate','translate','wait-for-copilot-review')]+copy.deepcopy(expected_checks)
+            if scenario=='failed_check' and counters['checks']>=2:
+                checks.append({**check('Analyze (python)','failure'),'id':999})
+            return checks
+        if '/statuses?' in path:return []
+        if '/actions/runs?' in path:
+            if scenario=='missing_request':return expected_runs[1:]
+            if scenario=='missing_codeql':return expected_runs[:1]
+            return expected_runs
+        raise AssertionError(path)
+    with patch.object(sys,'argv',['merge_verified_updates.py']),patch.object(m,'load_config',return_value={
+            'requiredChecks':['validate','translate','wait-for-copilot-review','request','CodeQL']}),patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout=base+'\n')),\
+            patch.object(m,'api',side_effect=api),patch.object(m,'pages',side_effect=pages),patch.object(m,'assess') as assess,\
+            patch.object(m,'exact_run_jobs',side_effect=lambda run:request_jobs if run['id']==201 else selected_jobs),patch.object(m,'gh') as gh:
+        m.main()
+        gh.assert_not_called()
+        if scenario=='no_review':assess.assert_not_called()
+    record=json.loads(capsys.readouterr().out.strip())
+    assert (record['decision'],record['head'],record['base'])==(expected,head,base)
+    if scenario=='withdrawn':assert 'Copilot' in record['reason']
+    if scenario=='base_moved':assert 'moved' in record['reason']
+    if scenario=='failed_check':assert 'regressed' in record['reason']
+    if scenario in ('missing_request','missing_codeql'):assert 'missing exact-head official workflow run' in record['reason']
 
 
 def test_status_reruns_use_latest_context_not_obsolete_failure():

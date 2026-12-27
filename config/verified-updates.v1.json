@@ -4,7 +4,9 @@
   "requiredChecks": [
     "validate",
     "translate",
-    "wait-for-copilot-review"
+    "wait-for-copilot-review",
+    "request",
+    "CodeQL"
   ],
   "tracking": {
     "amap-jsapi-skill": {

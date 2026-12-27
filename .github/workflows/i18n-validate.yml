@@ -59,7 +59,7 @@ jobs:
           echo "audit_base=$audit_base" >> "$GITHUB_OUTPUT"
           echo "audit_head=$audit_head" >> "$GITHUB_OUTPUT"
           changed=$(git diff --name-only "$range" || true)
-          if echo "$changed" | grep -qE '^(skills/|agents/|teams/|schemas/|builtin-skills\.json$|manifest\.json$|categories\.json$|scripts/i18n/|scripts/catalog/|scripts/office/|scripts/gen-collection-children\.py$|\.github/workflows/(auto-request-copilot-review|i18n-validate)\.yml$)'; then
+          if echo "$changed" | grep -qE '^(skills/|agents/|teams/|schemas/|builtin-skills\.json$|manifest\.json$|categories\.json$|scripts/i18n/|scripts/catalog/|scripts/office/|scripts/gen-collection-children\.py$|\.github/workflows/(auto-request-copilot-review|wait-for-copilot-review|i18n-validate)\.yml$)'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "relevant=false" >> "$GITHUB_OUTPUT"

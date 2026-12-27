@@ -72,25 +72,60 @@ trust roots. For each same-repository maintainer update PR it:
    allowed proposal using trusted-main policy and special-review records.
 2. Requires the complete PR diff to equal that result. Tooling/workflow changes,
    changed review exceptions, foreign paths or forged receipts cannot enter.
-3. Automatically clears byte/mode-identical installed payloads and proven
-   top-level `SKILL.md` semver-only changes (all other bytes, inventory and modes
-   identical). A version bump alone no longer needs a second human or a special
-   approval marker. This is not a behavioral security audit: instructions, scripts,
-   dependencies, license/NOTICE and install-scope changes are not covered by that
-   proof. Substantive installed-content changes still need an **APPROVED human
-   maintainer review on the exact head**, with:
-   `market-reviewed-no-expansion: <full-head-SHA>`.
+3. Independently proves byte/mode-identical installed payloads and top-level
+   `SKILL.md` semver-only changes (all other bytes, inventory and modes identical).
+   This is not a behavioral security audit: instructions, scripts, dependencies,
+   license/NOTICE and install-scope changes are not covered by that proof.
+   Every automatic upstream merge additionally requires an **APPROVED human
+   maintainer review on the exact head and audited current base**, with the line
+   `market-reviewed-update: <full-head-SHA> <full-base-SHA>`. Substantive
+   installed-content changes still need the existing additional line
+   `market-reviewed-no-expansion: <full-head-SHA>` on such an approval.
    The reviewer must be a different non-bot user with write/maintain/admin access;
-   stale/dismissed/self reviews do not count. This clearance cannot override
-   license, dependency, inventory, permission or receipt failures. No PR JSON,
-   label or timeout of the Copilot wait check serves as behavioral approval.
-4. Requires all applicable check/context results complete and successful on the
-   exact final head, including mandatory validate, translate and Copilot wait. CodeQL/Analyze
-   are required to pass when actually scheduled, not required to exist on a
-   JSON-only update where GitHub does not schedule them; outstanding changes-requested reviews block. No ignored CodeQL failures.
+   the collaborator-permission response must identify that exact numeric user.
+   Ambiguous login/type observations, stale, dismissed, pending and self reviews do not count. Independent source
+   audits still run; clearance cannot waive license, dependency, inventory,
+   permission, special-review or receipt failures.
+4. Requires all applicable checks, statuses and workflow runs to be successful
+   on the exact final head, including validate, translate, the upstream
+   request and mandatory Copilot wait. Current Market has an active official
+   CodeQL dynamic default-setup workflow; require the actual successful
+   aggregate CodeQL Advanced Security check and exact official dynamic run.
+   The provider's complete successful run-attempt job inventory determines
+   applicable language jobs: every selected job must have its corresponding
+   genuine completed-success check and suite. Do not require all three
+   language names on every run; missing/empty/incomplete CodeQL evidence is
+   not proof of nonapplicability. The upstream request's actual check must
+   belong to the exact official current-head workflow and the actual successful
+   request job of its current run attempt; an old green check is not enough
+   after a rerun. These new requirements
+   apply to future gate evaluations, not retroactive claims about historical
+   request scheduling. The dedicated
+   upstream Wait gate accepts only an authentic structured GitHub Copilot
+   `APPROVED` review for the current head; a request, `COMMENTED` result,
+   approval-like prose, quota message, missing record or timeout is not proof.
+   Copilot evidence does not replace the independent human review above.
+   [GitHub's Copilot approval documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review#pull-request-approvals-from-copilot)
+   describes the approval feature as a preview disabled by default. This
+   Market sample contained no successful structured approval. The automatic
+   path may therefore remain held, rather than fabricate a completed review.
+   With no structured Copilot approval,
+   an independently approved fixed-head/base manual review remains a separate
+   normal maintainer path, subject to all applicable branch rules and checks.
+   Ordinary PRs retain their invitation workflow; new synchronize requests and
+   the fail-closed upstream Wait apply only to reserved same-repository update
+   branches. Ordinary invitation diagnostics are not upstream review authority.
 5. Requires current-base ancestry, a clean server state, and active strict
    server-side up-to-date rules for validate/translate to close the base race.
-   The merge API binds the expected head SHA, uses squash, and has no bypass.
+   Fresh reviews, permissions, checks and head/base identity are re-read before
+   the merge API binds the expected head, uses squash, and has no bypass.
+   Structured eligibility/held reports identify exact head, base and reason.
+   They describe this trusted auto-merge route only; **a successful workflow or
+   report is not a server-side required check on its own**. Repository maintainers
+   need to configure and protect a trustworthy exact-candidate required check
+   or equivalent approval rules separately to enforce review for every merge
+   route. This source change creates no Check Run, changes no repository rules
+   or credentials, and does not characterize historical manual merges as bypass.
 6. Merges at most one PR per run, then stops because main has advanced. Behind
    branches remain held for a normal merge update and new final-head checks.
 
