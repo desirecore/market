@@ -11,7 +11,7 @@
       "zh-CN": {
         "name": "技术架构图生成",
         "summary": "用 Mermaid 画品牌一致的架构图/流程图/时序图，对话内即时渲染",
-        "description": "当用户希望把描述转成技术图时使用此技能——架构图、流程图、时序图、状态机、ER 图、类图或思维导图。生成带语义形状/箭头词汇表的 Mermaid，对话内即时渲染为 SVG，并提供 6 套可选视觉风格（brand-light/brand-dark/terminal/blueprint/cream/mono）。用于结构、流程或关系类图，而非写实摄影/插画类图片（后者请用文生图技能）。用户提到 画架构图、架构图、流程图、时序图、序列图、状态图、状态机、ER图、类图、思维导图、出图、画图、可视化、画一张图、画个图、图表风格、暗色风格图、蓝图风格图、奶油风格图。"
+        "description": "当用户希望把描述转成技术图时使用此技能——架构图、流程图、时序图、状态机、ER 图、类图或思维导图。生成带语义形状/箭头词汇表的 Mermaid，对话内即时渲染为 SVG，并提供 6 套可选视觉风格（brand-light/brand-dark/terminal/blueprint/cream/mono）。用于结构、流程或关系类图，而非写实摄影/插画类图片。用户提到 画架构图、架构图、流程图、时序图、序列图、状态图、状态机、ER图、类图、思维导图、出图、画图、可视化、画一张图、画个图、图表风格、暗色风格图、蓝图风格图、奶油风格图。"
       },
       "en-US": {
         "name": "Tech Diagram Generator",
@@ -30,13 +30,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-28",
       "precision": "day"
     },
     "releasePublishedAt": {
@@ -44,7 +44,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-28",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -56,7 +56,7 @@
       "kind": "git",
       "url": "https://github.com/desirecore/market.git",
       "path": "skills/tech-diagram",
-      "ref": "8f7953948f7e43aea6d8fbc92630ad3fbed6567d"
+      "ref": "546fb0eb32c3cc0e022926335453c1b77283156f"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "8f7953948f7e43aea6d8fbc92630ad3fbed6567d",
-      "reviewedAt": "2026-12-26",
+      "reviewedRef": "546fb0eb32c3cc0e022926335453c1b77283156f",
+      "reviewedAt": "2026-12-28",
       "reviewedBy": "codex:static-review",
       "upstreamEndorsed": false
     }

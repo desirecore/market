@@ -108,4 +108,4 @@ python scripts/build_native_editable_deck.py \
 - Markdown 负责内容、页面结构和组件；自由拖拽几何保存在 scene。
 - 画布可以实时修改已有页面内容；在浏览器中新增或删除整页后，需要重新编译 Markdown。
 - PPTX 与画布共享对象、文字、坐标、样式和层级，但浏览器与 PowerPoint 的字体抗锯齿可能存在轻微像素差异。
-- 复杂 image-2 视觉仍是独立图片对象，其内部不可编辑。
+- 生成的复杂视觉资产仍是独立图片对象，其内部不可编辑。

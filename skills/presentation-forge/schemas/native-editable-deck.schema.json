@@ -41,7 +41,10 @@
             "type": "object",
             "required": ["backend", "source_type", "status", "asset_path"],
             "properties": {
-              "backend": {"enum": ["image-2", "provided"]},
+              "backend": {
+                "description": "Asset origin only. Use generated or provided for new slides. The legacy image-2 marker also denotes a generated asset.",
+                "enum": ["generated", "provided", "image-2"]
+              },
               "source_type": {"enum": ["imagegen_asset", "provided_asset"]},
               "status": {"enum": ["planned", "pending_user_generation", "generated", "validated", "blocked"]},
               "asset_path": {"type": "string"},
