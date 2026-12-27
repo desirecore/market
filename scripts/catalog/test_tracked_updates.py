@@ -607,7 +607,7 @@ def test_verified_main_reports_exact_candidate_and_rechecks_review_base_and_ci(s
     expected_checks,expected_runs,request_jobs,selected_jobs=workflow_evidence_fixture(head)
     counters={'reviews':0,'pull':0,'checks':0}
     def api(path):
-        if path.endswith('/branches/main'):
+        if path == f'repos/{m.REPO}/branches/main':
             return {'commit':{'sha':base}}
         if path.endswith('/pulls/321'):
             counters['pull']+=1
