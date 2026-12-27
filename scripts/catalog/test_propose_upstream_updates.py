@@ -188,6 +188,25 @@ class CandidateTests(unittest.TestCase):
         self.assertTrue(any(row['gate']=='candidate-evidence-read' and row['state']=='not_checked' for row in result['coverage'][0]['findings']))
         self.assertNotIn('draft', result)
 
+    def test_read_existing_candidate_tolerates_missing_audit_on_draft_only(self):
+        pr = {'number': 699, 'headRefOid': self.new, 'isDraft': True}
+        def fake_run(*args, **kwargs):
+            target = args[-1]
+            if 'entry.json' in target:
+                return json.dumps(self.entry)
+            if 'catalog-metadata.v1.json' in target:
+                return json.dumps(self.sidecar)
+            if 'upstream-audit.v1.json' in target:
+                raise subprocess.CalledProcessError(1, args, stderr='gh: Not Found (HTTP 404)')
+            if 'check-runs' in target:
+                return json.dumps({'total_count': 0, 'check_runs': []})
+            raise AssertionError(f'unexpected call {args}')
+        with patch.object(proposer, 'run', side_effect=fake_run):
+            view = proposer.read_existing_candidate('desirecore/market', 'sample', pr)
+            self.assertIsNone(view['audit'])
+            with self.assertRaises(subprocess.CalledProcessError):
+                proposer.read_existing_candidate('desirecore/market', 'sample', {**pr, 'isDraft': False})
+
     def test_existing_pr_is_reaudited_without_republishing(self):
         result = self.exercise_publish(audited=False, existing_open=True)
         self.assertNotIn('draft', result)
@@ -673,8 +692,320 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(cov['plain-listing']['status'], 'governance-blocked')
             self.assertEqual(cov['deferred-media-listing']['status'], 'audit-passed')
 
+    def _make_git_upstream_fixture(self, temp_dir: Path, *, break_license: bool = False):
+        from audit_skill_update import audit_snapshots
+        upstream = temp_dir / 'upstream'
+        upstream.mkdir(parents=True)
+        subprocess.run(['git', 'init', '-q', str(upstream)], check=True)
+        subprocess.run(['git', '-C', str(upstream), 'config', 'user.name', 'test'], check=True)
+        subprocess.run(['git', '-C', str(upstream), 'config', 'user.email', 'test@example.com'], check=True)
+        mit = (Path(__file__).resolve().parents[2] / 'LICENSE').read_text()
+        (upstream / 'LICENSE').write_text(mit)
+        (upstream / 'SKILL.md').write_text('---\nname: sample\ndescription: Sample test skill.\nversion: 1.0.0\n---\nBody\n')
+        subprocess.run(['git', '-C', str(upstream), 'add', '-A'], check=True)
+        subprocess.run(['git', '-C', str(upstream), 'commit', '-q', '-m', 'old'], check=True)
+        old = subprocess.run(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
+        (upstream / 'SKILL.md').write_text('---\nname: sample\ndescription: Sample test skill.\nversion: 1.0.0\n---\nUpdated body\n')
+        if break_license:
+            (upstream / 'LICENSE').write_text('Proprietary altered terms\n')
+        subprocess.run(['git', '-C', str(upstream), 'add', '-A'], check=True)
+        subprocess.run(['git', '-C', str(upstream), 'commit', '-q', '-m', 'new'], check=True)
+        new = subprocess.run(['git', '-C', str(upstream), 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
+
+        entry = {
+            'id': 'sample',
+            'latestVersion': '1.0.0',
+            'source': {'kind': 'git', 'repoUrl': 'https://github.com/example/sample.git', 'ref': old},
+            'i18n': {
+                'zh-CN': {'shortDesc': '用于测试草稿转正的示例技能。'},
+                'en-US': {'shortDesc': 'Sample skill fixture for draft promotion tests.'},
+            },
+        }
+        sidecar = {
+            'identity': {'kind': 'skill', 'id': 'sample'},
+            'provenance': {'content': {'kind': 'git', 'url': entry['source']['repoUrl'], 'ref': old}},
+            'presentation': {
+                'defaultLocale': 'en-US',
+                'i18n': {
+                    'en-US': {'name': 'sample', 'summary': entry['i18n']['en-US']['shortDesc']},
+                    'zh-CN': {'name': 'sample', 'summary': entry['i18n']['zh-CN']['shortDesc']},
+                },
+                'tags': [],
+            },
+            'release': {'state': 'known', 'version': '1.0.0', 'versionScheme': 'semver'},
+            'governance': {
+                'availability': 'installable',
+                'license': {'state': 'known', 'value': 'MIT', 'evidencePath': 'LICENSE'},
+                'compliance': {
+                    'licenseEvidencePath': 'LICENSE',
+                    'reviewedRef': old,
+                    'reviewedAt': '2026-12-01',
+                    'reviewedBy': 'mashagua',
+                    'upstreamEndorsed': False,
+                },
+            },
+        }
+        result = {'id': 'sample', 'kind': 'skill', 'url': entry['source']['repoUrl'],
+                  'ref': old, 'head': new, 'issues': [{'status': 'outdated'}]}
+
+        def real_local_audit(ent, meta, res, observed_at=None, special_review=None, candidate_view=None):
+            return audit_snapshots(upstream, ent, meta, res, observed_at or '2026-12-27T00:00:00Z',
+                                   special_review=special_review, candidate_view=candidate_view)
+
+        return old, new, entry, sidecar, result, real_local_audit
+
+    def test_unsigned_draft_pr_with_failing_candidate_view_promotes_via_real_audit_snapshots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp_dir = Path(temporary)
+            old, new, entry, sidecar, result, real_local_audit = self._make_git_upstream_fixture(temp_dir)
+            root = temp_dir / 'market'
+            folder = root / 'skills/sample'
+            folder.mkdir(parents=True)
+            (folder / 'entry.json').write_text(json.dumps(entry))
+            (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+            results_path = root / 'results.json'
+            results_path.write_text(json.dumps([result]))
+            branch = f'updates/sample-{new[:12]}'
+            draft_entry, draft_meta = candidate(entry, sidecar, result)
+            realistic_draft_view = {
+                'head': '1' * 40,
+                'number': 717,
+                'isDraft': True,
+                'entry': draft_entry,
+                'metadata': draft_meta,
+                'audit': None,
+                'checks': [{'name': 'validate', 'status': 'completed', 'conclusion': 'failure', 'details_url': 'https://example.test/check'}],
+            }
+            events = []
+
+            def run(*args, cwd=None):
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return json.dumps([{'number': 717, 'headRefOid': '1' * 40, 'isDraft': True, 'headRefName': branch}])
+                if args[:3] == ('gh', 'pr', 'view'):
+                    return json.dumps({
+                        'commits': [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}],
+                        'files': [{'path': 'skills/sample/entry.json'}, {'path': 'skills/sample/catalog-metadata.v1.json'}],
+                    })
+                if args[:2] == ('git', 'rev-parse'):
+                    return '9' * 40
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root / 'skills', Path(args[4]) / 'skills')
+                    return ''
+                if args[:2] == ('git', 'status'):
+                    return ' M skills/sample/catalog-metadata.v1.json'
+                if args[:3] in (('git', 'push', 'origin'), ('gh', 'pr', 'edit'), ('gh', 'pr', 'ready')):
+                    events.append(args[:3])
+                return ''
+
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'read_existing_candidate', return_value=realistic_draft_view), \
+                 patch.object(proposer, 'audit_update', side_effect=real_local_audit), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_path), '--publish', '--coverage-file', str(root / 'cov.json')]):
+                proposer.main()
+            self.assertIn(('git', 'push', 'origin'), events)
+            self.assertIn(('gh', 'pr', 'ready'), events)
+            cov = json.loads((root / 'cov.json').read_text())
+            self.assertEqual(cov[0]['status'], 'audit-passed')
+            self.assertEqual(cov[0]['findings'], [])
+
+    def test_stale_unsigned_draft_pr_with_candidate_source_mismatch_rotates_via_real_audit_snapshots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp_dir = Path(temporary)
+            old, new, entry, sidecar, result, real_local_audit = self._make_git_upstream_fixture(temp_dir)
+            root = temp_dir / 'market'
+            folder = root / 'skills/sample'
+            folder.mkdir(parents=True)
+            (folder / 'entry.json').write_text(json.dumps(entry))
+            (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+            results_path = root / 'results.json'
+            results_path.write_text(json.dumps([result]))
+            stale_sha = 'c' * 40
+            stale_branch = f'updates/sample-{stale_sha[:12]}'
+            stale_entry = copy.deepcopy(entry)
+            stale_entry['source']['ref'] = stale_sha
+            stale_meta = copy.deepcopy(sidecar)
+            stale_meta['provenance']['content']['ref'] = stale_sha
+            realistic_stale_view = {
+                'head': '2' * 40,
+                'number': 699,
+                'isDraft': True,
+                'entry': stale_entry,
+                'metadata': stale_meta,
+                'audit': None,
+                'checks': [{'name': 'validate', 'status': 'completed', 'conclusion': 'failure', 'details_url': 'https://example.test/check'}],
+            }
+            events = []
+
+            def run(*args, cwd=None):
+                if args[:2] == ('git', 'ls-remote'):
+                    raise subprocess.CalledProcessError(2, args)
+                if args[:3] == ('gh', 'pr', 'list'):
+                    if '--head' in args:
+                        return '[]'
+                    return json.dumps([{'number': 699, 'headRefOid': '2' * 40, 'isDraft': True, 'headRefName': stale_branch}])
+                if args[:3] == ('gh', 'pr', 'view'):
+                    return json.dumps({
+                        'commits': [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}],
+                        'files': [{'path': 'skills/sample/entry.json'}, {'path': 'skills/sample/catalog-metadata.v1.json'}],
+                    })
+                if args[:3] == ('gh', 'pr', 'close'):
+                    events.append(('closed', args[3]))
+                    return ''
+                if args[:3] == ('git', 'worktree', 'add'):
+                    shutil.copytree(root / 'skills', Path(args[4]) / 'skills')
+                    return ''
+                if args[:3] == ('gh', 'pr', 'create'):
+                    events.append(('created', args[args.index('--head') + 1], '--draft' in args))
+                    return ''
+                return ''
+
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'read_existing_candidate', return_value=realistic_stale_view), \
+                 patch.object(proposer, 'audit_update', side_effect=real_local_audit), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_path), '--publish', '--coverage-file', str(root / 'cov.json')]):
+                proposer.main()
+            self.assertIn(('closed', '699'), events)
+            self.assertIn(('created', f'updates/sample-{new[:12]}', False), events)
+            cov = json.loads((root / 'cov.json').read_text())
+            self.assertEqual(cov[0]['status'], 'audit-passed')
+
+    def test_blocked_draft_pr_with_candidate_view_stays_draft_and_reports_findings(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp_dir = Path(temporary)
+            old, new, entry, sidecar, result, real_local_audit = self._make_git_upstream_fixture(temp_dir, break_license=True)
+            root = temp_dir / 'market'
+            folder = root / 'skills/sample'
+            folder.mkdir(parents=True)
+            (folder / 'entry.json').write_text(json.dumps(entry))
+            (folder / 'catalog-metadata.v1.json').write_text(json.dumps(sidecar))
+            results_path = root / 'results.json'
+            results_path.write_text(json.dumps([result]))
+            branch = f'updates/sample-{new[:12]}'
+            draft_entry, draft_meta = candidate(entry, sidecar, result)
+            realistic_draft_view = {
+                'head': '3' * 40,
+                'number': 714,
+                'isDraft': True,
+                'entry': draft_entry,
+                'metadata': draft_meta,
+                'audit': None,
+                'checks': [{'name': 'validate', 'status': 'completed', 'conclusion': 'failure', 'details_url': 'https://example.test/check'}],
+            }
+            events = []
+
+            def run(*args, cwd=None):
+                if args[:3] == ('gh', 'pr', 'list'):
+                    return json.dumps([{'number': 714, 'headRefOid': '3' * 40, 'isDraft': True, 'headRefName': branch}])
+                if args[:3] in (('gh', 'pr', 'ready'), ('gh', 'pr', 'close'), ('git', 'push', 'origin')):
+                    events.append(args[:3])
+                return ''
+
+            with patch.object(proposer, 'ROOT', root), patch.object(proposer, 'run', side_effect=run), \
+                 patch.object(proposer, 'check_identity'), \
+                 patch.object(proposer, 'read_existing_candidate', return_value=realistic_draft_view), \
+                 patch.object(proposer, 'audit_update', side_effect=real_local_audit), \
+                 patch.dict(os.environ, {'GITHUB_REPOSITORY': 'desirecore/market', 'MARKET_MAINTAINER_LOGIN': 'mashagua'}), \
+                 patch('sys.argv', ['propose', str(results_path), '--publish', '--coverage-file', str(root / 'cov.json')]):
+                proposer.main()
+            self.assertEqual(events, [])
+            cov = json.loads((root / 'cov.json').read_text())
+            self.assertEqual(cov[0]['status'], 'manual-review-required')
+            self.assertTrue(any(r['gate'] == 'candidate-reviewed-ref' for r in cov[0]['findings']))
+
+    def test_promote_verified_draft_pr_unshallows_depth_one_checkout_before_merging(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp_dir = Path(temporary)
+            remote = temp_dir / 'remote.git'
+            subprocess.run(['git', 'init', '--bare', '-q', str(remote)], check=True)
+            seed = temp_dir / 'seed'
+            subprocess.run(['git', 'clone', '-q', str(remote), str(seed)], check=True)
+            subprocess.run(['git', '-C', str(seed), 'config', 'user.name', 'seed'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'config', 'user.email', 'seed@example.com'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'checkout', '-q', '-b', 'main'], check=True)
+            folder = seed / 'skills/sample'
+            folder.mkdir(parents=True)
+            (folder / 'entry.json').write_text(json.dumps(self.entry, indent=2) + '\n')
+            (folder / 'catalog-metadata.v1.json').write_text(json.dumps(self.sidecar, indent=2) + '\n')
+            subprocess.run(['git', '-C', str(seed), 'add', '-A'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'commit', '-q', '-m', 'initial main'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'push', '-q', 'origin', 'main'], check=True)
+
+            branch = f'updates/sample-{self.new[:12]}'
+            subprocess.run(['git', '-C', str(seed), 'checkout', '-q', '-b', branch], check=True)
+            draft_entry, draft_meta = candidate(self.entry, self.sidecar, self.result)
+            (folder / 'entry.json').write_text(json.dumps(draft_entry, indent=2) + '\n')
+            (folder / 'catalog-metadata.v1.json').write_text(json.dumps(draft_meta, indent=2) + '\n')
+            subprocess.run(['git', '-C', str(seed), 'add', '-A'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'commit', '-q', '-m', 'chore(market): 提议更新 sample 上游快照'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'push', '-q', 'origin', branch], check=True)
+
+            # Advance main independently (e.g. special-review rule merged on main)
+            subprocess.run(['git', '-C', str(seed), 'checkout', '-q', 'main'], check=True)
+            (folder / 'special-review.v1.json').write_text(json.dumps({'schemaVersion': 1}, indent=2) + '\n')
+            subprocess.run(['git', '-C', str(seed), 'add', '-A'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'commit', '-q', '-m', 'chore: add special review on main'], check=True)
+            subprocess.run(['git', '-C', str(seed), 'push', '-q', 'origin', 'main'], check=True)
+
+            # Simulate actions/checkout@v4 default depth=1 shallow clone of main
+            shallow = temp_dir / 'shallow'
+            subprocess.run(['git', 'clone', '-q', '--depth=1', '--branch', 'main', f'file://{remote}', str(shallow)], check=True)
+            self.assertEqual(
+                subprocess.run(['git', '-C', str(shallow), 'rev-parse', '--is-shallow-repository'],
+                               check=True, capture_output=True, text=True).stdout.strip(),
+                'true',
+            )
+
+            ready_calls = []
+            real_run = proposer.run
+
+            def hybrid_run(*args, cwd=None):
+                effective_cwd = cwd if cwd is not None else shallow
+                if args[0] == 'gh':
+                    if args[:3] == ('gh', 'pr', 'view'):
+                        return json.dumps({
+                            'commits': [{'messageHeadline': 'chore(market): 提议更新 sample 上游快照'}],
+                            'files': [{'path': 'skills/sample/entry.json'}, {'path': 'skills/sample/catalog-metadata.v1.json'}],
+                        })
+                    if args[:3] == ('gh', 'pr', 'ready'):
+                        ready_calls.append(args[3])
+                    return ''
+                if args[0] == 'uv':
+                    return ''
+                return real_run(*args, cwd=effective_cwd)
+
+            ready_meta = copy.deepcopy(draft_meta)
+            ready_meta['governance']['compliance'].update(reviewedRef=self.new, reviewedBy='automated:test')
+            with patch.object(proposer, 'ROOT', shallow), patch.object(proposer, 'run', side_effect=hybrid_run):
+                promoted, note = proposer.promote_verified_draft_pr(
+                    'desirecore/market', 'mashagua', 'sample',
+                    {'number': 717, 'isDraft': True, 'headRefName': branch},
+                    branch,
+                    shallow / 'skills/sample/entry.json',
+                    shallow / 'skills/sample/catalog-metadata.v1.json',
+                    (draft_entry, ready_meta),
+                    {'reviewer': 'automated:test', 'source': {'ref': self.new}},
+                    self.result,
+                )
+            self.assertTrue(promoted, note)
+            self.assertEqual(ready_calls, ['717'])
+            # Verify remote branch contains both special-review.v1.json from main and upstream-audit.v1.json
+            verify = temp_dir / 'verify'
+            subprocess.run(['git', 'clone', '-q', '--branch', branch, str(remote), str(verify)], check=True)
+            self.assertTrue((verify / 'skills/sample/special-review.v1.json').is_file())
+            self.assertTrue((verify / 'skills/sample/upstream-audit.v1.json').is_file())
+
 
 class UpstreamPublishWorkflowTests(unittest.TestCase):
+    def test_check_job_uses_full_git_history_for_draft_promotion_merges(self):
+        workflow = Path(proposer.ROOT) / '.github/workflows/upstream-health.yml'
+        steps = yaml.safe_load(workflow.read_text())['jobs']['check']['steps']
+        checkout_step = next(step for step in steps if str(step.get('uses', '')).startswith('actions/checkout@'))
+        self.assertEqual(checkout_step.get('with', {}).get('fetch-depth'), 0)
+
     def test_tracked_evidence_is_audit_only_after_failed_proposal(self):
         workflow = Path(proposer.ROOT) / '.github/workflows/upstream-health.yml'
         steps = yaml.safe_load(workflow.read_text())['jobs']['check']['steps']

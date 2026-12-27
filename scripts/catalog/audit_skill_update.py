@@ -476,11 +476,26 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
         # Audited carry-forward: ensure no scope introduced an unverified colliding top-level notice file at new.
         for scope in sorted(required):
             scope_records = scope_attached_map[scope]
+            attached_names = {
+                rec['name'] for rec in scope_records if isinstance(rec.get('name'), str)
+            } | {
+                rec['sourceName'] for rec in scope_records if isinstance(rec.get('sourceName'), str)
+            }
             preserved_collection_sources = {
                 rec['sourceName']
                 for rec in scope_records
                 if is_collection and rec.get('name') == f"{rec.get('sourceName')}.collection-root"
             }
+            old_top_blobs: dict[str, tuple[str, str]] = {}
+            if old is not None:
+                old_spec = f'{old}:{scope}' if scope else old
+                for old_rec in git(repo, 'ls-tree', '-z', old_spec).split(b'\0'):
+                    if not old_rec:
+                        continue
+                    old_meta, old_raw_name = old_rec.split(b'\t', 1)
+                    old_mode, old_kind, old_oid = old_meta.decode().split()[:3]
+                    if old_kind == 'blob' and old_mode in ('100644', '100755'):
+                        old_top_blobs[old_raw_name.decode()] = (old_mode, old_oid)
             spec = f'{new}:{scope}' if scope else new
             for record in git(repo, 'ls-tree', '-z', spec).split(b'\0'):
                 if not record:
@@ -488,7 +503,10 @@ def accept_client_attached_notices(review: dict, repo: Path, new: str, install_s
                 meta, raw_name = record.split(b'\t', 1)
                 entry_name = raw_name.decode()
                 if is_root_notice_filename(entry_name):
-                    if entry_name in preserved_collection_sources and old is not None:
+                    if entry_name in old_top_blobs and (
+                        entry_name in preserved_collection_sources
+                        or entry_name not in attached_names
+                    ):
                         rel_entry = f'{scope}/{entry_name}' if scope else entry_name
                         mode, kind, _ = meta.decode().split()[:3]
                         old_bytes = blob(repo, old, rel_entry)
@@ -586,12 +604,26 @@ def accept_exact_pin_license_exception(review: dict, repo: Path, old: str, new: 
     return True
 
 
-def _is_historical_completed_review(from_ref, to_ref, old: str) -> bool:
-    """True when an exact-pin review record belongs to the completed prior hop (`prev -> old`)."""
-    return (
+def _is_historical_completed_review(from_ref, to_ref, old: str, new: str | None = None,
+                                    *, has_current_change: bool = False) -> bool:
+    """True when an exact-pin review record belongs to a completed prior hop.
+
+    Immediate prior-hop records (`to_ref == old`) are always historical. Older
+    multi-hop records (`from_ref != old` and `to_ref != new`) are treated as
+    completed historical records when the current hop introduces no new change
+    requiring that review; if the current hop does introduce such a change, a
+    non-adjacent stale pin fails closed as unbound so callers/syncers rebind it.
+    """
+    if not (
         isinstance(from_ref, str) and bool(re.fullmatch(r'[0-9a-f]{40}', from_ref))
-        and isinstance(to_ref, str) and to_ref == old and from_ref != old
-    )
+        and isinstance(to_ref, str) and bool(re.fullmatch(r'[0-9a-f]{40}', to_ref))
+        and from_ref != to_ref
+        and from_ref != old
+    ):
+        return False
+    if to_ref == old:
+        return True
+    return not has_current_change and (new is None or to_ref != new)
 
 
 def accept_behavioral_security_review(review: dict, old: str, new: str) -> bool:
@@ -605,7 +637,7 @@ def accept_behavioral_security_review(review: dict, old: str, new: str) -> bool:
                for key in ('reviewedBy', 'reviewedAt', 'notes')):
         raise AuditBlocked('安全与行为专项复核必须包含审核人、日期和理由')
     from_ref, to_ref = accepted.get('fromRef'), accepted.get('toRef')
-    if _is_historical_completed_review(from_ref, to_ref, old):
+    if _is_historical_completed_review(from_ref, to_ref, old, new):
         return False
     if from_ref != old or to_ref != new:
         raise AuditBlocked('安全与行为专项复核未绑定当前旧/新快照，不可跨版本继承')
@@ -727,12 +759,12 @@ def accept_description_and_locales(review: dict, entry: dict, sidecar: dict, rep
         raise AuditBlocked('简介与双语专项复核未绑定完整旧 pin')
     if not isinstance(to_ref, str) or not re.fullmatch(r'[0-9a-f]{40}', to_ref):
         raise AuditBlocked('简介与双语专项复核未绑定完整新 pin')
-    if _is_historical_completed_review(from_ref, to_ref, old):
+    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes,
+                                                 _previous_markdown_path(review, old, new))
+    if _is_historical_completed_review(from_ref, to_ref, old, new, has_current_change=bool(required)):
         return set()
     if from_ref != old or to_ref != new:
         raise AuditBlocked('简介与双语专项复核未绑定当前固定快照')
-    required = description_changed_locale_scopes(repo, entry, old, new, install_scopes,
-                                                 _previous_markdown_path(review, old, new))
     files = accepted.get('files')
     if not isinstance(files, list) or not files:
         raise AuditBlocked('简介与双语专项复核缺少受影响路径')
@@ -897,7 +929,7 @@ def _previous_markdown_path(review: dict, old: str, new: str) -> str | None:
         return None
     if not isinstance(move, dict):
         raise AuditBlocked('Invalid Markdown move')
-    if _is_historical_completed_review(move.get('fromRef'), move.get('toRef'), old):
+    if _is_historical_completed_review(move.get('fromRef'), move.get('toRef'), old, new):
         return None
     if move.get('fromRef') != old or move.get('toRef') != new:
         raise AuditBlocked('Markdown move must match both commits')
@@ -1028,14 +1060,31 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
     behavior = review.get('acceptedBehavioralSecurityReview')
     native = {}
     if isinstance(behavior, dict) and 'nativeLibraries' in behavior:
-        native = behavior['nativeLibraries']
-        if (not allow_deferred_static_media or not accept_behavioral_security_review(review, old, new)
-                or not isinstance(native, dict) or set(native) != {'before', 'after'}
-                or not all(isinstance(files, dict) for files in native.values())):
+        raw_native = behavior['nativeLibraries']
+        if (not allow_deferred_static_media
+                or not isinstance(raw_native, dict) or set(raw_native) != {'before', 'after'}
+                or not all(isinstance(files, dict) for files in raw_native.values())):
             raise AuditBlocked('原生库复核仅适用于绑定本次旧、新快照的 listing-only 静态审核')
-        names = set(native['before']) | set(native['after'])
-        if not names or not names.issubset(behavior['reviewedPaths']):
+        reviewed_paths = behavior.get('reviewedPaths')
+        review_doc = behavior.get('reviewDoc')
+        if (not all(isinstance(review.get(key), str) and review[key].strip()
+                    for key in ('reviewedBy', 'reviewedAt', 'notes'))
+                or not isinstance(review_doc, str) or safe_path(review_doc) != review_doc
+                or not review_doc.startswith('docs/')
+                or not isinstance(reviewed_paths, list) or not reviewed_paths
+                or any(not isinstance(p, str) or not p or safe_path(p) != p for p in reviewed_paths)
+                or len(set(reviewed_paths)) != len(reviewed_paths)):
+            raise AuditBlocked('原生库复核仅适用于绑定本次旧、新快照的 listing-only 静态审核')
+        names = set(raw_native['before']) | set(raw_native['after'])
+        if not names or not names.issubset(reviewed_paths):
             raise AuditBlocked('原生库必须逐一纳入行为专项复核')
+        if accept_behavioral_security_review(review, old, new):
+            native = raw_native
+        elif _is_historical_completed_review(behavior.get('fromRef'), behavior.get('toRef'), old, new) and raw_native['after']:
+            carried = copy.deepcopy(raw_native['after'])
+            native = {'before': carried, 'after': copy.deepcopy(carried)}
+        else:
+            raise AuditBlocked('原生库复核仅适用于绑定本次旧、新快照的 listing-only 静态审核')
     previous_path = _previous_markdown_path(review, old, new)
     old_files, new_files = {}, {}
     for path in paths:
@@ -1345,7 +1394,7 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             report['limitations'].append('所选安装目录在源树中仍可能没有完整通知；已按专项复核中绑定的上游 pin、已核验客户端提交和逐项安装回读哈希证明安装副本携带了完整根通知。该接受不是许可例外，不得自动延伸到新 pin，也不能把尚未回读的客户端附加写成已交付。')
         desc_review = review.get('acceptedDescriptionAndLocales')
         if desc_review and not (isinstance(desc_review, dict) and _is_historical_completed_review(
-                desc_review.get('fromRef'), desc_review.get('toRef'), old)):
+                desc_review.get('fromRef'), desc_review.get('toRef'), old, new)):
             report['limitations'].append('上游简介如有变化，已按专项复核中绑定的旧/新 pin、路径、frontmatter 哈希和已更新的双语简介核对；不代表自动翻译，也不得把旧简介或未匹配新简介的文案延伸到新 pin。')
         if exclude_paths:
             report['limitations'].append('excludePaths 只从本仓库的自动审核树遍历中省略路径；DesireCore 安装器在支持该字段前仍会从上游 pin 安装这些文件。')
@@ -1376,7 +1425,7 @@ def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             candidate_rows, valid_source = candidate_consistency(entry, sidecar, result, candidate_view)
             findings.extend(candidate_rows)
             if valid_source:
-                independent = inspect_snapshots(repo, candidate_view['entry'], candidate_view['metadata'], result)
+                independent = inspect_snapshots(repo, candidate_view['entry'], candidate_view['metadata'], result, special_review)
                 for row in independent:
                     row['basis'] = 'existing-pr-candidate@' + candidate_view['head']
                     if row['gate'] == 'description-and-locales':
