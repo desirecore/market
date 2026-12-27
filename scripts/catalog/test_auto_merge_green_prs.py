@@ -155,13 +155,70 @@ def test_evaluate_checks_waits_for_non_optional_in_progress_check():
     assert state == 'pending' and 'Analyze (python)' in reason
 
 
-def test_green_group_cannot_bypass_individual_audits():
+UPDATE_REFS = [
+    ('updates/group/sample+sample-zh-0123456789ab', 'verified group audit'),
+    ('updates/sample-0123456789ab', 'verified upstream audit'),
+    ('tracked-updates/sample-0123456789ab', 'verified upstream audit'),
+]
+
+
+@pytest.mark.parametrize('head_ref,audit', UPDATE_REFS)
+@pytest.mark.parametrize('behind', [False, True])
+def test_green_upstream_updates_cannot_bypass_verified_audit(head_ref, audit, behind):
     client = FakeGitHubClient()
-    client.prs[10] = _pr(10, 'sha10', head_ref='updates/group/sample+sample-zh-0123456789ab')
+    client.prs[10] = _pr(10, 'sha10', head_ref=head_ref,
+                         mergeable_state='behind' if behind else 'unstable')
     client.checks['sha10'] = _green_checks()
-    results = am.process_queue(client, do_merge=True)
+    if behind:
+        client.behind_map[('m0', 'sha10')] = 1
+        client.on_update_branch[10] = ('sha10-updated', _green_checks())
+
+    results = am.process_queue(client, do_merge=True, update_grace_seconds=0,
+                               sleep_fn=lambda _: None)
     assert results[0].outcome == 'held'
-    assert not client.merge_calls
+    assert results[0].detail == f'requires {audit}'
+    assert client.update_branch_calls == ([(10, 'sha10')] if behind else [])
+    assert client.merge_calls == []
+    assert client.deleted_branches == []
+
+
+@pytest.mark.parametrize('head_ref,audit', UPDATE_REFS + [('fix/sample', None)])
+def test_behind_dry_run_preserves_update_route(head_ref, audit):
+    client = FakeGitHubClient()
+    client.prs[10] = _pr(10, 'sha10', head_ref=head_ref, mergeable_state='behind')
+    client.checks['sha10'] = _green_checks()
+    client.behind_map[('m0', 'sha10')] = 1
+
+    results = am.process_queue(client, do_merge=False, sleep_fn=lambda _: None)
+    assert results[0].outcome == 'dry-run'
+    action = f'await {audit}' if audit else 'merge'
+    assert f'would update-branch and {action}' in results[0].detail
+    assert client.update_branch_calls == []
+    assert client.merge_calls == []
+    assert client.deleted_branches == []
+
+
+def test_final_head_ref_change_is_held_even_with_same_sha():
+    class RefDriftClient(FakeGitHubClient):
+        reads = 0
+
+        def api(self, path, *, method='GET', fields=None):
+            data = super().api(path, method=method, fields=fields)
+            if method == 'GET' and path == f'repos/{self.repo}/pulls/10':
+                self.reads += 1
+                if self.reads >= 2:
+                    data = {**data, 'head': {**data['head'], 'ref': 'updates/sample-0123456789ab'}}
+            return data
+
+    client = RefDriftClient()
+    client.prs[10] = _pr(10, 'sha10', head_ref='fix/sample')
+    client.checks['sha10'] = _green_checks()
+
+    results = am.process_queue(client, do_merge=True, sleep_fn=lambda _: None)
+    assert results[0].outcome == 'held'
+    assert 'head or main moved' in results[0].detail
+    assert client.merge_calls == []
+    assert client.deleted_branches == []
 
 
 def test_process_queue_drains_multiple_same_repo_prs_with_update_branch():
