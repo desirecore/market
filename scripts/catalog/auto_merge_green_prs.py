@@ -12,6 +12,8 @@ Fail-closed guarantees:
   allows `wait-for-copilot-review` to remain pending without blocking.
 - Sequentially drains up to `--max-merges` PRs: after merging a PR, updates the next
   behind PR's branch via GitHub's update-branch API and waits for CI to turn green.
+- Updates under `updates/` and `tracked-updates/` may refresh normally, but only
+  the dedicated verified-upstream workflow may merge them.
 - Never uses `--admin` or bypasses branch protection; requires `MARKET_MAINTAINER_TOKEN`
   authenticated as `mashagua` before mutating anything.
 """
@@ -290,6 +292,14 @@ def _update_branch_and_wait_sha(
         sleep_fn(5)
 
 
+def _verified_update_audit(ref: str) -> str | None:
+    if ref.startswith('updates/group/'):
+        return 'verified group audit'
+    if ref.startswith(('updates/', 'tracked-updates/')):
+        return 'verified upstream audit'
+    return None
+
+
 def process_queue(
     client: GitHubClient,
     *,
@@ -342,6 +352,10 @@ def process_queue(
                 continue
 
             head_sha = pr['head']['sha']
+            head_ref = pr['head'].get('ref')
+            if not isinstance(head_ref, str) or not head_ref:
+                raise MergeBlocked('missing or invalid PR head ref')
+            required_audit = _verified_update_audit(head_ref)
             checks = client.pages(f'repos/{client.repo}/commits/{head_sha}/check-runs?filter=latest&per_page=100', 'check_runs')
             statuses = client.pages(f'repos/{client.repo}/commits/{head_sha}/statuses?per_page=100')
             state, reason = evaluate_checks(checks, statuses)
@@ -354,7 +368,7 @@ def process_queue(
 
             if behind:
                 if not do_merge:
-                    action = 'await verified group audit' if pr['head'].get('ref', '').startswith('updates/group/') else 'merge'
+                    action = f'await {required_audit}' if required_audit else 'merge'
                     results.append(RunResult(number, title, 'dry-run', f'behind main (CI currently {state}: {reason}); would update-branch and {action}'))
                     continue
                 head_sha = _update_branch_and_wait_sha(
@@ -389,9 +403,13 @@ def process_queue(
                 results.append(RunResult(number, title, 'held', reason))
                 continue
 
-            # Grouped updates must pass per-member verification, even after a branch refresh.
-            if pr['head'].get('ref', '').startswith('updates/group/'):
-                results.append(RunResult(number, title, 'held', 'requires verified group audit'))
+            # The branch refresh may advance the SHA, never change the routing identity.
+            if (pr.get('head') or {}).get('ref') != head_ref:
+                results.append(RunResult(number, title, 'held', 'head ref moved during verification'))
+                continue
+            # All upstream updates must pass the separate trusted-base audit.
+            if required_audit:
+                results.append(RunResult(number, title, 'held', f'requires {required_audit}'))
                 continue
 
             # Final pre-merge re-check (reviews, main HEAD, exact head SHA, mergeable state).
@@ -407,7 +425,8 @@ def process_queue(
             if not eligible:
                 results.append(RunResult(number, title, 'held', why))
                 continue
-            if fresh_pr['head']['sha'] != head_sha or fresh_main != main_sha:
+            if (fresh_pr['head']['sha'] != head_sha or fresh_main != main_sha
+                    or fresh_pr['head'].get('ref') != head_ref):
                 results.append(RunResult(number, title, 'held', 'head or main moved during verification'))
                 continue
             fresh_cmp = client.api(f'repos/{client.repo}/compare/{fresh_main}...{head_sha}')
