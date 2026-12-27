@@ -9,7 +9,12 @@ permissions:
 
 jobs:
   wait-for-copilot-review:
-    if: github.event.pull_request.draft == false
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      (startsWith(github.event.pull_request.head.ref, 'updates/') ||
+       startsWith(github.event.pull_request.head.ref, 'tracked-updates/'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -18,26 +23,30 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COPILOT_APPROVAL_FILTER: |
+            [ .[][] ] as $all |
+            if any($all[]; type != "object" or (.user | type) != "object") then false else
+              [ $all[] | select(.user.id == 175728472 and .user.type == "Bot" and
+                  .user.login == "copilot-pull-request-reviewer[bot]") ] as $bot |
+              if ($bot | length) == 0 or any($bot[]; (.id | type) != "number" or .id <= 0 or .id != (.id | floor)) then false else
+                ($bot | sort_by(.id) | last) |
+                .state == "APPROVED" and .commit_id == $sha and
+                ((.submitted_at // "") | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"))
+              end
+            end
         run: |
           set -e
-          # Poll up to ~8 minutes for Copilot to submit a review on the current head.
+          # A submitted COMMENTED review is not structured approval: the real API
+          # returns it for successful reviews, requested changes and quota errors.
           for i in $(seq 1 48); do
-            reviews=$(gh api --paginate "repos/${{ github.repository }}/pulls/$PR_NUMBER/reviews")
-            matching=$(echo "$reviews" | jq -r --arg sha "$HEAD_SHA" '
-              [ .[] | select(
-                  ((.user.login == "Copilot") or (.user.login == "copilot-pull-request-reviewer[bot]"))
-                  and (.commit_id == $sha)
-                  and (.state != "DISMISSED" and .state != "PENDING")
-                ) ] | length
-            ')
-            if [ "$matching" -gt 0 ]; then
-              echo "✓ Copilot has reviewed commit $HEAD_SHA ($matching review(s))"
-              exit 0
+            if reviews=$(gh api --paginate --slurp "repos/${{ github.repository }}/pulls/$PR_NUMBER/reviews"); then
+              if jq -e --arg sha "$HEAD_SHA" "$COPILOT_APPROVAL_FILTER" <<< "$reviews" >/dev/null; then
+                echo "Structured Copilot approval observed for exact head $HEAD_SHA (not the independent human authorization)."
+                exit 0
+              fi
             fi
-            echo "Attempt $i/48: Copilot has not reviewed $HEAD_SHA yet — sleeping 10s."
+            echo "Attempt $i/48: structured Copilot approval unavailable for $HEAD_SHA."
             sleep 10
           done
-          echo "⚠ Timed out waiting for Copilot review on $HEAD_SHA — treating as pass (Copilot may be unavailable)."
-          echo "All reviews currently on this PR:"
-          echo "$reviews" | jq -r '.[] | "  - \(.user.login) on \(((.commit_id // "?") | .[0:7])): \(.state)"' || true
-          exit 0
+          echo "::error::Copilot approval unavailable/unfinished for exact head $HEAD_SHA; the upstream review gate remains held."
+          exit 1
