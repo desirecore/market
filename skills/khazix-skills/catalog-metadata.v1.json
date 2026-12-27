@@ -31,20 +31,20 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26",
-      "precision": "day"
+      "value": "2026-12-27T01:26:46Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-11",
+      "value": "2026-12-27",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-11T03:00:20Z",
+      "value": "2026-12-27T01:26:46Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/KKKKhazix/khazix-skills.git",
-      "ref": "d7d6b2b20e6372e9be012d57897b7113d49b4f96"
+      "ref": "ccc441b85914c02d72455ab00bbe0e79b755dcb3"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
-      "reviewedAt": "2026-12-11",
+      "reviewedRef": "ccc441b85914c02d72455ab00bbe0e79b755dcb3",
+      "reviewedAt": "2026-12-27",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

@@ -4,14 +4,19 @@ on:
   # 仅对主仓非草稿 PR 操作元数据；本流程不检出或执行 PR 代码。
   # GitHub 公仓默认禁用 pull_request_target，改用 pull_request 并仅对同仓 PR 执行写操作。
   pull_request:
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
 
 permissions:
   pull-requests: write
 
 jobs:
   request:
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'synchronize' ||
+       (github.event.pull_request.base.ref == 'main' &&
+        (startsWith(github.event.pull_request.head.ref, 'updates/') ||
+         startsWith(github.event.pull_request.head.ref, 'tracked-updates/'))))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -20,25 +25,57 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          UPSTREAM_UPDATE: ${{ github.event.pull_request.base.ref == 'main' && (startsWith(github.event.pull_request.head.ref, 'updates/') || startsWith(github.event.pull_request.head.ref, 'tracked-updates/')) }}
+          COPILOT_APPROVAL_FILTER: |
+            [ .[][] ] as $all |
+            if any($all[]; type != "object" or (.user | type) != "object") then false else
+              [ $all[] | select(.user.id == 175728472 and .user.type == "Bot" and
+                  .user.login == "copilot-pull-request-reviewer[bot]") ] as $bot |
+              if ($bot | length) == 0 or any($bot[]; (.id | type) != "number" or .id <= 0 or .id != (.id | floor)) then false else
+                ($bot | sort_by(.id) | last) |
+                .state == "APPROVED" and .commit_id == $sha and
+                ((.submitted_at // "") | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"))
+              end
+            end
         run: |
           set -e
-          if gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" \
-              --jq '.requested_reviewers[].login' \
-              | grep -qE '^(Copilot|copilot-pull-request-reviewer\[bot\])$'; then
-            echo "Copilot already requested as reviewer."
-            exit 0
+          if [ "$UPSTREAM_UPDATE" = true ]; then
+            current_head=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" --jq '.head.sha')
+            if [ "$current_head" != "$PR_HEAD_SHA" ]; then
+              echo "Stale request event; no invitation or approval for the obsolete head."
+              exit 0
+            fi
           fi
-          # 422 也可能是功能未启用等错误，必须核对真实审核记录，不能直接报成功。
+          if requested=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" \
+              --jq '.requested_reviewers[].login'); then
+            if grep -qE '^(Copilot|copilot-pull-request-reviewer\[bot\])$' <<< "$requested"; then
+              echo "Copilot already requested as reviewer (request only, not review evidence)."
+              exit 0
+            fi
+          fi
+          # Request success only queues a reviewer; it is never review approval.
           if ! resp=$(gh api -X POST \
               "repos/${{ github.repository }}/pulls/$PR_NUMBER/requested_reviewers" \
               -f 'reviewers[]=copilot-pull-request-reviewer[bot]' 2>&1); then
             echo "$resp"
             if echo "$resp" | grep -q '"status":"422"'; then
-              if gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER/reviews" --paginate \
-                  | jq --arg head "$PR_HEAD_SHA" -r '.[] | select(.commit_id == $head) | .user.login' | grep -qE '^(Copilot|copilot-pull-request-reviewer\[bot\])$'; then
-                echo "Copilot review exists for the current head."
-                exit 0
+              if reviews=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER/reviews" --paginate --slurp); then
+                if jq -e --arg sha "$PR_HEAD_SHA" "$COPILOT_APPROVAL_FILTER" <<< "$reviews" >/dev/null; then
+                  echo "Structured Copilot approval observed for the current head."
+                  exit 0
+                fi
+                # Preserve the ordinary PR invitation diagnostic, not upstream permission.
+                # An existing exact reply may itself say the reviewer was unavailable.
+                if [ "$UPSTREAM_UPDATE" != true ] && jq -e --arg sha "$PR_HEAD_SHA" '
+                    any(.[][]; .commit_id == $sha and
+                      (.user.login == "Copilot" or .user.login == "copilot-pull-request-reviewer[bot]"))
+                  ' <<< "$reviews" >/dev/null; then
+                  echo "Ordinary PR invitation response already exists (not approval; reviewer may be unavailable)."
+                  exit 0
+                fi
               fi
             fi
+            echo "::error::Copilot request unavailable; no structured approval established."
             exit 1
           fi
+          echo "Copilot reviewer request submitted (not review evidence)."

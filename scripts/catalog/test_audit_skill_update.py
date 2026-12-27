@@ -1427,14 +1427,22 @@ class AuditTests(unittest.TestCase):
             check(review)
         with self.assertRaisesRegex(AuditBlocked, '原生库'):
             check({k: v for k, v in review.items() if k != 'acceptedBehavioralSecurityReview'})
+        self.write('skills/sample/scripts/tool.py', 'print("clean non-native hop")\n')
+        unchanged_hop = self.commit()
+        self._rebind_old(new)
+        _, carried_meta, carried_report = check(review, unchanged_hop)
+        self.assertEqual(carried_meta['governance']['availability'], 'listing-only')
+        self.assertEqual(carried_report['specialReview']['nativeLibraries']['before'], files)
+        self.assertEqual(carried_report['specialReview']['nativeLibraries']['after'], files)
+
         self.write(small, 'edit')  # same length, still below the normal per-file limit
         changed = self.commit()
-        self._rebind_old(new)
+        self._rebind_old(unchanged_hop)
         with self.assertRaisesRegex(AuditBlocked, '原生库'):
             check(review, changed)
         rebound = copy.deepcopy(review)
         evidence = rebound['acceptedBehavioralSecurityReview']
-        evidence.update(fromRef=new, toRef=changed)
+        evidence.update(fromRef=unchanged_hop, toRef=changed)
         evidence['nativeLibraries']['before'] = files
         with self.assertRaisesRegex(AuditBlocked, '原生库'):
             check(rebound, changed)

@@ -1,0 +1,39 @@
+{
+  "id": "open-code-review",
+  "name": "Open Code Review",
+  "category": "development",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M9 8l-4 4 4 4M15 8l4 4-4 4\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\" stroke=\"#2563EB\" stroke-width=\"1.7\"/><path d=\"M13.6 13.6L16 16\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>",
+  "tags": [
+    "code-review",
+    "security",
+    "static-analysis",
+    "alibaba"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "Open Code Review（原生模式）",
+      "shortDesc": "调用阿里巴巴 OCR 原生混合审查流水线，对工作区变更、提交、分支对比或 GitHub PR 输出行级缺陷、安全发现与行为影响分析（默认只读审查，经确认后修复）。需本地安装 @alibaba-group/open-code-review（ocr CLI，Git >= 2.41）并自行配置支持的 LLM 提供商；PR 模式另需 Python 3 与已登录的 gh。"
+    },
+    "en-US": {
+      "name": "Open Code Review",
+      "shortDesc": "Run Alibaba OCR's hybrid deterministic and LLM review pipeline on workspace changes, commits, branch ranges, or GitHub PRs for line-level findings and behavior-impact analysis (read-only by default; fixes only when requested). Requires local @alibaba-group/open-code-review (ocr CLI, Git >= 2.41) and a user-configured LLM provider; PR mode also needs Python 3 and authenticated gh."
+    }
+  },
+  "maintainer": {
+    "name": "alibaba",
+    "verified": false,
+    "account": "alibaba",
+    "url": "https://github.com/alibaba/open-code-review"
+  },
+  "stewardship": "community",
+  "license": "Apache-2.0",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/alibaba/open-code-review.git",
+    "repoBranch": "main",
+    "ref": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e",
+    "path": "skills/open-code-review"
+  },
+  "latestVersion": "1.0.0"
+}

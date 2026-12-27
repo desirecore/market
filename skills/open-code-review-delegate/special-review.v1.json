@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "mashagua",
+  "reviewedAt": "2026-12-27",
+  "notes": "Initial admission static review and isolated DesireCore v10.0.220 install-copy readback of skills/open-code-review-delegate at 6678704e617c22fdfd339dddf45b8a8d2fe8e99e (docs/reviews/open-code-review-6678704e617c.md). Verified root Apache-2.0 LICENSE (SHA-256 1945665fdb6968a66ea29438ddee0aee23035365c862e5c4a75b62b303340acf; no root NOTICE file exists in upstream repository) attached on disk via stageMarketSkillDirectory + commitStagedSkillDirectory (client commit 109679f985346a1b01837a48cb3ee930a76c9d71, tree f23ce58f991b00e9c294f733642640fdc8b5d990) with allowCarryForwardWhenUnchanged=true, and enabled allowOutOfScopeRootDependencyCarryForward=true because skills/open-code-review-delegate contains only SKILL.md outside the root Go/npm CLI build manifests.",
+  "allowOutOfScopeRootDependencyCarryForward": true,
+  "acceptedClientAttachedNotices": {
+    "sourceRef": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e",
+    "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
+    "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
+    "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
+    "observedAt": "2026-12-27T08:59:09Z",
+    "noticeRootPath": "LICENSE",
+    "noticeSha256": "1945665fdb6968a66ea29438ddee0aee23035365c862e5c4a75b62b303340acf",
+    "scopes": [
+      {
+        "path": "skills/open-code-review-delegate",
+        "contentDigest": "40c535b6b3feea6b11ffaa8572e210e11a97295abc7e37778be060f45e572df7",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "1945665fdb6968a66ea29438ddee0aee23035365c862e5c4a75b62b303340acf"
+          }
+        ]
+      }
+    ]
+  }
+}

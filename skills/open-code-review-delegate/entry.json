@@ -1,0 +1,39 @@
+{
+  "id": "open-code-review-delegate",
+  "name": "Open Code Review (Delegate)",
+  "category": "development",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M8 9l-3 3 3 3M16 9l3 3-3 3\" stroke=\"#2563EB\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.5 7.5h3a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 15V9a1.5 1.5 0 0 1 1.5-1.5z\" stroke=\"#2563EB\" stroke-width=\"1.7\"/></svg>",
+  "tags": [
+    "code-review",
+    "delegate",
+    "static-analysis",
+    "alibaba"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "Open Code Review（宿主委托模式）",
+      "shortDesc": "无需为 OCR 单独配置模型密钥：由本地 ocr CLI 负责筛选变更文件与匹配多语言规则集，直接委托当前宿主 Agent 模型执行缺陷、安全与行为变更审查（默认只读，经确认后修复）。需本地安装 @alibaba-group/open-code-review（ocr CLI，Git >= 2.41）。"
+    },
+    "en-US": {
+      "name": "Open Code Review (Delegate)",
+      "shortDesc": "Review workspace changes, commits, branch comparisons, or PR ranges using the host agent's own model without separate OCR LLM credentials: local ocr CLI selects files and resolves rules while the host reviews defects and behavior changes. Requires local @alibaba-group/open-code-review (ocr CLI, Git >= 2.41)."
+    }
+  },
+  "maintainer": {
+    "name": "alibaba",
+    "verified": false,
+    "account": "alibaba",
+    "url": "https://github.com/alibaba/open-code-review"
+  },
+  "stewardship": "community",
+  "license": "Apache-2.0",
+  "redistribution": "allowed",
+  "source": {
+    "kind": "git",
+    "repoUrl": "https://github.com/alibaba/open-code-review.git",
+    "repoBranch": "main",
+    "ref": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e",
+    "path": "skills/open-code-review-delegate"
+  },
+  "latestVersion": "1.0.0"
+}

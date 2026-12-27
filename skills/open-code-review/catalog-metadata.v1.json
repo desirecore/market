@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "skill",
+    "id": "open-code-review"
+  },
+  "presentation": {
+    "defaultLocale": "en-US",
+    "i18n": {
+      "en-US": {
+        "name": "Open Code Review",
+        "summary": "Run Alibaba OCR's hybrid deterministic and LLM review pipeline on workspace changes, commits, branch ranges, or GitHub PRs for line-level findings and behavior-impact analysis (read-only by default; fixes only when requested). Requires local @alibaba-group/open-code-review (ocr CLI, Git >= 2.41) and a user-configured LLM provider; PR mode also needs Python 3 and authenticated gh."
+      },
+      "zh-CN": {
+        "name": "Open Code Review（原生模式）",
+        "summary": "调用阿里巴巴 OCR 原生混合审查流水线，对工作区变更、提交、分支对比或 GitHub PR 输出行级缺陷、安全发现与行为影响分析（默认只读审查，经确认后修复）。需本地安装 @alibaba-group/open-code-review（ocr CLI，Git >= 2.41）并自行配置支持的 LLM 提供商；PR 模式另需 Python 3 与已登录的 gh。"
+      }
+    },
+    "category": "development",
+    "tags": [
+      "code-review",
+      "security",
+      "static-analysis",
+      "alibaba"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.0.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-27T08:59:09Z",
+      "precision": "second"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-27",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-27T08:59:09Z",
+      "precision": "second"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/alibaba/open-code-review.git",
+      "path": "skills/open-code-review",
+      "ref": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "Apache-2.0",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "allowed",
+    "upstreamMaintainer": {
+      "name": "alibaba",
+      "url": "https://github.com/alibaba/open-code-review",
+      "verified": false
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "6678704e617c22fdfd339dddf45b8a8d2fe8e99e",
+      "reviewedAt": "2026-12-27",
+      "reviewedBy": "mashagua",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "unknown"
+    },
+    "requirements": [
+      {
+        "kind": "runtime",
+        "value": "Requires Git >= 2.41 and the ocr CLI installed separately by the user (npm install -g @alibaba-group/open-code-review or official GitHub release binary). GitHub PR mode (scripts/review_pr.py) additionally requires Python 3 and authenticated GitHub CLI (gh), freezes an isolated snapshot under ~/.cache/open-code-review/pr without executing PR-supplied rules or MCP servers, and requires explicit user consent before cleanup."
+      },
+      {
+        "kind": "connection",
+        "value": "Native mode requires a user-configured LLM endpoint in ~/.opencodereview (Anthropic, OpenAI Chat Completions, OpenAI Responses, or AWS Bedrock) with applicable provider credentials and usage fees; without separate OCR credentials, use open-code-review-delegate instead."
+      }
+    ]
+  },
+  "spec": {
+    "kind": "skill"
+  }
+}
