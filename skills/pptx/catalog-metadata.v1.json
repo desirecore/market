@@ -36,7 +36,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-27",
       "precision": "day"
     },
     "releasePublishedAt": {
@@ -44,7 +44,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-27",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -56,7 +56,7 @@
       "kind": "git",
       "url": "https://github.com/desirecore/market.git",
       "path": "skills/pptx",
-      "ref": "36f9a0b2093631c035428ea183db0adcb57b4773"
+      "ref": "4bab417211234a88dfbdc11471cb42a356080dc0"
     }
   },
   "governance": {
@@ -80,9 +80,9 @@
     "compliance": {
       "licenseEvidencePath": "NOTICE.md",
       "noticePath": "NOTICE.md",
-      "reviewedRef": "36f9a0b2093631c035428ea183db0adcb57b4773",
-      "reviewedAt": "2026-12-26",
-      "reviewedBy": "codex:static-review",
+      "reviewedRef": "4bab417211234a88dfbdc11471cb42a356080dc0",
+      "reviewedAt": "2026-12-27",
+      "reviewedBy": "mashagua",
       "upstreamEndorsed": false
     }
   },
