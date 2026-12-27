@@ -14,6 +14,7 @@
     "clientCommit": "109679f985346a1b01837a48cb3ee930a76c9d71",
     "clientTree": "f23ce58f991b00e9c294f733642640fdc8b5d990",
     "clientReleaseTag": "v10.0.220",
+    "allowCarryForwardWhenUnchanged": true,
     "observedAt": "2026-12-26T00:34:48Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567",

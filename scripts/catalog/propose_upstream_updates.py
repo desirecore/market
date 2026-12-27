@@ -71,9 +71,10 @@ def prepare_proposal(entry: dict, metadata: dict, result: dict, candidate_view=N
         updated, sidecar, audit = audit_update(entry, metadata, result, special_review=special_review, candidate_view=candidate_view)
         return (updated, sidecar), audit, None
     except (AuditBlocked, OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, subprocess.SubprocessError) as error:
-        recovered = _recover_frontmatter_proposal(entry, metadata, result, error)
-        if recovered is not None:
-            return recovered
+        if candidate_view is None:
+            recovered = _recover_frontmatter_proposal(entry, metadata, result, error)
+            if recovered is not None:
+                return recovered
         # 保留旧审核证据；失败必须可见，不能改成机器审核已通过。
         if not hasattr(error, 'findings'):
             error.findings = [dict(id=entry['id'], path=entry.get('source', {}).get('path') or '.', oldRef=result['ref'], newRef=result['head'], gate='source-static-audit', state='blocked', origin='unknown', reason=type(error).__name__ + ': ' + str(error), repair='读取精确来源并重跑实际失败审核；不能推断未执行阶段已通过。 / Read exact source objects and rerun the failed audit; unexecuted stages are not passes.')]
@@ -199,7 +200,15 @@ def read_existing_candidate(repository, item_id, pr):
             view[key] = json.loads(data)
             if not isinstance(view[key], dict):
                 raise ValueError('candidate metadata must be an object')
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as error:
+            err_text = f"{error.stdout or ''}\n{error.stderr or ''}"
+            if key == 'audit' and pr.get('isDraft') and (
+                'HTTP 404' in err_text or '"status": "404"' in err_text or 'Not Found' in err_text
+            ):
+                # Blocked Draft PRs for skills without a prior upstream-audit.v1.json on main
+                # legitimately have no receipt file yet; candidate_consistency handles audit=None.
+                view[key] = None
+                continue
             # A refused/failed read is unknown, never proof of a missing or stale receipt.
             raise
     checks = json.loads(run('gh','api',f'repos/{repository}/commits/{head}/check-runs?per_page=100'))
@@ -300,6 +309,8 @@ def _is_automated_draft_only(item_id: str, pr_details: dict) -> bool:
             continue
         if headline.startswith(("Merge branch 'main'", "Merge remote-tracking branch")):
             continue
+        if re.fullmatch(r"Merge commit '[0-9a-f]{40}' into HEAD", headline):
+            continue
         return False
     allowed_files = {
         f"skills/{item_id}/entry.json",
@@ -350,9 +361,12 @@ def promote_verified_draft_pr(
     main_sha = run("git", "rev-parse", "HEAD")
     with tempfile.TemporaryDirectory() as tmp:
         checkout = Path(tmp) / "repo"
+        if run("git", "rev-parse", "--is-shallow-repository") == "true":
+            run("git", "fetch", "--unshallow", "origin", "main")
         run("git", "fetch", "origin", branch)
         run("git", "worktree", "add", "--detach", str(checkout), "FETCH_HEAD")
         try:
+            branch_tip_before = run("git", "rev-parse", "HEAD", cwd=checkout)
             try:
                 run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                     "merge", "--no-edit", main_sha, cwd=checkout)
@@ -393,9 +407,12 @@ def promote_verified_draft_pr(
                 return False, f"重审后目录或本地化校验未通过，保持草稿 / Re-audit catalog/i18n validation failed; kept as draft: {detail}"
 
             run("git", "add", "-A", "--", *paths, cwd=checkout)
+            committed = False
             if run("git", "status", "--porcelain", cwd=checkout):
                 run("git", "-c", f"user.name={actor}", "-c", f"user.email={EMAIL}",
                     "commit", "-m", f"chore(market): 重审通过并更新 {item_id} 上游快照", cwd=checkout)
+                committed = True
+            if committed or run("git", "rev-parse", "HEAD", cwd=checkout) != branch_tip_before:
                 run("git", "push", "origin", f"HEAD:refs/heads/{branch}", cwd=checkout)
 
             body = Path(tmp) / "body.md"
@@ -403,7 +420,8 @@ def promote_verified_draft_pr(
                 _format_pr_body(item_id, result["ref"], result["head"], paths, audit, promoted=True),
                 encoding="utf-8",
             )
-            run("gh", "pr", "edit", str(pr_number), "--repo", repository, "--body-file", str(body), cwd=checkout)
+            run("gh", "api", "--method", "PATCH", f"repos/{repository}/pulls/{pr_number}",
+                "-F", f"body=@{body}", cwd=checkout)
             run("gh", "pr", "ready", str(pr_number), "--repo", repository, cwd=checkout)
             return True, "已有草稿 PR 按最新 main 规则重审通过，已同步主干并转为 Ready / Existing draft PR passed re-audit under latest main; synced with main and marked ready"
         finally:
@@ -765,42 +783,68 @@ def main() -> None:
                 if recheck_budget is None or existing_rechecks < recheck_budget:
                     existing_rechecks += 1
                     pr = next(pr for pr in open_prs if pr['headRefName'].startswith("updates/") and single_id(pr['headRefName']) == item_id)
+                    base_entry = json.loads(entry_path.read_text())
                     view_error = None
                     try:
                         view = read_existing_candidate(repository, item_id, pr)
                     except (OSError, ValueError, subprocess.SubprocessError) as error:
                         view = None
                         view_error = str(error)
-                    fresh_proposed, fresh_audit, fresh_reason = prepare_proposal(json.loads(entry_path.read_text()), sidecar_data, result, candidate_view=view)
                     rotated = False
                     promoted, promote_note = False, ""
-                    if args.publish and fresh_audit and fresh_proposed and not view_error:
-                        if pr.get("headRefName") == branch:
-                            try:
-                                promoted, promote_note = promote_verified_draft_pr(
-                                    repository, actor, item_id, pr, branch,
-                                    entry_path, metadata_path, fresh_proposed, fresh_audit, result,
-                                )
-                            except (OSError, ValueError, subprocess.SubprocessError) as error:
-                                promote_note = f"自动转 Ready 失败，保留原草稿 / Auto-promote failed, kept as draft: {error}"
-                        elif pr.get("isDraft"):
-                            try:
-                                rotated, promote_note = rotate_stale_automated_draft_pr(
-                                    repository, item_id, pr, result["head"],
-                                )
-                            except (OSError, ValueError, subprocess.SubprocessError) as error:
-                                promote_note = f"轮换过期草稿失败，保留原草稿 / Stale draft rotation failed: {error}"
+                    if args.publish and pr.get("isDraft") and not view_error:
+                        trusted_proposed, trusted_audit, _ = prepare_proposal(base_entry, sidecar_data, result)
+                        if trusted_audit and trusted_proposed:
+                            if pr.get("headRefName") == branch:
+                                try:
+                                    promoted, promote_note = promote_verified_draft_pr(
+                                        repository, actor, item_id, pr, branch,
+                                        entry_path, metadata_path, trusted_proposed, trusted_audit, result,
+                                    )
+                                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                                    promote_note = f"自动转 Ready 失败，保留原草稿 / Auto-promote failed, kept as draft: {error}"
+                            elif not (ready_cap is not None and ready_count >= ready_cap):
+                                try:
+                                    rotated, promote_note = rotate_stale_automated_draft_pr(
+                                        repository, item_id, pr, result["head"],
+                                    )
+                                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                                    promote_note = f"轮换过期草稿失败，保留原草稿 / Stale draft rotation failed: {error}"
+                                if rotated:
+                                    prepared[item_id] = (trusted_proposed, trusted_audit, None)
                     if rotated:
                         singles.discard(item_id)
-                    else:
-                        default_ok_reason = (
-                            promote_note if promoted else (
-                                promote_note or "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / Trusted-main source re-audited; candidate evidence is separate; PR untouched"
-                            )
+                        open_heads.discard(pr["headRefName"])
+                    elif promoted:
+                        by_id[item_id].update(
+                            status="audit-passed",
+                            reason=promote_note,
+                            oldRef=result["ref"],
+                            newRef=result["head"],
+                            findings=[],
                         )
-                        by_id[item_id].update(status="audit-passed" if fresh_audit else "manual-review-required",
-                            reason=("对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: " + fresh_reason) if fresh_reason else default_ok_reason,
-                            findings=getattr(fresh_reason, "findings", []))
+                        continue
+                    else:
+                        fresh_proposed, fresh_audit, fresh_reason = prepare_proposal(
+                            base_entry, sidecar_data, result, candidate_view=view,
+                        )
+                        default_ok_reason = promote_note or (
+                            "已有 PR 对应main来源本轮重新静态核验通过；候选证据另列，不修改PR / "
+                            "Trusted-main source re-audited; candidate evidence is separate; PR untouched"
+                        )
+                        combined_reason = (
+                            (f"{promote_note}；" if promote_note else "")
+                            + "对可信main旧登记重放；当前PR证据另列 / Trusted-main baseline replay; current candidate evidence is separate: "
+                            + fresh_reason
+                        ) if fresh_reason else default_ok_reason
+                        effective_ok = bool(fresh_audit) and not promote_note
+                        by_id[item_id].update(
+                            status="audit-passed" if effective_ok else "manual-review-required",
+                            reason=combined_reason,
+                            oldRef=result["ref"],
+                            newRef=result["head"],
+                            findings=getattr(fresh_reason, "findings", []),
+                        )
                         if view_error:
                             by_id[item_id]['findings'].append(dict(id=item_id,path='PR#'+str(pr.get('number')),oldRef=result['ref'],newRef=result['head'],gate='candidate-evidence-read',state='not_checked',origin='unknown',reason='当前 PR 元数据或检查未读取完成 / Candidate metadata/check read incomplete: '+view_error,repair='恢复标准 GitHub 读取后重试；main 重放不代表当前 PR 检查通过。 / Retry standard GitHub reads; main replay is not a candidate validation pass.'))
                             by_id[item_id].update(status='manual-review-required')
@@ -959,6 +1003,7 @@ def main() -> None:
                         command.append("--draft")
                     phase = "create-pr"
                     run(*command, cwd=checkout)
+                    open_heads.add(branch)
                     if audit:
                         ready_count += 1
                     else:

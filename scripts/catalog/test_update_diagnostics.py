@@ -902,3 +902,97 @@ def test_reviewed_collection_removal_checks_delivery_only_to_new_inventory(case)
     assert 'skills/retired/SKILL.md' in delta['evidence']['physicalRemoved']
     review['acceptedClientAttachedNotices']['scopes'][0]['attached'].pop()
     assert 'installed-notice-delivery' in blocked()
+
+
+def test_multi_hop_historical_reviews_do_not_block_clean_update_but_still_guard_regressions(case):
+    new1, _, review = _description_locale_case(case, _updated_short_descs())
+    hop0 = case.old
+    review['acceptedBehavioralSecurityReview'] = {
+        'fromRef': hop0,
+        'toRef': new1,
+        'reviewDoc': 'docs/reviews/sample-hop1.md',
+        'reviewedPaths': ['skills/sample/scripts/auth.py'],
+    }
+    # Advance through hop 1 (new1 -> new2) and then hop 2 (new2 -> new3).
+    case.old = new1
+    case.entry['source']['ref'] = new1
+    case.metadata['provenance']['content']['ref'] = new1
+    case.metadata['governance']['compliance']['reviewedRef'] = new1
+    case.write('skills/sample/scripts/tool.py', 'hop 2 clean change\n')
+    new2 = case.commit()
+
+    case.old = new2
+    case.entry['source']['ref'] = new2
+    case.metadata['provenance']['content']['ref'] = new2
+    case.metadata['governance']['compliance']['reviewedRef'] = new2
+    case.write('skills/sample/scripts/tool.py', 'hop 3 clean change\n')
+    new3 = case.commit()
+
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': new2, 'head': new3}, review)
+    assert not any(r['state'] in ('blocked', 'manual_review') for r in rows)
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': new2, 'head': new3},
+                                    '2026-12-27T00:00:00Z', special_review=review)
+    assert receipt['source']['previousRef'] == new2 and receipt['source']['ref'] == new3
+    assert not any('上游简介如有变化' in line for line in receipt['limitations'])
+
+    # Wrong-origin review targeting current new3 must still fail closed.
+    wrong_origin = copy.deepcopy(review)
+    wrong_origin['acceptedDescriptionAndLocales']['toRef'] = new3
+    with pytest.raises(AuditBlocked, match='未绑定当前固定快照'):
+        audit_snapshots(case.repo, case.entry, case.metadata, {'ref': new2, 'head': new3},
+                        '2026-12-27T00:00:00Z', special_review=wrong_origin)
+
+
+def test_collection_carry_forward_allows_unchanged_non_colliding_license_txt_only(case):
+    import hashlib
+    case.entry['children'] = [{'id': 'sample', 'path': 'skills/sample'}]
+    (case.repo / 'skills/sample/LICENSE').unlink()
+    case.write('skills/sample/LICENSE.txt', 'Third-party icon asset notice\n')
+    baseline(case)
+    license_sha = hashlib.sha256((case.repo / 'LICENSE').read_bytes()).hexdigest()
+    case.write('skills/sample/scripts/tool.py', 'clean update\n')
+    new = case.commit()
+    review = _client_attach_review(case, 'a' * 40, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices'].update(
+        clientCommit='28128a15b3abd76e1529b983ca8a921bdfe9ff30',
+        clientTree='e8c1321e6a098eb905f4646b2027bc7b2259ca6b',
+        clientReleaseTag='v10.0.220',
+        allowCarryForwardWhenUnchanged=True,
+    )
+    rows = inspect_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new}, review)
+    assert not any(r['state'] in ('blocked', 'manual_review') for r in rows)
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new},
+                                    '2026-12-27T00:00:00Z', special_review=review)
+    assert receipt['source']['ref'] == new
+
+    # Modifying LICENSE.txt or introducing a colliding LICENSE must still block.
+    case.write('skills/sample/LICENSE.txt', 'Edited notice\n')
+    edited = case.commit()
+    with pytest.raises(AuditBlocked):
+        audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': edited},
+                        '2026-12-27T00:00:00Z', special_review=review)
+
+
+def test_candidate_view_honors_trusted_main_special_review(case):
+    import hashlib
+    (case.repo / 'skills/sample/LICENSE').unlink()
+    baseline(case)
+    license_sha = hashlib.sha256((case.repo / 'LICENSE').read_bytes()).hexdigest()
+    case.write('skills/sample/scripts/tool.py', 'clean update\n')
+    new = case.commit()
+    review = _client_attach_review(case, 'a' * 40, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices'].update(
+        clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+        clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990',
+        clientReleaseTag='v10.0.220',
+        allowCarryForwardWhenUnchanged=True,
+    )
+    view = candidate_view(case)
+    view['entry']['source']['ref'] = new
+    view['metadata']['provenance']['content']['ref'] = new
+    view['metadata']['governance']['compliance']['reviewedRef'] = new
+    view['audit'] = {'source': {'ref': new, 'paths': ['skills/sample']}}
+    view['checks'] = [{'name': 'validate', 'status': 'completed', 'conclusion': 'success', 'details_url': 'https://example.test/ok'}]
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new},
+                                    '2026-12-27T00:00:00Z', special_review=review, candidate_view=view)
+    assert receipt['source']['ref'] == new

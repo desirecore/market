@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26T01:28:28Z",
+      "value": "2026-12-27T02:50:47Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-27",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-26T01:28:28Z",
+      "value": "2026-12-27T02:50:47Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/LearnPrompt/ai-news-radar.git",
-      "ref": "cf887a1ce4700acccc9bc34ee03fa6d6ad96655d"
+      "ref": "8cb5e2a5dfb37d1249f92fd74b348d927a9dce78"
     }
   },
   "governance": {
@@ -80,8 +80,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "UPSTREAM.md",
-      "reviewedRef": "cf887a1ce4700acccc9bc34ee03fa6d6ad96655d",
-      "reviewedAt": "2026-12-26",
+      "reviewedRef": "8cb5e2a5dfb37d1249f92fd74b348d927a9dce78",
+      "reviewedAt": "2026-12-27",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
