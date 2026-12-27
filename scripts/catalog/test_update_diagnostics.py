@@ -971,3 +971,28 @@ def test_collection_carry_forward_allows_unchanged_non_colliding_license_txt_onl
     with pytest.raises(AuditBlocked):
         audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': edited},
                         '2026-12-27T00:00:00Z', special_review=review)
+
+
+def test_candidate_view_honors_trusted_main_special_review(case):
+    import hashlib
+    (case.repo / 'skills/sample/LICENSE').unlink()
+    baseline(case)
+    license_sha = hashlib.sha256((case.repo / 'LICENSE').read_bytes()).hexdigest()
+    case.write('skills/sample/scripts/tool.py', 'clean update\n')
+    new = case.commit()
+    review = _client_attach_review(case, 'a' * 40, ['skills/sample'], license_sha)
+    review['acceptedClientAttachedNotices'].update(
+        clientCommit='109679f985346a1b01837a48cb3ee930a76c9d71',
+        clientTree='f23ce58f991b00e9c294f733642640fdc8b5d990',
+        clientReleaseTag='v10.0.220',
+        allowCarryForwardWhenUnchanged=True,
+    )
+    view = candidate_view(case)
+    view['entry']['source']['ref'] = new
+    view['metadata']['provenance']['content']['ref'] = new
+    view['metadata']['governance']['compliance']['reviewedRef'] = new
+    view['audit'] = {'source': {'ref': new, 'paths': ['skills/sample']}}
+    view['checks'] = [{'name': 'validate', 'status': 'completed', 'conclusion': 'success', 'details_url': 'https://example.test/ok'}]
+    _, _, receipt = audit_snapshots(case.repo, case.entry, case.metadata, {'ref': case.old, 'head': new},
+                                    '2026-12-27T00:00:00Z', special_review=review, candidate_view=view)
+    assert receipt['source']['ref'] == new
