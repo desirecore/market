@@ -359,6 +359,8 @@ def promote_verified_draft_pr(
     main_sha = run("git", "rev-parse", "HEAD")
     with tempfile.TemporaryDirectory() as tmp:
         checkout = Path(tmp) / "repo"
+        if run("git", "rev-parse", "--is-shallow-repository") == "true":
+            run("git", "fetch", "--unshallow", "origin", "main")
         run("git", "fetch", "origin", branch)
         run("git", "worktree", "add", "--detach", str(checkout), "FETCH_HEAD")
         try:
