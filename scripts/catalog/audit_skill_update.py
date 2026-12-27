@@ -1425,7 +1425,7 @@ def audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
             candidate_rows, valid_source = candidate_consistency(entry, sidecar, result, candidate_view)
             findings.extend(candidate_rows)
             if valid_source:
-                independent = inspect_snapshots(repo, candidate_view['entry'], candidate_view['metadata'], result)
+                independent = inspect_snapshots(repo, candidate_view['entry'], candidate_view['metadata'], result, special_review)
                 for row in independent:
                     row['basis'] = 'existing-pr-candidate@' + candidate_view['head']
                     if row['gate'] == 'description-and-locales':
