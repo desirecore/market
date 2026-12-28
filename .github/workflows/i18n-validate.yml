@@ -110,7 +110,7 @@ jobs:
           code=$?
           set -e
           if [ "$code" -eq 0 ]; then
-            echo "Local builtin review payload audit passed (0 new drift, 0 unverifiable)."
+            python3 -c 'import json,sys; print("No new drift or unresolved snapshots. Repaired base references:", json.load(open(sys.argv[1]))["repairedBaseReferences"])' "$audit_repo/../audit.json"
           elif [ "$code" -eq 1 ]; then
             python3 - "$audit_repo/../audit.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json, sys

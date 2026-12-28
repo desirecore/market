@@ -713,6 +713,31 @@ class LocalReviewTests(unittest.TestCase):
                     audit(self.repo, good, candidate)
                 self.assertEqual(self.cli(self.repo, candidate, good), 2)
 
+    def test_verified_anchor_repair_requires_exact_evidence_and_unchanged_payload(self):
+        off = "6" * 40
+        self.sidecar(off)
+        base = self.commit("unreachable reference")
+        self.sidecar(base)
+        repaired = self.commit("anchor both references to the reachable base")
+        def check(candidate):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                code = main(["--repo", str(self.repo), "--base", base, "--candidate", candidate])
+                return code, json.loads(output.getvalue())
+        self.assertEqual(check(repaired)[0], 2)
+        with patch("audit_local_builtin_review.REVIEW_REBINDINGS", {(off, base): {"demo"}}):
+            code, report = check(repaired)
+            self.assertEqual(code, 0)
+            self.assertEqual(report["repairedBaseReferences"], ["demo"])
+            self.assertEqual(report["unverifiableSnapshotCount"], 1)
+            self.assertEqual(report["unresolvedSnapshotCount"], 0)
+            self.sidecar(base, mutate=lambda d: d["governance"].update(availability="listing-only"))
+            self.assertEqual(check(self.commit("changed governance"))[0], 2)
+            self.sidecar(base)
+            self.put("skills/demo/scripts/one.py", "changed")
+            self.assertEqual(check(self.commit("changed payload"))[0], 2)
+            self.sidecar(off)
+            self.assertEqual(check(self.commit("candidate remains broken"))[0], 2)
+
     def test_read_only_cli_exit_states(self):
         self.put("skills/demo/scripts/one.py", "new payload\n")
         candidate = self.commit("candidate drift")

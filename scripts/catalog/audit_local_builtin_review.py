@@ -11,6 +11,7 @@ This is a local governance check, not a sandbox for hostile Git repositories.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -526,6 +527,33 @@ def inspect_skill(git: LocalGit, commit: str, skill: str,
         return {**result, "state": "unverifiable", "reason": str(exc)}
 
 
+# #735 was squash-merged from a sibling commit. All nine non-sidecar files
+# (including LICENSE) were compared by path, mode and blob. Record the exact
+# mapping because a clean main clone does not contain the pre-squash object.
+REVIEW_REBINDINGS = {
+    ("546fb0eb32c3cc0e022926335453c1b77283156f", "94fc2781f88ef9ae8878250fe610bf1b3806ea32"):
+        {"image-to-image", "tech-diagram"},
+}
+
+
+def verified_rebinding(git, base, skill, old, new, before, after):
+    """Resolve only a documented reference-only repair. Never excuse a candidate error."""
+    if old["state"] != "unverifiable" or new["state"] != "verified":
+        return False
+    previous, target = old.get("reviewedRef"), new["reviewedRef"]
+    if (not isinstance(previous, str) or skill not in REVIEW_REBINDINGS.get((previous, target), ())
+            or old["payloadFingerprint"] != new["payloadFingerprint"]
+            or not git.is_ancestor(target, base)):
+        return False
+    original, replacement = before.nodes[SIDECAR], after.nodes[SIDECAR]
+    expected = copy.deepcopy(git.read_json_blob(original))
+    source, _, compliance, _ = review_claim(expected)
+    if source.get("ref") != previous or original.mode != replacement.mode:
+        return False
+    source["ref"] = compliance["reviewedRef"] = target
+    return expected == git.read_json_blob(replacement)
+
+
 def classify(base: dict, current: dict, *, removal_allowed: bool) -> tuple[str, bool]:
     before_problem = base["state"] in PROBLEM_STATES
     current_problem = current["state"] in PROBLEM_STATES
@@ -590,6 +618,7 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
     if any(not SKILL_ID.fullmatch(skill) for skill in tracked):
         raise AuditError("catalog tree contains a noncanonical Skill ID")
     rows = []
+    repaired_refs = []
     bootstrap_shape_issues = []
     summary: dict[str, int] = {}
     for skill in sorted(tracked):
@@ -604,6 +633,9 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
             removal_allowed = skill not in after_bootstrap and not (
                 manifest_removed and skill in before_bootstrap)
             classification, blocking = classify(old, new, removal_allowed=removal_allowed)
+        if verified_rebinding(git, base, skill, old, new, before.get(skill), after.get(skill)):
+            repaired_refs.append(skill)
+            classification = "verified-reference-repair"
         old_member, new_member = skill in before_bootstrap, skill in after_bootstrap
         old_shape = bootstrap_shape_issue(before.get(skill)) if old_member else None
         new_shape = bootstrap_shape_issue(after.get(skill)) if new_member else None
@@ -639,6 +671,8 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
         "summary": summary,
         "newReviewRequiredCount": sum(row["newReviewRequired"] for row in rows),
         "unverifiableSnapshotCount": unverifiable,
+        "repairedBaseReferences": repaired_refs,
+        "unresolvedSnapshotCount": unverifiable - len(repaired_refs),
         "bootstrapAdditionsWithoutVerifiedLocalReview": bootstrap_unclosed,
         "bootstrapManifestRemoved": manifest_removed,
         "bootstrapShapeIssues": bootstrap_shape_issues,
@@ -650,7 +684,7 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
             "Only the exact root catalog-metadata.v1.json is excluded from local payload identity.",
             "Preexisting drift remains reported. A review scope change requires explicit investigation.",
             "Retained bootstrap membership requires real builtin layout (regular root SKILL.md and no entry.json); external review identity remains out of scope. Base/candidate shape issues are reported separately.",
-            "Exit 0: no new drift, not approval of historical drift; exit 1: new drift/scope loss/unclosed bootstrap change; exit 2: unverifiable input or snapshot.",
+            "Exit 0: no new drift or unresolved snapshot, historical failures still reported; exit 1: new drift/scope loss/unclosed bootstrap change; exit 2: unverifiable input or snapshot.",
         ],
     }
 
@@ -668,7 +702,7 @@ def main(argv=None) -> int:
                          ensure_ascii=False), file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
-    if result["unverifiableSnapshotCount"]:
+    if result["unresolvedSnapshotCount"]:
         return 2
     return int(result["newReviewRequiredCount"] > 0
                or bool(result["bootstrapAdditionsWithoutVerifiedLocalReview"])
