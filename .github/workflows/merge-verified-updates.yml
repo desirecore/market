@@ -2,7 +2,7 @@ name: Merge verified upstream updates
 
 on:
   workflow_run:
-    workflows: [i18n Validate, i18n Auto-Translate, Wait for Copilot review, CodeQL]
+    workflows: [i18n Validate, i18n Auto-Translate, Auto-request Copilot review, Upstream review events, CodeQL]
     types: [completed]
   schedule:
     - cron: '47 * * * *'
@@ -12,7 +12,7 @@ permissions:
   contents: read
   pull-requests: read
   checks: read
-  statuses: read
+  statuses: write
   actions: read
 
 concurrency:
@@ -31,6 +31,11 @@ jobs:
           ref: main
           persist-credentials: false
       - uses: astral-sh/setup-uv@v3
+      # A pending status must be refreshed before testing mergeable_state.
+      - name: Refresh upstream review statuses from live GitHub reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --quiet scripts/catalog/merge_verified_updates.py --refresh-reviews
       - name: Reaudit trusted updates and conditionally merge the exact checked head
         env:
           GH_TOKEN: ${{ secrets.MARKET_MAINTAINER_TOKEN || github.token }}

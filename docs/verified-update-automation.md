@@ -63,7 +63,7 @@ fallback. Checkout credentials are not persisted; publishing uses an ephemeral
 git credential helper environment. The issue-reporting step retains the normal
 workflow token and its existing behavior.
 
-The merge workflow runs after validation-related workflow completions, hourly
+The merge workflow runs after CI, reviewer requests and review events, hourly
 at minute 47, and manually. It only checks out **current main**, not PR files or
 workflow artifacts; it never runs PR/upstream code. Labels and PR JSON are not
 trust roots. For each same-repository maintainer update PR it:
@@ -88,7 +88,7 @@ trust roots. For each same-repository maintainer update PR it:
    permission, special-review or receipt failures.
 4. Requires all applicable checks, statuses and workflow runs to be successful
    on the exact final head, including validate, translate, the upstream
-   request and mandatory Copilot wait. Current Market has an active official
+   request and the mandatory `market/upstream-review` commit status. Current Market has an active official
    CodeQL dynamic default-setup workflow; require the actual successful
    aggregate CodeQL Advanced Security check and exact official dynamic run.
    The provider's complete successful run-attempt job inventory determines
@@ -100,21 +100,10 @@ trust roots. For each same-repository maintainer update PR it:
    request job of its current run attempt; an old green check is not enough
    after a rerun. These new requirements
    apply to future gate evaluations, not retroactive claims about historical
-   request scheduling. The dedicated
-   upstream Wait gate accepts only an authentic structured GitHub Copilot
-   `APPROVED` review for the current head; a request, `COMMENTED` result,
-   approval-like prose, quota message, missing record or timeout is not proof.
-   Copilot evidence does not replace the independent human review above.
-   [GitHub's Copilot approval documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review#pull-request-approvals-from-copilot)
-   describes the approval feature as a preview disabled by default. This
-   Market sample contained no successful structured approval. The automatic
-   path may therefore remain held, rather than fabricate a completed review.
-   With no structured Copilot approval,
-   an independently approved fixed-head/base manual review remains a separate
-   normal maintainer path, subject to all applicable branch rules and checks.
-   Ordinary PRs retain their invitation workflow; new synchronize requests and
-   the fail-closed upstream Wait apply only to reserved same-repository update
-   branches. Ordinary invitation diagnostics are not upstream review authority.
+   request scheduling. The review status normally requires an authentic
+   Copilot `APPROVED` decision and the human approval above. A missing review,
+   timeout, ordinary comment or failed invitation never counts as approval.
+   See [Review recovery](#review-recovery) for the narrow quota exception.
 5. Requires current-base ancestry, a clean server state, and active strict
    server-side up-to-date rules for validate/translate to close the base race.
    Fresh reviews, permissions, checks and head/base identity are re-read before
@@ -133,6 +122,34 @@ Thus this does **not** promise unreviewed autonomous merging of arbitrary change
 skill scripts/prompts. A real exact-head human no-expansion review is the
 additional behavioral authority; automation does not invent that attestation. This mechanism PR itself is outside the allowed diff and must
 be reviewed/merged separately by a maintainer.
+
+### Review recovery
+
+For same-repository maintainer PRs on `updates/` and `tracked-updates/`,
+review submissions, edits and dismissals wake the trusted workflow. The event
+job has no permissions and supplies no review evidence. The trusted job uses
+the repository token with `statuses: write` to refresh `market/upstream-review`
+from live reviews **before** checking mergeability. Missing reviews remain
+pending without occupying a runner. The hourly scan catches missed events.
+Only changed decisions are posted. An approval can be withdrawn again.
+The merge step rechecks reviews and permissions independently of this status.
+
+If the latest official Copilot review on this head reports insufficient quota,
+one independent maintainer with write access or higher may perform the review
+instead. After inspecting the diff, submit **one Approve review** after the
+quota response with both lines from the **Merge verified upstream updates**
+run summary (full SHAs, numeric Copilot review ID):
+
+```text
+market-reviewed-update: <head> <base>
+market-reviewed-quota-fallback: <head> <base> <quota-review-id>
+```
+
+Behavioral changes still require `market-reviewed-no-expansion: <head>` on
+the same approval. A new head, base or quota receipt requires fresh evidence.
+Unrecognized responses stay pending. Existing failed checks on pre-migration
+heads are not waived. Update those branches to current main and review the
+new head. Ordinary PRs and manual repository rules are unchanged.
 
 Daily discovery is scheduled for 09:20 Asia/Singapore (GitHub can delay execution).
 Git and configured-source publishers each default to unlimited Ready PRs and

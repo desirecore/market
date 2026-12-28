@@ -13,6 +13,7 @@ import argparse
 import base64
 import copy
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -24,6 +25,9 @@ from tracked_updates import CONFIG, LOGIN, check_identity, discover_target, gh, 
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = 'desirecore/market'
+REVIEW_STATUS = 'market/upstream-review'
+QUOTA_MESSAGE = ('Copilot was unable to review this pull request because the user who requested '
+                 'the review has insufficient remaining quota.')
 COPILOT_ID = 175728472
 COPILOT_LOGIN = 'copilot-pull-request-reviewer[bot]'
 SUBMITTED_AT = r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z'
@@ -67,6 +71,10 @@ def canonical(value):
 
 def checks_pass(checks, statuses, required):
     for name in required:
+        if name == REVIEW_STATUS:  # Commit status, not an Actions job.
+            if not any(s.get('context') == name for s in statuses):
+                return False
+            continue
         expected_app = CODEQL_APP if name == 'CodeQL' else ACTIONS_APP
         if not any(c.get('name') == name
                    and ((c.get('app') or {}).get('slug'), (c.get('app') or {}).get('id')) == expected_app
@@ -294,23 +302,23 @@ def submitted_approval(review, head):
             and re.fullmatch(SUBMITTED_AT, review['submitted_at']) is not None)
 
 
-def copilot_approved_exact_head(reviews, head):
-    """A genuine GitHub structured APPROVED event, never a free-text COMMENTED
-    result. The latter can be a quota failure or contain unresolved findings.
-    This is necessary evidence, NOT the independent human merge authorization.
-    """
+def current_copilot_review(reviews, head):
+    """Only the latest authentic submission can open either review route."""
     if not isinstance(head, str) or not re.fullmatch(SHA, head) or not isinstance(reviews, list) or any(
             not isinstance(r, dict) or not isinstance(r.get('user'), dict) for r in reviews):
-        return False
+        return None
     bot = [r for r in reviews if r['user'].get('id') == COPILOT_ID
-           and (r.get('user') or {}).get('login') == COPILOT_LOGIN
-           and (r.get('user') or {}).get('type') == 'Bot']
-    if not bot or any(type(r.get('id')) is not int or r['id'] <= 0 for r in bot):
-        return False
-    return submitted_approval(max(bot, key=lambda r:r['id']), head)
+           and r['user'].get('login') == COPILOT_LOGIN and r['user'].get('type') == 'Bot']
+    if not bot or any(not positive_id(r.get('id')) for r in bot):
+        return None
+    latest = max(bot, key=lambda r:r['id'])
+    if (latest.get('commit_id') != head or not isinstance(latest.get('submitted_at'), str)
+            or not re.fullmatch(SUBMITTED_AT, latest['submitted_at'])):
+        return None
+    return latest
 
 
-def human_clearance(pr, base, reviews):
+def human_clearance(pr, base, reviews, quota=None):
     """Exact head AND current base, approved by a different real maintainer.
     The explicit base marker is necessary because the review API has commit_id
     (head) but no audited base field. An additional existing no-expansion marker
@@ -352,6 +360,7 @@ def human_clearance(pr, base, reviews):
         return False, False
     marker = 'market-reviewed-update: ' + head + ' ' + base
     no_expansion_marker = 'market-reviewed-no-expansion: ' + head
+    fallback_marker = (f"market-reviewed-quota-fallback: {head} {base} {quota['id']}" if quota else None)
     approved = no_expansion = False
     for review in latest.values():
         user = review['user']
@@ -360,7 +369,13 @@ def human_clearance(pr, base, reviews):
         if (login.casefold() == author['login'].casefold() or user['id'] == author['id']
                 or user.get('type') != 'User' or not re.fullmatch(r'[A-Za-z0-9-]+',login)
                 or not submitted_approval(review, head)
-                or not isinstance(body, str) or marker not in body.splitlines()):
+                or not isinstance(body, str)):
+            continue
+        lines = body.splitlines()
+        if marker not in lines:
+            continue
+        # A regular approval must not silently turn into a quota override.
+        if quota and (fallback_marker not in lines or review['submitted_at'] <= quota['submitted_at']):
             continue
         permission = api(f'repos/{REPO}/collaborators/{login}/permission')
         if not isinstance(permission,dict) or not isinstance(permission.get('user'),dict):
@@ -372,7 +387,7 @@ def human_clearance(pr, base, reviews):
             return False, False
         if permission.get('permission') in ('admin','maintain','write'):
             approved = True
-            no_expansion |= no_expansion_marker in body.splitlines()
+            no_expansion |= no_expansion_marker in lines
     return approved, no_expansion
 
 
@@ -380,13 +395,52 @@ def reviewed_no_expansion(pr, reviews, base):
     return human_clearance(pr, base, reviews)[1]
 
 
+def quota_exhausted(bot):
+    return (bot is not None and bot.get('state') == 'COMMENTED'
+            and bot.get('body') in (QUOTA_MESSAGE, QUOTA_MESSAGE + ' Try requesting a review at a lower effort level.'))
+
+
 def require_review_evidence(pr, base, reviews):
-    if not copilot_approved_exact_head(reviews, pr['head']['sha']):
-        raise AuditBlocked('exact-head structured Copilot approval unavailable; independent manual path required')
-    approved, no_expansion = human_clearance(pr, base, reviews)
+    bot = current_copilot_review(reviews, pr['head']['sha'])
+    quota = bot if quota_exhausted(bot) else None
+    if not quota and (not bot or bot.get('state') != 'APPROVED'):
+        raise AuditBlocked('Copilot approval unavailable for current head; waiting for review')
+    approved, no_expansion = human_clearance(pr, base, reviews, quota)
     if not approved:
+        if quota:
+            raise AuditBlocked(f"Copilot quota #{quota['id']}: independent approval with quota fallback required")
         raise AuditBlocked('explicit independent human exact-head/base approval missing, withdrawn or stale')
     return no_expansion
+
+
+def refresh_review_status(pr, base):
+    """Publish only changed review decisions. Never use status alone to authorize merging."""
+    number, head = pr['number'], pr['head']['sha']
+    reviews = pages(f'repos/{REPO}/pulls/{number}/reviews?per_page=100')
+    try:
+        require_review_evidence(pr, base, reviews)
+        state, reason = 'success', 'Review requirements met for current head and base'
+    except AuditBlocked as exc:
+        state, reason = 'pending', str(exc)
+    # Only numeric IDs and validated SHAs enter the summary, never review prose.
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary and positive_id(number) and re.fullmatch(SHA, base) and re.fullmatch(SHA, head):
+        bot = current_copilot_review(reviews, head)
+        with open(summary, 'a', encoding='utf-8') as out:
+            print(f'### [#{number}](https://github.com/{REPO}/pull/{number}) · {state} — {reason}\n', file=out)
+            if state == 'pending' and quota_exhausted(bot):
+                print('额度不足。请由一名非作者维护者独立复核后，在同一条 Approve 中填写以下两行。'
+                      '如涉及行为变化，仍须另行确认范围未扩大。\n', file=out)
+                print(f'```text\nmarket-reviewed-update: {head} {base}\n'
+                      f"market-reviewed-quota-fallback: {head} {base} {bot['id']}\n```\n", file=out)
+    statuses = pages(f'repos/{REPO}/commits/{head}/statuses?per_page=100')
+    latest = max((s for s in statuses if s.get('context') == REVIEW_STATUS),
+                 key=lambda s:s['id'], default={})
+    if (latest.get('state'), latest.get('description')) != (state, reason):
+        gh('api', '--method', 'POST', f'repos/{REPO}/statuses/{head}',
+           '-f', 'context='+REVIEW_STATUS, '-f', 'state='+state, '-f', 'description='+reason,
+           '-f', f'target_url=https://github.com/{REPO}/blob/{base}/docs/verified-update-automation.md#review-recovery')
+    report_decision(number, 'reviewed' if state == 'success' else 'held', head, base, reason)
 
 
 def report_decision(number, decision, head, base, reason, merged_sha=None):
@@ -409,17 +463,20 @@ def strict_updates_required(rules):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--merge',action='store_true')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--merge',action='store_true')
+    mode.add_argument('--refresh-reviews',action='store_true')
     args=parser.parse_args()
     if args.merge:
         check_identity()
     cfg=load_config(ROOT)
-    if not {'validate','translate','wait-for-copilot-review','request','CodeQL'} <= set(cfg['requiredChecks']):
+    if not {'validate','translate',REVIEW_STATUS,'request','CodeQL'} <= set(cfg['requiredChecks']):
         raise AuditBlocked('trusted update configuration omits an expected check')
     base=api(f'repos/{REPO}/branches/main')['commit']['sha']
     local=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,check=True,capture_output=True,text=True).stdout.strip()
     if local!=base:
         raise AuditBlocked('trusted checkout is not current main; rerun on fresh main')
+    refresh_failed = False
     for summary in pages(f'repos/{REPO}/pulls?state=open&base=main&per_page=100'):
         if not summary.get('head',{}).get('ref','').startswith(('updates/','tracked-updates/')):
             continue
@@ -430,10 +487,14 @@ def main():
             head=pr['head']['sha']
             if not trusted_pr(pr) or not isinstance(head, str) or not re.fullmatch(SHA, head):
                 raise AuditBlocked('not a designated-maintainer same-repository update PR or invalid head')
+            if (pr.get('base', {}).get('sha') != base
+                    or pr['head']['ref'] != summary['head']['ref']):
+                raise AuditBlocked('candidate base or branch moved')
+            if args.refresh_reviews:
+                refresh_review_status(pr, base)
+                continue
             if pr.get('mergeable') is not True or pr.get('mergeable_state')!='clean':
                 raise AuditBlocked('not clean/up-to-date; protection/review/checks may block')
-            if pr.get('base', {}).get('sha') != base:
-                raise AuditBlocked('candidate base is not current audited main')
             comparison=api(f"repos/{REPO}/compare/{base}...{head}")
             if comparison.get('behind_by')!=0 or comparison.get('merge_base_commit',{}).get('sha')!=base:
                 raise AuditBlocked('behind main; normal branch update and fresh checks required')
@@ -483,6 +544,10 @@ def main():
             report_decision(number,'eligible',head,base,'independently audited exact candidate; verification-only')
         except (AuditBlocked,KeyError,ValueError,OSError,subprocess.SubprocessError) as exc:
             report_decision(number,'held',head,base,str(exc) if isinstance(exc,AuditBlocked) else type(exc).__name__)
+            if args.refresh_reviews and not isinstance(exc, AuditBlocked):
+                refresh_failed = True
+    if refresh_failed:
+        raise AuditBlocked('review refresh incomplete; retry on the next event or scheduled scan')
 
 
 if __name__=='__main__':

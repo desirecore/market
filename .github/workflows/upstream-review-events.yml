@@ -1,0 +1,20 @@
+name: Upstream review events
+
+# Wake the trusted main workflow only. Never treat this event or job as approval.
+on:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      (startsWith(github.event.pull_request.head.ref, 'updates/') ||
+       startsWith(github.event.pull_request.head.ref, 'tracked-updates/'))
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Review changed. See market/upstream-review for the actual decision.'

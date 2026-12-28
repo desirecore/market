@@ -182,6 +182,19 @@ def test_green_upstream_updates_cannot_bypass_verified_audit(head_ref, audit, be
     assert client.deleted_branches == []
 
 
+@pytest.mark.parametrize('behind', [False, True])
+def test_pending_upstream_review_never_stalls_daily_queue(behind):
+    client = FakeGitHubClient()
+    client.prs[10] = _pr(10, 'sha10', head_ref='tracked-updates/sample', mergeable_state='behind' if behind else 'unstable')
+    client.checks['sha10'] = _green_checks()
+    client.statuses['sha10'] = [{'id':1,'context':'market/upstream-review','state':'pending'}]
+    if behind:
+        client.on_update_branch[10] = ('sha10-new', [])
+    result = am.process_queue(client, do_merge=True, sleep_fn=lambda _: pytest.fail('waited for approval'))
+    assert result[0].outcome == 'held' and not client.merge_calls
+    assert len(client.update_branch_calls) == int(behind)
+
+
 @pytest.mark.parametrize('head_ref,audit', UPDATE_REFS + [('fix/sample', None)])
 def test_behind_dry_run_preserves_update_route(head_ref, audit):
     client = FakeGitHubClient()

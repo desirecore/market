@@ -374,6 +374,10 @@ def process_queue(
                 head_sha = _update_branch_and_wait_sha(
                     client, number, head_sha, sleep_fn=sleep_fn, monotonic_fn=monotonic_fn,
                 )
+                if required_audit:
+                    # The dedicated workflow rechecks the new head. Never poll for a human here.
+                    results.append(RunResult(number, title, 'held', f'requires {required_audit}'))
+                    continue
                 state, reason, pr = _poll_pr_checks(
                     client,
                     number,
@@ -384,7 +388,7 @@ def process_queue(
                     sleep_fn=sleep_fn,
                     monotonic_fn=monotonic_fn,
                 )
-            elif state == 'pending':
+            elif state == 'pending' and not required_audit:
                 if not do_merge:
                     results.append(RunResult(number, title, 'dry-run', f'CI pending ({reason})'))
                     continue

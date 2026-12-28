@@ -36,13 +36,10 @@ class ReviewWorkflowTests(unittest.TestCase):
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'updates/')", job_if)
         self.assertIn('not approval; reviewer may be unavailable', text)
 
-    def test_actual_workflow_matchers_agree_on_structured_review_api_fixtures(self):
+    def test_request_matcher_requires_structured_approval(self):
         root = Path(__file__).resolve().parents[2] / '.github/workflows'
         request = yaml.load((root/'auto-request-copilot-review.yml').read_text(), Loader=yaml.BaseLoader)
-        wait = yaml.load((root/'wait-for-copilot-review.yml').read_text(), Loader=yaml.BaseLoader)
         request_filter = request['jobs']['request']['steps'][0]['env']['COPILOT_APPROVAL_FILTER']
-        wait_filter = wait['jobs']['wait-for-copilot-review']['steps'][0]['env']['COPILOT_APPROVAL_FILTER']
-        self.assertEqual(request_filter, wait_filter)
         head = 'b'*40
         # APPROVED is a synthetic positive; real observed quota/changes/approval-like
         # prose all arrived as COMMENTED and cannot be structured approval.
@@ -66,16 +63,32 @@ class ReviewWorkflowTests(unittest.TestCase):
         ]
         for pages, expected in cases:
             with self.subTest(pages=pages):
-                result = subprocess.run(['jq','-e','--arg','sha',head,wait_filter],
+                result = subprocess.run(['jq','-e','--arg','sha',head,request_filter],
                                         input=json.dumps(pages), capture_output=True, text=True)
                 self.assertEqual(result.returncode == 0, expected)
-        condition = wait['jobs']['wait-for-copilot-review']['if']
+
+    def test_reviews_wake_trusted_main_without_executing_candidate_code(self):
+        root = Path(__file__).resolve().parents[2] / '.github/workflows'
+        events = yaml.load((root/'upstream-review-events.yml').read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(events['on']['pull_request_review']['types'], ['submitted','edited','dismissed'])
+        self.assertEqual(events['permissions'], {})
+        self.assertEqual(list(events['jobs']), ['notify'])
+        job = events['jobs']['notify']
+        self.assertEqual(len(job['steps']), 1)
+        self.assertTrue(job['steps'][0]['run'].startswith('echo '))
+        condition = job['if']
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'updates/')", condition)
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'tracked-updates/')", condition)
         self.assertIn('github.event.pull_request.head.repo.full_name == github.repository', condition)
-        script = wait['jobs']['wait-for-copilot-review']['steps'][0]['run']
-        self.assertTrue(script.rstrip().endswith('exit 1'))
-        self.assertNotIn('treating as pass', script)
+        merge = yaml.load((root/'merge-verified-updates.yml').read_text(), Loader=yaml.BaseLoader)
+        self.assertIn(events['name'], merge['on']['workflow_run']['workflows'])
+        self.assertEqual(merge['on']['schedule'], [{'cron':'47 * * * *'}])
+        self.assertEqual(merge['permissions']['statuses'], 'write')
+        steps = merge['jobs']['verify-and-merge']['steps']
+        self.assertEqual(steps[0]['with']['ref'], 'main')
+        self.assertIn('--refresh-reviews', steps[-2]['run'])
+        self.assertNotIn('secrets.', str(steps[-2]))
+        self.assertIn('--merge', steps[-1]['run'])
 
 
 if __name__ == '__main__': unittest.main()
