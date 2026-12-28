@@ -134,6 +134,8 @@ jobs:
           GH_TOKEN: ${{ secrets.MARKET_MAINTAINER_TOKEN || github.token }}
           MAINTAINER_TOKEN_AVAILABLE: ${{ secrets.MARKET_MAINTAINER_TOKEN != '' }}
           MARKET_MAINTAINER_LOGIN: mashagua
+          # Only PR creation uses the repository bot. Pushes retain maintainer authentication.
+          MARKET_PR_TOKEN: ${{ github.token }}
           PROPOSE_LIMIT: ${{ inputs.limit || '0' }}
           PROPOSE_DRAFT_LIMIT: ${{ inputs.draft_limit || '30' }}
           PROPOSE_ONLY_READY: ${{ inputs.only_ready || 'false' }}
@@ -147,7 +149,7 @@ jobs:
           if [ "$MAINTAINER_TOKEN_AVAILABLE" = true ]; then
             publish=(--publish)
           else
-            echo 'Maintainer authentication not configured: audit-only, no bot-authored PR fallback.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Maintainer authentication not configured: audit-only, no publishing.' >> "$GITHUB_STEP_SUMMARY"
           fi
           common_args=(--limit "${PROPOSE_LIMIT:-0}" --draft-limit "${PROPOSE_DRAFT_LIMIT:-30}" --order "${PROPOSE_ORDER:-oldest-updated}")
           if [ "${PROPOSE_ONLY_READY:-false}" = true ]; then

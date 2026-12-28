@@ -997,3 +997,65 @@ def test_refresh_before_clean_check_is_status_only_and_provides_quota_instructio
     body=summary.read_text()
     assert approval['body'].splitlines()[-1] in body
     assert f'market-reviewed-update: {head} {base}' in body and 'irrelevant text' not in body
+
+
+@pytest.mark.parametrize('draft',[True,False])
+@pytest.mark.parametrize('publisher_kind',['git','tracked'])
+def test_only_creation_uses_bot_and_requests_human_on_ready(publisher_kind,draft):
+    import os
+    import propose_upstream_updates as propose
+    args = ['pr','create','--repo',m.REPO,'--head','updates/sample']
+    if draft:
+        args.append('--draft')
+    with patch.dict(os.environ, {'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/main',
+                                 'MARKET_PR_TOKEN':'bot','GH_TOKEN':'maintainer'},clear=True), \
+         patch.object(t.subprocess,'run') as run:
+        if publisher_kind=='git':
+            propose.run('gh',*args)
+        else:
+            publisher.gh(*args)
+        call = run.call_args
+        assert call.kwargs['env']['GH_TOKEN']=='bot'
+        assert ('--reviewer' in call.args[0]) == (not draft)
+        if not draft:
+            assert call.args[0][-2:]==('--reviewer','mashagua')
+        assert os.environ['GH_TOKEN']=='maintainer'
+        propose.run('git','push','origin','branch')
+        assert run.call_args.kwargs['env'] is None
+        t.gh('api','user')
+        assert run.call_args.kwargs['env'] is None
+
+
+@pytest.mark.parametrize('token,ref',[('', 'main'),('maintainer','main'),('bot','feature')])
+def test_no_maintainer_fallback_or_push_without_separate_bot(token,ref):
+    import os
+    with patch.dict(os.environ, {'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/'+ref,
+                                 'MARKET_PR_TOKEN':token,'GH_TOKEN':'maintainer'},clear=True), \
+         patch.object(t,'check_identity'), patch.object(t.subprocess,'run') as run:
+        with pytest.raises(t.AuditBlocked):
+            t.check_publisher_identity()
+        with pytest.raises(t.AuditBlocked):
+            t.gh('pr','create')
+        run.assert_not_called()
+
+
+def test_bot_created_update_allows_designated_reviewer_with_or_without_quota():
+    pr,human = review_fixture()
+    pr['user'] = {'login':'github-actions[bot]','id':41898282,'type':'Bot'}
+    pr.update(state='open',draft=False)
+    pr['head']['repo']={'full_name':m.REPO}
+    pr['base'].update(ref='main',repo={'full_name':m.REPO})
+    assert m.trusted_pr(pr)
+    human['user'] = {'login':'mashagua','id':15317403,'type':'User'}
+    base=pr['base']['sha']
+    with patch.object(m,'api',return_value={'permission':'write','user':human['user']}):
+        assert m.require_review_evidence(pr,base,[copilot_fixture(pr),human])
+        assert m.require_review_evidence(pr,base,list(quota_fixture(pr,human)))
+    with patch.object(m,'api') as permission:
+        for field,value in [('id',99),('login','other[bot]'),('type','User')]:
+            spoof=dict(pr,user={**pr['user'],field:value})
+            assert not m.trusted_pr(spoof)
+            assert not m.human_clearance(spoof,base,[human])[0]
+        for user in (pr['user'],dict(human['user'],id=99),dict(human['user'],login='other')):
+            assert not m.human_clearance(pr,base,[dict(human,user=user)])[0]
+        permission.assert_not_called()

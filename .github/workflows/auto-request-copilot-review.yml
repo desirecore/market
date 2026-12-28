@@ -24,6 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          PROMOTED_BOT_PR: ${{ github.event.action == 'ready_for_review' && github.event.pull_request.user.login == 'github-actions[bot]' && github.event.pull_request.user.id == 41898282 }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           UPSTREAM_UPDATE: ${{ github.event.pull_request.base.ref == 'main' && (startsWith(github.event.pull_request.head.ref, 'updates/') || startsWith(github.event.pull_request.head.ref, 'tracked-updates/')) }}
           COPILOT_APPROVAL_FILTER: |
@@ -45,6 +46,11 @@ jobs:
               echo "Stale request event; no invitation or approval for the obsolete head."
               exit 0
             fi
+          fi
+          # Drafts were not assigned at creation. Invite the human when promoted.
+          if [ "$UPSTREAM_UPDATE" = true ] && [ "$PROMOTED_BOT_PR" = true ]; then
+            gh api --method POST "repos/${{ github.repository }}/pulls/$PR_NUMBER/requested_reviewers" \
+              -f 'reviewers[]=mashagua' --silent
           fi
           if requested=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" \
               --jq '.requested_reviewers[].login'); then

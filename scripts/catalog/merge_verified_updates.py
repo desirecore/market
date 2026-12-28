@@ -193,12 +193,18 @@ def require_expected_workflows(checks,runs,head):
             raise AuditBlocked('official CodeQL selected job/check missing, failed or unverified')
 
 
+def actions_author(user):
+    return (user.get('login') == 'github-actions[bot]' and user.get('type') == 'Bot'
+            and positive_id(user.get('id')) and user['id'] == 41898282)
+
+
 def trusted_pr(pr):
     if any(label.get('name', '').strip().lower() in {'hold', 'wip', 'do-not-merge'}
            for label in pr.get('labels', [])):
         return False
     return (pr.get('state')=='open' and not pr.get('draft') and not pr.get('merged')
-            and pr.get('user',{}).get('login')==LOGIN and pr.get('base',{}).get('ref')=='main'
+            and (pr.get('user',{}).get('login')==LOGIN or actions_author(pr.get('user',{})))
+            and pr.get('base',{}).get('ref')=='main'
             and pr.get('base',{}).get('repo',{}).get('full_name')==REPO
             and pr.get('head',{}).get('repo',{}).get('full_name')==REPO)
 
@@ -241,7 +247,7 @@ def git_plan(root,item_id,head,reviewed=False):
 
 def assess(root,pr,cfg,reviewed=False):
     if not trusted_pr(pr):
-        raise AuditBlocked('not a designated-maintainer same-repository update PR')
+        raise AuditBlocked('not a trusted same-repository update PR')
     branch=pr['head']['ref']
     prefix='tracked-updates/' if branch.startswith('tracked-updates/') else 'updates/'
     if not branch.startswith(prefix):
@@ -330,8 +336,8 @@ def human_clearance(pr, base, reviews, quota=None):
     if (not isinstance(head, str) or not isinstance(base, str)
             or not re.fullmatch(SHA, head) or not re.fullmatch(SHA, base)
             or pr.get('base', {}).get('sha') != base
-            or not isinstance(author.get('login'), str) or not re.fullmatch(r'[A-Za-z0-9-]+',author['login'])
-            or not positive_id(author.get('id')) or author.get('type') != 'User'):
+            or not (actions_author(author) or (author.get('type') == 'User'
+                    and author.get('login') == LOGIN and positive_id(author.get('id'))))):
         return False, False
     if not isinstance(reviews, list) or any(not isinstance(r, dict) or not isinstance(r.get('user'), dict) for r in reviews):
         return False, False
@@ -370,6 +376,8 @@ def human_clearance(pr, base, reviews, quota=None):
                 or user.get('type') != 'User' or not re.fullmatch(r'[A-Za-z0-9-]+',login)
                 or not submitted_approval(review, head)
                 or not isinstance(body, str)):
+            continue
+        if actions_author(author) and (login != LOGIN or user['id'] != 15317403):
             continue
         lines = body.splitlines()
         if marker not in lines:
@@ -428,11 +436,14 @@ def refresh_review_status(pr, base):
         bot = current_copilot_review(reviews, head)
         with open(summary, 'a', encoding='utf-8') as out:
             print(f'### [#{number}](https://github.com/{REPO}/pull/{number}) · {state} — {reason}\n', file=out)
-            if state == 'pending' and quota_exhausted(bot):
-                print('额度不足。请由一名非作者维护者独立复核后，在同一条 Approve 中填写以下两行。'
+            if state == 'pending' and bot and (quota_exhausted(bot) or bot.get('state') == 'APPROVED'):
+                reviewer = LOGIN if actions_author(pr['user']) else '一名非作者维护者'
+                print(f'请由 {reviewer} 独立复核后在 Approve 中填写以下内容。'
                       '如涉及行为变化，仍须另行确认范围未扩大。\n', file=out)
-                print(f'```text\nmarket-reviewed-update: {head} {base}\n'
-                      f"market-reviewed-quota-fallback: {head} {base} {bot['id']}\n```\n", file=out)
+                print(f'```text\nmarket-reviewed-update: {head} {base}', file=out)
+                if quota_exhausted(bot):
+                    print(f"market-reviewed-quota-fallback: {head} {base} {bot['id']}", file=out)
+                print('```\n', file=out)
     statuses = pages(f'repos/{REPO}/commits/{head}/statuses?per_page=100')
     latest = max((s for s in statuses if s.get('context') == REVIEW_STATUS),
                  key=lambda s:s['id'], default={})
@@ -486,7 +497,7 @@ def main():
             pr=api(f'repos/{REPO}/pulls/{number}')
             head=pr['head']['sha']
             if not trusted_pr(pr) or not isinstance(head, str) or not re.fullmatch(SHA, head):
-                raise AuditBlocked('not a designated-maintainer same-repository update PR or invalid head')
+                raise AuditBlocked('not a trusted same-repository update PR or invalid head')
             if (pr.get('base', {}).get('sha') != base
                     or pr['head']['ref'] != summary['head']['ref']):
                 raise AuditBlocked('candidate base or branch moved')

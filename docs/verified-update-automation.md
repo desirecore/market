@@ -54,19 +54,24 @@ an overwritten wrapper or a claim that the newer upstream already passed.
 
 ## Publication and merge authority
 
-Both publishers verify `gh api user` is `mashagua`; published commits use the
-maintainer's designated identity. Configure an appropriately scoped maintainer
-credential as the Actions secret `MARKET_MAINTAINER_TOKEN` through approved secret
-management. This change neither creates nor reads credential values. With no
-credential the workflows run audit/verification only; there is no bot-identity
-fallback. Checkout credentials are not persisted; publishing uses an ephemeral
-git credential helper environment. The issue-reporting step retains the normal
-workflow token and its existing behavior.
+Both publishers verify the maintainer credential (`MARKET_MAINTAINER_TOKEN`)
+for `mashagua` before publishing. Commits and pushes keep that identity. Only
+`gh pr create` uses the job's separate `github.token` (`MARKET_PR_TOKEN`).
+A missing maintainer credential leaves discovery in audit-only mode. A failed
+bot creation never falls back to opening the PR as the reviewer.
+
+The repository must allow GitHub Actions to create PRs in **Settings → Actions
+→ General → Workflow permissions**. If GitHub asks for **Approve workflows to
+run**, authorize CI after inspecting the proposed changes. That action does
+not submit a review. On new `github-actions[bot]` updates, `mashagua` is
+requested when ready and must approve using the current run summary. The gate
+checks numeric IDs, account types and current repository access. Existing
+human-authored PRs keep their author and require a different reviewer.
 
 The merge workflow runs after CI, reviewer requests and review events, hourly
 at minute 47, and manually. It only checks out **current main**, not PR files or
 workflow artifacts; it never runs PR/upstream code. Labels and PR JSON are not
-trust roots. For each same-repository maintainer update PR it:
+trust roots. For each trusted same-repository update PR it:
 
 1. Independently rediscovers/re-fetches the target and recomputes the complete
    allowed proposal using trusted-main policy and special-review records.
@@ -125,7 +130,7 @@ be reviewed/merged separately by a maintainer.
 
 ### Review recovery
 
-For same-repository maintainer PRs on `updates/` and `tracked-updates/`,
+For trusted same-repository PRs on `updates/` and `tracked-updates/`,
 review submissions, edits and dismissals wake the trusted workflow. The event
 job has no permissions and supplies no review evidence. The trusted job uses
 the repository token with `statuses: write` to refresh `market/upstream-review`
@@ -135,8 +140,7 @@ Only changed decisions are posted. An approval can be withdrawn again.
 The merge step rechecks reviews and permissions independently of this status.
 
 If the latest official Copilot review on this head reports insufficient quota,
-one independent maintainer with write access or higher may perform the review
-instead. After inspecting the diff, submit **one Approve review** after the
+the designated reviewer can perform the review instead. After inspecting the diff, submit **one Approve review** after the
 quota response with both lines from the **Merge verified upstream updates**
 run summary (full SHAs, numeric Copilot review ID):
 

@@ -36,6 +36,18 @@ class ReviewWorkflowTests(unittest.TestCase):
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'updates/')", job_if)
         self.assertIn('not approval; reviewer may be unavailable', text)
 
+    def test_bot_creation_and_promoted_drafts_request_maintainer(self):
+        root = Path(__file__).resolve().parents[2] / '.github/workflows'
+        health = yaml.load((root/'upstream-health.yml').read_text(), Loader=yaml.BaseLoader)
+        proposal = next(s for s in health['jobs']['check']['steps'] if s.get('id') == 'propose')
+        self.assertEqual(proposal['env']['MARKET_PR_TOKEN'], '${{ github.token }}')
+        self.assertIn('secrets.MARKET_MAINTAINER_TOKEN', proposal['env']['GH_TOKEN'])
+        request = yaml.load((root/'auto-request-copilot-review.yml').read_text(), Loader=yaml.BaseLoader)
+        step = request['jobs']['request']['steps'][0]
+        self.assertIn("github.event.action == 'ready_for_review'", step['env']['PROMOTED_BOT_PR'])
+        self.assertIn('41898282', step['env']['PROMOTED_BOT_PR'])
+        self.assertIn('reviewers[]=mashagua', step['run'])
+
     def test_request_matcher_requires_structured_approval(self):
         root = Path(__file__).resolve().parents[2] / '.github/workflows'
         request = yaml.load((root/'auto-request-copilot-review.yml').read_text(), Loader=yaml.BaseLoader)
