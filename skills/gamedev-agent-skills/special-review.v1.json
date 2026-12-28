@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-19",
-  "notes": "Upstream update review of gamedev-agent-skills badbc5682364339aa7976984c8348c8a754c2671 -> 70affc740b0922045f13f673e582c9605b3e7069 (PR #604). Collection inventory remains 82 children and root Apache-2.0 LICENSE remains byte-identical under DesireCore v10.0.220 carry-forward. Synchronized bilingual summaries for the 12 updated child skills (9 Unity 6.7/6.3 LTS skills and 3 workflow skills: game-jam, game-loop, prototype-fast).",
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2026-12-28",
+  "notes": "Static frontmatter/description sync for 2edd54a2af7234030770e862b155057df79988be -> 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1. Listing zh-CN/en-US copy and catalog summaries were updated from the pinned SKILL.md frontmatter delta. This is automated static-diff evidence, not a human review, license decision, security certification, or runtime acceptance, and it does not extend to later pins.",
   "allowOutOfScopeRootDependencyCarryForward": true,
   "acceptedCollectionPaths": [
     "skills/disciplines/ai-behavior-trees-utility-ai",
@@ -100,225 +100,123 @@
     "skills/unity/unity-tilemap-2d": "37ef905f254e5c733bb3ffa84a8d261b3cd759bfedd430497d010a073d59a1a0",
     "skills/workflows/game-jam": "aa16d1017932187fb8844338ed3797280c2e653a27c6442f8778bc48f580fa99",
     "skills/workflows/game-loop": "a3c3bc7b58f7fabca7e2d5e0f6dc78805d18835083e0e7f5aa81b9f58981c5fb",
-    "skills/workflows/prototype-fast": "fb6507caaae3569c3e2f335eb4b9a0b65ab66bbe12929d5ca63e74799d871cb6"
+    "skills/workflows/prototype-fast": "fb6507caaae3569c3e2f335eb4b9a0b65ab66bbe12929d5ca63e74799d871cb6",
+    "skills/disciplines/save-systems": "5cf25faad390f8adfe9d8650251e546233e42d20ab512f6131510223ca0f3a8b",
+    "skills/godot/godot-export": "8423139c95920d590e433c9f2c77136cbca7385789fca1c9f2964effa4a58e69",
+    "skills/other-engines/roblox-datastores": "be71d84d7a3c921e52328c5eddf3418119bbed3a7887838f37e1dc1bf336b9c6",
+    "skills/web-engines/threejs-gltf-loading": "e0c6498c9a36999da4f2a83a3abe39e0b8f87befeff8a2a971523480646cde08",
+    "skills/web-engines/threejs-materials-lighting": "a210ea6a0e7559ff16c6f9fe881ea9a9caeaa5157301b91337cab2e601fc21e8",
+    "skills/web-engines/threejs-scene-setup": "92acaa2e9b8c9437e4d51f1ca6a41a92c1f2008d0f9ad18629a822556c2b8358"
   },
   "acceptedDescriptionAndLocales": {
-    "fromRef": "badbc5682364339aa7976984c8348c8a754c2671",
-    "toRef": "70affc740b0922045f13f673e582c9605b3e7069",
+    "fromRef": "2edd54a2af7234030770e862b155057df79988be",
+    "toRef": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
     "files": [
       {
-        "path": "skills/unity/unity-animation",
-        "oldDescription": "Unity 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`).",
-        "newDescription": "Unity 6.7 and 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`).",
-        "newFrontmatterSha256": "7025e3934ba14242a7291815dd4bcc2b20d9e081affcdba944f44275529b36c8",
+        "path": "skills/disciplines/save-systems",
+        "oldDescription": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`).",
+        "newDescription": "Engine-neutral save and load (Godot and Python code): what to serialize, slots, autosave, atomic writes, versioned migration. Use for save/load, a continue button, saves that corrupt after a crash or break after a patch, saves from two devices, daily rewards, leaderboard scores. Not for `roblox-datastores`, data assets (`godot-resources`, `unity-scriptableobjects`) or genre screens (`rpg`, `visual-novel`).",
+        "newFrontmatterSha256": "5cf25faad390f8adfe9d8650251e546233e42d20ab512f6131510223ca0f3a8b",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "用 Animator（Mecanim）做 Unity 6.7 与 6.3 LTS 角色动画：状态与过渡、混合树、Avatar Mask 层、根运动与人形 IK。用于接线 SetTrigger、过渡滞后或不触发、根运动滑动，或上半身层覆盖腿部。不用于 AI 状态机（`game-ai`）、手感（`game-feel`）或 Godot（`godot-animation`）。",
-            "sha256": "b058c54e008e3704de2779559028d84f4d7d9085fb7360ef1be7c3ad7117b121",
-            "previousShortDesc": "用 Animator（Mecanim）做 Unity 6.3 LTS 角色动画：状态与过渡、混合树、Avatar Mask 层、根运动与人形 IK。用于接线 SetTrigger、过渡滞后或不触发、根运动滑动，或上半身层覆盖腿部。不用于 AI 状态机（`game-ai`）、手感（`game-feel`）或 Godot（`godot-animation`）。"
-          },
           "en-US": {
-            "shortDesc": "Unity 6.7 and 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`).",
-            "sha256": "965581e319a86e84cbc8f6984a379fba6a6dc8f61043c12fba09873f7f0cc5df",
-            "previousShortDesc": "Unity 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`)."
+            "shortDesc": "Engine-neutral save and load (Godot and Python code): what to serialize, slots, autosave, atomic writes, versioned migration. Use for save/load, a continue button, saves that corrupt after a crash or break after a patch, saves from two devices, daily rewards, leaderboard scores. Not for `roblox-datastores`, data assets (`godot-resources`, `unity-scriptableobjects`) or genre screens (`rpg`, `visual-novel`). Market listing copy synchronized.",
+            "sha256": "631f31b2ecdedc11da01ac32dabb64cccc60677a7643fc5799d7e635e173d5f6",
+            "previousShortDesc": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`)."
+          },
+          "zh-CN": {
+            "shortDesc": "引擎中立的存档与读档，并含 Godot 与 Python 代码：序列化范围、槽位与自动存档、原子写入与带版本的迁移。用于存读档或继续按钮，或崩溃后存档损坏、补丁后无法读取。不用于 Roblox DataStores（`roblox-datastores`）、数据资产（`godot-resources`、`unity-scriptableobjects`）或类型化存档界面（`rpg`、`visual-novel`）。已按当前上游简介更新。",
+            "sha256": "3134b308a1ac306c75e9148d8de7e239823df847c919ed84003514048bdfa2b5",
+            "previousShortDesc": "引擎中立的存档与读档，并含 Godot 与 Python 代码：序列化范围、槽位与自动存档、原子写入与带版本的迁移。用于存读档或继续按钮，或崩溃后存档损坏、补丁后无法读取。不用于 Roblox DataStores（`roblox-datastores`）、数据资产（`godot-resources`、`unity-scriptableobjects`）或类型化存档界面（`rpg`、`visual-novel`）。"
           }
         }
       },
       {
-        "path": "skills/unity/unity-build-pipeline",
-        "oldDescription": "Builds and ships Unity 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`).",
-        "newDescription": "Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`).",
-        "newFrontmatterSha256": "cd0244fe57e6d05325389045af6bcd035ea4aeb9469ca7d1a01fed0b7273b51a",
+        "path": "skills/godot/godot-export",
+        "oldDescription": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+        "newDescription": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error, files missing after export, or an exported game that closes or breaks for players with no error in godot.log. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+        "newFrontmatterSha256": "8423139c95920d590e433c9f2c77136cbca7385789fca1c9f2964effa4a58e69",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "构建并交付 Unity 6.7 与 6.3 LTS 播放器：Build Profiles、IL2CPP 与 Mono、带 link.xml 的托管裁剪、脚本化 BuildPlayer、Addressables 以及 CI 或无头构建。用于自动化 Unity 构建，或仅在播放器中出现 MissingMethodException。不用于包体过大（`unity-build-size`）或商店上传（`steam-publish`、`itch-publish`）。",
-            "sha256": "5267e5d704d2659abda4a13d85bc5ff65112c5cf39fe053397fefc654aa16e6a",
-            "previousShortDesc": "构建并交付 Unity 6.3 LTS 播放器：Build Profiles、IL2CPP 与 Mono、带 link.xml 的托管裁剪、脚本化 BuildPlayer、Addressables 以及 CI 或无头构建。用于自动化 Unity 构建，或仅在播放器中出现 MissingMethodException。不用于包体过大（`unity-build-size`）或商店上传（`steam-publish`、`itch-publish`）。"
-          },
           "en-US": {
-            "shortDesc": "Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`).",
-            "sha256": "878058ad62a489d591d332a62db7faedcc8e5ab00f1824181d93512a1a4df204",
-            "previousShortDesc": "Builds and ships Unity 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`)."
+            "shortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error, files missing after export, or an exported game that closes or breaks for players with no error in godot.log. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`). Market listing copy synchronized.",
+            "sha256": "c93b2c91c0ce536e3b1b3ea983076a482b47e61be5bedad2d2fcdac792ce0c63",
+            "previousShortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`)."
+          },
+          "zh-CN": {
+            "shortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。已按当前上游简介更新。",
+            "sha256": "cf87544fd9166cd11a999dafaa2b2faf80d696bebf7c7fcd5badaeb5cf092e5f",
+            "previousShortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。"
           }
         }
       },
       {
-        "path": "skills/unity/unity-build-size",
-        "oldDescription": "Finds and shrinks what makes a Unity 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`).",
-        "newDescription": "Finds and shrinks what makes a Unity 6.7 or 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`).",
-        "newFrontmatterSha256": "222e03d5f3a5e1c3c6d9cd6de82b86dd83e27f01996f4e39060e318d692f852c",
+        "path": "skills/other-engines/roblox-datastores",
+        "oldDescription": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`).",
+        "newDescription": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, TeleportAsync between places or servers, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`).",
+        "newFrontmatterSha256": "be71d84d7a3c921e52328c5eddf3418119bbed3a7887838f37e1dc1bf336b9c6",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "找出并缩小使 Unity 6.7 或 6.3 LTS 构建过大的内容：阅读 Build Report、未压缩纹理、glTFast 模型、PCM 音频与各平台杠杆。用于 APK、AAB、WebGL 构建或 Steam depot 超出大小限制，或下载包过大。不用于帧率（`performance-optimization`）、构建脚本或裁剪（`unity-build-pipeline`）或商店上传（`steam-publish`）。",
-            "sha256": "ef37a4c9c801733d71224a0c4a199d316af820f26b51ba1336cfc092fd5153c8",
-            "previousShortDesc": "找出并缩小使 Unity 6.3 LTS 构建过大的内容：阅读 Build Report、未压缩纹理、glTFast 模型、PCM 音频与各平台杠杆。用于 APK、AAB、WebGL 构建或 Steam depot 超出大小限制，或下载包过大。不用于帧率（`performance-optimization`）、构建脚本或裁剪（`unity-build-pipeline`）或商店上传（`steam-publish`）。"
-          },
           "en-US": {
-            "shortDesc": "Finds and shrinks what makes a Unity 6.7 or 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`).",
-            "sha256": "c33af89e58836f576f8957dfb619f2fbd4a184fb3ce14d09b2f121b88704dbdc",
-            "previousShortDesc": "Finds and shrinks what makes a Unity 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`)."
+            "shortDesc": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, TeleportAsync between places or servers, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`). Market listing copy synchronized.",
+            "sha256": "b19a9cd7fa2b799f2d9164dba472cf2cd76bd281c6dfcd0d11e9023773a71ea5",
+            "previousShortDesc": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`)."
+          },
+          "zh-CN": {
+            "shortDesc": "Roblox DataStoreService 持久化：加入时加载、离开与 BindToClose 时保存、UpdateAsync 与 SetAsync、会话锁与 OrderedDataStore 排行榜。用于玩家数据丢失、传送后物品复制，或 “too many requests”。不用于引擎中立存档（`save-systems`）、Luau 基础（`roblox-luau`）或经济数值（`roblox-simulator-economy`）。已按当前上游简介更新。",
+            "sha256": "929236ce2482d42e77b6b271739b245136a80ab021d2ae5fb342714460673742",
+            "previousShortDesc": "Roblox DataStoreService 持久化：加入时加载、离开与 BindToClose 时保存、UpdateAsync 与 SetAsync、会话锁与 OrderedDataStore 排行榜。用于玩家数据丢失、传送后物品复制，或 “too many requests”。不用于引擎中立存档（`save-systems`）、Luau 基础（`roblox-luau`）或经济数值（`roblox-simulator-economy`）。"
           }
         }
       },
       {
-        "path": "skills/unity/unity-csharp-scripting",
-        "oldDescription": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
-        "newDescription": "Writes and fixes Unity 6.7 and 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
-        "newFrontmatterSha256": "fb403974eb866b8b5b63e97f8a1c78f0ded37ae8489668c24b71bbc3dd4575ce",
+        "path": "skills/web-engines/threejs-gltf-loading",
+        "oldDescription": "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`).",
+        "newDescription": "Loads glTF/GLB models into three.js r188 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`).",
+        "newFrontmatterSha256": "e0c6498c9a36999da4f2a83a3abe39e0b8f87befeff8a2a971523480646cde08",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "编写并修复 Unity 6.7 与 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。",
-            "sha256": "e3e996080994eb735cbe5049b6e6b44b36f1c8321f3778a0824799ada3e2c6d7",
-            "previousShortDesc": "编写并修复 Unity 6.3 LTS 的 C# 玩法脚本。用于 MonoBehaviour 生命周期、每帧分配与 GC 尖峰排查、序列化字段、脚本丢失（Missing script）、.meta/GUID 异常或命令行测试。不用于物理（`unity-physics`）、输入（`unity-input-system`）、数据资产（`unity-scriptableobjects`）或构建管线（`unity-build-pipeline`）。"
-          },
           "en-US": {
-            "shortDesc": "Writes and fixes Unity 6.7 and 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
-            "sha256": "655a545d9d545d94f8a169d5ef1e4ee2605efcd5fa25fe3ddff34226a995fc36",
-            "previousShortDesc": "Writes and fixes Unity 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`)."
+            "shortDesc": "Loads glTF/GLB models into three.js r188 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`). Market listing copy synchronized.",
+            "sha256": "6bc129c8376d06a4ea75a7671c96fe9b186e63e19e953235fb6940b55e4b18ba",
+            "previousShortDesc": "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`)."
+          },
+          "zh-CN": {
+            "shortDesc": "把 glTF/GLB 模型加载进 three.js r188 并播放其动画：GLTFLoader、DRACO、Meshopt 与 KTX2 解码器、AnimationMixer 交叉淡化与 SkeletonUtils 克隆。用于模型不可见或过小、解码器文件 404、动画不播放，或克隆共享同一骨架。不用于场景搭建（`threejs-scene-setup`）或光照（`threejs-materials-lighting`）。",
+            "sha256": "8739179127c7db0552005f39dab4daf2889ad8e5faaf84c9f0180343524e3459",
+            "previousShortDesc": "把 glTF/GLB 模型加载进 three.js r187 并播放其动画：GLTFLoader、DRACO、Meshopt 与 KTX2 解码器、AnimationMixer 交叉淡化与 SkeletonUtils 克隆。用于模型不可见或过小、解码器文件 404、动画不播放，或克隆共享同一骨架。不用于场景搭建（`threejs-scene-setup`）或光照（`threejs-materials-lighting`）。"
           }
         }
       },
       {
-        "path": "skills/unity/unity-input-system",
-        "oldDescription": "Wires Unity 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`).",
-        "newDescription": "Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`).",
-        "newFrontmatterSha256": "c584a002ef8862db287922e36f61a036f8b9dcc9844029ba72940d71eddd955b",
+        "path": "skills/web-engines/threejs-materials-lighting",
+        "oldDescription": "Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`).",
+        "newDescription": "Lights and shades three.js r188 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`).",
+        "newFrontmatterSha256": "a210ea6a0e7559ff16c6f9fe881ea9a9caeaa5157301b91337cab2e601fc21e8",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "用 Input System 包为 Unity 6.7 与 6.3 LTS 接线玩家输入：.inputactions 资产、动作映射、PlayerInput 与控制方案。用于输入无反应或在菜单下触发、FindAction 返回 null、旧 Input 类抛错，或需要移植 Input.GetAxis 代码。不用于引擎中立的缓冲、重映射或死区（`input-systems`）或跳跃手感（`platformer`）。",
-            "sha256": "8fe865d7db26a733be8b415444e9e7e2b6f4c06ed433a978c098b78ec9070670",
-            "previousShortDesc": "用 Input System 包为 Unity 6.3 LTS 接线玩家输入：.inputactions 资产、动作映射、PlayerInput 与控制方案。用于输入无反应或在菜单下触发、FindAction 返回 null、旧 Input 类抛错，或需要移植 Input.GetAxis 代码。不用于引擎中立的缓冲、重映射或死区（`input-systems`）或跳跃手感（`platformer`）。"
-          },
           "en-US": {
-            "shortDesc": "Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`).",
-            "sha256": "c36e9f9cebfb82b51f8a36e4c40c10eb6c034d56dc584804fad924aa6ae8e050",
-            "previousShortDesc": "Wires Unity 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`)."
+            "shortDesc": "Lights and shades three.js r188 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`). Market listing copy synchronized.",
+            "sha256": "707775a5b3f7400719f1f4dc561dbe6cabc259558234754aa43c4e7d3a7cb119",
+            "previousShortDesc": "Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`)."
+          },
+          "zh-CN": {
+            "shortDesc": "为 three.js r188 场景打光与着色：standard、physical 与 unlit 材质、灯光、阴影、HDR 环境光与色调映射。用于网格全黑或过曝、阴影缺失或粉刺，或 EffectComposer 让画面变暗。不用于渲染器搭建（`threejs-scene-setup`）、模型加载（`threejs-gltf-loading`）或自定义着色器（`shader-programming`）。",
+            "sha256": "0b0e684456add6e3ae0c3102b03e2f80235f82c5d5f193a619f428da70bfae70",
+            "previousShortDesc": "为 three.js r187 场景打光与着色：standard、physical 与 unlit 材质、灯光、阴影、HDR 环境光与色调映射。用于网格全黑或过曝、阴影缺失或粉刺，或 EffectComposer 让画面变暗。不用于渲染器搭建（`threejs-scene-setup`）、模型加载（`threejs-gltf-loading`）或自定义着色器（`shader-programming`）。"
           }
         }
       },
       {
-        "path": "skills/unity/unity-navmesh",
-        "oldDescription": "Unity 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`).",
-        "newDescription": "Unity 6.7 and 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`).",
-        "newFrontmatterSha256": "845a539052ca45d412092e180c307c1c9e1f98a390882b39149b1453788ec424",
+        "path": "skills/web-engines/threejs-scene-setup",
+        "oldDescription": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber.",
+        "newDescription": "Sets up and debugs a plain three.js r188 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber.",
+        "newFrontmatterSha256": "92acaa2e9b8c9437e4d51f1ca6a41a92c1f2008d0f9ad18629a822556c2b8358",
         "locales": {
-          "zh-CN": {
-            "shortDesc": "用 AI Navigation 包做 Unity 6.7 与 6.3 LTS 寻路：烘焙 NavMeshSurface、NavMeshAgent、NavMeshLink 跳跃与运行时重烘焙。用于 Unity 敌人应追击或巡逻、智能体不动或瞬移、路径不完整，或缺少 Bake 选项卡。不用于决定 NPC 何时移动（`game-ai`、`ai-behavior-trees-utility-ai`）或受力运动（`unity-physics`）。",
-            "sha256": "e811be8fb84e265e38f7e9e2a6e480d0f7c233679c83f2c4cd900ec03d3ecbf1",
-            "previousShortDesc": "用 AI Navigation 包做 Unity 6.3 LTS 寻路：烘焙 NavMeshSurface、NavMeshAgent、NavMeshLink 跳跃与运行时重烘焙。用于 Unity 敌人应追击或巡逻、智能体不动或瞬移、路径不完整，或缺少 Bake 选项卡。不用于决定 NPC 何时移动（`game-ai`、`ai-behavior-trees-utility-ai`）或受力运动（`unity-physics`）。"
-          },
           "en-US": {
-            "shortDesc": "Unity 6.7 and 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`).",
-            "sha256": "34a57984f0ebc2612fff129c23fabff890b77b979c8a61d83e2fdd0ea6188d37",
-            "previousShortDesc": "Unity 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`)."
-          }
-        }
-      },
-      {
-        "path": "skills/unity/unity-physics",
-        "oldDescription": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
-        "newDescription": "Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTriggerEnter never fires or a ground ray hits the player, and for Rigidbody and Rigidbody2D forces, linearVelocity, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
-        "newFrontmatterSha256": "2b14270315515d564721a065866da85bfbaac856040062559c20dd7dc2dfa33b",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "Unity 6.7 与 6.3 LTS 的 3D 与 2D 动态刚体物理。用于敌人或物体掉穿地面、OnTriggerEnter 不触发或地面射线命中玩家自身，以及 Rigidbody 与 Rigidbody2D 受力、linearVelocity、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。",
-            "sha256": "f0d677d4912fd5bdb5f457ebb2b540c675c5196fae88f3dca02d19ba12e8d44e",
-            "previousShortDesc": "Unity 6.3 LTS 的 3D 与 2D 动态刚体物理。用于 Rigidbody 与 Rigidbody2D 受力、linearVelocity、触发器、层碰撞矩阵与射线检测。遇到 TilemapCollider2D 问题请先用 `unity-tilemap-2d`。不用于通用穿透权衡调校（`physics-tuning`）或寻路导航（`unity-navmesh`）。"
+            "shortDesc": "Sets up and debugs a plain three.js r188 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber. Market listing copy synchronized.",
+            "sha256": "29b263f30ae5e59702430377466af05566a7f45f6dd3c99179ac5141c30e5dd8",
+            "previousShortDesc": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber."
           },
-          "en-US": {
-            "shortDesc": "Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTriggerEnter never fires or a ground ray hits the player, and for Rigidbody and Rigidbody2D forces, linearVelocity, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
-            "sha256": "9c732cb8e8dcfd7459a8cf4d7b81e87b6eaad0abe1a98896184af2f0b899fcd0",
-            "previousShortDesc": "Unity 6.3 LTS dynamic bodies in 3D and 2D. Use for Rigidbody and Rigidbody2D forces, linearVelocity, triggers, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`)."
-          }
-        }
-      },
-      {
-        "path": "skills/unity/unity-scriptableobjects",
-        "oldDescription": "Unity 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`).",
-        "newDescription": "Unity 6.7 and 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`).",
-        "newFrontmatterSha256": "4a1fa908ba443cc6c8471a2d71debbd10b9374c8f7acf327386fbaf45a49b85d",
-        "locales": {
           "zh-CN": {
-            "shortDesc": "用 ScriptableObject 做 Unity 6.7 与 6.3 LTS 的数据与解耦：CreateAssetMenu 配置资产、共享运行时变量、事件通道，以及用代码生成的 .asset 文件。用于替换单例、数据驱动的物品或卡牌，或离开 Play 模式后值仍残留。不用于保存进度（`save-systems`）或 Godot Resources（`godot-resources`）。",
-            "sha256": "1e03410ed852588846397065cdb5c6366d9849060b6e0ef58f859ab9a5744234",
-            "previousShortDesc": "用 ScriptableObject 做 Unity 6.3 LTS 的数据与解耦：CreateAssetMenu 配置资产、共享运行时变量、事件通道，以及用代码生成的 .asset 文件。用于替换单例、数据驱动的物品或卡牌，或离开 Play 模式后值仍残留。不用于保存进度（`save-systems`）或 Godot Resources（`godot-resources`）。"
-          },
-          "en-US": {
-            "shortDesc": "Unity 6.7 and 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`).",
-            "sha256": "fd4c93b5f4fd3f84e70483c127f0d3d31d54f5fc5c703013b97d9ecc5c194baa",
-            "previousShortDesc": "Unity 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`)."
-          }
-        }
-      },
-      {
-        "path": "skills/unity/unity-tilemap-2d",
-        "oldDescription": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
-        "newDescription": "Unity 6.7 and 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
-        "newFrontmatterSha256": "37ef905f254e5c733bb3ffa84a8d261b3cd759bfedd430497d010a073d59a1a0",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "Unity 6.7 与 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。",
-            "sha256": "74b47cbeba9a9d5362e88054e0e55afd030e793fff29ebee9b30af6ff991de0a",
-            "previousShortDesc": "Unity 6.3 LTS 的 2D 图块地图。用于 Tile Palette、Rule Tiles、运行时 SetTile、六边形与等轴测网格，以及 TilemapCollider2D 缝隙卡顿、角色掉穿图块与 Composite Collider 配置问题。不用于关卡设计（`level-design`）、生成算法（`procedural-gen`）或 Godot 图块层（`godot-tilemap`）。"
-          },
-          "en-US": {
-            "shortDesc": "Unity 6.7 and 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
-            "sha256": "dce70907f02e732efd9959e38596fe7fb367e95277c28451416ccdc1f814c512",
-            "previousShortDesc": "Unity 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`)."
-          }
-        }
-      },
-      {
-        "path": "skills/workflows/game-jam",
-        "oldDescription": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`) or upload commands (`itch-publish`).",
-        "newDescription": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`), a whole game without a jam (`game-loop`) or upload commands (`itch-publish`).",
-        "newFrontmatterSha256": "aa16d1017932187fb8844338ed3797280c2e653a27c6442f8778bc48f580fa99",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "在固定截止日期内规划并交付游戏 jam 作品：阅读 jam 规则、按时间收范围、维护砍功能清单，并在提交前检查构建。用于 Ludum Dare、GMTK、Global Game Jam 或任何 itch.io jam、48 小时游戏，或“我们落后了，该砍什么”。不用于不限时实验（`prototype-fast`）、非比赛的完整游戏开发（`game-loop`）或上传命令（`itch-publish`）。",
-            "sha256": "b2edfade053c433931cc82ead92008cfc66861c4bf1655dd9d01c56500d95dc1",
-            "previousShortDesc": "在固定截止日期内规划并交付游戏 jam 作品：阅读 jam 规则、按时间收范围、维护砍功能清单，并在提交前检查构建。用于 Ludum Dare、GMTK、Global Game Jam 或任何 itch.io jam、48 小时游戏，或“我们落后了，该砍什么”。不用于不限时实验（`prototype-fast`）或上传命令（`itch-publish`）。"
-          },
-          "en-US": {
-            "shortDesc": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`), a whole game without a jam (`game-loop`) or upload commands (`itch-publish`).",
-            "sha256": "eacf227818ed91376cd06cd25d1437db1699c78cd74f22169a2fb8b0357ec960",
-            "previousShortDesc": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before submitting. Use for Ludum Dare, GMTK, Global Game Jam or any itch.io jam, a 48-hour game, or \"we're behind, what do we cut\". Not for untimed experiments (`prototype-fast`) or upload commands (`itch-publish`)."
-          }
-        }
-      },
-      {
-        "path": "skills/workflows/game-loop",
-        "oldDescription": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast) or browser QA alone (web-game-playtest).",
-        "newDescription": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest).",
-        "newFrontmatterSha256": "a3c3bc7b58f7fabca7e2d5e0f6dc78805d18835083e0e7f5aa81b9f58981c5fb",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "从简短创意出发构建完整可玩游戏，或持续自主试玩并迭代打磨既有游戏。用于“帮我做款游戏”、“给我做个惊喜小游戏”、Game Loop 自主循环，或在任意引擎中反复执行构建、试玩与打磨。不用于编写底层帧更新/渲染循环代码、单点小修、一次性验证原型（`prototype-fast`）、限时比赛冲刺（`game-jam`）或单独的浏览器自动化测试（`web-game-playtest`）。",
-            "sha256": "3b9cefda730be013e262c5f765e5ce3045584b2c84580e4c2dbf22b3f51aaf21",
-            "previousShortDesc": "从简短创意出发构建完整可玩游戏，或持续自主试玩并迭代打磨既有游戏。用于“帮我做款游戏”、“给我做个惊喜小游戏”、Game Loop 自主循环，或在任意引擎中反复执行构建、试玩与打磨。不用于编写底层帧更新/渲染循环代码、单点小修、一次性验证原型（`prototype-fast`）或单独的浏览器自动化测试（`web-game-playtest`）。"
-          },
-          "en-US": {
-            "shortDesc": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest).",
-            "sha256": "11697df54365e63e1ac89b7232115ea4384ab13ae4c8e645a3d04fbfc48d2c3e",
-            "previousShortDesc": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast) or browser QA alone (web-game-playtest)."
-          }
-        }
-      },
-      {
-        "path": "skills/workflows/prototype-fast",
-        "oldDescription": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design).",
-        "newDescription": "Builds a quick throwaway prototype to answer one question, usually \"is this mechanic fun?\", or scopes a vertical slice for a pitch. Use for \"prototype this\", a quick playable test of one idea, a greybox or whether to keep prototype code. Not for \"make me a game\" or a whole game (game-loop), jam deadlines (game-jam) or level blockouts (level-design).",
-        "newFrontmatterSha256": "fb6507caaae3569c3e2f335eb4b9a0b65ab66bbe12929d5ca63e74799d871cb6",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "快速制作一次性原型来验证单个问题（如“这个机制好玩吗？”），或为提案划定垂直切片范围。用于“先做个原型试试”、单个创意的快速可玩验证、灰盒原型，或决定是否保留原型代码。不用于“帮我做款游戏”或交付完整游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。",
-            "sha256": "af8334d9120b19c96c9c4591895dbd01be9fd641973aae32bf0368785b22617d",
-            "previousShortDesc": "用可玩原型快速验证游戏核心机制，或为提案划定垂直切片范围。用于制作一次性灰盒原型、判断哪些部分需要真实实现，以及决定保留或舍弃原型。不用于交付完整成品游戏（`game-loop`）、限时比赛冲刺（`game-jam`）或关卡体块搭建（`level-design`）。"
-          },
-          "en-US": {
-            "shortDesc": "Builds a quick throwaway prototype to answer one question, usually \"is this mechanic fun?\", or scopes a vertical slice for a pitch. Use for \"prototype this\", a quick playable test of one idea, a greybox or whether to keep prototype code. Not for \"make me a game\" or a whole game (game-loop), jam deadlines (game-jam) or level blockouts (level-design).",
-            "sha256": "ce8c758f4c6ba27d199c67afec578ed402238c0259c397bb50480e1fefb06a63",
-            "previousShortDesc": "Tests a game mechanic quickly with a playable prototype, or scopes a vertical slice for a pitch. Use for a throwaway greybox, deciding what needs to be real, or whether to keep a prototype. Not for delivering a finished game (game-loop), jam deadlines (game-jam) or level blockouts (level-design)."
+            "shortDesc": "搭建并调试普通 three.js r188 游戏或 3D 场景：import maps、Scene、PerspectiveCamera 与 WebGLRenderer、带 Timer 的 setAnimationLoop、缩放、OrbitControls 与 WebGPURenderer。用于 “Failed to resolve module specifier three”、黑色画布或没有动画。不用于 GLB 加载（`threejs-gltf-loading`）、材质（`threejs-materials-lighting`）或 React Three Fiber。",
+            "sha256": "12f19a45f5b69738275dc3fbe5f283c51eca4e01a51289c99ea7525cd7798faa",
+            "previousShortDesc": "搭建并调试普通 three.js r187 游戏或 3D 场景：import maps、Scene、PerspectiveCamera 与 WebGLRenderer、带 Timer 的 setAnimationLoop、缩放、OrbitControls 与 WebGPURenderer。用于 “Failed to resolve module specifier three”、黑色画布或没有动画。不用于 GLB 加载（`threejs-gltf-loading`）、材质（`threejs-materials-lighting`）或 React Three Fiber。"
           }
         }
       }

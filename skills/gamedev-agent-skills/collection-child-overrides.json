@@ -222,10 +222,10 @@
   "godot-export": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`)."
+        "shortDesc": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error, files missing after export, or an exported game that closes or breaks for players with no error in godot.log. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`). Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。"
+        "shortDesc": "导出 Godot 4 项目：模板、面向桌面、Web 与 Android 的 export_presets.cfg、命令行导出与 Web 的 COOP/COEP 头。用于 “No export template found”、空白 Web 构建、SharedArrayBuffer 错误，或导出后文件缺失。不用于 CI 测试（`godot-gdscript-headless-testing`）、商店上传（`steam-publish`、`itch-publish`）或网络同步（`godot-multiplayer`）。已按当前上游简介更新。"
       }
     }
   },
@@ -482,10 +482,10 @@
   "roblox-datastores": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`)."
+        "shortDesc": "Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, session locking and OrderedDataStore leaderboards. Use for lost player data, TeleportAsync between places or servers, items duplicating after teleport, or \"too many requests\" errors. Not for engine-neutral saves (`save-systems`), Luau basics (`roblox-luau`) or economy numbers (`roblox-simulator-economy`). Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "Roblox DataStoreService 持久化：加入时加载、离开与 BindToClose 时保存、UpdateAsync 与 SetAsync、会话锁与 OrderedDataStore 排行榜。用于玩家数据丢失、传送后物品复制，或 “too many requests”。不用于引擎中立存档（`save-systems`）、Luau 基础（`roblox-luau`）或经济数值（`roblox-simulator-economy`）。"
+        "shortDesc": "Roblox DataStoreService 持久化：加入时加载、离开与 BindToClose 时保存、UpdateAsync 与 SetAsync、会话锁与 OrderedDataStore 排行榜。用于玩家数据丢失、传送后物品复制，或 “too many requests”。不用于引擎中立存档（`save-systems`）、Luau 基础（`roblox-luau`）或经济数值（`roblox-simulator-economy`）。已按当前上游简介更新。"
       }
     }
   },
@@ -572,10 +572,10 @@
   "save-systems": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`)."
+        "shortDesc": "Engine-neutral save and load (Godot and Python code): what to serialize, slots, autosave, atomic writes, versioned migration. Use for save/load, a continue button, saves that corrupt after a crash or break after a patch, saves from two devices, daily rewards, leaderboard scores. Not for `roblox-datastores`, data assets (`godot-resources`, `unity-scriptableobjects`) or genre screens (`rpg`, `visual-novel`). Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "引擎中立的存档与读档，并含 Godot 与 Python 代码：序列化范围、槽位与自动存档、原子写入与带版本的迁移。用于存读档或继续按钮，或崩溃后存档损坏、补丁后无法读取。不用于 Roblox DataStores（`roblox-datastores`）、数据资产（`godot-resources`、`unity-scriptableobjects`）或类型化存档界面（`rpg`、`visual-novel`）。"
+        "shortDesc": "引擎中立的存档与读档，并含 Godot 与 Python 代码：序列化范围、槽位与自动存档、原子写入与带版本的迁移。用于存读档或继续按钮，或崩溃后存档损坏、补丁后无法读取。不用于 Roblox DataStores（`roblox-datastores`）、数据资产（`godot-resources`、`unity-scriptableobjects`）或类型化存档界面（`rpg`、`visual-novel`）。已按当前上游简介更新。"
       }
     }
   },
@@ -612,30 +612,30 @@
   "threejs-gltf-loading": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`)."
+        "shortDesc": "Loads glTF/GLB models into three.js r188 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`). Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "把 glTF/GLB 模型加载进 three.js r187 并播放其动画：GLTFLoader、DRACO、Meshopt 与 KTX2 解码器、AnimationMixer 交叉淡化与 SkeletonUtils 克隆。用于模型不可见或过小、解码器文件 404、动画不播放，或克隆共享同一骨架。不用于场景搭建（`threejs-scene-setup`）或光照（`threejs-materials-lighting`）。"
+        "shortDesc": "把 glTF/GLB 模型加载进 three.js r188 并播放其动画：GLTFLoader、DRACO、Meshopt 与 KTX2 解码器、AnimationMixer 交叉淡化与 SkeletonUtils 克隆。用于模型不可见或过小、解码器文件 404、动画不播放，或克隆共享同一骨架。不用于场景搭建（`threejs-scene-setup`）或光照（`threejs-materials-lighting`）。"
       }
     }
   },
   "threejs-materials-lighting": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`)."
+        "shortDesc": "Lights and shades three.js r188 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`). Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "为 three.js r187 场景打光与着色：standard、physical 与 unlit 材质、灯光、阴影、HDR 环境光与色调映射。用于网格全黑或过曝、阴影缺失或粉刺，或 EffectComposer 让画面变暗。不用于渲染器搭建（`threejs-scene-setup`）、模型加载（`threejs-gltf-loading`）或自定义着色器（`shader-programming`）。"
+        "shortDesc": "为 three.js r188 场景打光与着色：standard、physical 与 unlit 材质、灯光、阴影、HDR 环境光与色调映射。用于网格全黑或过曝、阴影缺失或粉刺，或 EffectComposer 让画面变暗。不用于渲染器搭建（`threejs-scene-setup`）、模型加载（`threejs-gltf-loading`）或自定义着色器（`shader-programming`）。"
       }
     }
   },
   "threejs-scene-setup": {
     "i18n": {
       "en-US": {
-        "shortDesc": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber."
+        "shortDesc": "Sets up and debugs a plain three.js r188 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber. Market listing copy synchronized."
       },
       "zh-CN": {
-        "shortDesc": "搭建并调试普通 three.js r187 游戏或 3D 场景：import maps、Scene、PerspectiveCamera 与 WebGLRenderer、带 Timer 的 setAnimationLoop、缩放、OrbitControls 与 WebGPURenderer。用于 “Failed to resolve module specifier three”、黑色画布或没有动画。不用于 GLB 加载（`threejs-gltf-loading`）、材质（`threejs-materials-lighting`）或 React Three Fiber。"
+        "shortDesc": "搭建并调试普通 three.js r188 游戏或 3D 场景：import maps、Scene、PerspectiveCamera 与 WebGLRenderer、带 Timer 的 setAnimationLoop、缩放、OrbitControls 与 WebGPURenderer。用于 “Failed to resolve module specifier three”、黑色画布或没有动画。不用于 GLB 加载（`threejs-gltf-loading`）、材质（`threejs-materials-lighting`）或 React Three Fiber。"
       }
     }
   },
