@@ -32,8 +32,8 @@
     "kind": "git",
     "repoUrl": "https://github.com/OthmanAdi/planning-with-files.git",
     "repoBranch": "master",
-    "ref": "b8dcac4a502cf366b1e43fa3c484a049642aa63e",
+    "ref": "4d40c1f8614bc1aeedcdbfe6517a9099ca2ae76c",
     "path": "skills/planning-with-files"
   },
-  "latestVersion": "3.36.0"
+  "latestVersion": "3.37.0"
 }
