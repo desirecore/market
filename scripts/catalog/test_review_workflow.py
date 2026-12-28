@@ -36,6 +36,27 @@ class ReviewWorkflowTests(unittest.TestCase):
         self.assertIn("startsWith(github.event.pull_request.head.ref, 'updates/')", job_if)
         self.assertIn('not approval; reviewer may be unavailable', text)
 
+    def test_required_validate_joins_separate_checks_and_never_swallows_a_failure(self):
+        root = Path(__file__).resolve().parents[2] / '.github/workflows'
+        workflow = yaml.load((root/'i18n-validate.yml').read_text(), Loader=yaml.BaseLoader)
+        jobs = workflow['jobs']
+        self.assertIn('builtin-review.yml', jobs['builtin-review']['uses'])
+        self.assertNotIn('audit_local_builtin_review', str(jobs['catalog-i18n']))
+        gate = jobs['validate']
+        self.assertEqual(set(gate['needs']), {'catalog-i18n','builtin-review'})
+        self.assertEqual(gate['if'], 'always()')
+        for left, right in [('success','success'),('success','skipped'),('failure','success'),
+                            ('success','failure'),('cancelled','success')]:
+            result = subprocess.run(['bash','-ec',gate['steps'][0]['run']],
+                                    env={'CATALOG':left,'REVIEW':right},capture_output=True)
+            self.assertEqual(result.returncode == 0, left == right == 'success')
+        merge = yaml.load((root/'merge-verified-updates.yml').read_text(), Loader=yaml.BaseLoader)
+        self.assertIn(workflow['name'], merge['on']['workflow_run']['workflows'])
+        repair = yaml.load((root/'repair-builtin-reviews.yml').read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(set(repair['on']), {'push','workflow_dispatch'})
+        self.assertEqual(repair['on']['push']['branches'], ['main'])
+        self.assertIn("github.ref == 'refs/heads/main'",repair['jobs']['propose']['if'])
+
     def test_bot_creation_and_promoted_drafts_request_maintainer(self):
         root = Path(__file__).resolve().parents[2] / '.github/workflows'
         health = yaml.load((root/'upstream-health.yml').read_text(), Loader=yaml.BaseLoader)

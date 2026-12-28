@@ -2,7 +2,7 @@ name: Merge verified upstream updates
 
 on:
   workflow_run:
-    workflows: [i18n Validate, i18n Auto-Translate, Auto-request Copilot review, Upstream review events, CodeQL]
+    workflows: [Market validation, i18n Auto-Translate, Auto-request Copilot review, Upstream review events, CodeQL]
     types: [completed]
   schedule:
     - cron: '47 * * * *'

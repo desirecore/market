@@ -156,6 +156,7 @@ def test_evaluate_checks_waits_for_non_optional_in_progress_check():
 
 
 UPDATE_REFS = [
+    ('review-repairs/builtin-demo', 'manual builtin review'),
     ('updates/group/sample+sample-zh-0123456789ab', 'verified group audit'),
     ('updates/sample-0123456789ab', 'verified upstream audit'),
     ('tracked-updates/sample-0123456789ab', 'verified upstream audit'),

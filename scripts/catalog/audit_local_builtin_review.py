@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Report reviewed local Market Skill payload drift using committed Git trees only.
 
-This private candidate does not validate legal permission, execute Skill content,
-fetch objects, modify a checkout or participate in the existing catalog gate.
+This auditor does not validate legal permission, execute Skill content, fetch
+objects or modify a checkout. CI prepares its disposable clone separately.
 Only the exact in-repository Market Skill source is compared to a Market commit.
 External pointers and external-source adaptations have different review owners.
 Use a controlled, nonconcurrently-modified, ordinary full SHA-1 checkout.
@@ -20,6 +20,7 @@ import stat
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -490,15 +491,19 @@ def inspect_skill(git: LocalGit, commit: str, skill: str,
         ref = compliance.get("reviewedRef")
         if ref != source.get("ref"):
             raise AuditError("local reviewedRef must name the same full Market commit as provenance")
-        git.commit(ref)
         if (reviewed_at.get("state") != "known"
                 or not isinstance(compliance.get("reviewedAt"), str)
                 or reviewed_at.get("value") != compliance.get("reviewedAt")
                 or not isinstance(compliance.get("reviewedBy"), str)
                 or not compliance.get("reviewedBy", "").strip()):
             raise AuditError("local review identity/time must bind the declared review")
-        if not git.is_ancestor(ref, commit):
-            raise AuditError("local review commit is not reachable from this snapshot")
+        if not isinstance(ref, str) or not OID.fullmatch(ref):
+            raise AuditError("expected a full review commit ID")
+        if git.command(("cat-file", "--batch-check=%(objectname) %(objecttype)"),
+                       data=(ref + "\n").encode("ascii")).stdout == (ref + " missing\n").encode("ascii"):
+            return {**result, "state": "unverifiable", "referenceIssue": "missing",
+                    "reason": "local review object unavailable"}
+        reachable = git.is_ancestor(ref, commit)
         prefix = f"skills/{skill}/"
         reviewed_tree = git.inventory(ref, prefix[:-1])
         reviewed_root = reviewed_tree.get(prefix[:-1])
@@ -522,29 +527,28 @@ def inspect_skill(git: LocalGit, commit: str, skill: str,
         if bad_nodes:
             result["nonregularPaths"] = bad_nodes
             raise AuditError("local review payload contains a symlink, gitlink, or nonregular entry")
+        if not reachable:
+            # Off-branch evidence can justify a new binding, never a valid current claim.
+            return {**result, "state": "unverifiable", "referenceIssue": "unreachable",
+                    "reason": "local review commit is not reachable from this snapshot"}
         return {**result, "state": "drift" if changes else "verified"}
     except AuditError as exc:
         return {**result, "state": "unverifiable", "reason": str(exc)}
 
 
-# #735 was squash-merged from a sibling commit. All nine non-sidecar files
-# (including LICENSE) were compared by path, mode and blob. Record the exact
-# mapping because a clean main clone does not contain the pre-squash object.
-REVIEW_REBINDINGS = {
-    ("546fb0eb32c3cc0e022926335453c1b77283156f", "94fc2781f88ef9ae8878250fe610bf1b3806ea32"):
-        {"image-to-image", "tech-diagram"},
-}
+def equivalent_review(record):
+    return (record.get("referenceIssue") == "unreachable"
+            and record.get("differences") == []
+            and record.get("reviewedPayloadFingerprint") == record["payloadFingerprint"])
 
 
-def verified_rebinding(git, base, skill, old, new, before, after):
-    """Resolve only a documented reference-only repair. Never excuse a candidate error."""
-    if old["state"] != "unverifiable" or new["state"] != "verified":
-        return False
-    previous, target = old.get("reviewedRef"), new["reviewedRef"]
-    if (not isinstance(previous, str) or skill not in REVIEW_REBINDINGS.get((previous, target), ())
+def verified_rebinding(git, base, old, new, before, after):
+    """Only an independently compared payload can inherit an unreachable review."""
+    if (not equivalent_review(old) or new["state"] != "verified"
             or old["payloadFingerprint"] != new["payloadFingerprint"]
-            or not git.is_ancestor(target, base)):
+            or not git.is_ancestor(new["reviewedRef"], base)):
         return False
+    previous, target = old["reviewedRef"], new["reviewedRef"]
     original, replacement = before.nodes[SIDECAR], after.nodes[SIDECAR]
     expected = copy.deepcopy(git.read_json_blob(original))
     source, _, compliance, _ = review_claim(expected)
@@ -552,6 +556,24 @@ def verified_rebinding(git, base, skill, old, new, before, after):
         return False
     source["ref"] = compliance["reviewedRef"] = target
     return expected == git.read_json_blob(replacement)
+
+
+def fresh_review(git, base, old, new, before, after):
+    """A fresh declaration can replace broken evidence, never inherit it."""
+    if (not old.get("referenceIssue") or new["state"] != "verified"
+            or old["reviewedRef"] == new["reviewedRef"]
+            or not git.is_ancestor(base, new["reviewedRef"])):
+        return False
+
+    def reviewed_time(tree):
+        _, _, compliance, _ = review_claim(git.read_json_blob(tree.nodes[SIDECAR]))
+        # Catalog timestamps are UTC ("Z") or day precision.
+        return datetime.fromisoformat(compliance["reviewedAt"].removesuffix("Z"))
+
+    try:
+        return reviewed_time(after) > reviewed_time(before)
+    except (TypeError, ValueError):
+        return False
 
 
 def classify(base: dict, current: dict, *, removal_allowed: bool) -> tuple[str, bool]:
@@ -604,7 +626,7 @@ def bootstrap_skills(git: LocalGit, commit: str) -> set[str] | None:
     return set(skills)
 
 
-def audit(repo: Path, base: str, candidate: str) -> dict:
+def audit(repo: Path, base: str, candidate: str, *, changes_only=False) -> dict:
     git = LocalGit(repo)
     git.commit(base)
     git.commit(candidate)
@@ -619,6 +641,8 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
         raise AuditError("catalog tree contains a noncanonical Skill ID")
     rows = []
     repaired_refs = []
+    fresh_reviews = []
+    historical_refs = []
     bootstrap_shape_issues = []
     summary: dict[str, int] = {}
     for skill in sorted(tracked):
@@ -633,10 +657,18 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
             removal_allowed = skill not in after_bootstrap and not (
                 manifest_removed and skill in before_bootstrap)
             classification, blocking = classify(old, new, removal_allowed=removal_allowed)
-        if verified_rebinding(git, base, skill, old, new, before.get(skill), after.get(skill)):
+        old_member, new_member = skill in before_bootstrap, skill in after_bootstrap
+        if verified_rebinding(git, base, old, new, before.get(skill), after.get(skill)):
             repaired_refs.append(skill)
             classification = "verified-reference-repair"
-        old_member, new_member = skill in before_bootstrap, skill in after_bootstrap
+        elif fresh_review(git, base, old, new, before.get(skill), after.get(skill)):
+            fresh_reviews.append(skill)
+            classification = "new-review-replaces-broken-reference"
+        elif (changes_only and old_member == new_member and old.get("referenceIssue")
+              and old == new and before[skill].root == after[skill].root):
+            # The root tree includes every file, its mode and the whole sidecar.
+            historical_refs.append(skill)
+            classification, blocking = "preexisting-reference-issue", False
         old_shape = bootstrap_shape_issue(before.get(skill)) if old_member else None
         new_shape = bootstrap_shape_issue(after.get(skill)) if new_member else None
         if old_shape is not None or new_shape is not None:
@@ -672,7 +704,9 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
         "newReviewRequiredCount": sum(row["newReviewRequired"] for row in rows),
         "unverifiableSnapshotCount": unverifiable,
         "repairedBaseReferences": repaired_refs,
-        "unresolvedSnapshotCount": unverifiable - len(repaired_refs),
+        "freshReviews": fresh_reviews,
+        "unchangedReferenceIssues": historical_refs,
+        "unresolvedSnapshotCount": unverifiable - len(repaired_refs) - len(fresh_reviews) - 2 * len(historical_refs),
         "bootstrapAdditionsWithoutVerifiedLocalReview": bootstrap_unclosed,
         "bootstrapManifestRemoved": manifest_removed,
         "bootstrapShapeIssues": bootstrap_shape_issues,
@@ -691,12 +725,13 @@ def audit(repo: Path, base: str, candidate: str) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--changes-only", action="store_true", help="Report unchanged historical reference issues without blocking unrelated changes")
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--base", required=True, help="full base commit object ID")
     parser.add_argument("--candidate", required=True, help="full candidate commit object ID")
     args = parser.parse_args(argv)
     try:
-        result = audit(args.repo, args.base, args.candidate)
+        result = audit(args.repo, args.base, args.candidate, changes_only=args.changes_only)
     except (AuditError, OSError, UnicodeError) as exc:
         print(json.dumps({"error": str(exc), "scope": "committed-tree-only"},
                          ensure_ascii=False), file=sys.stderr)

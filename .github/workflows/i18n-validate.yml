@@ -1,4 +1,4 @@
-name: i18n Validate
+name: Market validation
 
 on:
   pull_request:
@@ -10,7 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  builtin-review:
+    uses: ./.github/workflows/builtin-review.yml
+
+  # Keep the existing required status. A skipped or cancelled dependency cannot pass.
   validate:
+    needs: [catalog-i18n, builtin-review]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both checks
+        env:
+          CATALOG: ${{ needs.catalog-i18n.result }}
+          REVIEW: ${{ needs.builtin-review.result }}
+        run: |
+          echo "catalog-i18n=$CATALOG builtin-review=$REVIEW"
+          test "$CATALOG" = success && test "$REVIEW" = success
+
+  catalog-i18n:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,22 +46,16 @@ jobs:
           PUSH_AFTER: ${{ github.event.after }}
         run: |
           set -e
-          audit_base=""
-          audit_head=""
           case "$EVENT_NAME" in
             pull_request)
               if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
                 git fetch --no-tags origin "$BASE_SHA" 2>/dev/null || true
               fi
               range="${BASE_SHA}...${HEAD_SHA}"
-              audit_base="$BASE_SHA"
-              audit_head="$(git rev-parse HEAD)"
               ;;
             push)
               if [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
                 range="${PUSH_BEFORE}...${PUSH_AFTER}"
-                audit_base="$PUSH_BEFORE"
-                audit_head="$PUSH_AFTER"
               else
                 # initial push or unknown before — assume relevant
                 echo "relevant=true" >> "$GITHUB_OUTPUT"
@@ -56,10 +67,8 @@ jobs:
               exit 0
               ;;
           esac
-          echo "audit_base=$audit_base" >> "$GITHUB_OUTPUT"
-          echo "audit_head=$audit_head" >> "$GITHUB_OUTPUT"
           changed=$(git diff --name-only "$range" || true)
-          if echo "$changed" | grep -qE '^(skills/|agents/|teams/|schemas/|builtin-skills\.json$|manifest\.json$|categories\.json$|scripts/i18n/|scripts/catalog/|scripts/office/|scripts/gen-collection-children\.py$|\.github/workflows/(auto-request-copilot-review|upstream-review-events|merge-verified-updates|i18n-validate)\.yml$)'; then
+          if echo "$changed" | grep -qE '^(skills/|agents/|teams/|schemas/|builtin-skills\.json$|manifest\.json$|categories\.json$|scripts/i18n/|scripts/catalog/|scripts/office/|scripts/gen-collection-children\.py$|\.github/workflows/(auto-request-copilot-review|builtin-review|repair-builtin-reviews|upstream-review-events|merge-verified-updates|i18n-validate)\.yml$)'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "relevant=false" >> "$GITHUB_OUTPUT"
@@ -84,55 +93,6 @@ jobs:
       - name: Run PPTX diagram and quality-check unit tests
         if: steps.changes.outputs.relevant == 'true'
         run: python3 -B -m unittest discover -s skills/pptx/scripts/tests
-
-      - name: Run local builtin review audit unit tests
-        if: steps.changes.outputs.relevant == 'true'
-        run: python3 -B scripts/catalog/test_audit_local_builtin_review.py
-
-      - name: Audit local builtin review payload consistency
-        if: steps.changes.outputs.relevant == 'true'
-        env:
-          AUDIT_BASE: ${{ steps.changes.outputs.audit_base }}
-          AUDIT_HEAD: ${{ steps.changes.outputs.audit_head }}
-        run: |
-          set -euo pipefail
-          if [ -z "$AUDIT_BASE" ] || [ -z "$AUDIT_HEAD" ] || ! git merge-base --is-ancestor "$AUDIT_BASE" "$AUDIT_HEAD" 2>/dev/null; then
-            echo "Skipping local builtin review range audit (no linear ancestor range for event)."
-            exit 0
-          fi
-          audit_repo="$(mktemp -d "${RUNNER_TEMP:-/tmp}/market-local-audit.XXXXXX")/repo"
-          git clone --no-hardlinks --quiet . "$audit_repo"
-          set +e
-          python3 -B scripts/catalog/audit_local_builtin_review.py \
-            --repo "$audit_repo" \
-            --base "$AUDIT_BASE" \
-            --candidate "$AUDIT_HEAD" > "$audit_repo/../audit.json" 2> "$audit_repo/../audit.err"
-          code=$?
-          set -e
-          if [ "$code" -eq 0 ]; then
-            python3 -c 'import json,sys; print("No new drift or unresolved snapshots. Repaired base references:", json.load(open(sys.argv[1]))["repairedBaseReferences"])' "$audit_repo/../audit.json"
-          elif [ "$code" -eq 1 ]; then
-            python3 - "$audit_repo/../audit.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
-          import json, sys
-          data = json.loads(open(sys.argv[1], encoding="utf-8").read())
-          flagged = [e["skillId"] for e in data.get("entries", []) if e.get("newReviewRequired")]
-          bootstrap = [b["skillId"] for b in data.get("bootstrapAdditionsWithoutVerifiedLocalReview", [])]
-          items = ", ".join(sorted(set(flagged + bootstrap))) or "unknown"
-          msg = (
-              f"Local builtin Skill payload changed ({items}) without a post-squash reviewedRef update yet. "
-              "In this squash-only repository, follow up immediately after merge by binding provenance.content.ref "
-              "and governance.compliance.reviewedRef to the squashed main commit OID."
-          )
-          print(f"::warning::{msg}", file=sys.stderr)
-          print(f"### Local builtin payload review notice\n\n- Flagged skills: `{items}`\n- Summary: `{json.dumps(data.get('summary', {}), ensure_ascii=False)}`\n")
-          PY
-          else
-            cat "$audit_repo/../audit.err" >&2 || true
-            cat "$audit_repo/../audit.json" >&2 || true
-            rm -rf "$(dirname "$audit_repo")"
-            exit "$code"
-          fi
-          rm -rf "$(dirname "$audit_repo")"
 
       - name: Run catalog validator unit tests
         if: steps.changes.outputs.relevant == 'true'

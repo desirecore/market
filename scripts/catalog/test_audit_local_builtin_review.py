@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from repair_builtin_reviews import build_repair, prepare
 from audit_local_builtin_review import AuditError, CANONICAL_URL, SIDECAR, audit, main
 
 
@@ -713,30 +714,111 @@ class LocalReviewTests(unittest.TestCase):
                     audit(self.repo, good, candidate)
                 self.assertEqual(self.cli(self.repo, candidate, good), 2)
 
-    def test_verified_anchor_repair_requires_exact_evidence_and_unchanged_payload(self):
-        off = "6" * 40
+    def off_branch(self):
+        self.git("checkout", "--quiet", "--detach", self.review)
+        off = self.commit("original reviewed payload")
+        self.git("checkout", "--quiet", "--detach", self.base)
         self.sidecar(off)
-        base = self.commit("unreachable reference")
-        self.sidecar(base)
-        repaired = self.commit("anchor both references to the reachable base")
-        def check(candidate):
-            with contextlib.redirect_stdout(io.StringIO()) as output:
-                code = main(["--repo", str(self.repo), "--base", base, "--candidate", candidate])
-                return code, json.loads(output.getvalue())
-        self.assertEqual(check(repaired)[0], 2)
-        with patch("audit_local_builtin_review.REVIEW_REBINDINGS", {(off, base): {"demo"}}):
-            code, report = check(repaired)
-            self.assertEqual(code, 0)
-            self.assertEqual(report["repairedBaseReferences"], ["demo"])
-            self.assertEqual(report["unverifiableSnapshotCount"], 1)
+        return off, self.commit("squash with old reference")
+
+    def test_unrelated_history_is_visible_but_does_not_block_changes_only(self):
+        self.sidecar("6" * 40)
+        base = self.commit("missing original object")
+        self.put("docs/guide.md", "Unrelated change")
+        candidate = self.commit("update guide")
+        args = ["--repo", str(self.repo), "--base", base, "--candidate", candidate]
+        self.assertEqual(self.cli(self.repo, candidate, base), 2)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(main([*args, "--changes-only"]), 0)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report["unchangedReferenceIssues"], ["demo"])
+            self.assertEqual(report["unverifiableSnapshotCount"], 2)
             self.assertEqual(report["unresolvedSnapshotCount"], 0)
-            self.sidecar(base, mutate=lambda d: d["governance"].update(availability="listing-only"))
-            self.assertEqual(check(self.commit("changed governance"))[0], 2)
-            self.sidecar(base)
-            self.put("skills/demo/scripts/one.py", "changed")
-            self.assertEqual(check(self.commit("changed payload"))[0], 2)
-            self.sidecar(off)
-            self.assertEqual(check(self.commit("candidate remains broken"))[0], 2)
+        self.put("builtin-skills.json", json.dumps({"skills":["demo"]}))
+        changed = self.commit("changed membership")
+        self.assertTrue(audit(self.repo,base,changed,changes_only=True)["unresolvedSnapshotCount"])
+        self.put("skills/demo/LICENSE", "new terms")
+        touched = self.commit("touch broken skill")
+        self.assertTrue(audit(self.repo,changed,touched,changes_only=True)["newReviewRequiredCount"])
+
+    def test_missing_original_requires_new_review_of_current_files(self):
+        self.sidecar("6" * 40)
+        base = self.commit("missing review")
+        self.put("skills/demo/LICENSE", "changed terms")
+        snapshot = self.commit("snapshot for new review")
+        self.sidecar(snapshot)
+        self.assertEqual(self.cli(self.repo, self.commit("ref change alone"), base), 2)
+
+        def reviewed(data):
+            data["governance"]["compliance"]["reviewedAt"] = "2026-12-27"
+            data["timestamps"]["reviewedAt"]["value"] = "2026-12-27"
+
+        self.sidecar(snapshot, mutate=reviewed)
+        candidate = self.commit("record new review")
+        result = audit(self.repo, base, candidate, changes_only=True)
+        self.assertEqual(result["freshReviews"], ["demo"])
+        self.assertEqual(result["repairedBaseReferences"], [])
+        self.assertEqual(result["unresolvedSnapshotCount"], 0)
+        self.assertEqual(self.cli(self.repo, candidate, base), 0)
+        self.put("skills/demo/LICENSE", "further change")
+        self.assertNotEqual(self.cli(self.repo, self.commit("after review"), base), 0)
+
+    def test_repair_generated_from_real_sibling_does_not_touch_checkout_or_recur(self):
+        off, base = self.off_branch()
+        self.put("docs/new.md", "uncommitted")
+        dirty = self.git("status", "--porcelain")
+        commit, skills = build_repair(self.repo, base)
+        self.assertEqual(skills, ["demo"])
+        self.assertEqual(self.git("rev-parse", "HEAD"), base)
+        self.assertEqual(self.git("status", "--porcelain"), dirty)
+        self.assertEqual(self.git("diff", "--name-only", base, commit), f"skills/demo/{SIDECAR}")
+        original = self.git("show", f"{base}:skills/demo/{SIDECAR}")
+        self.assertEqual(self.git("show", f"{commit}:skills/demo/{SIDECAR}"), original.replace(off, base))
+        report = audit(self.repo, base, commit)
+        self.assertEqual(report["repairedBaseReferences"], ["demo"])
+        self.assertEqual(report["unresolvedSnapshotCount"], 0)
+        self.assertIsNone(build_repair(self.repo, commit))
+
+    def test_repair_cannot_inherit_changed_payload_or_metadata(self):
+        off, base = self.off_branch()
+        self.sidecar(base, mutate=lambda d: d["governance"].update(availability="listing-only"))
+        self.assertEqual(self.cli(self.repo, self.commit("changed governance"), base), 2)
+        self.sidecar(off)
+        self.put("skills/demo/scripts/one.py", "changed")
+        changed = self.commit("edited after review")
+        self.assertIsNone(build_repair(self.repo, changed))
+        self.sidecar(changed)
+        self.assertEqual(self.cli(self.repo, self.commit("blind ref bump"), changed), 2)
+
+    def test_mode_change_missing_object_and_symlink_never_inherit_review(self):
+        _, base = self.off_branch()
+        (self.repo / "skills/demo/scripts/one.py").chmod(0o755)
+        self.assertIsNone(build_repair(self.repo, self.commit("mode only")))
+        (self.repo / "skills/demo/link").symlink_to("LICENSE")
+        self.assertIsNone(build_repair(self.repo, self.commit("symlink")))
+        self.sidecar("6" * 40)
+        self.assertIsNone(build_repair(self.repo, self.commit("missing object")))
+
+    def test_fetch_uses_only_missing_base_claims_for_changed_skills(self):
+        self.sidecar("6" * 40)
+        base = self.commit("missing original")
+        self.put("docs/guide.md", "unrelated")
+        unchanged = self.commit("docs")
+        self.sidecar("7" * 40)
+        candidate = self.commit("candidate cannot select a fetch target")
+        real_run = subprocess.run
+        fetches = []
+        def spy(args, **kwargs):
+            if args[:2] == ["git", "fetch"]:
+                fetches.append(args[-2:])
+                raise subprocess.TimeoutExpired(args, 30)
+            return real_run(args, **kwargs)
+        with patch("subprocess.run", side_effect=spy):
+            prepare(self.repo, base, unchanged)
+            self.assertEqual(fetches, [])
+            prepare(self.repo, base, candidate)
+            self.assertEqual(fetches, [[CANONICAL_URL, "6" * 40]])
+        self.assertEqual(self.cli(self.repo, candidate, base), 2)
 
     def test_read_only_cli_exit_states(self):
         self.put("skills/demo/scripts/one.py", "new payload\n")

@@ -159,6 +159,32 @@ Daily discovery is scheduled for 09:20 Asia/Singapore (GitHub can delay executio
 Git and configured-source publishers each default to unlimited Ready PRs and
 30 new blocked drafts, ordered by oldest catalog update first.
 
+### Builtin Skill review after squash
+
+`Market validation` runs `catalog-i18n` and the read-only `builtin-review`
+workflow independently. Both must succeed for the required `validate` status.
+The separate `translate` requirement is unchanged.
+
+* A missing or off-branch reference is reported as historical on a PR only
+  if the whole Skill tree (including metadata), bootstrap membership and
+  diagnosis match the base. Manual full audits still flag these references.
+* Commit new content first, review it, then bind both references to that
+  exact commit in a subsequent commit. New drift, invalid evidence and
+  lost review scope fail validation. Check the job summary for affected IDs.
+* A squash may leave the reviewed commit outside main history. The repair
+  workflow runs on Skill pushes to main or by manual dispatch. In an isolated
+  clone it looks up full SHA references from the base in the official Market
+  repository only. The offline audit never fetches or executes Skill code.
+  At most 12 missing commits are fetched per run, with a 30 second limit each.
+* Only identical paths, file types, modes and Git blobs (including LICENSE,
+  NOTICE and nested metadata) qualify. Only the two root metadata references
+  change. The workflow checks the resulting commit and proposes a repair PR
+  for manual review. It never overwrites branches or auto-merges repairs.
+  If the original snapshot is unavailable, a maintainer must review the
+  files again, bind the current base or a newer snapshot to both fields and
+  record a later review time in both timestamps. CI checks the declaration
+  and file identity. It cannot establish that a human performed the review.
+
 ### Local source watches
 
 The optional `localWatches` list in `config/verified-updates.v1.json` is read-only.

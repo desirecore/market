@@ -293,6 +293,8 @@ def _update_branch_and_wait_sha(
 
 
 def _verified_update_audit(ref: str) -> str | None:
+    if ref.startswith('review-repairs/'):
+        return 'manual builtin review'
     if ref.startswith('updates/group/'):
         return 'verified group audit'
     if ref.startswith(('updates/', 'tracked-updates/')):
