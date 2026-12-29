@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-27T03:19:03Z",
+  "reviewedAt": "2026-12-29T01:38:08Z",
   "source": {
     "url": "https://github.com/kaomei/stickman-video-director.git",
-    "previousRef": "cfe229e4ef6dd36febd540c9af40808a14124ed4",
-    "ref": "38a870f9e5b47f910f53dd003bc267ed19f7fa90",
+    "previousRef": "38a870f9e5b47f910f53dd003bc267ed19f7fa90",
+    "ref": "a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88",
     "paths": [
       "skills/directing-stickman-videos"
     ]
@@ -21,8 +21,8 @@
     "LICENSE": "39db520f9483ddb84418c21d59547f39da00083bf2dae1039166299d64f715c3"
   },
   "observedVersions": {},
-  "contentManifestSha256": "1e6102dbe65b01459eb53263f6eba125c8dbef36385ccbbf38890e423c94ec69",
-  "fileCount": 2822,
+  "contentManifestSha256": "dfa6e80b199da0ce8a2e8fe19c9eb00869c81f2d3f6eba3df9720adc792a31b4",
+  "fileCount": 2826,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
     "未结构化表达的依赖与行为变化仍在 PR 差异中供复核，不据此扩大授权。",
