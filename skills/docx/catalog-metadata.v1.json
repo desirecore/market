@@ -29,13 +29,13 @@
   },
   "release": {
     "state": "known",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "versionScheme": "semver"
   },
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-30",
       "precision": "day"
     },
     "releasePublishedAt": {
@@ -43,7 +43,7 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2026-12-30",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/desirecore/market.git",
       "path": "skills/docx",
-      "ref": "5459748397c2b5c1efc3780fd1a84e227afaf0f6"
+      "ref": "b3f16917bac2f84801c09a3c9a94e82ff1112fa2"
     }
   },
   "governance": {
@@ -79,8 +79,8 @@
     "compliance": {
       "licenseEvidencePath": "NOTICE.md",
       "noticePath": "NOTICE.md",
-      "reviewedRef": "5459748397c2b5c1efc3780fd1a84e227afaf0f6",
-      "reviewedAt": "2026-12-26",
+      "reviewedRef": "b3f16917bac2f84801c09a3c9a94e82ff1112fa2",
+      "reviewedAt": "2026-12-30",
       "reviewedBy": "codex:static-review",
       "upstreamEndorsed": false
     }
