@@ -1,0 +1,59 @@
+name: Builtin Skill review
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test review and repair rules
+        run: python3 -B scripts/catalog/test_audit_local_builtin_review.py
+
+      - name: Compare committed Skill files and review evidence
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          repo="$(mktemp -d)/repo"
+          git clone --quiet --no-hardlinks . "$repo"
+          head=$(git rev-parse HEAD)
+          args=()
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" == 0000000000000000000000000000000000000000 ]]; then
+            BASE_SHA="$head"  # Manual runs perform a full audit.
+          else
+            args+=(--changes-only)
+          fi
+          python3 -B scripts/catalog/repair_builtin_reviews.py --repo "$repo" --base "$BASE_SHA" --candidate "$head"
+          code=0
+          python3 -B scripts/catalog/audit_local_builtin_review.py --repo "$repo" \
+            --base "$BASE_SHA" --candidate "$head" "${args[@]}" > "$repo/../audit.json" || code=$?
+          python3 - "$repo/../audit.json" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          with open(sys.argv[1]) as f:
+              data = json.load(f)
+          print('### 内置技能审核')
+          for label, names in [
+              ('引用已修正', data['repairedBaseReferences']),
+              ('重新登记审核', data['freshReviews']),
+              ('未改动的历史引用问题', data['unchangedReferenceIssues']),
+              ('需要复核', [r['skillId'] for r in data['entries']
+                            if r['newReviewRequired'] or r['classification'] == 'preexisting-drift']),
+              ('新增预置技能缺少审核', [r['skillId'] for r in data['bootstrapAdditionsWithoutVerifiedLocalReview']]),
+          ]:
+              print(f"- {label} · {', '.join(names) or '无'}")
+          print(f"- 未解决的快照数 · {data['unresolvedSnapshotCount']}")
+          PY
+          if (( code != 0 )); then
+            echo "::error::Builtin Skill review required. Inspect the job summary and bind a reviewed snapshot."
+            exit "$code"
+          fi

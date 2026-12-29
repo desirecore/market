@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from local_watches import watch_local_sources
-from tracked_updates import (AuditBlocked, CONFIG, LOGIN, EMAIL, check_identity, discover_target,
+from tracked_updates import (AuditBlocked, CONFIG, LOGIN, EMAIL, check_publisher_identity as check_identity, discover_target,
                              digest, encoded, gh, load_config, plan)
 
 ROOT = Path(__file__).resolve().parents[2]
