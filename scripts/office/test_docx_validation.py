@@ -55,6 +55,27 @@ class ValidationTests(unittest.TestCase):
         self.file.write_bytes(b"invalid data")
         self.assertEqual(self.invoke("validate", self.file).returncode, 1)
 
+    def test_missing_schema_is_not_an_original_error(self):
+        parts = self.root / "parts"
+        with zipfile.ZipFile(self.file) as archive:
+            archive.extractall(parts)
+        schema = self.launcher.parent / "office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+        schema.unlink()
+        for args in ([], ["--original", self.file]):
+            result = self.invoke("validate", self.file, *args)
+            self.assertEqual(result.returncode, 3, result)
+            self.assertNotIn("All validations PASSED!", result.stdout)
+        packed = self.invoke("pack", parts, self.root / "packed.docx", "--original", self.file)
+        self.assertEqual(packed.returncode, 0, packed)
+        self.assertIn("INCOMPLETE", packed.stderr)
+        self.assertNotIn("All validations PASSED!", packed.stdout)
+
+    def test_invalid_original(self):
+        bad = self.root / "invalid.docx"
+        with zipfile.ZipFile(bad, "w") as archive:
+            archive.writestr("other.xml", "<test/>")
+        self.assertEqual(self.invoke("validate", self.file, "--original", bad).returncode, 1)
+
     def test_missing_lxml(self):
         libs = self.root / "runtime-deps/python-libs"
         libs.mkdir(parents=True)
@@ -67,6 +88,7 @@ class ValidationTests(unittest.TestCase):
         with zipfile.ZipFile(bad, "w") as archive:
             archive.writestr("other.xml", "<test/>")
         self.assertEqual(self.invoke("validate", bad).returncode, 1)
+        self.assertEqual(self.invoke("validate", self.file, "--original", bad).returncode, 1)
         parts = self.root / "parts"
         with zipfile.ZipFile(self.file) as archive:
             archive.extractall(parts)

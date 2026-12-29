@@ -48,6 +48,15 @@ def check_xml(directory):
             ElementTree.parse(part)
 
 
+def check_original(path, extension):
+    if not path.is_file() or path.suffix.lower() != extension:
+        raise ValueError(f"Invalid original document: {path}")
+    with tempfile.TemporaryDirectory() as directory, zipfile.ZipFile(path) as archive:
+        archive.extractall(directory)
+        check_parts(Path(directory), extension)
+        check_xml(Path(directory))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Validate Office document XML files")
     parser.add_argument(
@@ -82,14 +91,7 @@ def main():
     if not path.exists():
         raise ValueError(f"{path} does not exist")
 
-    original_file = None
-    if args.original:
-        original_file = Path(args.original)
-        if not original_file.is_file():
-            raise ValueError(f"{original_file} is not a file")
-        with zipfile.ZipFile(original_file) as archive:
-            if archive.testzip() is not None:
-                raise ValueError(f"Invalid archive: {original_file}")
+    original_file = Path(args.original) if args.original else None
 
     file_extension = (original_file or path).suffix.lower()
     if file_extension not in (".docx", ".pptx"):
@@ -109,6 +111,8 @@ def main():
 
     check_parts(unpacked_dir, file_extension)
     try:
+        if original_file:
+            check_original(original_file, file_extension)
         from validators import DOCXSchemaValidator, PPTXSchemaValidator, RedliningValidator
     except ImportError as error:
         if (error.name or "").split(".")[0] not in {"lxml", "defusedxml"}:

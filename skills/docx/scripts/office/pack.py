@@ -52,6 +52,13 @@ def pack(
         return None, f"Error: {output_file} must be a .docx, .pptx, or .xlsx file"
 
     if validate and original_file:
+        if suffix in {".docx", ".pptx"}:
+            from validate import check_original, check_parts, ParseError
+            try:
+                check_parts(input_dir, suffix)
+                check_original(Path(original_file), suffix)
+            except (ValueError, OSError, ParseError, zipfile.BadZipFile) as error:
+                return None, f"Error: {error}"
         if not _VALIDATORS_AVAILABLE:
             print(
                 "INCOMPLETE: 未完整验证，无法加载校验器。仍可正常打包。",

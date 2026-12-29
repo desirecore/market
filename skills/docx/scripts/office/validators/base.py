@@ -761,7 +761,13 @@ class BaseSchemaValidator:
                     xsd_file, parser=parser, base_url=str(schema_path)
                 )
                 schema = lxml.etree.XMLSchema(xsd_doc)
+        except (OSError, lxml.etree.LxmlError) as error:
+            # 无法加载校验规则时没有执行 XSD 校验，不可将同一故障抵消为原稿既有错误。
+            if self.verbose:
+                print(f"Schema unavailable: {schema_path.name} ({error})")
+            return None, None
 
+        try:
             # 按 XML 自身的编码声明读取，避免 Windows 默认 GBK 破坏 UTF-8 文档。
             with open(xml_file, "rb") as f:
                 xml_doc = lxml.etree.parse(f)
