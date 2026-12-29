@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/desirecore/market.git",
       "path": "skills/image-to-image",
-      "ref": "546fb0eb32c3cc0e022926335453c1b77283156f"
+      "ref": "94fc2781f88ef9ae8878250fe610bf1b3806ea32"
     }
   },
   "governance": {
@@ -73,7 +73,7 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "546fb0eb32c3cc0e022926335453c1b77283156f",
+      "reviewedRef": "94fc2781f88ef9ae8878250fe610bf1b3806ea32",
       "reviewedAt": "2026-12-28",
       "reviewedBy": "codex:static-review",
       "upstreamEndorsed": false

@@ -17,7 +17,7 @@ from pathlib import Path
 
 from audit_skill_update import audit_update, AuditBlocked
 from frontmatter_sync import try_recover_frontmatter_update
-from tracked_updates import check_identity, EMAIL
+from tracked_updates import check_publisher_identity as check_identity, EMAIL, run_publisher_command
 from update_groups import MAX_ITEMS, group_branch, members, single_id, source_key
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -159,7 +159,7 @@ def coverage(results: list[dict], root: Path = ROOT) -> list[dict]:
 
 
 def run(*args: str, cwd: Path = ROOT) -> str:
-    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+    return run_publisher_command(*args, cwd=cwd)
 
 
 

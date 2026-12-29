@@ -415,7 +415,7 @@ def test_base_movement_and_newer_dismissal_or_requested_changes_invalidate_clear
 
 
 @pytest.mark.parametrize('state,body',[
-    ('COMMENTED','Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota.'),
+    ('COMMENTED','Insufficient quota'),
     ('COMMENTED','### Approval recommended\n**No open issues**'),
     ('CHANGES_REQUESTED','No expansion'),('PENDING',''),('DISMISSED',''),
 ])
@@ -591,6 +591,7 @@ def test_request_success_check_must_belong_to_actual_current_attempt_job():
 
 
 @pytest.mark.parametrize('scenario,expected', [
+    ('quota','eligible'),('quota_withdrawn','held'),('pending','held'),('missing_status','held'),
     ('exact','eligible'),('no_review','held'),('withdrawn','held'),('base_moved','held'),('failed_check','held'),
     ('missing_request','held'),('missing_codeql','held'),
 ])
@@ -604,6 +605,8 @@ def test_verified_main_reports_exact_candidate_and_rechecks_review_base_and_ci(s
     pr['head'].update({'ref':'updates/demo-'+head[:12],'repo':{'full_name':m.REPO}})
     human['user']['login']='independent-maintainer'
     good=[human,copilot_fixture(pr)]
+    if scenario.startswith('quota'):
+        good = list(quota_fixture(pr,human))
     expected_checks,expected_runs,request_jobs,selected_jobs=workflow_evidence_fixture(head)
     counters={'reviews':0,'pull':0,'checks':0}
     def api(path):
@@ -630,22 +633,25 @@ def test_verified_main_reports_exact_candidate_and_rechecks_review_base_and_ci(s
         if '/reviews?' in path:
             counters['reviews']+=1
             if scenario=='no_review':return []
+            if scenario=='quota_withdrawn' and counters['reviews']>=2:return [good[0],human]
             if scenario=='withdrawn' and counters['reviews']>=2:return [human,{**good[1],'id':101,'state':'DISMISSED'}]
             return good
         if '/check-runs?' in path:
             counters['checks']+=1
-            checks=[check(name) for name in ('validate','translate','wait-for-copilot-review')]+copy.deepcopy(expected_checks)
+            checks=[check(name) for name in ('validate','translate')]+copy.deepcopy(expected_checks)
             if scenario=='failed_check' and counters['checks']>=2:
                 checks.append({**check('Analyze (python)','failure'),'id':999})
             return checks
-        if '/statuses?' in path:return []
+        if '/statuses?' in path:
+            if scenario=='missing_status':return []
+            return [{'context':m.REVIEW_STATUS,'id':1,'state':'pending' if scenario=='pending' else 'success'}]
         if '/actions/runs?' in path:
             if scenario=='missing_request':return expected_runs[1:]
             if scenario=='missing_codeql':return expected_runs[:1]
             return expected_runs
         raise AssertionError(path)
     with patch.object(sys,'argv',['merge_verified_updates.py']),patch.object(m,'load_config',return_value={
-            'requiredChecks':['validate','translate','wait-for-copilot-review','request','CodeQL']}),patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout=base+'\n')),\
+            'requiredChecks':t.load_config(m.ROOT)['requiredChecks']}),patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout=base+'\n')),\
             patch.object(m,'api',side_effect=api),patch.object(m,'pages',side_effect=pages),patch.object(m,'assess') as assess,\
             patch.object(m,'exact_run_jobs',side_effect=lambda run:request_jobs if run['id']==201 else selected_jobs),patch.object(m,'gh') as gh:
         m.main()
@@ -692,7 +698,7 @@ def test_only_proven_top_level_skill_version_change_is_automatic(path, before, a
 
 def test_absent_inapplicable_language_jobs_do_not_block_but_present_failures_do():
     # Registry-only pointer diffs may never schedule CodeQL or all language jobs.
-    mandatory=['validate','translate','wait-for-copilot-review']
+    mandatory=['validate','translate','request']
     baseline=[check(name) for name in mandatory]
     assert m.checks_pass(baseline, [], mandatory)
     assert not m.checks_pass(baseline + [{**check('CodeQL'), 'conclusion':'failure'}], [], mandatory)
@@ -883,3 +889,173 @@ def test_group_gate_checks_every_source_pin_file_and_receipt(tmp_path):
         (folder / 'entry.json').write_text(json.dumps(entry))
         with pytest.raises(t.AuditBlocked, match='sources'):
             m.assess(tmp_path, pr, {})
+
+
+def quota_fixture(pr, primary):
+    head, base = pr['head']['sha'], pr['base']['sha']
+    bot = {**copilot_fixture(pr), 'state':'COMMENTED',
+           'body':m.QUOTA_MESSAGE + ' Try requesting a review at a lower effort level.'}
+    substitute = {**primary, 'id':101, 'submitted_at':'2026-12-27T01:02:00Z',
+                  'body':primary['body'] + f'\nmarket-reviewed-quota-fallback: {head} {base} 100'}
+    return bot, substitute
+
+
+def test_quota_requires_explicit_independent_approval_and_preserves_behavioral_scope():
+    pr, primary = review_fixture()
+    base = pr['base']['sha']
+    bot, substitute = quota_fixture(pr,primary)
+    with patch.object(m,'api',return_value={'user':primary['user'],'permission':'write'}) as api:
+        with pytest.raises(t.AuditBlocked, match='quota'):
+            m.require_review_evidence(pr,base,[primary,bot])
+        api.assert_not_called()
+        assert m.require_review_evidence(pr,base,[bot,substitute])
+        substitute['body'] = '\n'.join(line for line in substitute['body'].splitlines()
+                                       if 'no-expansion' not in line)
+        assert not m.require_review_evidence(pr,base,[bot,substitute])
+
+
+@pytest.mark.parametrize('case', [
+    'author','bot','read','spoof','stale-head','stale-base','before-quota','other-quota',
+    'missing','comment','changes','dismissed','expired','wrong-bot','stale-bot','forged-text','timeout',
+])
+def test_quota_fallback_fails_closed(case):
+    pr, primary = review_fixture()
+    base = pr['base']['sha']
+    bot, substitute = quota_fixture(pr,primary)
+    reviews = [bot,substitute]
+    if case=='author': substitute['user']=pr['user']
+    if case=='bot': substitute['user']['type']='Bot'
+    if case=='stale-head': substitute['commit_id']='a'*40
+    if case=='stale-base': substitute['body']=substitute['body'].replace(base,'c'*40)
+    if case=='before-quota': substitute['submitted_at']='2026-12-27T00:59:00Z'
+    if case=='other-quota': substitute['body']+='1'
+    if case=='missing': substitute['body']=''
+    if case=='comment': substitute['state']='COMMENTED'
+    if case=='changes': reviews.append({**primary,'id':102,'state':'CHANGES_REQUESTED'})
+    if case=='dismissed': reviews.append({**substitute,'id':102,'state':'DISMISSED'})
+    if case=='expired': reviews.append({**bot,'id':102,'body':'No findings'})
+    if case=='wrong-bot': bot['user']['id']=99
+    if case=='stale-bot': bot['commit_id']='a'*40
+    if case=='forged-text': bot['body']+=' Other findings'
+    if case=='timeout': reviews.remove(bot)
+    permission = {'permission':'read' if case=='read' else 'write',
+                  'user':pr['user'] if case=='spoof' else substitute['user']}
+    with patch.object(m,'api',return_value=permission), pytest.raises(t.AuditBlocked):
+        m.require_review_evidence(pr,base,reviews)
+
+
+def test_refresh_wait_late_approval_and_withdrawal_without_merge_or_duplicate_writes(monkeypatch):
+    monkeypatch.delenv('GITHUB_STEP_SUMMARY',raising=False)
+    pr, human = review_fixture()
+    pr['number'] = 123
+    base, head = pr['base']['sha'], pr['head']['sha']
+    reviews, statuses = [], []
+    def pages(path):
+        return reviews if '/reviews?' in path else statuses
+    def post(*args):
+        assert args[:4] == ('api','--method','POST',f'repos/{m.REPO}/statuses/{head}')
+        fields = dict(arg.split('=',1) for arg in args[4:] if arg!='-f')
+        assert fields['context']==m.REVIEW_STATUS
+        statuses.append({'id':len(statuses)+1,**fields})
+    with patch.object(m,'api',return_value={'permission':'write','user':human['user']}), \
+         patch.object(m,'pages',side_effect=pages), patch.object(m,'gh',side_effect=post):
+        m.refresh_review_status(pr,base)
+        m.refresh_review_status(pr,base)
+        assert [s['state'] for s in statuses]==['pending']
+        reviews.extend([human,copilot_fixture(pr)])
+        m.refresh_review_status(pr,base)
+        reviews.append({**human,'id':102,'state':'DISMISSED'})
+        m.refresh_review_status(pr,base)
+        assert [s['state'] for s in statuses]==['pending','success','pending']
+        assert not m.checks_pass([check('validate')],statuses,[m.REVIEW_STATUS])
+
+
+def test_refresh_before_clean_check_is_status_only_and_provides_quota_instructions(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    import sys
+    pr,human=review_fixture()
+    base,head=pr['base']['sha'],pr['head']['sha']
+    pr.update(number=77,state='open',draft=False,mergeable_state='unstable')
+    pr['base'].update(ref='main',repo={'full_name':m.REPO})
+    pr['head'].update(ref='updates/sample',repo={'full_name':m.REPO})
+    quota,approval=quota_fixture(pr,human)
+    summary=tmp_path/'summary.md'
+    monkeypatch.setenv('GITHUB_STEP_SUMMARY',str(summary))
+    def pages(path):
+        if '/pulls?' in path: return [pr]
+        if '/reviews?' in path: return [quota,{**human,'body':'irrelevant text'}]
+        if '/statuses?' in path: return []
+        raise AssertionError(path)
+    with patch.object(sys,'argv',['gate','--refresh-reviews']), \
+         patch.object(m.subprocess,'run',return_value=SimpleNamespace(stdout=base)), \
+         patch.object(m,'api',side_effect=[{'commit':{'sha':base}},pr]), \
+         patch.object(m,'pages',side_effect=pages), patch.object(m,'gh') as gh:
+        m.main()
+        gh.assert_called_once()
+        assert gh.call_args.args[:4]==('api','--method','POST',f'repos/{m.REPO}/statuses/{head}')
+        assert 'state=pending' in gh.call_args.args
+    body=summary.read_text()
+    assert approval['body'].splitlines()[-1] in body
+    assert f'market-reviewed-update: {head} {base}' in body and 'irrelevant text' not in body
+
+
+@pytest.mark.parametrize('draft',[True,False])
+@pytest.mark.parametrize('publisher_kind',['git','tracked'])
+def test_only_creation_uses_bot_and_requests_human_on_ready(publisher_kind,draft):
+    import os
+    import propose_upstream_updates as propose
+    args = ['pr','create','--repo',m.REPO,'--head','updates/sample']
+    if draft:
+        args.append('--draft')
+    with patch.dict(os.environ, {'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/main',
+                                 'MARKET_PR_TOKEN':'bot','GH_TOKEN':'maintainer'},clear=True), \
+         patch.object(t.subprocess,'run') as run:
+        if publisher_kind=='git':
+            propose.run('gh',*args)
+        else:
+            publisher.gh(*args)
+        call = run.call_args
+        assert call.kwargs['env']['GH_TOKEN']=='bot'
+        assert ('--reviewer' in call.args[0]) == (not draft)
+        if not draft:
+            assert call.args[0][-2:]==('--reviewer','mashagua')
+        assert os.environ['GH_TOKEN']=='maintainer'
+        propose.run('git','push','origin','branch')
+        assert run.call_args.kwargs['env'] is None
+        t.gh('api','user')
+        assert run.call_args.kwargs['env'] is None
+
+
+@pytest.mark.parametrize('token,ref',[('', 'main'),('maintainer','main'),('bot','feature')])
+def test_no_maintainer_fallback_or_push_without_separate_bot(token,ref):
+    import os
+    with patch.dict(os.environ, {'GITHUB_REPOSITORY':m.REPO,'GITHUB_REF':'refs/heads/'+ref,
+                                 'MARKET_PR_TOKEN':token,'GH_TOKEN':'maintainer'},clear=True), \
+         patch.object(t,'check_identity'), patch.object(t.subprocess,'run') as run:
+        with pytest.raises(t.AuditBlocked):
+            t.check_publisher_identity()
+        with pytest.raises(t.AuditBlocked):
+            t.gh('pr','create')
+        run.assert_not_called()
+
+
+def test_bot_created_update_allows_designated_reviewer_with_or_without_quota():
+    pr,human = review_fixture()
+    pr['user'] = {'login':'github-actions[bot]','id':41898282,'type':'Bot'}
+    pr.update(state='open',draft=False)
+    pr['head']['repo']={'full_name':m.REPO}
+    pr['base'].update(ref='main',repo={'full_name':m.REPO})
+    assert m.trusted_pr(pr)
+    human['user'] = {'login':'mashagua','id':15317403,'type':'User'}
+    base=pr['base']['sha']
+    with patch.object(m,'api',return_value={'permission':'write','user':human['user']}):
+        assert m.require_review_evidence(pr,base,[copilot_fixture(pr),human])
+        assert m.require_review_evidence(pr,base,list(quota_fixture(pr,human)))
+    with patch.object(m,'api') as permission:
+        for field,value in [('id',99),('login','other[bot]'),('type','User')]:
+            spoof=dict(pr,user={**pr['user'],field:value})
+            assert not m.trusted_pr(spoof)
+            assert not m.human_clearance(spoof,base,[human])[0]
+        for user in (pr['user'],dict(human['user'],id=99),dict(human['user'],login='other')):
+            assert not m.human_clearance(pr,base,[dict(human,user=user)])[0]
+        permission.assert_not_called()
