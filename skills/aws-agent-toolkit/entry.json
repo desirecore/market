@@ -35,7 +35,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/aws/agent-toolkit-for-aws.git",
     "repoBranch": "main",
-    "ref": "554ab0a7d67c5f12181c09873c1cf19afa3b270a"
+    "ref": "bb7730cef8b40e62e23a09333a738825964460ec"
   },
   "children": [
     {
