@@ -95,6 +95,7 @@ class BaseSchemaValidator:
         self.unpacked_dir = Path(unpacked_dir).resolve()
         self.original_file = Path(original_file) if original_file else None
         self.verbose = verbose
+        self.skipped_xsd = 0
 
         self.schemas_dir = Path(__file__).parent.parent / "schemas"
 
@@ -662,6 +663,7 @@ class BaseSchemaValidator:
                     f"    - {error[:250]}..." if len(error) > 250 else f"    - {error}"
                 )
 
+        self.skipped_xsd = skipped_count
         if self.verbose:
             print(f"Validated {len(self.xml_files)} files:")
             print(f"  - Valid: {valid_count}")
@@ -678,7 +680,7 @@ class BaseSchemaValidator:
                 print(error)
             return False
         else:
-            if self.verbose:
+            if self.verbose and not skipped_count:
                 print("\nPASSED - No new XSD validation errors introduced")
             return True
 
@@ -689,10 +691,10 @@ class BaseSchemaValidator:
         if xml_file.suffix == ".rels":
             return self.schemas_dir / self.SCHEMA_MAPPINGS[".rels"]
 
-        if "charts/" in str(xml_file) and xml_file.name.startswith("chart"):
+        if xml_file.parent.name == "charts" and xml_file.name.startswith("chart"):
             return self.schemas_dir / self.SCHEMA_MAPPINGS["chart"]
 
-        if "theme/" in str(xml_file) and xml_file.name.startswith("theme"):
+        if xml_file.parent.name == "theme" and xml_file.name.startswith("theme"):
             return self.schemas_dir / self.SCHEMA_MAPPINGS["theme"]
 
         if xml_file.parent.name in self.MAIN_CONTENT_FOLDERS:

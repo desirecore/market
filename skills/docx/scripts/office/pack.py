@@ -54,8 +54,7 @@ def pack(
     if validate and original_file:
         if not _VALIDATORS_AVAILABLE:
             print(
-                "Warning: lxml 未安装，已跳过 XSD 完整校验（文件仍正常打包）。"
-                "如需完整校验请安装 lxml：pip install lxml",
+                "INCOMPLETE: 未完整验证，无法加载校验器。仍可正常打包。",
                 file=sys.stderr,
             )
         else:
@@ -119,7 +118,9 @@ def _run_validation(
 
     success = all(v.validate() for v in validators)
 
-    if success:
+    if success and validators[0].skipped_xsd:
+        print("INCOMPLETE: 部分文件没有对应的 XSD，未完整验证。", file=sys.stderr)
+    elif success:
         output_lines.append("All validations PASSED!")
 
     return success, "\n".join(output_lines) if output_lines else None

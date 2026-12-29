@@ -15,7 +15,7 @@ description: >-
   PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document
   generation. Use when 用户提到 Word文档、docx、创建文档、编辑文档、报告、
   备忘录、公文、合同、信函模板。
-version: 1.0.5
+version: 1.0.6
 type: procedural
 risk_level: low
 status: enabled
@@ -27,7 +27,7 @@ tags:
   - office
 metadata:
   author: anthropic
-  updated_at: '2026-12-09'
+  updated_at: '2026-12-30'
   i18n:
     default_locale: en-US
     source_locale: zh-CN
@@ -40,7 +40,7 @@ metadata:
       description: >-
         创建、读取、编辑 Word 文档（.docx）：目录、页码、图片、查找替换、修订与批注。用户要以 Word 交付报告、备忘录、公文、合同或信函时使用；PDF 和电子表格不用。
       body: ./SKILL.zh-CN.md
-      source_hash: sha256:eb0a9d767a79ac17
+      source_hash: sha256:e437e96dd82466f2
       translated_by: human
     en-US:
       name: Word Document Processing
@@ -48,7 +48,7 @@ metadata:
       description: >-
         Create, read, and edit Word documents (.docx): tables of contents, page numbers, images, find-and-replace, tracked changes, and comments. Use when the user wants a report, memo, letter, or contract as a Word file; not for PDFs or spreadsheets.
       body: ./SKILL.md
-      source_hash: sha256:eb0a9d767a79ac17
+      source_hash: sha256:e437e96dd82466f2
       translated_by: human
 market:
   icon: >-
@@ -102,7 +102,7 @@ python "<skill-dir>/scripts/with-deps.py" office/unpack.py document.docx unpacke
 python "<skill-dir>/scripts/with-deps.py" office/pack.py unpacked/ output.docx
 ```
 
-The launcher runs the target script under a runtime-bundled Python that has `lxml`/`defusedxml` preinstalled, and falls back to the system `python3` if that bundled Python is unavailable (in which case full XSD validation is skipped gracefully). The script path is **relative to `scripts/`** (e.g. `office/unpack.py`, `comment.py`).
+The launcher runs the target script under a runtime-bundled Python that has `lxml`/`defusedxml` preinstalled, and falls back to the system `python3` if that bundled Python is unavailable (in which case full XSD validation is reported as incomplete). The script path is **relative to `scripts/`** (e.g. `office/unpack.py`, `comment.py`).
 
 **NEVER** invoke an office script with a bare relative path like `python scripts/office/unpack.py` — that path does not exist in the user's working directory, and it bypasses the preinstalled libraries. Always go through `<skill-dir>/scripts/with-deps.py`.
 
@@ -130,7 +130,7 @@ for everything else (containers / WSL / system tools), load the `dev-environment
 
 The Python scripts in this Skill depend on `defusedxml` (XML parsing) and `lxml` (XSD validation). **Both are pre-installed by the runtime** — when you run the scripts through `scripts/with-deps.py`, the target runs under a runtime-bundled Python that has both, so **no `pip install` and no network are needed** (works offline, on every platform, without `bash`).
 
-Fallback: if the runtime-bundled Python is unavailable (older client / build without it), the wrapper uses system `python3`. In that case `defusedxml` still resolves (pure-Python, bundled separately) but `lxml` may be missing — full XSD validation is then **skipped gracefully** (editing/packing still succeed). To enable full validation in that fallback case: `pip install lxml`.
+Fallback: if the runtime-bundled Python is unavailable (older client / build without it), the wrapper uses system `python3`. In that case `defusedxml` still resolves (pure-Python, bundled separately) but `lxml` may be missing — full XSD validation is then **reported as incomplete** (editing/packing still succeed). To enable full validation in that fallback case: `pip install lxml`.
 
 ## Output Rule
 
@@ -217,7 +217,7 @@ node -r "<skill-dir>/scripts/preload-deps.cjs" generate.js
 **Use CommonJS `require('docx')`, NOT ESM `import`** — the pre-installed library is resolved via `NODE_PATH`, which Node **ignores for ESM**. Do not put a `"type": "module"` `package.json` in the working directory either, as it would force `.js` files to be treated as ESM and break `require`. If `require('docx')` still fails (e.g. the runtime pre-install is unavailable on an older client), fall back to `npm install -g docx` and re-run.
 
 ### Validation
-After creating the file, validate it. If validation fails, unpack, fix the XML, and repack.
+Run validation after creation. Only exit code `0` means validation passed. Code `1` means invalid input or failed checks. Fix the document, repack it and validate again. Code `3` means incomplete validation due to missing dependencies or schema coverage. Disclose the incomplete checks and retry when available. Never infer a pass from successful packing or any other exit code.
 ```bash
 python "<skill-dir>/scripts/with-deps.py" office/validate.py doc.docx
 ```
@@ -626,7 +626,7 @@ After running `comment.py` (see Step 2), add markers to document.xml. For replie
 Runtime-preinstalled (no install, offline, cross-platform — the launchers below need no `bash`):
 
 - **docx** (docx-js): new documents — **pre-installed by the runtime** (`runtime-deps/node_modules`); run generators via `node -r "<skill-dir>/scripts/preload-deps.cjs" generate.js`. No `npm install` needed.
-- **defusedxml** + **lxml**: XML parsing & full XSD validation — **pre-installed by the runtime** in a bundled Python (`runtime-deps/python-runtime`); run scripts via `python "<skill-dir>/scripts/with-deps.py" <script> ...` to use them offline. Falls back to the system `python3` and skips XSD validation gracefully if the bundled Python / `lxml` is unavailable.
+- **defusedxml** + **lxml**: XML parsing & full XSD validation — **pre-installed by the runtime** in a bundled Python (`runtime-deps/python-runtime`); run scripts via `python "<skill-dir>/scripts/with-deps.py" <script> ...` to use them offline. Falls back to the system `python3` and reports incomplete XSD validation if the bundled Python / `lxml` is unavailable.
 
 External system tools (only needed for reading/conversion, **not** for generation; install per OS if used):
 

@@ -88,7 +88,9 @@ jobs:
 
       - name: Run Office launcher contract tests
         if: steps.changes.outputs.relevant == 'true'
-        run: python3 -B scripts/office/test_runtime_launcher.py
+        run: |
+          python3 -B scripts/office/test_runtime_launcher.py
+          uv run --quiet scripts/office/test_docx_validation.py
 
       - name: Run PPTX diagram and quality-check unit tests
         if: steps.changes.outputs.relevant == 'true'
