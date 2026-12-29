@@ -8,6 +8,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 import re
 import stat
 import subprocess
@@ -81,8 +82,27 @@ def json_url(url):
     return json.loads(fetch(url))
 
 
+def bot_environment():
+    token = os.environ.get('MARKET_PR_TOKEN')
+    if (not token or token == os.environ.get('GH_TOKEN')
+            or os.environ.get('GITHUB_REPOSITORY') != 'desirecore/market'
+            or os.environ.get('GITHUB_REF') != 'refs/heads/main'):
+        raise AuditBlocked('creating update PRs requires a separate Actions token on trusted main')
+    return {**os.environ, 'GH_TOKEN': token}
+
+
+def run_publisher_command(*args, cwd=None):
+    # Both publishers use this boundary. Never retry a failed creation as the reviewer.
+    env = None
+    if args[:3] == ('gh', 'pr', 'create'):
+        env = bot_environment()
+        if '--draft' not in args:
+            args = (*args, '--reviewer', LOGIN)
+    return subprocess.run(args, cwd=cwd, env=env, check=True, capture_output=True, text=True).stdout.strip()
+
+
 def gh(*args):
-    return subprocess.run(['gh', *args], check=True, capture_output=True, text=True).stdout.strip()
+    return run_publisher_command('gh', *args)
 
 
 def version_only_change(before: bytes, after: bytes, path: str) -> bool:
@@ -114,6 +134,11 @@ def version_only_change(before: bytes, after: bytes, path: str) -> bool:
 def check_identity():
     if gh('api', 'user', '--jq', '.login') != LOGIN:
         raise AuditBlocked('publishing/merge requires the designated human maintainer; no bot fallback')
+
+
+def check_publisher_identity():
+    check_identity()
+    bot_environment()  # Fail before pushing any branch if the bot token is unavailable.
 
 
 def load_config(root):

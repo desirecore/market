@@ -1,0 +1,85 @@
+name: Repair equivalent builtin review references
+
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: builtin-review-repair
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.repository == 'desirecore/market' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare original snapshots and build a reference-only commit
+        id: build
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/repair"
+          git clone --quiet --no-hardlinks . "$repo"
+          python3 -B scripts/catalog/repair_builtin_reviews.py --repo "$repo" --base "$(git rev-parse HEAD)" --build
+      - uses: astral-sh/setup-uv@v3
+        if: steps.build.outputs.commit != ''
+      - name: Validate the proposed commit
+        if: steps.build.outputs.commit != ''
+        env:
+          COMMIT: ${{ steps.build.outputs.commit }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/repair"
+          git checkout --quiet --detach "$COMMIT"
+          uv run --quiet scripts/catalog/validate_catalog_metadata.py --require-complete
+          uv run --quiet scripts/i18n/validate-i18n.py
+          uv run --quiet scripts/i18n/translate.py --check
+      - name: Propose one repair for maintainer review
+        if: steps.build.outputs.commit != ''
+        env:
+          COMMIT: ${{ steps.build.outputs.commit }}
+          GH_TOKEN: ${{ secrets.MARKET_MAINTAINER_TOKEN }}
+          MARKET_PR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::Audit only. Maintainer token unavailable."
+            exit 0
+          fi
+          test "$(gh api user --jq .login)" = mashagua
+          base=$(git rev-parse HEAD)
+          test "$(gh api repos/desirecore/market/branches/main --jq .commit.sha)" = "$base"
+          branch="review-repairs/builtin-$base"
+          existing=$(gh pr list --state open --limit 1000 --json headRefName,isCrossRepository --jq \
+            '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("review-repairs/builtin-")))] | length')
+          if [[ "$existing" != 0 ]]; then
+            echo "::notice::An open review repair already exists. Leaving it untouched."
+            exit 0
+          fi
+          git -C "$RUNNER_TEMP/repair" -c 'credential.helper=!gh auth git-credential' push \
+            --force-with-lease="refs/heads/$branch:" https://github.com/desirecore/market.git "$COMMIT:refs/heads/$branch"
+          {
+            echo '## 改了什么 / What Changed'
+            git -C "$RUNNER_TEMP/repair" diff --name-only "$base" "$COMMIT" | sed 's/^/- /'
+            echo '## 修改前 / Before'
+            echo '原审核提交不在主分支历史中。'
+            echo '## 修改后 / After'
+            echo "将来源与审核引用同步到内容一致的主分支提交 $base。"
+            echo '## 影响了什么 / Impact'
+            echo '仅修正引用，保留原审核人、时间、许可与全部安装文件。'
+            echo '## 怎么验证 / Verification'
+            echo '逐路径、权限、Git 对象及目录与翻译校验通过。未执行技能。'
+          } > "$RUNNER_TEMP/body.md"
+          GH_TOKEN="$MARKET_PR_TOKEN" gh pr create --base main --head "$branch" --reviewer mashagua \
+            --title 'fix(catalog): 修正内容未变的内置技能审核引用' --body-file "$RUNNER_TEMP/body.md"
