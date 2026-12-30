@@ -95,6 +95,7 @@ class BaseSchemaValidator:
         self.unpacked_dir = Path(unpacked_dir).resolve()
         self.original_file = Path(original_file) if original_file else None
         self.verbose = verbose
+        self.skipped_xsd = 0
 
         self.schemas_dir = Path(__file__).parent.parent / "schemas"
 
@@ -662,6 +663,7 @@ class BaseSchemaValidator:
                     f"    - {error[:250]}..." if len(error) > 250 else f"    - {error}"
                 )
 
+        self.skipped_xsd = skipped_count
         if self.verbose:
             print(f"Validated {len(self.xml_files)} files:")
             print(f"  - Valid: {valid_count}")
@@ -678,7 +680,7 @@ class BaseSchemaValidator:
                 print(error)
             return False
         else:
-            if self.verbose:
+            if self.verbose and not skipped_count:
                 print("\nPASSED - No new XSD validation errors introduced")
             return True
 
@@ -689,10 +691,10 @@ class BaseSchemaValidator:
         if xml_file.suffix == ".rels":
             return self.schemas_dir / self.SCHEMA_MAPPINGS[".rels"]
 
-        if "charts/" in str(xml_file) and xml_file.name.startswith("chart"):
+        if xml_file.parent.name == "charts" and xml_file.name.startswith("chart"):
             return self.schemas_dir / self.SCHEMA_MAPPINGS["chart"]
 
-        if "theme/" in str(xml_file) and xml_file.name.startswith("theme"):
+        if xml_file.parent.name == "theme" and xml_file.name.startswith("theme"):
             return self.schemas_dir / self.SCHEMA_MAPPINGS["theme"]
 
         if xml_file.parent.name in self.MAIN_CONTENT_FOLDERS:
@@ -759,7 +761,13 @@ class BaseSchemaValidator:
                     xsd_file, parser=parser, base_url=str(schema_path)
                 )
                 schema = lxml.etree.XMLSchema(xsd_doc)
+        except (OSError, lxml.etree.LxmlError) as error:
+            # 无法加载校验规则时没有执行 XSD 校验，不可将同一故障抵消为原稿既有错误。
+            if self.verbose:
+                print(f"Schema unavailable: {schema_path.name} ({error})")
+            return None, None
 
+        try:
             # 按 XML 自身的编码声明读取，避免 Windows 默认 GBK 破坏 UTF-8 文档。
             with open(xml_file, "rb") as f:
                 xml_doc = lxml.etree.parse(f)
