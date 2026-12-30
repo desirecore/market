@@ -32,7 +32,7 @@ python "<skill-dir>/scripts/with-deps.py" office/unpack.py document.docx unpacke
 python "<skill-dir>/scripts/with-deps.py" office/pack.py unpacked/ output.docx
 ```
 
-启动器会把目标脚本放到运行时自带、预装了 `lxml`/`defusedxml` 的 Python 下运行（若该自带 Python 不可用则回退系统 `python3`，此时完整 XSD 校验会被优雅跳过）。脚本路径**相对 `scripts/`**（如 `office/unpack.py`、`comment.py`）。
+启动器会把目标脚本放到运行时自带、预装了 `lxml`/`defusedxml` 的 Python 下运行（若该自带 Python 不可用则回退系统 `python3`，若仍缺少 `lxml`，结果为未完整验证）。脚本路径**相对 `scripts/`**（如 `office/unpack.py`、`comment.py`）。
 
 **禁止**用裸相对路径执行 office 脚本（如 `python scripts/office/unpack.py`）——该路径在用户工作目录下不存在，且会绕过预装的库。一律通过 `<skill-dir>/scripts/with-deps.py` 运行。
 
@@ -60,7 +60,7 @@ python3 --version 2>/dev/null || python --version 2>/dev/null
 
 本技能的 Python 脚本依赖 `defusedxml`（XML 解析）和 `lxml`（XSD 校验）。**两者均由运行时预装** —— 通过 `scripts/with-deps.py` 运行脚本时，目标会在运行时自带、已装好两者的 Python 下运行，因此**无需 `pip install`、无需联网**（离线可用，全平台、不依赖 `bash`）。
 
-回退：若运行时自带 Python 不可用（老客户端 / 构建未烤入），启动器回退系统 `python3`。此时 `defusedxml` 仍可解析（纯 Python、单独预装），但 `lxml` 可能缺失 —— 完整 XSD 校验会被**优雅跳过**（编辑/打包仍成功）。要在该回退情形下启用完整校验：`pip install lxml`。
+回退：若运行时自带 Python 不可用（老客户端 / 构建未烤入），启动器回退系统 `python3`。此时 `defusedxml` 仍可解析（纯 Python、单独预装），但 `lxml` 可能缺失 —— 完整 XSD 校验会被**标为未完整验证**（编辑/打包仍成功）。要在该回退情形下启用完整校验：`pip install lxml`。
 
 ## Output Rule
 
@@ -147,7 +147,7 @@ node -r "<skill-dir>/scripts/preload-deps.cjs" generate.js
 **Use CommonJS `require('docx')`, NOT ESM `import`** — the pre-installed library is resolved via `NODE_PATH`, which Node **ignores for ESM**. Do not put a `"type": "module"` `package.json` in the working directory either, as it would force `.js` files to be treated as ESM and break `require`. If `require('docx')` still fails (e.g. the runtime pre-install is unavailable on an older client), fall back to `npm install -g docx` and re-run.
 
 ### Validation
-After creating the file, validate it. If validation fails, unpack, fix the XML, and repack.
+创建后运行校验。只有退出码 `0` 表示通过。`1` 表示输入损坏或校验失败，修复后重新打包并校验。`3` 表示未完整验证（依赖缺失或部分文件没有对应的 XSD），请明确告知用户，补齐条件后重试。打包成功和其他退出码均不能作为校验通过的依据。
 ```bash
 python "<skill-dir>/scripts/with-deps.py" office/validate.py doc.docx
 ```
@@ -556,7 +556,7 @@ After running `comment.py` (see Step 2), add markers to document.xml. For replie
 运行时预装（免安装、离线、跨平台 —— 下列启动器都不需要 `bash`）：
 
 - **docx** (docx-js): 新建文档 —— **由运行时预装**（`runtime-deps/node_modules`）；生成器通过 `node -r "<skill-dir>/scripts/preload-deps.cjs" generate.js` 运行，无需 `npm install`。
-- **defusedxml** + **lxml**: XML 解析与完整 XSD 校验 —— **由运行时预装**在自带 Python 中（`runtime-deps/python-runtime`）；脚本通过 `python "<skill-dir>/scripts/with-deps.py" <脚本> ...` 运行即可离线使用。自带 Python / `lxml` 不可用时回退系统 `python3`，并优雅跳过 XSD 校验。
+- **defusedxml** + **lxml**: XML 解析与完整 XSD 校验 —— **由运行时预装**在自带 Python 中（`runtime-deps/python-runtime`）；脚本通过 `python "<skill-dir>/scripts/with-deps.py" <脚本> ...` 运行即可离线使用。自带 Python / `lxml` 不可用时回退系统 `python3`，此时若缺少 `lxml`，校验结果为未完整验证。
 
 外部系统工具（仅读取/转换需要，**生成不需要**；如使用请按平台安装）：
 
