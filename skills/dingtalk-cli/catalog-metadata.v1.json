@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-      "ref": "799331862169127ecb621feb6aeba869c58d684b"
+      "ref": "0bce0693301273bb29963cd4e80d914e6c960245"
     }
   },
   "governance": {
@@ -119,7 +119,7 @@
     "riskLevel": "high",
     "collection": {
       "role": "parent",
-      "childCount": 16,
+      "childCount": 15,
       "children": [
         {
           "identity": {
@@ -438,31 +438,6 @@
               "zh-CN": {
                 "name": "dingtalk-shared",
                 "summary": "钉钉 MultiSkill 的轻量共享入口：提供全局执行契约、URL 类型预检与产品边界消歧，适用于泛称 DWS 操作或跨产品编排。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "dingtalk-tag",
-            "parentId": "dingtalk-cli"
-          },
-          "path": "skills/multi/dingtalk-tag",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "dingtalk-tag",
-                "summary": "Create, query, update, publish and delete DingTalk digital employees in natural language, manage their skills and MCP resources, check execution status, save local profiles and connect a local DSH. Command prefix: dws dingtalk-tag."
-              },
-              "zh-CN": {
-                "name": "dingtalk-tag",
-                "summary": "钉钉数字员工的自然语言创建、查询、修改、发布、删除、能力资源、执行状态、本地 Profile 落盘与 DSH 接入。命令前缀 dws dingtalk-tag。"
               }
             },
             "tags": []

@@ -129,16 +129,6 @@
       }
     }
   },
-  "dingtalk-tag": {
-    "i18n": {
-      "zh-CN": {
-        "shortDesc": "钉钉数字员工的自然语言创建、查询、修改、发布、删除、能力资源、执行状态、本地 Profile 落盘与 DSH 接入。命令前缀 dws dingtalk-tag。"
-      },
-      "en-US": {
-        "shortDesc": "Create, query, update, publish and delete DingTalk digital employees in natural language, manage their skills and MCP resources, check execution status, save local profiles and connect a local DSH. Command prefix: dws dingtalk-tag."
-      }
-    }
-  },
   "dingtalk-todo": {
     "i18n": {
       "zh-CN": {

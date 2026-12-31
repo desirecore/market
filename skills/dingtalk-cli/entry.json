@@ -30,7 +30,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
     "repoBranch": "main",
-    "ref": "799331862169127ecb621feb6aeba869c58d684b"
+    "ref": "0bce0693301273bb29963cd4e80d914e6c960245"
   },
   "children": [
     {
@@ -186,18 +186,6 @@
         },
         "en-US": {
           "shortDesc": "Lightweight shared entry point for the DingTalk MultiSkill set: global execution contract, URL type pre-checks and product-boundary disambiguation for generic or cross-product requests."
-        }
-      }
-    },
-    {
-      "id": "dingtalk-tag",
-      "path": "skills/multi/dingtalk-tag",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "钉钉数字员工的自然语言创建、查询、修改、发布、删除、能力资源、执行状态、本地 Profile 落盘与 DSH 接入。命令前缀 dws dingtalk-tag。"
-        },
-        "en-US": {
-          "shortDesc": "Create, query, update, publish and delete DingTalk digital employees in natural language, manage their skills and MCP resources, check execution status, save local profiles and connect a local DSH. Command prefix: dws dingtalk-tag."
         }
       }
     },
