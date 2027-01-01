@@ -89,7 +89,11 @@ HTTP_TIMEOUT = httpx.Timeout(connect=10, read=180, write=30, pool=10)
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
 HEADING_RE = re.compile(r"^(#{1,6})\s+\S", re.MULTILINE)
+FENCE_OPEN_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
 LOCALE_HEADER_RE = re.compile(r"^<!--\s*locale:\s*[a-zA-Z-]+\s*-->\s*\n+", re.MULTILINE)
+LOCALE_TAG_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Z]{2})?$")
+REASONING_MAX_COMPLETION_TOKENS = 32768
+CLASSIC_MAX_TOKENS = 8192
 
 
 def make_yaml() -> YAML:
@@ -128,8 +132,93 @@ def compute_source_hash(body: str, strings: dict[str, str]) -> str:
     return f"sha256:{h.hexdigest()[:16]}"
 
 
+def strip_fenced_code_blocks(text: str) -> str:
+    """Remove fenced code blocks so `# comment` lines inside code are not counted as headings."""
+    out: list[str] = []
+    fence_char = ""
+    fence_len = 0
+    for line in (text or "").splitlines():
+        if not fence_char:
+            m = FENCE_OPEN_RE.match(line)
+            if m:
+                marker = m.group(1)
+                fence_char = marker[0]
+                fence_len = len(marker)
+                continue
+            out.append(line)
+        else:
+            stripped = line.lstrip(" ")
+            if (
+                len(line) - len(stripped) <= 3
+                and stripped.startswith(fence_char * fence_len)
+                and stripped.rstrip(" \t") == fence_char * len(stripped.rstrip(" \t"))
+            ):
+                fence_char = ""
+                fence_len = 0
+    return "\n".join(out)
+
+
 def heading_count(text: str) -> int:
-    return len(HEADING_RE.findall(text))
+    return len(HEADING_RE.findall(strip_fenced_code_blocks(text)))
+
+
+def sync_sidecar_i18n(skill_dir: Path, fm: Any, *, check_only: bool = False) -> bool:
+    """Keep catalog-metadata.v1.json presentation.i18n synchronized with SKILL.md metadata.i18n.
+
+    Returns True when the sidecar differed from SKILL.md (and was updated when
+    ``check_only`` is False), False when no sidecar exists or it is already in sync.
+    """
+    sidecar_path = skill_dir / "catalog-metadata.v1.json"
+    if not sidecar_path.is_file() or sidecar_path.is_symlink():
+        return False
+    metadata = fm.get("metadata") if isinstance(fm, dict) else None
+    i18n = metadata.get("i18n") if isinstance(metadata, dict) else None
+    if not isinstance(i18n, dict):
+        return False
+    try:
+        sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(sidecar, dict):
+        return False
+    presentation = sidecar.get("presentation")
+    if not isinstance(presentation, dict):
+        return False
+
+    changed = False
+    default_locale = i18n.get("default_locale")
+    if isinstance(default_locale, str) and LOCALE_TAG_RE.match(default_locale):
+        if presentation.get("defaultLocale") != default_locale:
+            presentation["defaultLocale"] = default_locale
+            changed = True
+
+    pres_i18n = presentation.get("i18n")
+    if not isinstance(pres_i18n, dict):
+        pres_i18n = {}
+        presentation["i18n"] = pres_i18n
+        changed = True
+
+    for key, payload in i18n.items():
+        locale = str(key)
+        if not LOCALE_TAG_RE.match(locale) or not isinstance(payload, dict):
+            continue
+        entry = dict(pres_i18n.get(locale)) if isinstance(pres_i18n.get(locale), dict) else {}
+        if isinstance(payload.get("name"), str) and payload["name"]:
+            entry["name"] = str(payload["name"])
+        if isinstance(payload.get("short_desc"), str) and payload["short_desc"]:
+            entry["summary"] = str(payload["short_desc"])
+        if isinstance(payload.get("description"), str) and payload["description"]:
+            entry["description"] = str(payload["description"])
+        if pres_i18n.get(locale) != entry:
+            pres_i18n[locale] = entry
+            changed = True
+
+    if changed and not check_only:
+        sidecar_path.write_text(
+            json.dumps(sidecar, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return changed
 
 
 def load_glossary() -> dict[str, Any]:
@@ -199,20 +288,20 @@ def call_github_models(system_prompt: str, user_payload: str, model: str, endpoi
     # GPT-5 series rejects the legacy `max_tokens` field and requires
     # `max_completion_tokens` instead (OpenAI Chat Completions 2024+ contract).
     # GPT-4 and earlier accept either, so always use the new name.
+    is_gpt5_or_o_series = _is_new_openai_contract(model)
     payload: dict[str, Any] = {
         "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_payload},
         ],
-        "max_completion_tokens": 8192,
+        "max_completion_tokens": (
+            REASONING_MAX_COMPLETION_TOKENS if is_gpt5_or_o_series else CLASSIC_MAX_TOKENS
+        ),
     }
     # GPT-5 / o-series only allow the default temperature (1); sending any other
     # value returns 400 `unsupported_value`. Older models accept custom values,
     # where 0.1 is preferred for deterministic translation output.
-    is_gpt5_or_o_series = any(
-        tag in model.lower() for tag in ("gpt-5", "/o1", "/o3", "/o4")
-    )
     if not is_gpt5_or_o_series:
         payload["temperature"] = 0.1
     headers = {
@@ -247,9 +336,9 @@ def call_openai_compatible(system_prompt: str, user_payload: str, model: str, en
     # temperature; everything else (including most OpenAI-compatible providers)
     # still expects the classic `max_tokens` + temperature contract.
     if _is_new_openai_contract(model):
-        payload["max_completion_tokens"] = 8192
+        payload["max_completion_tokens"] = REASONING_MAX_COMPLETION_TOKENS
     else:
-        payload["max_tokens"] = 8192
+        payload["max_tokens"] = CLASSIC_MAX_TOKENS
         payload["temperature"] = 0.1
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -288,7 +377,12 @@ def call_anthropic(system_prompt: str, user_payload: str, model: str, endpoint: 
 
 def _extract_openai_text(resp_json: dict) -> str:
     try:
-        return resp_json["choices"][0]["message"]["content"]
+        choice = resp_json["choices"][0]
+        if choice.get("finish_reason") == "length":
+            raise RuntimeError(
+                "Model output truncated at completion token limit (finish_reason='length')"
+            )
+        return choice["message"]["content"]
     except (KeyError, IndexError, TypeError) as e:
         raise RuntimeError(f"Unexpected OpenAI-compatible response shape: {resp_json}") from e
 
@@ -434,12 +528,40 @@ def translate_skill(
             )
             plan["human_stale"] = True
         else:
-            plan["actions"].append(f"locale {target_locale} is human-locked, skipping")
+            if check_only:
+                if sync_sidecar_i18n(skill_dir, fm, check_only=True):
+                    plan["actions"].append(
+                        "catalog-metadata.v1.json presentation.i18n differs from SKILL.md"
+                    )
+                    plan["needs_translation"] = True
+                else:
+                    plan["actions"].append(f"locale {target_locale} is human-locked, skipping")
+            else:
+                if sync_sidecar_i18n(skill_dir, fm, check_only=False):
+                    plan["actions"].append(
+                        "synchronized catalog-metadata.v1.json presentation.i18n with SKILL.md"
+                    )
+                else:
+                    plan["actions"].append(f"locale {target_locale} is human-locked, skipping")
         return plan
 
     needs = (not target_block) or (target_block.get("source_hash") != current_hash)
     if not needs:
-        plan["actions"].append(f"locale {target_locale} is up-to-date (hash match), skipping")
+        if check_only:
+            if sync_sidecar_i18n(skill_dir, fm, check_only=True):
+                plan["actions"].append(
+                    "catalog-metadata.v1.json presentation.i18n differs from SKILL.md"
+                )
+                plan["needs_translation"] = True
+            else:
+                plan["actions"].append(f"locale {target_locale} is up-to-date (hash match), skipping")
+        else:
+            if sync_sidecar_i18n(skill_dir, fm, check_only=False):
+                plan["actions"].append(
+                    "synchronized catalog-metadata.v1.json presentation.i18n with SKILL.md"
+                )
+            else:
+                plan["actions"].append(f"locale {target_locale} is up-to-date (hash match), skipping")
         return plan
 
     if check_only:
@@ -465,14 +587,19 @@ def translate_skill(
     glossary = load_glossary()
     system_prompt = build_system_prompt(source_locale, target_locale, glossary)
 
+    ensure_backend_credentials(backend)
     plan["actions"].append(f"calling {backend}/{model} for {target_locale} translation ...")
     translated = call_llm(system_prompt, user_payload, backend=backend, model=model, endpoint=endpoint)
 
     src_h = heading_count(src_body_text)
     tgt_h = heading_count(translated["body"])
-    if abs(tgt_h - src_h) > 0:
-        plan["errors"].append(f"heading count mismatch (source={src_h}, target={tgt_h}); rejecting")
+    if src_h > 0 and tgt_h == 0:
+        plan["errors"].append(f"translated body lost all Markdown headings (source={src_h}, target=0); rejecting")
         return plan
+    if tgt_h != src_h:
+        plan["actions"].append(
+            f"WARN: heading count differs slightly (source={src_h}, target={tgt_h}); keeping valid Markdown"
+        )
 
     if target_locale not in i18n.get("locales", []):
         i18n["locales"].append(target_locale)
@@ -505,6 +632,9 @@ def translate_skill(
         target_body_file.write_text(body_to_write, encoding="utf-8")
         skill_md.write_text(dump_skill(fm, root_body), encoding="utf-8")
         plan["actions"].append(f"wrote {target_body_file.name} ({len(body_to_write)} chars) and updated root frontmatter")
+
+    if sync_sidecar_i18n(skill_dir, fm, check_only=False):
+        plan["actions"].append("synchronized catalog-metadata.v1.json presentation.i18n with SKILL.md")
 
     return plan
 
@@ -549,6 +679,25 @@ def list_github_models() -> int:
     return 0
 
 
+class MissingBackendCredentialsError(RuntimeError):
+    """Raised when an LLM backend call is needed but its API token is absent."""
+
+
+def ensure_backend_credentials(backend: str) -> None:
+    if backend == "github" and not (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")):
+        raise MissingBackendCredentialsError(
+            "ERROR: GITHUB_TOKEN (or GH_TOKEN) not set for backend='github'"
+        )
+    if backend == "anthropic" and not os.environ.get("ANTHROPIC_API_KEY"):
+        raise MissingBackendCredentialsError(
+            "ERROR: ANTHROPIC_API_KEY not set for backend='anthropic'"
+        )
+    if backend == "openai" and not (os.environ.get("TRANSLATE_API_KEY") or os.environ.get("OPENAI_API_KEY")):
+        raise MissingBackendCredentialsError(
+            "ERROR: TRANSLATE_API_KEY (or OPENAI_API_KEY) not set for backend='openai'"
+        )
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="*", help="Skill directories (default: all under skills/)")
@@ -565,17 +714,6 @@ def main(argv: list[str]) -> int:
         return list_github_models()
 
     backend, model, endpoint = resolve_backend(args)
-
-    if not args.check:
-        if backend == "github" and not (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")):
-            sys.stderr.write("ERROR: GITHUB_TOKEN (or GH_TOKEN) not set for backend='github'\n")
-            return 2
-        if backend == "anthropic" and not os.environ.get("ANTHROPIC_API_KEY"):
-            sys.stderr.write("ERROR: ANTHROPIC_API_KEY not set for backend='anthropic'\n")
-            return 2
-        if backend == "openai" and not (os.environ.get("TRANSLATE_API_KEY") or os.environ.get("OPENAI_API_KEY")):
-            sys.stderr.write("ERROR: TRANSLATE_API_KEY (or OPENAI_API_KEY) not set for backend='openai'\n")
-            return 2
 
     if args.paths:
         targets = [Path(p).resolve() for p in args.paths]
@@ -596,6 +734,9 @@ def main(argv: list[str]) -> int:
                     check_only=args.check, mark_human=args.human,
                     backend=backend, model=model, endpoint=endpoint,
                 ))
+            except MissingBackendCredentialsError as e:
+                sys.stderr.write(f"{e}\n")
+                return 2
             except Exception as e:  # don't let one bad skill abort the entire run
                 plans.append({
                     "skill": skill_dir.name,

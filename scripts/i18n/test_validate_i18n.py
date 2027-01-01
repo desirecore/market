@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["jsonschema>=4.23,<5", "pyyaml>=6.0"]
+# dependencies = ["jsonschema>=4.23,<5", "pyyaml>=6.0", "ruamel.yaml>=0.18", "httpx>=0.27"]
 # ///
 """Unit tests for market validation policies."""
 
@@ -299,6 +299,218 @@ class McpConnectionGuideTests(unittest.TestCase):
                     [("timeoutMs", "150000")],
                 )
                 self.assertIn("`timeout`", test_request)
+
+
+class I18nResilienceTests(unittest.TestCase):
+    def _load_translate_module(self):
+        import importlib.util
+
+        translate_path = Path(__file__).with_name("translate.py")
+        spec = importlib.util.spec_from_file_location("market_translate", translate_path)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_heading_count_ignores_comments_inside_fenced_code_blocks(self) -> None:
+        md = (
+            "# Title\n\n"
+            "```bash\n"
+            "# shell comment 1\n"
+            "## shell comment 2\n"
+            "echo ok\n"
+            "```\n\n"
+            "````markdown\n"
+            "# nested example heading\n"
+            "```python\n"
+            "# python comment\n"
+            "```\n"
+            "````\n\n"
+            "## Real Section\n"
+        )
+        self.assertEqual(2, VALIDATOR.heading_count(md))
+        translate_mod = self._load_translate_module()
+        self.assertEqual(2, translate_mod.heading_count(md))
+
+    def test_sync_manifest_stats_detects_and_repairs_drift(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in (
+                "skills/local-one/SKILL.md",
+                "skills/pointer-two/entry.json",
+                "agents/agent-one/agent.json",
+                "teams/team-one/entry.json",
+            ):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("{}", encoding="utf-8")
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "name": "Test Market",
+                        "stats": {"totalAgents": 0, "totalSkills": 0, "totalTeams": 0, "lastUpdated": "2027-01-01"},
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            with patch.object(VALIDATOR, "REPO_ROOT", root):
+                self.assertEqual(1, VALIDATOR.main(["--check-stats"]))
+                self.assertEqual(0, VALIDATOR.main(["--sync-stats"]))
+                self.assertEqual(0, VALIDATOR.main(["--check-stats"]))
+
+            updated = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(1, updated["stats"]["totalAgents"])
+            self.assertEqual(2, updated["stats"]["totalSkills"])
+            self.assertEqual(1, updated["stats"]["totalTeams"])
+            self.assertEqual("2027-01-01", updated["stats"]["lastUpdated"])
+
+    def test_scoped_validation_isolates_target_from_unrelated_manifest_or_skill_errors(self) -> None:
+        import json
+        import shutil
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(VALIDATOR.REPO_ROOT / "schemas", root / "schemas")
+            shutil.copy2(VALIDATOR.REPO_ROOT / "categories.json", root / "categories.json")
+            manifest = json.loads((VALIDATOR.REPO_ROOT / "manifest.json").read_text(encoding="utf-8"))
+            # Deliberately corrupt global stats count to simulate parallel PR drift.
+            manifest["stats"]["totalSkills"] = 9999
+            (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            # Copy one valid skill and add an unrelated broken skill.
+            shutil.copytree(VALIDATOR.REPO_ROOT / "skills" / "web-access", root / "skills" / "web-access")
+            broken_dir = root / "skills" / "broken-other"
+            broken_dir.mkdir(parents=True)
+            (broken_dir / "SKILL.md").write_text("---\nname: wrong-name\n---\nbody\n", encoding="utf-8")
+
+            with patch.object(VALIDATOR, "REPO_ROOT", root):
+                self.assertEqual(0, VALIDATOR.main([str(root / "skills" / "web-access")]))
+                self.assertEqual(1, VALIDATOR.main([str(broken_dir)]))
+
+    def test_translate_syncs_sidecar_i18n_and_handles_reasoning_truncation(self) -> None:
+        import json
+
+        translate_mod = self._load_translate_module()
+        with self.assertRaisesRegex(RuntimeError, "finish_reason='length'"):
+            translate_mod._extract_openai_text(
+                {"choices": [{"finish_reason": "length", "message": {"content": "{\"body\": \"trunc"}}]}
+            )
+        self.assertTrue(translate_mod._is_new_openai_contract("gpt-5.4-mini"))
+        self.assertEqual(32768, translate_mod.REASONING_MAX_COMPLETION_TOKENS)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = Path(tmp) / "skills" / "demo-skill"
+            skill_dir.mkdir(parents=True)
+            src_body = "# Demo\n\nHello world.\n"
+            src_hash = translate_mod.compute_source_hash(
+                src_body,
+                {"name": "示例技能", "short_desc": "新的中文简介", "description": "新的中文长描述"},
+            )
+            (skill_dir / "SKILL.zh-CN.md").write_text(
+                f"<!-- locale: zh-CN -->\n\n{src_body}",
+                encoding="utf-8",
+            )
+            (skill_dir / "SKILL.md").write_text(
+                "---\n"
+                "name: demo-skill\n"
+                "description: Demo description\n"
+                "metadata:\n"
+                "  i18n:\n"
+                "    default_locale: en-US\n"
+                "    source_locale: zh-CN\n"
+                "    locales:\n"
+                "      - zh-CN\n"
+                "      - en-US\n"
+                "    zh-CN:\n"
+                "      name: 示例技能\n"
+                "      short_desc: 新的中文简介\n"
+                "      description: 新的中文长描述\n"
+                "      body: ./SKILL.zh-CN.md\n"
+                "    en-US:\n"
+                "      name: Demo Skill\n"
+                "      short_desc: Updated English summary\n"
+                "      description: Updated English long description\n"
+                "      body: ./SKILL.md\n"
+                f"      source_hash: {src_hash}\n"
+                "      translated_by: human\n"
+                "---\n\n"
+                "# Demo\n\nHello world.\n",
+                encoding="utf-8",
+            )
+            sidecar_path = skill_dir / "catalog-metadata.v1.json"
+            sidecar_path.write_text(
+                json.dumps(
+                    {
+                        "presentation": {
+                            "defaultLocale": "zh-CN",
+                            "i18n": {
+                                "zh-CN": {"name": "旧名", "summary": "旧简介", "description": "旧描述"},
+                                "en-US": {"name": "Old", "summary": "Old summary"},
+                            },
+                        }
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+            with patch.object(translate_mod, "REPO_ROOT", Path(tmp)):
+                # Check mode flags out-of-sync sidecar presentation.i18n.
+                check_plan = translate_mod.translate_skill(
+                    skill_dir,
+                    "en-US",
+                    check_only=True,
+                    mark_human=False,
+                    backend="openai",
+                    model="gpt-5.4-mini",
+                    endpoint="https://example.invalid/v1",
+                )
+                self.assertTrue(check_plan.get("needs_translation"))
+                # Write mode syncs sidecar offline without needing API keys when source_hash matches.
+                write_plan = translate_mod.translate_skill(
+                    skill_dir,
+                    "en-US",
+                    check_only=False,
+                    mark_human=False,
+                    backend="openai",
+                    model="gpt-5.4-mini",
+                    endpoint="https://example.invalid/v1",
+                )
+                self.assertEqual([], write_plan.get("errors"))
+
+            synced = json.loads(sidecar_path.read_text(encoding="utf-8"))
+            self.assertEqual("en-US", synced["presentation"]["defaultLocale"])
+            self.assertEqual("新的中文简介", synced["presentation"]["i18n"]["zh-CN"]["summary"])
+            self.assertEqual("Updated English summary", synced["presentation"]["i18n"]["en-US"]["summary"])
+            self.assertEqual(
+                "Updated English long description",
+                synced["presentation"]["i18n"]["en-US"]["description"],
+            )
+
+    def test_workflows_scope_online_collections_and_allow_sidecar_and_stats_sync(self) -> None:
+        import yaml
+
+        workflows = VALIDATOR.REPO_ROOT / ".github" / "workflows"
+        validate_wf = yaml.safe_load((workflows / "i18n-validate.yml").read_text(encoding="utf-8"))
+        translate_wf = yaml.safe_load((workflows / "i18n-translate.yml").read_text(encoding="utf-8"))
+
+        catalog_steps = {s.get("name"): s for s in validate_wf["jobs"]["catalog-i18n"]["steps"]}
+        self.assertIn("collection_mode != 'none'", catalog_steps["Check generated collection children"]["if"])
+        self.assertIn("full_i18n_scan == 'true'", catalog_steps["Check for stale translations"]["if"])
+
+        translate_job = translate_wf["jobs"]["translate"]
+        self.assertNotIn("if", translate_job)
+        translate_steps = {s.get("name"): s for s in translate_job["steps"]}
+        push_step = translate_steps["Push translations to PR branch"]
+        self.assertIn("MARKET_MAINTAINER_TOKEN", push_step["env"]["BOT_TOKEN"])
+        self.assertIn("catalog-metadata\\.v1\\.json", push_step["run"])
+        self.assertIn("manifest\\.json", push_step["run"])
 
 
 if __name__ == "__main__":

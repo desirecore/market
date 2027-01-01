@@ -58,8 +58,6 @@ concurrency:
 
 jobs:
   translate:
-    # Don't run on the bot's own translation pushes to avoid loops
-    if: github.actor != 'desirecore-bot' && github.actor != 'desirecore-bot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -69,7 +67,7 @@ jobs:
           # Explicitly check out the BASE branch on pull_request (trusted
           # scripts); for workflow_dispatch check out the chosen ref.
           ref: ${{ github.event_name == 'pull_request' && github.base_ref || github.ref }}
-          token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.MARKET_MAINTAINER_TOKEN || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Overlay PR content (data only)
@@ -84,17 +82,23 @@ jobs:
             echo "::error::Could not fetch refs/pull/${PR_NUMBER}/merge — the PR likely has merge conflicts. Resolve them and the check will re-run."
             exit 1
           fi
-          # Replace data files with the PR's merged state. Trusted code
-          # (scripts/, .github/) intentionally stays at the base version.
-          rm -rf skills manifest.json categories.json
-          git checkout FETCH_HEAD -- skills manifest.json categories.json
-          # Defense in depth: a malicious PR could add a symlink named SKILL.md
-          # pointing outside the tree; translate.py would read through it and
-          # could leak runner file content into a committed "translation".
-          find skills -type l -print -delete
-          # The root data files are untrusted too — reject symlinked variants
-          # instead of letting trusted scripts read through them.
-          for f in manifest.json categories.json; do
+          # Replace catalog data paths with the PR's merged state. Trusted code
+          # (scripts/, schemas/, .github/) intentionally stays at the base version.
+          for path in skills agents teams builtin-skills.json manifest.json categories.json; do
+            rm -rf "$path"
+            if git cat-file -e "FETCH_HEAD:${path}" 2>/dev/null; then
+              git checkout FETCH_HEAD -- "$path"
+            fi
+          done
+          # Defense in depth: a malicious PR could add a symlink pointing outside
+          # the tree; delete symlinks under catalog directories and reject root
+          # data symlinks before trusted scripts read them.
+          for dir in skills agents teams; do
+            if [ -d "$dir" ]; then
+              find "$dir" -type l -print -delete
+            fi
+          done
+          for f in builtin-skills.json manifest.json categories.json; do
             if [ -L "$f" ]; then
               echo "::error::$f in the PR is a symlink; refusing to process."
               exit 1
@@ -105,58 +109,103 @@ jobs:
 
       - name: Detect relevant changes
         id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          IS_SAME_REPO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
-          # GitHub Actions default shell already runs with -eo pipefail; we set
-          # it explicitly so the `|| true` workaround on grep below is unambiguous.
           set -eo pipefail
-          # workflow_dispatch: full scan (skill input handled later if provided)
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
+          if [ "$EVENT_NAME" != "pull_request" ]; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
+            echo "full_scan=true" >> "$GITHUB_OUTPUT"
             echo "skill_paths=" >> "$GITHUB_OUTPUT"
+            echo "can_auto_push=true" >> "$GITHUB_OUTPUT"
+            echo "can_sync_stats=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          # The overlay commit (HEAD) contains exactly the PR's effective
-          # changes to skills/ + manifest.json + categories.json vs base.
+          # Automated update/repair branches have exact recomputed diffs verified
+          # by merge_verified_updates.py; run read-only checks on them.
+          locked_branch=false
+          case "$HEAD_REF" in
+            updates/*|tracked-updates/*|collection-sync/*|review-repairs/*)
+              locked_branch=true
+              ;;
+          esac
+          if [ "$IS_SAME_REPO" = "true" ] && [ "$locked_branch" = "false" ]; then
+            can_auto_push=true
+          else
+            can_auto_push=false
+          fi
+
+          # Only auto-sync manifest.json stats onto a PR branch when base is
+          # already merged into head, avoiding 3-way conflicts before branch update.
+          can_sync_stats=false
+          if [ "$can_auto_push" = "true" ] && [ -n "$BASE_SHA" ] && [ -n "$HEAD_SHA" ]; then
+            if git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA" 2>/dev/null; then
+              can_sync_stats=true
+            fi
+          fi
+
+          # The overlay commit (HEAD) contains the PR's effective catalog data
+          # changes vs base (HEAD~1).
           changed=$(git diff --name-only HEAD~1 HEAD)
 
-          # If manifest.json or categories.json changed, fall back to full scan
-          # (these affect i18n fallback chain / supportedLocales globally).
-          if printf '%s\n' "$changed" | grep -qE '^(manifest\.json|categories\.json)$'; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-            echo "skill_paths=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          python3 - "$changed" "$can_auto_push" "$can_sync_stats" <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
 
-          # Otherwise: extract unique skill directories touched by SKILL*.md edits.
-          # Grep enforces:
-          #   - skill name: lowercase ASCII letters, digits, hyphens
-          #     (no leading/trailing hyphen — anchored with [a-z0-9])
-          #   - locale tag (BCP-47 subset): 2-3 lowercase letters + optional -RR
-          # awk enforces the rest of the schema's name constraints (no consecutive
-          # hyphens, no reserved names) as defense-in-depth — those would already
-          # have been blocked upstream by validate-i18n.py / schema validation.
-          # The brace group with `|| true` turns grep's "no match" (exit 1) into
-          # success so pipefail doesn't kill the step when this PR is unrelated.
-          # Strict filtering also sanitizes input for the $GITHUB_OUTPUT write
-          # below (any path failing the shape is dropped).
-          skill_paths=$(printf '%s\n' "$changed" \
-            | { grep -E '^skills/[a-z0-9]([a-z0-9-]*[a-z0-9])?/SKILL(\.[a-z]{2,3}(-[A-Z]{2})?)?\.md$' || true; } \
-            | awk -F/ '
-                $2 !~ /--/ && $2 != "anthropic" && $2 != "claude" {
-                  print $1 "/" $2
-                }' \
-            | sort -u \
-            | tr '\n' ' ' \
-            | sed 's/ $//')
+          raw_changed, can_auto_push, can_sync_stats = sys.argv[1], sys.argv[2], sys.argv[3]
+          changed_files = [line.strip() for line in raw_changed.splitlines() if line.strip()]
+          slug_re = re.compile(r"^(?!.*--)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
+          skill_file_re = re.compile(
+              r"^skills/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/(SKILL(?:\.[a-z]{2,3}(?:-[A-Z]{2})?)?\.md|catalog-metadata\.v1\.json)$"
+          )
+          reserved = {"anthropic", "claude"}
 
-          if [ -n "$skill_paths" ]; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-            echo "skill_paths=$skill_paths" >> "$GITHUB_OUTPUT"
-          else
-            echo "relevant=false" >> "$GITHUB_OUTPUT"
-            echo "skill_paths=" >> "$GITHUB_OUTPUT"
-          fi
+          def load_manifest_locales(ref: str):
+              try:
+                  out = subprocess.check_output(["git", "show", f"{ref}:manifest.json"], text=True)
+                  data = json.loads(out)
+                  return (data.get("supportedLocales"), data.get("defaultLocale"))
+              except Exception:
+                  return None
+
+          locales_changed = False
+          if "manifest.json" in changed_files:
+              locales_changed = load_manifest_locales("HEAD~1") != load_manifest_locales("HEAD")
+
+          full_scan = locales_changed
+          skill_paths: set[str] = set()
+          if not full_scan:
+              for path in changed_files:
+                  m = skill_file_re.match(path)
+                  if not m:
+                      continue
+                  slug = m.group(1)
+                  if not slug_re.match(slug) or slug in reserved:
+                      continue
+                  if (Path("skills") / slug / "SKILL.md").is_file():
+                      skill_paths.add(f"skills/{slug}")
+
+          catalog_count_touched = any(
+              p == "manifest.json" or p.startswith(("skills/", "agents/", "teams/"))
+              for p in changed_files
+          )
+          check_stats = can_sync_stats == "true" and catalog_count_touched
+          relevant = full_scan or bool(skill_paths) or check_stats
+
+          print(f"relevant={'true' if relevant else 'false'}")
+          print(f"full_scan={'true' if full_scan else 'false'}")
+          print(f"skill_paths={' '.join(sorted(skill_paths))}")
+          print(f"can_auto_push={can_auto_push}")
+          print(f"can_sync_stats={'true' if check_stats else 'false'}")
+          PY
 
       - name: Install uv
         if: steps.changes.outputs.relevant == 'true'
@@ -166,37 +215,51 @@ jobs:
         id: precheck
         if: steps.changes.outputs.relevant == 'true'
         env:
+          FULL_SCAN: ${{ steps.changes.outputs.full_scan }}
           SKILL_PATHS: ${{ steps.changes.outputs.skill_paths }}
+          CAN_SYNC_STATS: ${{ steps.changes.outputs.can_sync_stats }}
           INPUT_SKILL: ${{ github.event.inputs.skill }}
         run: |
           set +e
-          ARGS=(--check)
-          if [ -n "$INPUT_SKILL" ]; then
-            # workflow_dispatch with explicit skill input takes precedence
-            ARGS+=("$INPUT_SKILL")
-          elif [ -n "$SKILL_PATHS" ]; then
-            # pull_request: read space-separated paths into an array to
-            # avoid word-splitting / glob expansion surprises.
-            read -r -a SKILL_ARR <<<"$SKILL_PATHS"
-            ARGS+=("${SKILL_ARR[@]}")
+          stale=false
+          if [ "$FULL_SCAN" = "true" ] || [ -n "$SKILL_PATHS" ] || [ -n "$INPUT_SKILL" ]; then
+            ARGS=(--check)
+            if [ -n "$INPUT_SKILL" ]; then
+              ARGS+=("$INPUT_SKILL")
+            elif [ "$FULL_SCAN" != "true" ] && [ -n "$SKILL_PATHS" ]; then
+              read -r -a SKILL_ARR <<<"$SKILL_PATHS"
+              ARGS+=("${SKILL_ARR[@]}")
+            fi
+            uv run --quiet scripts/i18n/translate.py "${ARGS[@]}"
+            if [ $? -ne 0 ]; then
+              stale=true
+            fi
           fi
-          uv run --quiet scripts/i18n/translate.py "${ARGS[@]}"
-          rc=$?
-          if [ $rc -eq 0 ]; then
-            echo "stale=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "stale=true" >> "$GITHUB_OUTPUT"
+
+          stats_stale=false
+          if [ "$CAN_SYNC_STATS" = "true" ]; then
+            uv run --quiet scripts/i18n/validate-i18n.py --check-stats
+            if [ $? -ne 0 ]; then
+              stats_stale=true
+            fi
           fi
+
+          echo "stale=$stale" >> "$GITHUB_OUTPUT"
+          echo "stats_stale=$stats_stale" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: Fail on stale translations in fork PR
-        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+      - name: Fail on stale translations in read-only PR
+        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && github.event_name == 'pull_request' && steps.changes.outputs.can_auto_push != 'true'
         run: |
-          echo "::error::Stale or missing i18n translations detected in a fork PR. Under pull_request, fork PRs run with a read-only token and cannot auto-translate or push commits. Please run 'uv run scripts/i18n/translate.py' locally and commit the generated SKILL.<locale>.md files."
+          echo "::error::Stale or missing i18n translations detected in a fork or locked automation PR. Run 'uv run scripts/i18n/translate.py' locally and commit the synchronized SKILL.<locale>.md / catalog-metadata.v1.json files."
           exit 1
 
+      - name: Sync manifest catalog counts
+        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stats_stale == 'true' && steps.changes.outputs.can_sync_stats == 'true'
+        run: uv run --quiet scripts/i18n/validate-i18n.py --sync-stats
+
       - name: Translate stale locales
-        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && (github.event_name != 'pull_request' || steps.changes.outputs.can_auto_push == 'true')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -204,6 +267,7 @@ jobs:
           TRANSLATE_ENDPOINT: ${{ secrets.TRANSLATE_ENDPOINT || vars.TRANSLATE_ENDPOINT }}
           TRANSLATE_BACKEND: ${{ vars.TRANSLATE_BACKEND || 'github' }}
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-5-mini' }}
+          FULL_SCAN: ${{ steps.changes.outputs.full_scan }}
           SKILL_PATHS: ${{ steps.changes.outputs.skill_paths }}
           INPUT_SKILL: ${{ github.event.inputs.skill }}
           INPUT_TARGET: ${{ github.event.inputs.target_locale }}
@@ -211,10 +275,8 @@ jobs:
           set -e
           ARGS=()
           if [ -n "$INPUT_SKILL" ]; then
-            # workflow_dispatch input takes precedence (single specific skill)
             ARGS+=("$INPUT_SKILL")
-          elif [ -n "$SKILL_PATHS" ]; then
-            # pull_request: only translate skills touched by this PR
+          elif [ "$FULL_SCAN" != "true" ] && [ -n "$SKILL_PATHS" ]; then
             read -r -a SKILL_ARR <<<"$SKILL_PATHS"
             ARGS+=("${SKILL_ARR[@]}")
           fi
@@ -222,14 +284,40 @@ jobs:
             ARGS+=(--target "$INPUT_TARGET")
           fi
           uv run --quiet scripts/i18n/translate.py "${ARGS[@]}"
+          # Guarantee zero residual staleness before pushing so the triggered
+          # synchronize run exits cleanly in precheck without looping.
+          CHECK_ARGS=(--check)
+          if [ -n "$INPUT_SKILL" ]; then
+            CHECK_ARGS+=("$INPUT_SKILL")
+          elif [ "$FULL_SCAN" != "true" ] && [ -n "$SKILL_PATHS" ]; then
+            CHECK_ARGS+=("${SKILL_ARR[@]}")
+          fi
+          if [ -n "$INPUT_TARGET" ]; then
+            CHECK_ARGS+=(--target "$INPUT_TARGET")
+          fi
+          uv run --quiet scripts/i18n/translate.py "${CHECK_ARGS[@]}"
 
       - name: Validate after translation
-        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        run: uv run --quiet scripts/i18n/validate-i18n.py
+        if: steps.changes.outputs.relevant == 'true' && (steps.precheck.outputs.stale == 'true' || steps.precheck.outputs.stats_stale == 'true') && (github.event_name != 'pull_request' || steps.changes.outputs.can_auto_push == 'true')
+        env:
+          FULL_SCAN: ${{ steps.changes.outputs.full_scan }}
+          SKILL_PATHS: ${{ steps.changes.outputs.skill_paths }}
+          STATS_STALE: ${{ steps.precheck.outputs.stats_stale }}
+          INPUT_SKILL: ${{ github.event.inputs.skill }}
+        run: |
+          set -e
+          if [ "$FULL_SCAN" = "true" ] || [ "$STATS_STALE" = "true" ]; then
+            uv run --quiet scripts/i18n/validate-i18n.py
+          elif [ -n "$INPUT_SKILL" ]; then
+            uv run --quiet scripts/i18n/validate-i18n.py "$INPUT_SKILL"
+          elif [ -n "$SKILL_PATHS" ]; then
+            read -r -a SKILL_ARR <<<"$SKILL_PATHS"
+            uv run --quiet scripts/i18n/validate-i18n.py "${SKILL_ARR[@]}"
+          fi
 
       - name: Detect changes
         id: diff
-        if: steps.changes.outputs.relevant == 'true' && steps.precheck.outputs.stale == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: steps.changes.outputs.relevant == 'true' && (steps.precheck.outputs.stale == 'true' || steps.precheck.outputs.stats_stale == 'true') && (github.event_name != 'pull_request' || steps.changes.outputs.can_auto_push == 'true')
         run: |
           if git diff --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -239,30 +327,26 @@ jobs:
           fi
 
       - name: Push translations to PR branch
-        if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request' && steps.changes.outputs.can_auto_push == 'true'
         env:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BOT_TOKEN: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          BOT_TOKEN: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.MARKET_MAINTAINER_TOKEN || secrets.GITHUB_TOKEN }}
           TRANSLATE_BACKEND: ${{ vars.TRANSLATE_BACKEND || 'github' }}
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-5-mini' }}
         run: |
           set -e
           changed_files=$(git diff --name-only)
-          # Enforce the security model: translate.py only ever writes
-          # skills/<name>/SKILL*.md. Anything else in the diff means an
-          # unexpected write — abort rather than push it to a contributor branch.
+          # Enforce the security model: only allow skills/<name>/SKILL*.md,
+          # skills/<name>/catalog-metadata.v1.json, and manifest.json.
           unexpected=$(printf '%s\n' "$changed_files" \
-            | { grep -vE '^skills/[a-z0-9]([a-z0-9-]*[a-z0-9])?/SKILL(\.[a-z]{2,3}(-[A-Z]{2})?)?\.md$' || true; })
+            | { grep -vE '^(manifest\.json|skills/[a-z0-9]([a-z0-9-]*[a-z0-9])?/(SKILL(\.[a-z]{2,3}(-[A-Z]{2})?)?\.md|catalog-metadata\.v1\.json))$' || true; })
           if [ -n "$unexpected" ]; then
             echo "::error::Refusing to push non-translation changes to the PR branch:"
             printf '%s\n' "$unexpected"
             exit 1
           fi
-          # The working tree is base + PR overlay + translations; the PR branch
-          # itself may live in a fork. Apply only the translation-generated
-          # files onto a checkout of the actual PR head and push that.
           git remote add prhead "https://x-access-token:${BOT_TOKEN}@github.com/${HEAD_REPO}.git"
           git fetch prhead "refs/heads/${HEAD_REF}"
           if [ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]; then
@@ -279,13 +363,13 @@ jobs:
           git config user.email "bot@desirecore.net"
           git add -A
           # No [skip ci] on purpose: required checks (validate/translate) must
-          # re-run and report on the translated commit, or the PR becomes
-          # unmergeable. Loop prevention is the job-level bot-actor guard.
-          git commit -m "chore(i18n): auto-translate skills" \
+          # re-run and report green on the new commit. Loop prevention is
+          # guaranteed by the post-translation `--check` gate above.
+          git commit -m "chore(i18n): sync skill translations and catalog metadata" \
                      -m "Generated by scripts/i18n/translate.py via i18n-translate workflow." \
                      -m "Backend: ${TRANSLATE_BACKEND}  Model: ${TRANSLATE_MODEL}"
           if ! git push prhead HEAD:"refs/heads/${HEAD_REF}"; then
-            echo "::error::Could not push translations to ${HEAD_REPO}:${HEAD_REF}. For fork PRs, enable 'Allow edits by maintainers' on the PR, or run 'uv run scripts/i18n/translate.py' locally and commit the generated SKILL.<locale>.md files."
+            echo "::error::Could not push translations to ${HEAD_REPO}:${HEAD_REF}. Run 'uv run scripts/i18n/translate.py' locally and commit the generated files."
             exit 1
           fi
 
@@ -304,10 +388,10 @@ jobs:
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-5-mini' }}
 
       - name: Comment on PR
-        if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request' && steps.changes.outputs.can_auto_push == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.MARKET_MAINTAINER_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
             const backend = process.env.TRANSLATE_BACKEND || 'github';
             const model = process.env.TRANSLATE_MODEL || 'openai/gpt-5-mini';
@@ -334,10 +418,10 @@ jobs:
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-5-mini' }}
 
       - name: Label on translation failure
-        if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: failure() && github.event_name == 'pull_request' && steps.changes.outputs.can_auto_push == 'true'
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.DESIRECORE_BOT_TOKEN || secrets.MARKET_MAINTAINER_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
             await github.rest.issues.addLabels({
               owner: context.repo.owner,

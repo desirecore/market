@@ -1123,7 +1123,30 @@ def _validate_stats(root: Path, report: Report, sidecars: Iterable[Path]) -> Non
         report.add("manifest.json", "market-stats", f"stats.totalTeams must be {team_count}")
 
 
-def validate_repository(root: Path = REPO_ROOT, *, require_complete: bool = False) -> Report:
+def _resolve_target_item_dirs(root: Path, targets: Iterable[Path]) -> set[Path]:
+    catalog_roots = {root / name for name in CATALOG_ROOTS}
+    item_dirs: set[Path] = set()
+    for raw in targets:
+        resolved = raw.resolve()
+        if resolved in catalog_roots and resolved.is_dir():
+            for child in sorted(resolved.iterdir()):
+                if child.is_dir():
+                    item_dirs.add(child.resolve())
+            continue
+        candidate = resolved if resolved.is_dir() else resolved.parent
+        for cat_root in catalog_roots:
+            if candidate.parent == cat_root:
+                item_dirs.add(candidate.resolve())
+                break
+    return item_dirs
+
+
+def validate_repository(
+    root: Path = REPO_ROOT,
+    *,
+    require_complete: bool = False,
+    targets: Iterable[Path] | None = None,
+) -> Report:
     root = root.resolve()
     report = Report()
     schema_path = root / "schemas" / "catalog-metadata.v1.schema.json"
@@ -1154,6 +1177,10 @@ def validate_repository(root: Path = REPO_ROOT, *, require_complete: bool = Fals
     sidecars = _discover_sidecars(root)
     supported_locales = _load_supported_locales(root, report)
 
+    target_dirs = _resolve_target_item_dirs(root, targets) if targets is not None else None
+    if target_dirs is not None:
+        sidecars = [s for s in sidecars if s.parent.resolve() in target_dirs]
+
     catalog_roots = {root / name for name in CATALOG_ROOTS}
     for sidecar in sidecars:
         if sidecar.parent.parent not in catalog_roots:
@@ -1164,6 +1191,21 @@ def validate_repository(root: Path = REPO_ROOT, *, require_complete: bool = Fals
             )
             continue
         validate_sidecar(sidecar, validator, report, root, supported_locales, entry_validators)
+
+    if target_dirs is not None:
+        if require_complete:
+            for item_dir in sorted(target_dirs):
+                has_publishable = any(
+                    (item_dir / marker).is_file()
+                    for marker in ("SKILL.md", "entry.json", "agent.json")
+                )
+                if has_publishable and not (item_dir / SIDECAR_NAME).is_file():
+                    report.add(
+                        _rel(item_dir, root),
+                        "sidecar-coverage",
+                        f"missing required {SIDECAR_NAME}",
+                    )
+        return report
 
     _validate_stats(root, report, sidecars)
     if require_complete:
