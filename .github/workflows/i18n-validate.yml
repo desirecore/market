@@ -45,25 +45,36 @@ jobs:
           PUSH_BEFORE: ${{ github.event.before }}
           PUSH_AFTER: ${{ github.event.after }}
         run: |
-          set -e
+          set -eo pipefail
+          base_commit=""
+          head_commit="HEAD"
           case "$EVENT_NAME" in
             pull_request)
               if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
                 git fetch --no-tags origin "$BASE_SHA" 2>/dev/null || true
               fi
               range="${BASE_SHA}...${HEAD_SHA}"
+              base_commit="${BASE_SHA}"
               ;;
             push)
               if [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
                 range="${PUSH_BEFORE}...${PUSH_AFTER}"
+                base_commit="${PUSH_BEFORE}"
               else
-                # initial push or unknown before — assume relevant
                 echo "relevant=true" >> "$GITHUB_OUTPUT"
+                echo "full_i18n_scan=true" >> "$GITHUB_OUTPUT"
+                echo "skill_paths=" >> "$GITHUB_OUTPUT"
+                echo "collection_mode=all" >> "$GITHUB_OUTPUT"
+                echo "collection_ids=" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
               ;;
             *)
               echo "relevant=true" >> "$GITHUB_OUTPUT"
+              echo "full_i18n_scan=true" >> "$GITHUB_OUTPUT"
+              echo "skill_paths=" >> "$GITHUB_OUTPUT"
+              echo "collection_mode=all" >> "$GITHUB_OUTPUT"
+              echo "collection_ids=" >> "$GITHUB_OUTPUT"
               exit 0
               ;;
           esac
@@ -72,7 +83,78 @@ jobs:
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "relevant=false" >> "$GITHUB_OUTPUT"
+            echo "full_i18n_scan=false" >> "$GITHUB_OUTPUT"
+            echo "skill_paths=" >> "$GITHUB_OUTPUT"
+            echo "collection_mode=none" >> "$GITHUB_OUTPUT"
+            echo "collection_ids=" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+
+          python3 - "$base_commit" "$head_commit" "$changed" <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base_ref, head_ref, raw_changed = sys.argv[1], sys.argv[2], sys.argv[3]
+          changed_files = [line.strip() for line in raw_changed.splitlines() if line.strip()]
+          slug_re = re.compile(r"^(?!.*--)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
+          reserved = {"anthropic", "claude"}
+
+          def load_manifest_locales(ref: str):
+              try:
+                  out = subprocess.check_output(["git", "show", f"{ref}:manifest.json"], text=True)
+                  data = json.loads(out)
+                  return (data.get("supportedLocales"), data.get("defaultLocale"))
+              except Exception:
+                  return None
+
+          locales_changed = False
+          if "manifest.json" in changed_files and base_ref:
+              locales_changed = load_manifest_locales(base_ref) != load_manifest_locales(head_ref)
+
+          full_i18n = (
+              locales_changed
+              or "categories.json" in changed_files
+              or any(p.startswith("scripts/i18n/") for p in changed_files)
+          )
+
+          touched_skills: set[str] = set()
+          touched_collections: set[str] = set()
+          for path in changed_files:
+              parts = path.split("/")
+              if len(parts) >= 2 and parts[0] == "skills":
+                  slug = parts[1]
+                  if not slug_re.match(slug) or slug in reserved:
+                      continue
+                  skill_dir = Path("skills") / slug
+                  if (skill_dir / "SKILL.md").is_file():
+                      touched_skills.add(f"skills/{slug}")
+                  entry_path = skill_dir / "entry.json"
+                  if entry_path.is_file():
+                      try:
+                          entry = json.loads(entry_path.read_text(encoding="utf-8"))
+                      except Exception:
+                          entry = {}
+                      if "children" in entry or (skill_dir / "children-presentation.json").is_file():
+                          touched_collections.add(slug)
+
+          if "scripts/gen-collection-children.py" in changed_files:
+              collection_mode = "all"
+              collection_ids = ""
+          elif touched_collections:
+              collection_mode = "scoped"
+              collection_ids = " ".join(sorted(touched_collections))
+          else:
+              collection_mode = "none"
+              collection_ids = ""
+
+          print(f"full_i18n_scan={'true' if full_i18n else 'false'}")
+          print(f"skill_paths={' '.join(sorted(touched_skills))}")
+          print(f"collection_mode={collection_mode}")
+          print(f"collection_ids={collection_ids}")
+          PY
 
       - name: Install uv
         if: steps.changes.outputs.relevant == 'true'
@@ -118,12 +200,30 @@ jobs:
         run: uv run --quiet scripts/i18n/validate-i18n.py
 
       - name: Check for stale translations
-        if: steps.changes.outputs.relevant == 'true'
-        run: uv run --quiet scripts/i18n/translate.py --check
+        if: steps.changes.outputs.relevant == 'true' && (steps.changes.outputs.full_i18n_scan == 'true' || steps.changes.outputs.skill_paths != '')
+        env:
+          FULL_SCAN: ${{ steps.changes.outputs.full_i18n_scan }}
+          SKILL_PATHS: ${{ steps.changes.outputs.skill_paths }}
+        run: |
+          ARGS=(--check)
+          if [ "$FULL_SCAN" != "true" ] && [ -n "$SKILL_PATHS" ]; then
+            read -r -a SKILL_ARR <<<"$SKILL_PATHS"
+            ARGS+=("${SKILL_ARR[@]}")
+          fi
+          uv run --quiet scripts/i18n/translate.py "${ARGS[@]}"
 
       - name: Check generated collection children
-        if: steps.changes.outputs.relevant == 'true'
-        run: uv run --quiet scripts/gen-collection-children.py --check
+        if: steps.changes.outputs.relevant == 'true' && steps.changes.outputs.collection_mode != 'none'
+        env:
+          COLLECTION_MODE: ${{ steps.changes.outputs.collection_mode }}
+          COLLECTION_IDS: ${{ steps.changes.outputs.collection_ids }}
+        run: |
+          ARGS=(--check)
+          if [ "$COLLECTION_MODE" = "scoped" ] && [ -n "$COLLECTION_IDS" ]; then
+            read -r -a COLLECTION_ARR <<<"$COLLECTION_IDS"
+            ARGS+=("${COLLECTION_ARR[@]}")
+          fi
+          uv run --quiet scripts/gen-collection-children.py "${ARGS[@]}"
 
       - name: Skip notice
         if: steps.changes.outputs.relevant != 'true'

@@ -67,6 +67,7 @@ RESERVED_NAMES = {"anthropic", "claude"}
 LOCALE_PATTERN = re.compile(r"^[a-z]{2,3}(?:-[A-Z]{2})?$")
 LOCALE_HEADER_PATTERN = re.compile(r"^<!--\s*locale:\s*([a-zA-Z-]+)\s*-->")
 HEADING_PATTERN = re.compile(r"^(#{1,6})\s+\S", re.MULTILINE)
+FENCE_OPEN_PATTERN = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
 SAFE_URL_PATTERN = re.compile(r"^https://")
 # Only Skill cards are rendered from an inline SVG icon. The client's runtime
@@ -121,8 +122,34 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any] | None, str | None, str
     return fm, m.group(2), None
 
 
+def strip_fenced_code_blocks(text: str) -> str:
+    """Remove CommonMark fenced code blocks so shell/Python comments are not counted as headings."""
+    out: list[str] = []
+    fence_char = ""
+    fence_len = 0
+    for line in (text or "").splitlines():
+        if not fence_char:
+            m = FENCE_OPEN_PATTERN.match(line)
+            if m:
+                marker = m.group(1)
+                fence_char = marker[0]
+                fence_len = len(marker)
+                continue
+            out.append(line)
+        else:
+            stripped = line.lstrip(" ")
+            if (
+                len(line) - len(stripped) <= 3
+                and stripped.startswith(fence_char * fence_len)
+                and stripped.rstrip(" \t") == fence_char * len(stripped.rstrip(" \t"))
+            ):
+                fence_char = ""
+                fence_len = 0
+    return "\n".join(out)
+
+
 def heading_count(text: str) -> int:
-    return len(HEADING_PATTERN.findall(text or ""))
+    return len(HEADING_PATTERN.findall(strip_fenced_code_blocks(text or "")))
 
 
 def validate_model_invocation_policy(
@@ -140,6 +167,16 @@ def validate_model_invocation_policy(
         ))
 
 
+def _rel_to_repo(path: Path) -> str:
+    resolved_root = REPO_ROOT.resolve()
+    resolved_path = path.resolve()
+    if resolved_path.is_relative_to(resolved_root):
+        return resolved_path.relative_to(resolved_root).as_posix()
+    if path.is_relative_to(REPO_ROOT):
+        return path.relative_to(REPO_ROOT).as_posix()
+    return path.as_posix()
+
+
 def validate_skill(
     skill_dir: Path,
     report: Report,
@@ -147,7 +184,7 @@ def validate_skill(
     category_ids: set[str] | None = None,
 ) -> None:
     """Validate one skill directory (must contain SKILL.md)."""
-    rel_dir = skill_dir.relative_to(REPO_ROOT).as_posix()
+    rel_dir = _rel_to_repo(skill_dir)
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
         report.add(Issue(rel_dir, "structure", "SKILL.md not found"))
@@ -309,13 +346,13 @@ def load_json(path: Path, report: Report, rule: str) -> dict[str, Any]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        report.add(Issue(path.relative_to(REPO_ROOT).as_posix(), rule, "file not found"))
+        report.add(Issue(_rel_to_repo(path), rule, "file not found"))
         return {}
     except json.JSONDecodeError as e:
-        report.add(Issue(path.relative_to(REPO_ROOT).as_posix(), rule, f"JSON parse error: {e}"))
+        report.add(Issue(_rel_to_repo(path), rule, f"JSON parse error: {e}"))
         return {}
     if not isinstance(value, dict):
-        report.add(Issue(path.relative_to(REPO_ROOT).as_posix(), rule, "JSON root must be an object"))
+        report.add(Issue(_rel_to_repo(path), rule, "JSON root must be an object"))
         return {}
     return value
 
@@ -451,7 +488,7 @@ def validate_builtin_manifest(
 
 
 def validate_agent_json(report: Report, agent_file: Path, category_ids: set[str]) -> None:
-    rel = agent_file.relative_to(REPO_ROOT).as_posix()
+    rel = _rel_to_repo(agent_file)
     agent = load_json(agent_file, report, "agent-json")
     if not agent:
         return
@@ -470,7 +507,7 @@ def validate_entry_json(
     kind: str = "skill",
     allowed_source_kinds: frozenset[str] = frozenset({"git", "web", "zip"}),
 ) -> None:
-    rel = entry_file.relative_to(REPO_ROOT).as_posix()
+    rel = _rel_to_repo(entry_file)
     entry = load_json(entry_file, report, "entry-json")
     if not entry:
         return
@@ -626,6 +663,100 @@ def validate_market_catalog(report: Report, manifest: dict[str, Any], category_i
             validate_entry_json(report, entry_file, category_ids, online, kind, source_kinds)
 
 
+def compute_expected_stats() -> tuple[int, int, int]:
+    agent_json_names, agent_entry_names = count_publishable_agents()
+    team_names = count_publishable_teams()
+    skill_md_names, entry_names = count_publishable_skills()
+    return (
+        len(agent_json_names) + len(agent_entry_names),
+        len(skill_md_names) + len(entry_names),
+        len(team_names),
+    )
+
+
+def sync_manifest_stats(*, check_only: bool = False) -> bool:
+    """Check or synchronize manifest.json stats.{totalAgents,totalSkills,totalTeams}.
+
+    Returns True when stats differed from the repository contents (and were updated
+    when ``check_only`` is False), False when already in sync.
+    """
+    manifest_path = REPO_ROOT / "manifest.json"
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        raise FileNotFoundError(f"{manifest_path} is missing or a symlink")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("manifest.json root must be an object")
+
+    expected_agents, expected_skills, expected_teams = compute_expected_stats()
+    stats = manifest.get("stats")
+    if not isinstance(stats, dict):
+        stats = {}
+        manifest["stats"] = stats
+
+    changed = False
+    if stats.get("totalAgents") != expected_agents:
+        stats["totalAgents"] = expected_agents
+        changed = True
+    if stats.get("totalSkills") != expected_skills:
+        stats["totalSkills"] = expected_skills
+        changed = True
+    if (expected_teams > 0 or "totalTeams" in stats) and stats.get("totalTeams") != expected_teams:
+        stats["totalTeams"] = expected_teams
+        changed = True
+
+    if changed and not check_only:
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return changed
+
+
+def validate_targeted_paths(
+    report: Report,
+    targets: list[Path],
+    category_ids: set[str],
+    declared_locales: set[str],
+    online: bool,
+) -> None:
+    """Validate only explicitly requested skill/agent/team paths instead of the entire repo."""
+    any_source_kind = frozenset({"git", "web", "zip"})
+    resolved_root = REPO_ROOT.resolve()
+    seen_dirs: set[Path] = set()
+    for raw in targets:
+        item_dir = raw if raw.is_dir() else raw.parent
+        item_dir = item_dir.resolve()
+        if item_dir in seen_dirs:
+            continue
+        if item_dir in {resolved_root / "skills", resolved_root / "agents", resolved_root / "teams"} and item_dir.is_dir():
+            for child in sorted(item_dir.iterdir()):
+                if child.is_dir():
+                    validate_targeted_paths(report, [child], category_ids, declared_locales, online)
+            continue
+        seen_dirs.add(item_dir)
+        parent_kind = item_dir.parent.name
+        if parent_kind == "skills":
+            if (item_dir / "SKILL.md").is_file():
+                validate_skill(
+                    item_dir,
+                    report,
+                    declared_locales=declared_locales or None,
+                    category_ids=category_ids or None,
+                )
+            elif (item_dir / "entry.json").is_file():
+                validate_entry_json(report, item_dir / "entry.json", category_ids, online, "skill", any_source_kind)
+            else:
+                report.add(Issue(_rel_to_repo(item_dir), "structure", "neither SKILL.md nor entry.json found"))
+        elif parent_kind == "agents":
+            if (item_dir / "agent.json").is_file():
+                validate_agent_json(report, item_dir / "agent.json", category_ids)
+            elif (item_dir / "entry.json").is_file():
+                validate_entry_json(report, item_dir / "entry.json", category_ids, online, "agent", any_source_kind)
+        elif parent_kind == "teams":
+            if (item_dir / "entry.json").is_file():
+                validate_entry_json(report, item_dir / "entry.json", category_ids, online, "team", frozenset({"git"}))
+
+
 def iter_skill_dirs(targets: Iterable[Path]) -> Iterable[Path]:
     for t in targets:
         if t.is_file() and t.name == "SKILL.md":
@@ -643,33 +774,58 @@ def main(argv: list[str]) -> int:
     parser.add_argument("paths", nargs="*", help="Skills or directories to validate (default: repo root)")
     parser.add_argument("--online", action="store_true", help="Check entry.json source URLs with HEAD/GET requests")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
+    parser.add_argument("--check-stats", action="store_true", help="Exit 1 if manifest.json stats differ from disk counts")
+    parser.add_argument("--sync-stats", action="store_true", help="Update manifest.json stats to match disk counts")
     args = parser.parse_args(argv)
+
+    if args.check_stats:
+        drifted = sync_manifest_stats(check_only=True)
+        if drifted:
+            expected_agents, expected_skills, expected_teams = compute_expected_stats()
+            print(
+                f"manifest.json stats out of sync (expected totalAgents={expected_agents}, "
+                f"totalSkills={expected_skills}, totalTeams={expected_teams})"
+            )
+            return 1
+        return 0
+
+    if args.sync_stats:
+        updated = sync_manifest_stats(check_only=False)
+        if not args.paths and not args.json and not args.online:
+            print("Updated manifest.json stats." if updated else "manifest.json stats already up-to-date.")
+            return 0
 
     report = Report()
     declared_locales, category_ids, manifest = validate_market_root(report)
-    validate_market_catalog(report, manifest, category_ids, online=args.online)
-
-    catalog_report = validate_catalog_metadata_repository(REPO_ROOT)
-    for issue in catalog_report.issues:
-        report.add(Issue(
-            issue.path,
-            issue.rule,
-            issue.message,
-            severity=issue.severity,
-        ))
 
     if args.paths:
         targets = [Path(p).resolve() for p in args.paths]
+        catalog_report = validate_catalog_metadata_repository(REPO_ROOT, targets=targets)
+        for issue in catalog_report.issues:
+            report.add(Issue(
+                issue.path,
+                issue.rule,
+                issue.message,
+                severity=issue.severity,
+            ))
+        validate_targeted_paths(report, targets, category_ids, declared_locales, args.online)
     else:
-        targets = [REPO_ROOT / "skills"]
-
-    for skill_dir in iter_skill_dirs(targets):
-        validate_skill(
-            skill_dir,
-            report,
-            declared_locales=declared_locales or None,
-            category_ids=category_ids or None,
-        )
+        validate_market_catalog(report, manifest, category_ids, online=args.online)
+        catalog_report = validate_catalog_metadata_repository(REPO_ROOT)
+        for issue in catalog_report.issues:
+            report.add(Issue(
+                issue.path,
+                issue.rule,
+                issue.message,
+                severity=issue.severity,
+            ))
+        for skill_dir in iter_skill_dirs([REPO_ROOT / "skills"]):
+            validate_skill(
+                skill_dir,
+                report,
+                declared_locales=declared_locales or None,
+                category_ids=category_ids or None,
+            )
 
     if args.json:
         json.dump([i.to_dict() for i in report.issues], sys.stdout, indent=2, ensure_ascii=False)
