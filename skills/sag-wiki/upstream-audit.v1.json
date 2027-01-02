@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-19T02:35:00Z",
+  "reviewedAt": "2026-12-30T01:26:13Z",
   "source": {
     "url": "https://github.com/Zleap-AI/SAG-Wiki.git",
-    "previousRef": "4a708be05d5367bacf4c5e9930eceb3b46588e38",
-    "ref": "17c576870ab8324c936d9e943b6e0565f18b9447",
+    "previousRef": "17c576870ab8324c936d9e943b6e0565f18b9447",
+    "ref": "c2c7437522953f66d86b973fc2c96c8729db25a3",
     "paths": [
       "cli/skills/sag"
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "735a34d013f65abea13a18ded72eda3362156cdab391fe3e48649730b3aafa2c"
   },
   "observedVersions": {},
-  "contentManifestSha256": "e0e32e6f3e55603ee5c026d0772b8fb9bc54012b044d80765d25a8d0274f9383",
+  "contentManifestSha256": "6673a048d3927d6748953141e31e800b0080279ed0db3fce9df72aeaa9ae363c",
   "fileCount": 6,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
