@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-27T01:26:36Z",
+  "reviewedAt": "2026-12-28T01:27:15Z",
   "source": {
     "url": "https://github.com/OthmanAdi/planning-with-files.git",
-    "previousRef": "c4f7d19c38c5459c7e37c4ac66399a403963338a",
-    "ref": "b8dcac4a502cf366b1e43fa3c484a049642aa63e",
+    "previousRef": "b8dcac4a502cf366b1e43fa3c484a049642aa63e",
+    "ref": "4d40c1f8614bc1aeedcdbfe6517a9099ca2ae76c",
     "paths": [
       "skills/planning-with-files"
     ]
@@ -21,9 +21,9 @@
     "LICENSE": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84"
   },
   "observedVersions": {
-    "skills/planning-with-files": "3.36.0"
+    "skills/planning-with-files": "3.37.0"
   },
-  "contentManifestSha256": "f8b7cbff2340163cc5c610527fd904d9627c0f2319d2df6405202e9dea4a91b3",
+  "contentManifestSha256": "2433fdbf90fa32ae9b371162939b2eac7d8709092dedd5316f3e7c89f81c2a56",
   "fileCount": 36,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",
