@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-20T01:25:10Z",
+      "value": "2026-12-29T01:36:34Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-20",
+      "value": "2026-12-29",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-20T01:25:10Z",
+      "value": "2026-12-29T01:36:34Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/blader/humanizer.git",
-      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+      "ref": "897c4c2d4ba6af94e842382c0a1df9fea419e121"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
-      "reviewedAt": "2026-12-20",
+      "reviewedRef": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "reviewedAt": "2026-12-29",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
