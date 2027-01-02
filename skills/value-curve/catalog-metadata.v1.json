@@ -32,28 +32,28 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-20",
-      "precision": "day"
+      "value": "2027-01-02T03:40:05Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-20",
+      "value": "2027-01-02",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-20",
-      "precision": "day"
+      "value": "2027-01-02T03:40:05Z",
+      "precision": "second"
     }
   },
   "provenance": {
     "content": {
       "kind": "git",
       "url": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "ref": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
+      "ref": "9bec1a6c029b70270f5720f05044c10b18cfcb10",
       "path": "skills/value-curve"
     }
   },
@@ -82,9 +82,9 @@
     },
     "compliance": {
       "licenseEvidencePath": "skills/value-curve/LICENSE",
-      "reviewedRef": "8d8669e867541f05c3f4de63ccd7d3a15f497452",
-      "reviewedAt": "2026-12-20",
-      "reviewedBy": "Market source and metadata review",
+      "reviewedRef": "9bec1a6c029b70270f5720f05044c10b18cfcb10",
+      "reviewedAt": "2027-01-02",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },

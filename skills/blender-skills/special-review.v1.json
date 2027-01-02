@@ -1,20 +1,117 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-04",
-  "notes": "Verified root notice attachment for blender-skills pin 904f095d8f36a6e72adaebb08d07f884a074743d (collection (94 selected child directories)). DesireCore v10.0.214 official release includes verified client notice staging (clientCommit 28128a15b3abd76e1529b983ca8a921bdfe9ff30, clientTree e8c1321e6a098eb905f4646b2027bc7b2259ca6b) attaching regular root notice files matching LICENSE/NOTICE/COPYING prefixes: LICENSE (SHA-256 693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7). Confirmed zero colliding top-level LICENSE/NOTICE/COPYING files across all 94 install scope(s). allowCarryForwardWhenUnchanged=true applies only when root notice bytes and install scopes remain unchanged.",
+  "reviewedAt": "2027-01-02",
+  "notes": "Reviewed blender-skills 904f095d8f36 -> 357fc8f940ec: upstream added MIT child skill .claude/skills/meshy-3d (94 -> 95 selected children) and updated routing references in blender-director and dream-weirdcore-style. Added bilingual overrides for meshy-3d and ran DesireCore v10.0.220 stageMarketSkillDirectory + commitStagedSkillDirectory with root LICENSE attachment and disk readback across all 95 installed scopes.",
+  "acceptedCollectionPaths": [
+    ".claude/skills/analog-found-footage-horror",
+    ".claude/skills/animation",
+    ".claude/skills/anime-style",
+    ".claude/skills/apocalypse-worlds",
+    ".claude/skills/archviz",
+    ".claude/skills/asset-optimization",
+    ".claude/skills/biome-worlds",
+    ".claude/skills/blender-director",
+    ".claude/skills/blender-modeler",
+    ".claude/skills/body-horror-style",
+    ".claude/skills/brutalist-mood",
+    ".claude/skills/camera-cinematography",
+    ".claude/skills/cartoon-style",
+    ".claude/skills/character-archetypes",
+    ".claude/skills/character-artist",
+    ".claude/skills/chibi-style",
+    ".claude/skills/cloth-sim",
+    ".claude/skills/collision-proxy",
+    ".claude/skills/comic-book-style",
+    ".claude/skills/compositing",
+    ".claude/skills/cosmic-eldritch-horror",
+    ".claude/skills/cozy-wholesome-mood",
+    ".claude/skills/creature-artist",
+    ".claude/skills/dark-gritty-mood",
+    ".claude/skills/dream-surreal-mood",
+    ".claude/skills/dream-weirdcore-style",
+    ".claude/skills/environment-artist",
+    ".claude/skills/export-pipeline",
+    ".claude/skills/fantasy-worlds",
+    ".claude/skills/folk-horror-style",
+    ".claude/skills/frutiger-aero-style",
+    ".claude/skills/genre-action-combat",
+    ".claude/skills/genre-card-party-idle",
+    ".claude/skills/genre-metroidvania-roguelike",
+    ".claude/skills/genre-narrative-vn",
+    ".claude/skills/genre-open-world-sandbox",
+    ".claude/skills/genre-puzzle-platformer",
+    ".claude/skills/genre-racing-sports",
+    ".claude/skills/genre-rpg",
+    ".claude/skills/genre-shooter",
+    ".claude/skills/genre-soulslike",
+    ".claude/skills/genre-stealth",
+    ".claude/skills/genre-strategy-sim",
+    ".claude/skills/genre-survival",
+    ".claude/skills/geometry-nodes",
+    ".claude/skills/godot-export",
+    ".claude/skills/hair-groom",
+    ".claude/skills/hand-painted-style",
+    ".claude/skills/hard-surface",
+    ".claude/skills/hd-2d-style",
+    ".claude/skills/historical-worlds",
+    ".claude/skills/horror-style",
+    ".claude/skills/indie-horror-aesthetics",
+    ".claude/skills/isometric-style",
+    ".claude/skills/lighting",
+    ".claude/skills/liminal-space-style",
+    ".claude/skills/lod-pipeline",
+    ".claude/skills/lookdev",
+    ".claude/skills/lowpoly-style",
+    ".claude/skills/manga-style",
+    ".claude/skills/mascot-puppet-horror",
+    ".claude/skills/materials",
+    ".claude/skills/meshy-3d",
+    ".claude/skills/minimalist-style",
+    ".claude/skills/neon-retrofuturism",
+    ".claude/skills/noir-style",
+    ".claude/skills/painterly-style",
+    ".claude/skills/physics-sim",
+    ".claude/skills/pixel-art-style",
+    ".claude/skills/procedural-modeling",
+    ".claude/skills/prop-artist",
+    ".claude/skills/psx-horror-style",
+    ".claude/skills/qa-review",
+    ".claude/skills/realistic-style",
+    ".claude/skills/rendering",
+    ".claude/skills/retopology",
+    ".claude/skills/retro-16bit-style",
+    ".claude/skills/retro-8bit-style",
+    ".claude/skills/rigging",
+    ".claude/skills/scene-assembly",
+    ".claude/skills/sci-fi-punk-worlds",
+    ".claude/skills/sculpting",
+    ".claude/skills/set-dressing",
+    ".claude/skills/stop-motion-craft-style",
+    ".claude/skills/stylized-style",
+    ".claude/skills/texture-workflow",
+    ".claude/skills/unity-export",
+    ".claude/skills/unreal-export",
+    ".claude/skills/uv-workflow",
+    ".claude/skills/vector-style",
+    ".claude/skills/vegetation-artist",
+    ".claude/skills/vehicle-artist",
+    ".claude/skills/vfx-fx",
+    ".claude/skills/visual-console-eras",
+    ".claude/skills/voxel-style"
+  ],
   "acceptedClientAttachedNotices": {
-    "sourceRef": "904f095d8f36a6e72adaebb08d07f884a074743d",
+    "sourceRef": "357fc8f940ecebb71ded65d114c1f4b8ee115c26",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
-    "clientReleaseTag": "v10.0.214",
-    "allowCarryForwardWhenUnchanged": true,
-    "observedAt": "2026-12-04T06:00:00Z",
+    "clientReleaseTag": "v10.0.220",
+    "observedAt": "2027-01-02T03:35:36Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
     "scopes": [
       {
         "path": ".claude/skills/analog-found-footage-horror",
+        "contentDigest": "983b4921b26e22f89bfcdad55ef7403735fb98e61e49897bed8882fb08135349",
         "attached": [
           {
             "name": "LICENSE",
@@ -25,6 +122,7 @@
       },
       {
         "path": ".claude/skills/animation",
+        "contentDigest": "ffa79e31e90a2c6198cd9b18dfae665c5df99213b5a868c69c73f980dcb9e9ad",
         "attached": [
           {
             "name": "LICENSE",
@@ -35,6 +133,7 @@
       },
       {
         "path": ".claude/skills/anime-style",
+        "contentDigest": "699059bf6812f08815f647cb4d941f5418a3881b5e5eb90a8e019e44f50dbe19",
         "attached": [
           {
             "name": "LICENSE",
@@ -45,6 +144,7 @@
       },
       {
         "path": ".claude/skills/apocalypse-worlds",
+        "contentDigest": "1d127af8fc4cde4094783583e2ac652a672208899c0d78b04e17e9131ac98d7e",
         "attached": [
           {
             "name": "LICENSE",
@@ -55,6 +155,7 @@
       },
       {
         "path": ".claude/skills/archviz",
+        "contentDigest": "45ce3121ca0c81abd45a0ae57a82990f66f39622a8b26c57480da631e3353803",
         "attached": [
           {
             "name": "LICENSE",
@@ -65,6 +166,7 @@
       },
       {
         "path": ".claude/skills/asset-optimization",
+        "contentDigest": "aa8bce97c8b8808e56b2e719c9e223b554d381d665e6cd56131b9d235bc5a123",
         "attached": [
           {
             "name": "LICENSE",
@@ -75,6 +177,7 @@
       },
       {
         "path": ".claude/skills/biome-worlds",
+        "contentDigest": "5bfaa119a6c06d2ab9b57bcd79513426bd3d26290ac6ecc7f867b1356594eb59",
         "attached": [
           {
             "name": "LICENSE",
@@ -85,6 +188,7 @@
       },
       {
         "path": ".claude/skills/blender-director",
+        "contentDigest": "1931fa04af9b5a8b9aa134f04798a92dd16ea421e57a250dbcd46ebd57287cbd",
         "attached": [
           {
             "name": "LICENSE",
@@ -95,6 +199,7 @@
       },
       {
         "path": ".claude/skills/blender-modeler",
+        "contentDigest": "05221a641f6a8207910a3a1cc4f6824380830ad0d57065e41cec3aaf00889a31",
         "attached": [
           {
             "name": "LICENSE",
@@ -105,6 +210,7 @@
       },
       {
         "path": ".claude/skills/body-horror-style",
+        "contentDigest": "cfebf437d16996c18f20a034376dc8b5703fad4f0fddabed433d86abcf65c5a2",
         "attached": [
           {
             "name": "LICENSE",
@@ -115,6 +221,7 @@
       },
       {
         "path": ".claude/skills/brutalist-mood",
+        "contentDigest": "48638813707497f4c7a33e9c69023a858e07d29d23bdc0ccfd6127420f0b21a6",
         "attached": [
           {
             "name": "LICENSE",
@@ -125,6 +232,7 @@
       },
       {
         "path": ".claude/skills/camera-cinematography",
+        "contentDigest": "b9a860e2fe17364703c7de6d162cec3e049ad974ba18b5fa5e147b059d107657",
         "attached": [
           {
             "name": "LICENSE",
@@ -135,6 +243,7 @@
       },
       {
         "path": ".claude/skills/cartoon-style",
+        "contentDigest": "963a48352e957dfc9fd49dab168f9bdd020c2366d4325f53025cfedb5aaca4b4",
         "attached": [
           {
             "name": "LICENSE",
@@ -145,6 +254,7 @@
       },
       {
         "path": ".claude/skills/character-archetypes",
+        "contentDigest": "b4094e83b9d4618639f458310b19354ff07833041838b990129bfa6677bca1f3",
         "attached": [
           {
             "name": "LICENSE",
@@ -155,6 +265,7 @@
       },
       {
         "path": ".claude/skills/character-artist",
+        "contentDigest": "4a368078f164dd4eb0b7db6c9f468cb85e125952a1efd3b2abbda7b9f3b7119b",
         "attached": [
           {
             "name": "LICENSE",
@@ -165,6 +276,7 @@
       },
       {
         "path": ".claude/skills/chibi-style",
+        "contentDigest": "1b8d81c5d7103972d6d69772d941de8058b4b8847820b34e3c8660e1aeacee12",
         "attached": [
           {
             "name": "LICENSE",
@@ -175,6 +287,7 @@
       },
       {
         "path": ".claude/skills/cloth-sim",
+        "contentDigest": "5866ba18f7ec33f2e140a9f571718060a5f40ede4116528b6744d3b312c0feb8",
         "attached": [
           {
             "name": "LICENSE",
@@ -185,6 +298,7 @@
       },
       {
         "path": ".claude/skills/collision-proxy",
+        "contentDigest": "ef73ad0245248a374e1dbcac7215ce1cb9357f6195af58a0f4929c8684a06acc",
         "attached": [
           {
             "name": "LICENSE",
@@ -195,6 +309,7 @@
       },
       {
         "path": ".claude/skills/comic-book-style",
+        "contentDigest": "8cb97c0f15f52346763f491fbd3dfa6d31ac00106e2bfc65c34c4308757d6738",
         "attached": [
           {
             "name": "LICENSE",
@@ -205,6 +320,7 @@
       },
       {
         "path": ".claude/skills/compositing",
+        "contentDigest": "1b75473529346f30b123c1de8175615407fa87317d0463ecbdc983712e86ddc0",
         "attached": [
           {
             "name": "LICENSE",
@@ -215,6 +331,7 @@
       },
       {
         "path": ".claude/skills/cosmic-eldritch-horror",
+        "contentDigest": "4ad70669166772dbe1e6f5d1c6c00559c6e0e82880f898f76ea4ad8681ff0490",
         "attached": [
           {
             "name": "LICENSE",
@@ -225,6 +342,7 @@
       },
       {
         "path": ".claude/skills/cozy-wholesome-mood",
+        "contentDigest": "bf1d634ee3cd7dbfa2ccdd9a622ea7ca3c22c3b7c6836a80b006e9cb97a07bcd",
         "attached": [
           {
             "name": "LICENSE",
@@ -235,6 +353,7 @@
       },
       {
         "path": ".claude/skills/creature-artist",
+        "contentDigest": "137f3f70e221472f896b5fea5d89d54d16b8dd347af8c05e5c7132db02699573",
         "attached": [
           {
             "name": "LICENSE",
@@ -245,6 +364,7 @@
       },
       {
         "path": ".claude/skills/dark-gritty-mood",
+        "contentDigest": "64d25b667e0a85131c8af2d976397d846e3e5c528a44f53c085a7a373cc10281",
         "attached": [
           {
             "name": "LICENSE",
@@ -255,6 +375,7 @@
       },
       {
         "path": ".claude/skills/dream-surreal-mood",
+        "contentDigest": "570c480afaf6bd0add75f7d5b2552737f47cb165dc2a57463228b5f124884e03",
         "attached": [
           {
             "name": "LICENSE",
@@ -265,6 +386,7 @@
       },
       {
         "path": ".claude/skills/dream-weirdcore-style",
+        "contentDigest": "d4ca02448c35bb7f1903e1a09834ee578a04d085f9376c1185cc7bc8ddfd51cc",
         "attached": [
           {
             "name": "LICENSE",
@@ -275,6 +397,7 @@
       },
       {
         "path": ".claude/skills/environment-artist",
+        "contentDigest": "346be1003ff8981490078433e452af81ce486cf57efe16014480cfc81c5de5d8",
         "attached": [
           {
             "name": "LICENSE",
@@ -285,6 +408,7 @@
       },
       {
         "path": ".claude/skills/export-pipeline",
+        "contentDigest": "89d7b542b44d869fdbae82a07eb0cab7cdeef70a495464887a1f0deb07e7d665",
         "attached": [
           {
             "name": "LICENSE",
@@ -295,6 +419,7 @@
       },
       {
         "path": ".claude/skills/fantasy-worlds",
+        "contentDigest": "412c22f22e228024c5726750f3fdff5be595b4e2ce3f838a677dcf8cbc4f7197",
         "attached": [
           {
             "name": "LICENSE",
@@ -305,6 +430,7 @@
       },
       {
         "path": ".claude/skills/folk-horror-style",
+        "contentDigest": "c374e6bb6d58e8d8a3437ce47f386454fa15850e5d9b501bf663ef2963ae1041",
         "attached": [
           {
             "name": "LICENSE",
@@ -315,6 +441,7 @@
       },
       {
         "path": ".claude/skills/frutiger-aero-style",
+        "contentDigest": "24a7bdbf0c12dcbb613a22a4d7dd90d82266b176262cac77b0f1916efeedff7f",
         "attached": [
           {
             "name": "LICENSE",
@@ -325,6 +452,7 @@
       },
       {
         "path": ".claude/skills/genre-action-combat",
+        "contentDigest": "081c72c85473c80d1ba8a05de860f272f58d8bdd4f9273135cb0dce7dded222d",
         "attached": [
           {
             "name": "LICENSE",
@@ -335,6 +463,7 @@
       },
       {
         "path": ".claude/skills/genre-card-party-idle",
+        "contentDigest": "258e3a4f08f84b593241bb8b0c4d88fd6687020e29baac388075f8c994c9dbcd",
         "attached": [
           {
             "name": "LICENSE",
@@ -345,6 +474,7 @@
       },
       {
         "path": ".claude/skills/genre-metroidvania-roguelike",
+        "contentDigest": "36e9158c8c2dbff8d22f672dd21596bfd827fc26c096f590e3356b6ad13f68ba",
         "attached": [
           {
             "name": "LICENSE",
@@ -355,6 +485,7 @@
       },
       {
         "path": ".claude/skills/genre-narrative-vn",
+        "contentDigest": "a231f5da86d000f07e76245e25c52dc2b76ca31183898daf888db832207c6b64",
         "attached": [
           {
             "name": "LICENSE",
@@ -365,6 +496,7 @@
       },
       {
         "path": ".claude/skills/genre-open-world-sandbox",
+        "contentDigest": "3450be52ade5d918b165f03ae59ff8684f04c5b210fe3227c8bfcd354bb7a06c",
         "attached": [
           {
             "name": "LICENSE",
@@ -375,6 +507,7 @@
       },
       {
         "path": ".claude/skills/genre-puzzle-platformer",
+        "contentDigest": "07e73168f2b0c0d0cbfc2a31019dddbe9fdfc2b891820ab7561859ff0c247cac",
         "attached": [
           {
             "name": "LICENSE",
@@ -385,6 +518,7 @@
       },
       {
         "path": ".claude/skills/genre-racing-sports",
+        "contentDigest": "0024eeea27cf6d24fadb54621a5f5aae26fed7f54795168bd20ffb3cbf73dd36",
         "attached": [
           {
             "name": "LICENSE",
@@ -395,6 +529,7 @@
       },
       {
         "path": ".claude/skills/genre-rpg",
+        "contentDigest": "e0c4e934fff6d1890ddbf77ca15b81c30a5fcef8863c13ae8b0d136bb7459875",
         "attached": [
           {
             "name": "LICENSE",
@@ -405,6 +540,7 @@
       },
       {
         "path": ".claude/skills/genre-shooter",
+        "contentDigest": "504c174cd01ece2d40c41841046cb43f7a9ec257c40ad80da391d54d8f4158eb",
         "attached": [
           {
             "name": "LICENSE",
@@ -415,6 +551,7 @@
       },
       {
         "path": ".claude/skills/genre-soulslike",
+        "contentDigest": "2598721f367965271ed8720dee25dd62c9d01368671c05685b12536df96e65a7",
         "attached": [
           {
             "name": "LICENSE",
@@ -425,6 +562,7 @@
       },
       {
         "path": ".claude/skills/genre-stealth",
+        "contentDigest": "20810549f8e19f2c166527df5ad9003989658175282758b0a85946b96d0cbff0",
         "attached": [
           {
             "name": "LICENSE",
@@ -435,6 +573,7 @@
       },
       {
         "path": ".claude/skills/genre-strategy-sim",
+        "contentDigest": "8fe97e34af7590a5dfd253f869c6cf1c8621c46b71c3535b47acfa8371051e32",
         "attached": [
           {
             "name": "LICENSE",
@@ -445,6 +584,7 @@
       },
       {
         "path": ".claude/skills/genre-survival",
+        "contentDigest": "43351493c5c68b99bd3a6cbf36c76dbb77e614e88370d656ee7ade86ceefaf54",
         "attached": [
           {
             "name": "LICENSE",
@@ -455,6 +595,7 @@
       },
       {
         "path": ".claude/skills/geometry-nodes",
+        "contentDigest": "f059eda994d1fcb6c31d7783b82d664c16aa94e893c1cbf224d932dc64499b85",
         "attached": [
           {
             "name": "LICENSE",
@@ -465,6 +606,7 @@
       },
       {
         "path": ".claude/skills/godot-export",
+        "contentDigest": "bcfbe68ea8cf1d88ccb470ea08fdf9a16149fd2610b4bff7f5efb933dd5b8e1b",
         "attached": [
           {
             "name": "LICENSE",
@@ -475,6 +617,7 @@
       },
       {
         "path": ".claude/skills/hair-groom",
+        "contentDigest": "9c62bd5d841eb36d93ebf9386f64f5eefdf3dea3cdd25e7e8dff934d8bd3f895",
         "attached": [
           {
             "name": "LICENSE",
@@ -485,6 +628,7 @@
       },
       {
         "path": ".claude/skills/hand-painted-style",
+        "contentDigest": "6b33bda04041c7ae522c963027c8dac5578857b9bcafe895f6252c0a8367fd4b",
         "attached": [
           {
             "name": "LICENSE",
@@ -495,6 +639,7 @@
       },
       {
         "path": ".claude/skills/hard-surface",
+        "contentDigest": "eab7dfc45db97d8b722d849c61f7337a5d2d6d3b112aa815953f2a861ef7228e",
         "attached": [
           {
             "name": "LICENSE",
@@ -505,6 +650,7 @@
       },
       {
         "path": ".claude/skills/hd-2d-style",
+        "contentDigest": "6f73dab782b0acb77df9390a953e9a7379b6bbf1cfa586e1f24b44ccfb0539b1",
         "attached": [
           {
             "name": "LICENSE",
@@ -515,6 +661,7 @@
       },
       {
         "path": ".claude/skills/historical-worlds",
+        "contentDigest": "a2b9be19775688cc925c554eecfd12d2f671a5675a945f1013cc81ee9fb1ae0f",
         "attached": [
           {
             "name": "LICENSE",
@@ -525,6 +672,7 @@
       },
       {
         "path": ".claude/skills/horror-style",
+        "contentDigest": "98e6ff7a951434a4b95b086a8ff3859f161a79ffaa5b86786f0cc59c5d15100e",
         "attached": [
           {
             "name": "LICENSE",
@@ -535,6 +683,7 @@
       },
       {
         "path": ".claude/skills/indie-horror-aesthetics",
+        "contentDigest": "fa3813b21079687e429be0b934c594ce5373b4a0b04ca8a23eda207a943d9b0c",
         "attached": [
           {
             "name": "LICENSE",
@@ -545,6 +694,7 @@
       },
       {
         "path": ".claude/skills/isometric-style",
+        "contentDigest": "9ad0ab6a46ef5b7f86ea09e7348ff1be21e7b4624b139f66b5b734529ded1383",
         "attached": [
           {
             "name": "LICENSE",
@@ -555,6 +705,7 @@
       },
       {
         "path": ".claude/skills/lighting",
+        "contentDigest": "eeff28772097afaf075ff2805804513ba3558aea468986dfc446b78fc36978ec",
         "attached": [
           {
             "name": "LICENSE",
@@ -565,6 +716,7 @@
       },
       {
         "path": ".claude/skills/liminal-space-style",
+        "contentDigest": "e671141628c3a384c3be1409691c30da0b705e5b62703241a7d3ea3f1bdddbc3",
         "attached": [
           {
             "name": "LICENSE",
@@ -575,6 +727,7 @@
       },
       {
         "path": ".claude/skills/lod-pipeline",
+        "contentDigest": "9be03bbf9fcd1fc8ac8d5cabe81be6e14b8a5579cd67c4f6fca42536fd32e86d",
         "attached": [
           {
             "name": "LICENSE",
@@ -585,6 +738,7 @@
       },
       {
         "path": ".claude/skills/lookdev",
+        "contentDigest": "520cd00350fa01311e3adf9cc4482d33fc25e240c3359fa3111cf44be06f8a6b",
         "attached": [
           {
             "name": "LICENSE",
@@ -595,6 +749,7 @@
       },
       {
         "path": ".claude/skills/lowpoly-style",
+        "contentDigest": "f6efe74865547054ea6f073c7993e393a39d222a60fe6d82d3dac41bbe8f0340",
         "attached": [
           {
             "name": "LICENSE",
@@ -605,6 +760,7 @@
       },
       {
         "path": ".claude/skills/manga-style",
+        "contentDigest": "a0a6bda66e2b23562d0db0b23a60f0126e1f31377b481f03439d332ae9e0c6c2",
         "attached": [
           {
             "name": "LICENSE",
@@ -615,6 +771,7 @@
       },
       {
         "path": ".claude/skills/mascot-puppet-horror",
+        "contentDigest": "158d8e52d2be57d822029c91dc22a847325362cdc6c460f9e000823b6388d469",
         "attached": [
           {
             "name": "LICENSE",
@@ -625,6 +782,18 @@
       },
       {
         "path": ".claude/skills/materials",
+        "contentDigest": "62067cbc246b35dab1a5104dcb48ed11583efd18208c2273c949245f8db6b176",
+        "attached": [
+          {
+            "name": "LICENSE",
+            "sourceName": "LICENSE",
+            "sha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7"
+          }
+        ]
+      },
+      {
+        "path": ".claude/skills/meshy-3d",
+        "contentDigest": "430890c063b620c772ac4e2d6991390127ae181ac1aab170cfab3288cd2e59fc",
         "attached": [
           {
             "name": "LICENSE",
@@ -635,6 +804,7 @@
       },
       {
         "path": ".claude/skills/minimalist-style",
+        "contentDigest": "619e41a08018e88def4292549d7b782ab9d041d25e91e9f3e8f65a643dc13a1e",
         "attached": [
           {
             "name": "LICENSE",
@@ -645,6 +815,7 @@
       },
       {
         "path": ".claude/skills/neon-retrofuturism",
+        "contentDigest": "3a5db194cf2d52b5de48ca80ad2945eb0d914a5cc0b2e88f0a40d0bae1675eec",
         "attached": [
           {
             "name": "LICENSE",
@@ -655,6 +826,7 @@
       },
       {
         "path": ".claude/skills/noir-style",
+        "contentDigest": "6cade9f6a6142a5180d383ff1947cd0ba23ea9fecf6bbd139509cde4877bc0d2",
         "attached": [
           {
             "name": "LICENSE",
@@ -665,6 +837,7 @@
       },
       {
         "path": ".claude/skills/painterly-style",
+        "contentDigest": "1b982602a48c56c259c26632f885c8a13fea5344f6a221b4853fa055eb026060",
         "attached": [
           {
             "name": "LICENSE",
@@ -675,6 +848,7 @@
       },
       {
         "path": ".claude/skills/physics-sim",
+        "contentDigest": "eb63875c5956de7fa81bc8b9b0e2260f119a7884e3bafe9877d958d8753d73b6",
         "attached": [
           {
             "name": "LICENSE",
@@ -685,6 +859,7 @@
       },
       {
         "path": ".claude/skills/pixel-art-style",
+        "contentDigest": "f8e11df9ea786b6d6862f0328220e5e4b2fa5b90247e09507931b5a8a848c111",
         "attached": [
           {
             "name": "LICENSE",
@@ -695,6 +870,7 @@
       },
       {
         "path": ".claude/skills/procedural-modeling",
+        "contentDigest": "e56baf3d53d69ba73dda904d5164e6383bd49a07599a7a11e05df6adfea11578",
         "attached": [
           {
             "name": "LICENSE",
@@ -705,6 +881,7 @@
       },
       {
         "path": ".claude/skills/prop-artist",
+        "contentDigest": "de03bedd2884fc009e219e18aeb2fc80b7c6bc8e44d31c054f8d31d08cffe495",
         "attached": [
           {
             "name": "LICENSE",
@@ -715,6 +892,7 @@
       },
       {
         "path": ".claude/skills/psx-horror-style",
+        "contentDigest": "4acae29fb94ccd687cd06f370a1a101c1e68fb7957072ad2eb7bd71135bd37a9",
         "attached": [
           {
             "name": "LICENSE",
@@ -725,6 +903,7 @@
       },
       {
         "path": ".claude/skills/qa-review",
+        "contentDigest": "364149569ba2920f5afb2900ac9fdeccc75c054ac6047cf799898b897eda1f7a",
         "attached": [
           {
             "name": "LICENSE",
@@ -735,6 +914,7 @@
       },
       {
         "path": ".claude/skills/realistic-style",
+        "contentDigest": "5658164ed95da08d79b56f2ac73dd5b900a77dded321b81d7ec17607bf970cb2",
         "attached": [
           {
             "name": "LICENSE",
@@ -745,6 +925,7 @@
       },
       {
         "path": ".claude/skills/rendering",
+        "contentDigest": "e2d04fd92c55bc8ccfc42e18f7444dfe7b7648409a22419268ea34fdcd001ec4",
         "attached": [
           {
             "name": "LICENSE",
@@ -755,6 +936,7 @@
       },
       {
         "path": ".claude/skills/retopology",
+        "contentDigest": "411c4cb0fd03f831cffaaa7293df3fecbb244dcb508f52d9e2c77b38bf0bc25d",
         "attached": [
           {
             "name": "LICENSE",
@@ -765,6 +947,7 @@
       },
       {
         "path": ".claude/skills/retro-16bit-style",
+        "contentDigest": "6b35175891ad9ca200cf8129187f4a5a404f644f25f57afd8f23c895c9396d86",
         "attached": [
           {
             "name": "LICENSE",
@@ -775,6 +958,7 @@
       },
       {
         "path": ".claude/skills/retro-8bit-style",
+        "contentDigest": "cf422577004dc1e7419968ae929fc778722990238512777ee42bcd8f2505dab7",
         "attached": [
           {
             "name": "LICENSE",
@@ -785,6 +969,7 @@
       },
       {
         "path": ".claude/skills/rigging",
+        "contentDigest": "b3007270da6f5aaaa50a051200a7a995d469faad5bb77899f0c23c537ecdeff7",
         "attached": [
           {
             "name": "LICENSE",
@@ -795,6 +980,7 @@
       },
       {
         "path": ".claude/skills/scene-assembly",
+        "contentDigest": "3408b335f0f00e446dbc53338e56320b1f73a73330bedb8fc5258cf793c6b26b",
         "attached": [
           {
             "name": "LICENSE",
@@ -805,6 +991,7 @@
       },
       {
         "path": ".claude/skills/sci-fi-punk-worlds",
+        "contentDigest": "d6b6a5fa89929cf4ab5325484604be2d5a68d8e02688ca149dea38489f20540e",
         "attached": [
           {
             "name": "LICENSE",
@@ -815,6 +1002,7 @@
       },
       {
         "path": ".claude/skills/sculpting",
+        "contentDigest": "cee27ef53aaa2c8ef12bad473a4e9d729f19fe37d5af3e7b75dbc1ab0efe2842",
         "attached": [
           {
             "name": "LICENSE",
@@ -825,6 +1013,7 @@
       },
       {
         "path": ".claude/skills/set-dressing",
+        "contentDigest": "3d4f76d5ea0a6d46fc0b86c07e966ab5ff7f021b847e947a9a8437f6f6b0fbbd",
         "attached": [
           {
             "name": "LICENSE",
@@ -835,6 +1024,7 @@
       },
       {
         "path": ".claude/skills/stop-motion-craft-style",
+        "contentDigest": "fbc7011c85d64726d6b3df83c794d564196d2bc2bc90c47e83ea8e5e4702ff2c",
         "attached": [
           {
             "name": "LICENSE",
@@ -845,6 +1035,7 @@
       },
       {
         "path": ".claude/skills/stylized-style",
+        "contentDigest": "be3cbb2dc8f3fc8d863cc405f514ec625cd0189d2cf39721bb7fa758d22c46f9",
         "attached": [
           {
             "name": "LICENSE",
@@ -855,6 +1046,7 @@
       },
       {
         "path": ".claude/skills/texture-workflow",
+        "contentDigest": "353a0509d2318971650030724ed5bd8efd22d7fe103f5487b96eec1332c5786a",
         "attached": [
           {
             "name": "LICENSE",
@@ -865,6 +1057,7 @@
       },
       {
         "path": ".claude/skills/unity-export",
+        "contentDigest": "3b7ebfb135f158a6a97c278fea28fdaae0dc1845f6f1cb84308522653e6812a0",
         "attached": [
           {
             "name": "LICENSE",
@@ -875,6 +1068,7 @@
       },
       {
         "path": ".claude/skills/unreal-export",
+        "contentDigest": "57aace3f369e0b0e000acf2594c491ed7f1ce6c517f8df577c91c30b86fbab6b",
         "attached": [
           {
             "name": "LICENSE",
@@ -885,6 +1079,7 @@
       },
       {
         "path": ".claude/skills/uv-workflow",
+        "contentDigest": "3df06bc24d6bb29b006a5946e49e20f7c3201f0fe9be2fdf2a0c01622d521ed8",
         "attached": [
           {
             "name": "LICENSE",
@@ -895,6 +1090,7 @@
       },
       {
         "path": ".claude/skills/vector-style",
+        "contentDigest": "cc488f13b3edf68a4252561e692452f384e13a6d9fc6d4c2e788e3c90604d02c",
         "attached": [
           {
             "name": "LICENSE",
@@ -905,6 +1101,7 @@
       },
       {
         "path": ".claude/skills/vegetation-artist",
+        "contentDigest": "0dc17492e65128fdcb921e5edb7a66e5c941c3afb6ac60ab967fc48bbf7b9381",
         "attached": [
           {
             "name": "LICENSE",
@@ -915,6 +1112,7 @@
       },
       {
         "path": ".claude/skills/vehicle-artist",
+        "contentDigest": "1d477559273628c942351fb819ce9372d6495e3e25e6113f3e5c74a4d086760c",
         "attached": [
           {
             "name": "LICENSE",
@@ -925,6 +1123,7 @@
       },
       {
         "path": ".claude/skills/vfx-fx",
+        "contentDigest": "d9504e164a9d35c6f6c27db878c60ec13bdb4061c6bd7bf1de54d9423bcf5e9f",
         "attached": [
           {
             "name": "LICENSE",
@@ -935,6 +1134,7 @@
       },
       {
         "path": ".claude/skills/visual-console-eras",
+        "contentDigest": "c4fb5c088fc4667720a635b780a60a6bfbf076c26ecd232504f83e750330a3ea",
         "attached": [
           {
             "name": "LICENSE",
@@ -945,6 +1145,7 @@
       },
       {
         "path": ".claude/skills/voxel-style",
+        "contentDigest": "6bdca017b2ac355af58a784216cd5b81be528133e027756cee5d4651caef357f",
         "attached": [
           {
             "name": "LICENSE",
@@ -954,5 +1155,10 @@
         ]
       }
     ]
+  },
+  "acceptedFrontmatterSha256": {
+    ".claude/skills/blender-director": "09438bff2ede1f5a72f2d53aa1de800d86697b636dcf0916ca0aaeb894ceac4a",
+    ".claude/skills/dream-weirdcore-style": "71ccce3c788513d82d03c7c59ce212c0171516826bdf34f0da7524ab10ae05b8",
+    ".claude/skills/meshy-3d": "0a138f16eb4bea81bcd3672589ff54133651bb6221e507c3dc28494b2f8b1a54"
   }
 }

@@ -938,5 +938,15 @@
         "shortDesc": "Blender 体素与类 Minecraft 美术指导，使用方块网格建模、有限调色与便于分块的资产。"
       }
     }
+  },
+  "meshy-3d": {
+    "i18n": {
+      "zh-CN": {
+        "shortDesc": "使用 Meshy 从提示词或参考图像生成 3D 网格资产或为现有模型重制贴图，并将 GLB 导入 Blender 检查比例、拓扑与材质。"
+      },
+      "en-US": {
+        "shortDesc": "Generate 3D mesh assets from prompts or reference images or retexture existing models with Meshy, then import the GLB into Blender to inspect scale, topology, and materials."
+      }
+    }
   }
 }

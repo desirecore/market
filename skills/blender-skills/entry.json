@@ -33,7 +33,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/arjun988/blender-skills.git",
     "repoBranch": "main",
-    "ref": "904f095d8f36a6e72adaebb08d07f884a074743d"
+    "ref": "357fc8f940ecebb71ded65d114c1f4b8ee115c26"
   },
   "riskLevel": "high",
   "children": [
@@ -778,6 +778,18 @@
         },
         "zh-CN": {
           "shortDesc": "在 Blender 中创建 PBR 与风格化材质，覆盖金属、木材、混凝土、织物、玻璃、泥土、铁锈与程序着色器。用于造型开发、材质复用与生产着色，通过 MCP 完成。"
+        }
+      }
+    },
+    {
+      "id": "meshy-3d",
+      "path": ".claude/skills/meshy-3d",
+      "i18n": {
+        "zh-CN": {
+          "shortDesc": "使用 Meshy 从提示词或参考图像生成 3D 网格资产或为现有模型重制贴图，并将 GLB 导入 Blender 检查比例、拓扑与材质。"
+        },
+        "en-US": {
+          "shortDesc": "Generate 3D mesh assets from prompts or reference images or retexture existing models with Meshy, then import the GLB into Blender to inspect scale, topology, and materials."
         }
       }
     },

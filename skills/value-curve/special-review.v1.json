@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "reviewedBy": "automated:static-diff-review",
+  "reviewedAt": "2027-01-02",
+  "acceptedFrontmatterSha256": {
+    "skills/value-curve": "f3453741abd099d5c2db94c4c50e7909109746165eb53e367c6a7370c17d966d"
+  },
+  "notes": "Static frontmatter sync for 8d8669e867541f05c3f4de63ccd7d3a15f497452 -> 9bec1a6c029b70270f5720f05044c10b18cfcb10. Accepted frontmatter hashes were rebound to the new pin. This is automated static-diff evidence, not a human review, license decision, security certification, or runtime acceptance, and it does not extend to later pins."
+}

@@ -19,6 +19,7 @@ MAX_STATIC_IMAGE_BYTES = 5 * 1024 * 1024
 STATIC_IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
 MAX_CONTENT_BYTES = 50 * 1024 * 1024
 MAX_FILES = 2000
+MAX_COLLECTION_FILES = 5000
 MAX_DEFERRED_STATIC_FILES = 10000
 DEFERRED_STATIC_MEDIA_EXTENSIONS = (
     STATIC_IMAGE_EXTENSIONS
@@ -730,7 +731,11 @@ def description_changed_locale_scopes(repo: Path, entry: dict, old: str, new: st
         except RuntimeError:
             # Newly added collection member did not exist at old pin; handled by collection-members / frontmatter review.
             continue
-        after = GENERATOR.skill_frontmatter(repo, marker, new)
+        try:
+            after = GENERATOR.skill_frontmatter(repo, marker, new)
+        except RuntimeError:
+            # Removed collection member no longer exists at new pin.
+            continue
         if not isinstance(before, dict) or not isinstance(after, dict):
             continue
         if before.get('description') != after.get('description') and _has_locale_copy(entry, scope):
@@ -1102,7 +1107,8 @@ def _audit_snapshots(repo: Path, entry: dict, sidecar: dict, result: dict,
                 raise AuditBlocked('原生库复核记录与安装范围实际清单不一致')
     non_deferred_new = [item for item in new_files.values() if item[2] >= 0]
     deferred_new = [item for item in new_files.values() if item[2] < 0]
-    if (not new_files or len(non_deferred_new) > MAX_FILES
+    max_files_limit = MAX_COLLECTION_FILES if entry.get('children') else MAX_FILES
+    if (not new_files or len(non_deferred_new) > max_files_limit
             or len(deferred_new) > MAX_DEFERRED_STATIC_FILES
             or sum(item[2] for item in non_deferred_new) > MAX_CONTENT_BYTES):
         raise AuditBlocked('新快照为空或超过总预算')

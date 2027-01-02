@@ -266,9 +266,15 @@ def _skill_markers(repo: Path, ref: str) -> set[str]:
     return markers
 
 
-def physical_skill_inventory_changed(repo: Path, old: str, new: str) -> bool:
-    """True when any physical SKILL.md was added or removed anywhere in the upstream repo."""
+def physical_skill_inventory_changed(repo: Path, old: str, new: str, entry: dict | None = None) -> bool:
+    """True when any physical SKILL.md was added or removed within the listing's scope."""
     before, after = _skill_markers(repo, old), _skill_markers(repo, new)
+    if isinstance(entry, dict) and not entry.get('children'):
+        scope = safe_path(entry.get('source', {}).get('path', ''))
+        if scope:
+            prefix = f'{scope}/'
+            before = {p for p in before if p.startswith(prefix)}
+            after = {p for p in after if p.startswith(prefix)}
     return before != after
 
 
@@ -286,7 +292,7 @@ def recover_frontmatter_update(repo: Path, entry: dict, metadata: dict, result: 
     if not is_frontmatter_only_block(error):
         return None
     try:
-        if physical_skill_inventory_changed(repo, result['ref'], result['head']):
+        if physical_skill_inventory_changed(repo, result['ref'], result['head'], entry):
             return None
         if collection_membership_changed(repo, entry, result['head']):
             return None
