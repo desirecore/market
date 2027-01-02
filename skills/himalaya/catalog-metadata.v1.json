@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-25T02:05:00Z",
+      "value": "2027-01-02T01:29:41Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-25",
+      "value": "2027-01-02",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-25T02:05:00Z",
+      "value": "2027-01-02T01:29:41Z",
       "precision": "second"
     }
   },
@@ -53,7 +53,7 @@
       "kind": "git",
       "url": "https://github.com/openclaw/openclaw.git",
       "path": "skills/himalaya",
-      "ref": "ac78406a3e237e584caf3eeae7c48c798f942d9d"
+      "ref": "277d43b88813544ef77c2eb45f69b2edbc326df4"
     }
   },
   "governance": {
@@ -72,8 +72,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "ac78406a3e237e584caf3eeae7c48c798f942d9d",
-      "reviewedAt": "2026-12-25",
+      "reviewedRef": "277d43b88813544ef77c2eb45f69b2edbc326df4",
+      "reviewedAt": "2027-01-02",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }

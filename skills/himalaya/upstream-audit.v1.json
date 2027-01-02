@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-25T02:05:00Z",
+  "reviewedAt": "2027-01-02T01:29:41Z",
   "source": {
     "url": "https://github.com/openclaw/openclaw.git",
-    "previousRef": "9adda02605eca1f45eb10f009dd4c3e575713032",
-    "ref": "ac78406a3e237e584caf3eeae7c48c798f942d9d",
+    "previousRef": "ac78406a3e237e584caf3eeae7c48c798f942d9d",
+    "ref": "277d43b88813544ef77c2eb45f69b2edbc326df4",
     "paths": [
       "skills/himalaya"
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4"
   },
   "observedVersions": {},
-  "contentManifestSha256": "30b52ff28ad2be5bca845a57cad2f791d55494edc86639b5613f0e2a061ab2ce",
+  "contentManifestSha256": "029f67afdbc53a4ab1a6f6539138977f1018e1bc5ad33db600c11e3fc745c934",
   "fileCount": 7,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewer": "automated:source-license-metadata-v1",
-  "reviewedAt": "2026-12-23T13:56:09Z",
+  "reviewedAt": "2026-12-30T01:26:46Z",
   "source": {
     "url": "https://github.com/vercel-labs/skills.git",
-    "previousRef": "ae794f197bd21a61b4056c55d8f35da1338aab5f",
-    "ref": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+    "previousRef": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+    "ref": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
     "paths": [
       "skills/find-skills"
     ]
@@ -21,7 +21,7 @@
     "LICENSE": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"
   },
   "observedVersions": {},
-  "contentManifestSha256": "9c6b9e4ae3e2808e4f7a3423575332d9e673697043af70e6a960d984002e34c8",
+  "contentManifestSha256": "f0145fb054fb8f4fdd6eb9f10b4fc2ed2a324115b0d10539e8c70961c36b6d13",
   "fileCount": 3,
   "limitations": [
     "自动来源、许可和结构化元数据核验；不执行上游代码，不代表软件安全认证或真实运行验收。",

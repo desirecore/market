@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-27T03:19:11Z",
+      "value": "2026-12-28T01:27:54Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-27",
+      "value": "2026-12-28",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-27T03:19:11Z",
+      "value": "2026-12-28T01:27:54Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "ref": "6ee57c6a2942d0ab868b022229f5a20c306e9f9a"
+      "ref": "336a501bafa5d34c3d91f39b45d35636d410252b"
     }
   },
   "governance": {
@@ -74,8 +74,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "6ee57c6a2942d0ab868b022229f5a20c306e9f9a",
-      "reviewedAt": "2026-12-27",
+      "reviewedRef": "336a501bafa5d34c3d91f39b45d35636d410252b",
+      "reviewedAt": "2026-12-28",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     },

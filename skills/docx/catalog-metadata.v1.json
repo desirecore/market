@@ -55,7 +55,7 @@
       "kind": "git",
       "url": "https://github.com/desirecore/market.git",
       "path": "skills/docx",
-      "ref": "cc382e9daf1ce6bdab010e263688eb9eb8897408"
+      "ref": "c1d8f9ea0cc51e4ad5d12f7e38b0b83023057464"
     }
   },
   "governance": {
@@ -79,7 +79,7 @@
     "compliance": {
       "licenseEvidencePath": "NOTICE.md",
       "noticePath": "NOTICE.md",
-      "reviewedRef": "cc382e9daf1ce6bdab010e263688eb9eb8897408",
+      "reviewedRef": "c1d8f9ea0cc51e4ad5d12f7e38b0b83023057464",
       "reviewedAt": "2026-12-30",
       "reviewedBy": "codex:static-review",
       "upstreamEndorsed": false

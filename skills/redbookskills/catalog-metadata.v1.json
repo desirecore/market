@@ -31,7 +31,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-24T01:30:45Z",
+      "value": "2026-12-31T01:26:55Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -39,12 +39,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-24",
+      "value": "2026-12-31",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-24T01:30:45Z",
+      "value": "2026-12-31T01:26:55Z",
       "precision": "second"
     }
   },
@@ -52,7 +52,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/white0dew/XiaohongshuSkills.git",
-      "ref": "e176ed0e5b643486ec13706d464e2233a27959ad"
+      "ref": "2ed62d69fcf1cd1d9a6f628a78c3bc87647cc846"
     }
   },
   "governance": {
@@ -71,8 +71,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "e176ed0e5b643486ec13706d464e2233a27959ad",
-      "reviewedAt": "2026-12-24",
+      "reviewedRef": "2ed62d69fcf1cd1d9a6f628a78c3bc87647cc846",
+      "reviewedAt": "2026-12-31",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
