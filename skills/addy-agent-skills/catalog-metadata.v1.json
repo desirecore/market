@@ -33,7 +33,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-23T01:29:24Z",
+      "value": "2026-12-31T01:26:39Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -41,12 +41,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-23",
+      "value": "2026-12-31",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-23T01:29:24Z",
+      "value": "2026-12-31T01:26:39Z",
       "precision": "second"
     }
   },
@@ -54,7 +54,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/addyosmani/agent-skills.git",
-      "ref": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      "ref": "abeb209c43eb9fff62ab078d48c16d8d11d6257c"
     }
   },
   "governance": {
@@ -82,8 +82,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "702dac3bb2282d8c88c003acb15070e21331cd08",
-      "reviewedAt": "2026-12-23",
+      "reviewedRef": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "reviewedAt": "2026-12-31",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
