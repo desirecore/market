@@ -1,19 +1,37 @@
 {
   "schemaVersion": 1,
   "reviewedBy": "mashagua",
-  "reviewedAt": "2026-12-25",
-  "notes": "PR #676: dingtalk-cli 9ebbd25b8dcb -> 778ab6a6844c. Reviewed frontmatter description tweaks in dingtalk-calendar and dingtalk-event and synced bilingual shortDesc/summary copy; collection inventory remains 16 children (internal/app/context_skill/service-window/SKILL.md is outside skills/multi/).",
+  "reviewedAt": "2027-01-02",
+  "notes": "Reviewed dingtalk-cli 799331862169 -> 0bce06933012: upstream relocated dingtalk-tag out of skills/multi/ (16 -> 15 collection children) and added event sharing / schedule card triggers + zero-length reminder handling in dingtalk-calendar. Updated bilingual summaries and ran DesireCore v10.0.220 stageMarketSkillDirectory + commitStagedSkillDirectory with root LICENSE/NOTICE attachment and disk readback across all 15 installed scopes.",
+  "acceptedCollectionPaths": [
+    "skills/multi/dingtalk-aicard",
+    "skills/multi/dingtalk-aisearch",
+    "skills/multi/dingtalk-aitable",
+    "skills/multi/dingtalk-calendar",
+    "skills/multi/dingtalk-chat",
+    "skills/multi/dingtalk-contact",
+    "skills/multi/dingtalk-doc",
+    "skills/multi/dingtalk-drive",
+    "skills/multi/dingtalk-event",
+    "skills/multi/dingtalk-mail",
+    "skills/multi/dingtalk-minutes",
+    "skills/multi/dingtalk-misc",
+    "skills/multi/dingtalk-shared",
+    "skills/multi/dingtalk-todo",
+    "skills/multi/dingtalk-wiki"
+  ],
   "acceptedClientAttachedNotices": {
-    "sourceRef": "f3d1119d551cc561875e8f449e5a2f4204d0a423",
+    "sourceRef": "0bce0693301273bb29963cd4e80d914e6c960245",
     "clientCommit": "28128a15b3abd76e1529b983ca8a921bdfe9ff30",
     "clientTree": "e8c1321e6a098eb905f4646b2027bc7b2259ca6b",
     "clientReleaseTag": "v10.0.220",
-    "observedAt": "2026-12-13T13:39:04Z",
+    "observedAt": "2027-01-02T03:35:36Z",
     "noticeRootPath": "LICENSE",
     "noticeSha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd",
     "scopes": [
       {
         "path": "skills/multi/dingtalk-aicard",
+        "contentDigest": "b0c21560ca52ef56ed944d9d256a1788b5758b9bea9f23e5584921ea39249b0a",
         "attached": [
           {
             "name": "LICENSE.collection-root",
@@ -25,11 +43,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "b0c21560ca52ef56ed944d9d256a1788b5758b9bea9f23e5584921ea39249b0a"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-aisearch",
+        "contentDigest": "0ee1b4d28eb702de2fc2fe400640ce8676fdddbf8f3abd4cdcd498e5d89b9fbf",
         "attached": [
           {
             "name": "LICENSE",
@@ -41,11 +59,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "0ee1b4d28eb702de2fc2fe400640ce8676fdddbf8f3abd4cdcd498e5d89b9fbf"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-aitable",
+        "contentDigest": "5df3f0a893b1b1eda18b457e566a2d3f783a86acae09e12af38d358a030d1b81",
         "attached": [
           {
             "name": "LICENSE",
@@ -57,11 +75,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "40f64d5301746776b3857b03c35dec3f685fd71d3a3f03d60c01626f44e7b956"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-calendar",
+        "contentDigest": "cfe61b18ab07df7304344751acde32e2caf30bde6012ec99233ed34f923d58e5",
         "attached": [
           {
             "name": "LICENSE",
@@ -73,11 +91,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "228cb0a8895555e3f084ea2556228c1e0b25c560eb0488700ae57c63e41cf30f"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-chat",
+        "contentDigest": "da30b7a3fa57bbb818f23bfca2641314e011eda97ef919fcd296ad9aa300d709",
         "attached": [
           {
             "name": "LICENSE",
@@ -89,11 +107,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "7f79e3e0af6111efd92e2be93f3888a11fbab333c6a1da9d9e391222ba4dba14"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-contact",
+        "contentDigest": "c587e8875be15c848497f1ca1a309f11cacbad434463c93bb6e1970da2b842e1",
         "attached": [
           {
             "name": "LICENSE",
@@ -105,11 +123,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "daa55525b4aab9df4cab0267dcca295241d3ac0460363362ba5d0d1bb3f47f0a"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-doc",
+        "contentDigest": "3e56182b809775357f913bfae7883f0b3cf68bbec042297daf2cb900d67c4c09",
         "attached": [
           {
             "name": "LICENSE",
@@ -121,11 +139,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "7c38242ac8f16a6ba36199e216c7b06731fc5bd6289ad5076a815e061cc0b130"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-drive",
+        "contentDigest": "d6d4934fa07fe2521e4a67523f8ca1ea65fa1727bf6b420c32fe63d77ec19534",
         "attached": [
           {
             "name": "LICENSE",
@@ -137,11 +155,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "4741ef166d6ae104fc814bf14790f89f1524dc909206aedfe0f64e5582de90b4"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-event",
+        "contentDigest": "64678a112de9e97b59ee51c98c5de8ce8930078a23b8bdff0e008d8d1327a123",
         "attached": [
           {
             "name": "LICENSE",
@@ -153,11 +171,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "8e67c102deddef8e7919dba07065f1f9fc30ac76c60553b3355214b14f817417"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-mail",
+        "contentDigest": "0ccd060cb3a598feca275f678e1f97ea832dfb7743842f0872ee3232291e9fa9",
         "attached": [
           {
             "name": "LICENSE",
@@ -169,11 +187,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "0bfb2b6598183a0febe379982e83ba549c1065b78528915c2c919ed884e1d43c"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-minutes",
+        "contentDigest": "ae3e4d804bbf0d60701830d383b33d6b346e88e172f8c06e169d67b4d4b0ddd5",
         "attached": [
           {
             "name": "LICENSE",
@@ -185,11 +203,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "cad8f623064a5778ab261bb5344ebdd552445717785fa75ce105ccd142cb7f5b"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-misc",
+        "contentDigest": "102e3b6ba41b552c5f8948786003bd655c0f264bce3f5d0646d081876d33fb49",
         "attached": [
           {
             "name": "LICENSE",
@@ -201,11 +219,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "087a380cdad8dc9f48520ad89c9cb3f13b4cb4c32023d7d63fbfeeb23cdf2acf"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-shared",
+        "contentDigest": "e6c1a72bb19e2dca73909a242b3cefef3d8a3d00caa3fa954b01880addb421a5",
         "attached": [
           {
             "name": "LICENSE",
@@ -217,27 +235,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "d8a87aab3101607c6fcb873acd5c40aa26e81777be6dfae7cb40375a58067844"
-      },
-      {
-        "path": "skills/multi/dingtalk-tag",
-        "attached": [
-          {
-            "name": "LICENSE",
-            "sourceName": "LICENSE",
-            "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd"
-          },
-          {
-            "name": "NOTICE",
-            "sourceName": "NOTICE",
-            "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
-          }
-        ],
-        "contentDigest": "8824fbf6e6eae9386f8f510f26d655beefc17297abe8a4e0e6c45d3834e26f22"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-todo",
+        "contentDigest": "5f312bc17becbfa0792bf6a4a843764da17225515f7ae5b403f3323c6a001e95",
         "attached": [
           {
             "name": "LICENSE",
@@ -249,11 +251,11 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "253dc896ebe4a015101d30d4bc562d7a2053d038938b580336eb59c3ef08fd94"
+        ]
       },
       {
         "path": "skills/multi/dingtalk-wiki",
+        "contentDigest": "d4b6660930cded8aea478032fea7b30f3fc7a65fac8b3bf20e2a7f724ed18f82",
         "attached": [
           {
             "name": "LICENSE",
@@ -265,54 +267,32 @@
             "sourceName": "NOTICE",
             "sha256": "b7d8a7d7c3c61cb0d4d78fa422fb81028c76d0e7ff1a23b1be68f058a9920d80"
           }
-        ],
-        "contentDigest": "8181e8cbba3ceea0d5c16df3f4fc75a1f6d612c69e27233eed2b63df706c9db9"
+        ]
       }
-    ],
-    "allowCarryForwardWhenUnchanged": true
+    ]
   },
-  "allowOutOfScopeRootDependencyCarryForward": true,
   "acceptedFrontmatterSha256": {
-    "skills/multi/dingtalk-event": "957708da3efe5f65e2ff15fedc27ff9e77cacb387bc2331f3fd62571b0af789d",
-    "skills/multi/dingtalk-calendar": "98ea6cd15dd33de738f60e66ecd835304dc86aa44c17bd47f72ac316e30d9d45"
+    "skills/multi/dingtalk-calendar": "f9be1e687a83efba45c8b87813bceffe8a96d947c2a447447db25354b515d715"
   },
   "acceptedDescriptionAndLocales": {
-    "fromRef": "9ebbd25b8dcb3e3a7bd7213ad73d232852a1074d",
-    "toRef": "778ab6a6844c30f8f9117aefb3ade15084aae932",
+    "fromRef": "799331862169127ecb621feb6aeba869c58d684b",
+    "toRef": "0bce0693301273bb29963cd4e80d914e6c960245",
     "files": [
       {
         "path": "skills/multi/dingtalk-calendar",
-        "oldDescription": "钉钉日历与会议室。Use when 用户说 约会议/查日程/订会议室/查闲忙/加参会人/改期/取消会议/今天的日程/本周日程/共同空闲。不做视频会议发起/邀请入会/会中控制（走 dingtalk-misc）、AI 听记（走 dingtalk-minutes）、待办任务（走 dingtalk-todo）。命令前缀：dws calendar。",
-        "newDescription": "钉钉日历与会议室。Use when 用户说 约会议/查日程/订会议室/查闲忙/加参会人/改期/取消会议/今天的日程/本周日程/共同空闲。不做视频会议参会人查询（走 dingtalk-misc）、AI 听记（走 dingtalk-minutes）、待办任务（走 dingtalk-todo）。命令前缀：dws calendar。",
-        "newFrontmatterSha256": "98ea6cd15dd33de738f60e66ecd835304dc86aa44c17bd47f72ac316e30d9d45",
+        "oldDescription": "钉钉日历与会议室。Use when 用户说 约会议/查日程/订会议室/查闲忙/加参会人/改期/取消会议/今天的日程/本周日程/共同空闲。不做视频会议参会人查询（走 dingtalk-misc）、AI 听记（走 dingtalk-minutes）、待办任务（走 dingtalk-todo）。命令前缀：dws calendar。",
+        "newDescription": "钉钉日历与会议室。Use when 用户说 约会议/查日程/分享日程/发送日程卡片/订会议室/查闲忙/加参会人/改期/取消会议/今天的日程/本周日程/共同空闲。不做视频会议参会人查询（走 dingtalk-misc）、AI 听记（走 dingtalk-minutes）、待办任务（走 dingtalk-todo）。命令前缀：dws calendar。",
+        "newFrontmatterSha256": "f9be1e687a83efba45c8b87813bceffe8a96d947c2a447447db25354b515d715",
         "locales": {
           "zh-CN": {
-            "shortDesc": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。",
-            "sha256": "3d44cbf3f18fccb4bdd6e5aa5c11ca5bc447dc23d827d08b63cfefe95f1eb5c1",
-            "previousShortDesc": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人。命令前缀 dws calendar。"
+            "shortDesc": "钉钉日历与会议室：查询日程、分享日程与发送日程卡片、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。",
+            "sha256": "bf778a1991e97b25730050d56efe2a4d3e290cd8fe2e0dd5e82017fbfc950085",
+            "previousShortDesc": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
           },
           "en-US": {
-            "shortDesc": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar.",
-            "sha256": "40fc91636f4f324c5063afcd04c07e8ff43fd91318d2d16065416c225515e057",
-            "previousShortDesc": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees. Command prefix: dws calendar."
-          }
-        }
-      },
-      {
-        "path": "skills/multi/dingtalk-event",
-        "oldDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出、审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请、待办创建/更新/删除、新邮件、日程创建/新增参与/修改/取消、好友申请/添加、员工职位/部门变更、听记创建/纪要生成、互动卡片回调、AI 表格对象、文档节点/评论/成员/共享范围、监听宜搭审批/普通表单变化、会议开始/入会/结束/邀请，或发现应用事件、查询 Schema、消费事件。前缀：dws event。",
-        "newDescription": "企业自建应用三方事件发送与个人 IM 等事件监听。Use when 发送三方事件或监听消息/@我/某人/某群/全部消息、已读/撤回/reaction、群成员加入/群成员退出、审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、VoIP 通话邀请/结束、待办创建/更新/删除、新邮件、日程创建/新增参与/修改/取消、好友申请/添加、员工职位/部门变更、听记创建/纪要生成、互动卡片回调、AI 表格对象、文档节点/评论/成员/共享范围、监听宜搭审批/普通表单变化、会议开始/入会/结束/邀请，或发现应用事件、查询 Schema、消费事件。前缀：dws event。",
-        "newFrontmatterSha256": "957708da3efe5f65e2ff15fedc27ff9e77cacb387bc2331f3fd62571b0af789d",
-        "locales": {
-          "zh-CN": {
-            "shortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请/结束、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。",
-            "sha256": "2ec3b66b0af58f719ed73eb3c1bd0633bf3ae183e2bb045f1cce04fca41eccd6",
-            "previousShortDesc": "钉钉事件：发送企业自建应用三方事件，并长连接监听个人 IM 消息、已读撤回与表情回应、群成员变化、OA 审批、VoIP 通话邀请、待办、新邮件、日程、好友、员工职位或部门变更、听记、互动卡片回调、宜搭审批与普通表单变化、会议开始/入会/结束/邀请，以及 AI 表格和文档的变更事件。命令前缀 dws event。"
-          },
-          "en-US": {
-            "shortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invite/end events, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event.",
-            "sha256": "e7837224f337b2163d682524aa5e11b32d8537d641ccea280adaf385836d0240",
-            "previousShortDesc": "DingTalk events: send third-party events from internal apps and stream personal IM messages, read receipts, recalls, reactions, group membership changes, OA approvals, VoIP call invitations, to-dos, new mail, calendar, friend, employee position or department changes, minutes, interactive card callbacks, Yida approval and form changes, meeting start/join/end/invitation events, plus AI Table and document change events. Command prefix: dws event."
+            "shortDesc": "DingTalk calendar and meeting rooms: list and share events, send schedule cards, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar.",
+            "sha256": "b5a47e61983ebe715955bd83abd827a191875193bef618ebba5cd2e794441892",
+            "previousShortDesc": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
           }
         }
       }

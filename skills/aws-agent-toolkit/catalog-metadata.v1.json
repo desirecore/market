@@ -34,7 +34,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26T00:37:58Z",
+      "value": "2027-01-02T03:44:43Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -42,12 +42,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2027-01-02",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-26T00:37:58Z",
+      "value": "2027-01-02T03:44:43Z",
       "precision": "second"
     }
   },
@@ -55,7 +55,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/aws/agent-toolkit-for-aws.git",
-      "ref": "554ab0a7d67c5f12181c09873c1cf19afa3b270a"
+      "ref": "bb7730cef8b40e62e23a09333a738825964460ec"
     }
   },
   "governance": {
@@ -84,9 +84,9 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
-      "reviewedAt": "2026-12-26",
-      "reviewedBy": "codex:static-review",
+      "reviewedRef": "bb7730cef8b40e62e23a09333a738825964460ec",
+      "reviewedAt": "2027-01-02",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
@@ -274,11 +274,11 @@
             "i18n": {
               "en-US": {
                 "name": "aws-billing-and-cost-management",
-                "summary": "Analyze AWS bills, budgets and cost anomalies; evaluate Savings Plans, Reserved Instances and resource right-sizing."
+                "summary": "Analyze AWS bills, budgets, and cost anomalies, estimate monthly costs of planned architectures, and evaluate Savings Plans, Reserved Instances, and right-sizing."
               },
               "zh-CN": {
                 "name": "aws-billing-and-cost-management",
-                "summary": "分析 AWS 账单、预算和成本异常，评估 Savings Plans、预留实例及资源规格优化。"
+                "summary": "分析 AWS 账单、预算与成本异常，估算规划架构的月度成本，评估 Savings Plans、预留实例及资源规格优化。"
               }
             },
             "tags": []
@@ -1422,7 +1422,7 @@
           },
           "release": {
             "state": "known",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "versionScheme": "semver"
           }
         },
@@ -2194,18 +2194,18 @@
             "i18n": {
               "en-US": {
                 "name": "aws-media-services",
-                "summary": "Plan and troubleshoot live streaming, video on demand and delivery with AWS media services and the CLI. Check costs and access before changes."
+                "summary": "Plan and troubleshoot live streaming, MediaLive Multiplex (statmux), video on demand, and delivery across AWS media services and the CLI. Check costs and access before changes."
               },
               "zh-CN": {
                 "name": "aws-media-services",
-                "summary": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、点播与分发流程。开通或更改资源前核实费用和权限。"
+                "summary": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、MediaLive Multiplex（统计复用）、点播与分发流程。开通或更改资源前核实费用和权限。"
               }
             },
             "tags": []
           },
           "release": {
             "state": "known",
-            "version": "2.0.0",
+            "version": "3.0.0",
             "versionScheme": "semver"
           }
         },

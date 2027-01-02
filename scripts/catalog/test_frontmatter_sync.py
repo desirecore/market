@@ -238,6 +238,67 @@ class FrontmatterSyncTests(unittest.TestCase):
         self.assertEqual(review['acceptedDescriptionAndLocales']['fromRef'], self.old)
         self.assertEqual(review['acceptedDescriptionAndLocales']['toRef'], new)
 
+    def test_single_skill_frontmatter_change_ignores_unrelated_monorepo_skill_addition(self):
+        single_entry = {
+            'id': 'sample',
+            'latestVersion': '1.0.0',
+            'source': {
+                'kind': 'git',
+                'repoUrl': 'https://github.com/example/sample.git',
+                'path': 'skills/sample',
+                'ref': self.old,
+            },
+            'i18n': {
+                'zh-CN': {'shortDesc': '旧的中文简介：把工作交给辅助 Agent。'},
+                'en-US': {'shortDesc': 'Delegates work to a helper agent for later follow-up.'},
+            },
+        }
+        single_meta = {
+            'identity': {'kind': 'skill', 'id': 'sample'},
+            'provenance': {
+                'content': {
+                    'kind': 'git',
+                    'url': single_entry['source']['repoUrl'],
+                    'path': 'skills/sample',
+                    'ref': self.old,
+                },
+            },
+            'presentation': {
+                'defaultLocale': 'en-US',
+                'i18n': {
+                    'en-US': {'name': 'sample', 'summary': single_entry['i18n']['en-US']['shortDesc']},
+                    'zh-CN': {'name': 'sample', 'summary': single_entry['i18n']['zh-CN']['shortDesc']},
+                },
+            },
+            'release': {'state': 'known', 'version': '1.0.0', 'versionScheme': 'semver'},
+            'governance': copy.deepcopy(self.metadata['governance']),
+        }
+        self.write(
+            'skills/sample/SKILL.md',
+            '---\nname: sample\ndescription: Delegate work to a helper agent.\nversion: 1.0.0\nupstream_commit: 4ab262f89183eb571e04ed7e46df9a743639fe8c\n---\nOld instructions\n',
+        )
+        # Unrelated sibling skill added elsewhere in the monorepo must not block single-path recovery.
+        self.write(
+            'skills/unrelated-sibling/SKILL.md',
+            '---\nname: unrelated-sibling\ndescription: Another skill in the same monorepo.\n---\nBody\n',
+        )
+        new = self.commit()
+        with self.assertRaises(AuditBlocked) as raised:
+            audit_snapshots(
+                self.repo, single_entry, single_meta, {'ref': self.old, 'head': new},
+                '2026-12-24T01:02:03Z', special_review=self.review,
+            )
+        recovered = recover_frontmatter_update(
+            self.repo, single_entry, single_meta, {'ref': self.old, 'head': new},
+            self.review, raised.exception, observed_at='2026-12-24T01:02:03Z',
+        )
+        self.assertIsNotNone(recovered)
+        updated_entry, updated_meta, audit_rec, review_rec, _ = recovered
+        self.assertEqual(updated_entry['source']['ref'], new)
+        self.assertEqual(updated_meta['governance']['compliance']['reviewedRef'], new)
+        self.assertEqual(audit_rec['source']['paths'], ['skills/sample'])
+        self.assertIn('skills/sample', review_rec['acceptedFrontmatterSha256'])
+
 
 if __name__ == '__main__':
     unittest.main()

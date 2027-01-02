@@ -30,7 +30,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
     "repoBranch": "main",
-    "ref": "799331862169127ecb621feb6aeba869c58d684b"
+    "ref": "0bce0693301273bb29963cd4e80d914e6c960245"
   },
   "children": [
     {
@@ -74,10 +74,10 @@
       "path": "skills/multi/dingtalk-calendar",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
+          "shortDesc": "钉钉日历与会议室：查询日程、分享日程与发送日程卡片、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
         },
         "en-US": {
-          "shortDesc": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
+          "shortDesc": "DingTalk calendar and meeting rooms: list and share events, send schedule cards, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
         }
       }
     },
@@ -186,18 +186,6 @@
         },
         "en-US": {
           "shortDesc": "Lightweight shared entry point for the DingTalk MultiSkill set: global execution contract, URL type pre-checks and product-boundary disambiguation for generic or cross-product requests."
-        }
-      }
-    },
-    {
-      "id": "dingtalk-tag",
-      "path": "skills/multi/dingtalk-tag",
-      "i18n": {
-        "zh-CN": {
-          "shortDesc": "钉钉数字员工的自然语言创建、查询、修改、发布、删除、能力资源、执行状态、本地 Profile 落盘与 DSH 接入。命令前缀 dws dingtalk-tag。"
-        },
-        "en-US": {
-          "shortDesc": "Create, query, update, publish and delete DingTalk digital employees in natural language, manage their skills and MCP resources, check execution status, save local profiles and connect a local DSH. Command prefix: dws dingtalk-tag."
         }
       }
     },

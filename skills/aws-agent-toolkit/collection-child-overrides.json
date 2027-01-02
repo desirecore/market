@@ -32,10 +32,10 @@
   "aws-billing-and-cost-management": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "分析 AWS 账单、预算和成本异常，评估 Savings Plans、预留实例及资源规格优化。"
+        "shortDesc": "分析 AWS 账单、预算与成本异常，估算规划架构的月度成本，评估 Savings Plans、预留实例及资源规格优化。"
       },
       "en-US": {
-        "shortDesc": "Analyze AWS bills, budgets and cost anomalies; evaluate Savings Plans, Reserved Instances and resource right-sizing."
+        "shortDesc": "Analyze AWS bills, budgets, and cost anomalies, estimate monthly costs of planned architectures, and evaluate Savings Plans, Reserved Instances, and right-sizing."
       }
     }
   },
@@ -1292,10 +1292,10 @@
   "aws-media-services": {
     "i18n": {
       "zh-CN": {
-        "shortDesc": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、点播与分发流程。开通或更改资源前核实费用和权限。"
+        "shortDesc": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、MediaLive Multiplex（统计复用）、点播与分发流程。开通或更改资源前核实费用和权限。"
       },
       "en-US": {
-        "shortDesc": "Plan and troubleshoot live streaming, video on demand and delivery with AWS media services and the CLI. Check costs and access before changes."
+        "shortDesc": "Plan and troubleshoot live streaming, MediaLive Multiplex (statmux), video on demand, and delivery across AWS media services and the CLI. Check costs and access before changes."
       }
     }
   },

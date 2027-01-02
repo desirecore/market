@@ -35,7 +35,7 @@
     "kind": "git",
     "repoUrl": "https://github.com/aws/agent-toolkit-for-aws.git",
     "repoBranch": "main",
-    "ref": "554ab0a7d67c5f12181c09873c1cf19afa3b270a"
+    "ref": "bb7730cef8b40e62e23a09333a738825964460ec"
   },
   "children": [
     {
@@ -103,10 +103,10 @@
       "path": "skills/core-skills/aws-billing-and-cost-management",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "分析 AWS 账单、预算和成本异常，评估 Savings Plans、预留实例及资源规格优化。"
+          "shortDesc": "分析 AWS 账单、预算与成本异常，估算规划架构的月度成本，评估 Savings Plans、预留实例及资源规格优化。"
         },
         "en-US": {
-          "shortDesc": "Analyze AWS bills, budgets and cost anomalies; evaluate Savings Plans, Reserved Instances and resource right-sizing."
+          "shortDesc": "Analyze AWS bills, budgets, and cost anomalies, estimate monthly costs of planned architectures, and evaluate Savings Plans, Reserved Instances, and right-sizing."
         }
       }
     },
@@ -647,7 +647,7 @@
     {
       "id": "estimating-aws-workload-costs",
       "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "i18n": {
         "zh-CN": {
           "shortDesc": "用 AWS Pricing Calculator 估算拟建架构的月费区间。需定价 API 权限、Python 3 和 boto3 1.44.7+。"
@@ -1024,13 +1024,13 @@
     {
       "id": "aws-media-services",
       "path": "skills/specialized-skills/media-services-skills/aws-media-services",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "i18n": {
         "zh-CN": {
-          "shortDesc": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、点播与分发流程。开通或更改资源前核实费用和权限。"
+          "shortDesc": "使用 AWS CLI 设计并排查 AWS 媒体服务的直播、MediaLive Multiplex（统计复用）、点播与分发流程。开通或更改资源前核实费用和权限。"
         },
         "en-US": {
-          "shortDesc": "Plan and troubleshoot live streaming, video on demand and delivery with AWS media services and the CLI. Check costs and access before changes."
+          "shortDesc": "Plan and troubleshoot live streaming, MediaLive Multiplex (statmux), video on demand, and delivery across AWS media services and the CLI. Check costs and access before changes."
         }
       }
     },

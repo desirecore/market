@@ -30,7 +30,7 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-12-26T01:27:31Z",
+      "value": "2027-01-02T03:40:09Z",
       "precision": "second"
     },
     "releasePublishedAt": {
@@ -38,12 +38,12 @@
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-26",
+      "value": "2027-01-02",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-12-26T01:27:31Z",
+      "value": "2027-01-02T03:40:09Z",
       "precision": "second"
     }
   },
@@ -51,7 +51,7 @@
     "content": {
       "kind": "git",
       "url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli.git",
-      "ref": "799331862169127ecb621feb6aeba869c58d684b"
+      "ref": "0bce0693301273bb29963cd4e80d914e6c960245"
     }
   },
   "governance": {
@@ -76,8 +76,8 @@
     "compliance": {
       "licenseEvidencePath": "LICENSE",
       "noticePath": "NOTICE",
-      "reviewedRef": "799331862169127ecb621feb6aeba869c58d684b",
-      "reviewedAt": "2026-12-26",
+      "reviewedRef": "0bce0693301273bb29963cd4e80d914e6c960245",
+      "reviewedAt": "2027-01-02",
       "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
@@ -119,7 +119,7 @@
     "riskLevel": "high",
     "collection": {
       "role": "parent",
-      "childCount": 16,
+      "childCount": 15,
       "children": [
         {
           "identity": {
@@ -208,11 +208,11 @@
             "i18n": {
               "en-US": {
                 "name": "dingtalk-calendar",
-                "summary": "DingTalk calendar and meeting rooms: list events, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
+                "summary": "DingTalk calendar and meeting rooms: list and share events, send schedule cards, create or reschedule meetings, book rooms, check free/busy and shared availability, and manage attendees; excludes video conference attendee lookup (handled by dingtalk-misc). Command prefix: dws calendar."
               },
               "zh-CN": {
                 "name": "dingtalk-calendar",
-                "summary": "钉钉日历与会议室：查询日程、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
+                "summary": "钉钉日历与会议室：查询日程、分享日程与发送日程卡片、创建或改期会议、预订会议室、查闲忙与共同空闲、增删参会人；不含视频会议参会人查询（由 dingtalk-misc 负责）。命令前缀 dws calendar。"
               }
             },
             "tags": []
@@ -438,31 +438,6 @@
               "zh-CN": {
                 "name": "dingtalk-shared",
                 "summary": "钉钉 MultiSkill 的轻量共享入口：提供全局执行契约、URL 类型预检与产品边界消歧，适用于泛称 DWS 操作或跨产品编排。"
-              }
-            },
-            "tags": []
-          },
-          "release": {
-            "state": "unknown"
-          }
-        },
-        {
-          "identity": {
-            "kind": "skill",
-            "id": "dingtalk-tag",
-            "parentId": "dingtalk-cli"
-          },
-          "path": "skills/multi/dingtalk-tag",
-          "presentation": {
-            "defaultLocale": "en-US",
-            "i18n": {
-              "en-US": {
-                "name": "dingtalk-tag",
-                "summary": "Create, query, update, publish and delete DingTalk digital employees in natural language, manage their skills and MCP resources, check execution status, save local profiles and connect a local DSH. Command prefix: dws dingtalk-tag."
-              },
-              "zh-CN": {
-                "name": "dingtalk-tag",
-                "summary": "钉钉数字员工的自然语言创建、查询、修改、发布、删除、能力资源、执行状态、本地 Profile 落盘与 DSH 接入。命令前缀 dws dingtalk-tag。"
               }
             },
             "tags": []

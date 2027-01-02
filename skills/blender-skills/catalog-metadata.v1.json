@@ -34,28 +34,28 @@
   "timestamps": {
     "catalogUpdatedAt": {
       "state": "known",
-      "value": "2026-11-25",
-      "precision": "day"
+      "value": "2027-01-02T03:44:03Z",
+      "precision": "second"
     },
     "releasePublishedAt": {
       "state": "unknown"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-11-24",
+      "value": "2027-01-02",
       "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
-      "value": "2026-11-24",
-      "precision": "day"
+      "value": "2027-01-02T03:44:03Z",
+      "precision": "second"
     }
   },
   "provenance": {
     "content": {
       "kind": "git",
       "url": "https://github.com/arjun988/blender-skills.git",
-      "ref": "904f095d8f36a6e72adaebb08d07f884a074743d"
+      "ref": "357fc8f940ecebb71ded65d114c1f4b8ee115c26"
     }
   },
   "governance": {
@@ -74,9 +74,9 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "904f095d8f36a6e72adaebb08d07f884a074743d",
-      "reviewedAt": "2026-11-24",
-      "reviewedBy": "mashagua",
+      "reviewedRef": "357fc8f940ecebb71ded65d114c1f4b8ee115c26",
+      "reviewedAt": "2027-01-02",
+      "reviewedBy": "automated:source-license-metadata-v1",
       "upstreamEndorsed": false
     }
   },
@@ -104,7 +104,7 @@
     "riskLevel": "high",
     "collection": {
       "role": "parent",
-      "childCount": 94,
+      "childCount": 95,
       "children": [
         {
           "identity": {
@@ -1652,6 +1652,31 @@
             },
             "tags": []
           },
+          "release": {
+            "state": "unknown"
+          }
+        },
+        {
+          "identity": {
+            "kind": "skill",
+            "id": "meshy-3d",
+            "parentId": "blender-skills"
+          },
+          "presentation": {
+            "defaultLocale": "en-US",
+            "i18n": {
+              "en-US": {
+                "name": "meshy-3d",
+                "summary": "Generate 3D mesh assets from prompts or reference images or retexture existing models with Meshy, then import the GLB into Blender to inspect scale, topology, and materials."
+              },
+              "zh-CN": {
+                "name": "meshy-3d",
+                "summary": "使用 Meshy 从提示词或参考图像生成 3D 网格资产或为现有模型重制贴图，并将 GLB 导入 Blender 检查比例、拓扑与材质。"
+              }
+            },
+            "tags": []
+          },
+          "path": ".claude/skills/meshy-3d",
           "release": {
             "state": "unknown"
           }
